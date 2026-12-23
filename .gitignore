@@ -10,6 +10,7 @@ credentials.json
 
 # Python environments and caches
 .venv/
+.venv-ocr/
 venv/
 env/
 __pycache__/
