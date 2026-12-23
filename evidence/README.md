@@ -1,0 +1,30 @@
+# 成员 B：工作过程截图与证据
+
+每张截图保存于单独目录，包含 `screenshot.png`、`说明.md`、`record.html`、`record.json` 和 `output.log`。
+
+截图类型是**浏览器对本地真实命令记录页面的截图**，不是用户桌面或终端窗口截图。页面内的命令、时间、退出码和输出均来自实际执行，日志和摘要可复查；不使用图像生成工具制作运行结果。
+
+## 当前截图目录
+
+- `01_environment`：独立环境与运行时检查，说明硬件和依赖是否实际可用。
+- `02_data_validation`：合成夹具的数据验收测试，覆盖冷启动预算、候选真值、泄漏和文件完整性。
+- `03_selection`：随机种子重放、三轮预算、真实反馈去重与不确定性覆盖测试。
+- `04_metrics_and_gates`：OCR/CER/AP50、金额规则、测试锁、模型包与验证集准入测试。
+- `05_all_tests`：完整核心测试结果及本次工程交付范围。
+- `06_initial_assets`：官方初始权重的来源、真实摘要、字节数及固定源码提交。
+- `07_runtime_smoke`：首次真实模型图导出**失败**，记录 Paddle C++ 对中文输出路径的兼容问题。
+- `08_runtime_smoke_fixed`：采用临时英文盘符后，同样的初始图导出与 OCR 裁图识别**通过**。
+- `09_training_entry`：固定官方训练入口的实际依赖导入与参数检查，不执行训练。
+- `10_final_tests`：包含中文路径兼容检查的最终工程测试，以该记录中的数量和结果为准。
+
+以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 CORD 数据训练、七条主账、策略提升和轻量化效果目前均无成绩截图，必须在真实任务完成后补充。
+
+## 补充截图的方法
+
+在仓库根目录使用独立环境运行，例如：
+
+```powershell
+& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 11_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
+```
+
+每次使用新的 ID，不能覆盖历史证据。运行失败也保留失败日志和截图；成功重试应使用另一 ID 并注明修复项。正式日志可能含本地路径或样本信息，分享前由成员 B 检查脱敏。

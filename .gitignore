@@ -10,6 +10,10 @@ credentials.json
 
 # Python environments and caches
 .venv/
+/.venv-b/
+/.cache/
+/third_party/
+/reports/local/
 venv/
 env/
 __pycache__/
@@ -46,6 +50,7 @@ htmlcov/
 *.sqlite3
 *.db
 *.log
+!/evidence/**/output.log
 
 # Frontend dependencies and generated output
 node_modules/

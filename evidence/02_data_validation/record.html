@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>数据验收与隔离检查</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>数据验收与隔离检查</h1>
+<div class="meta">开始 UTC：2026-12-23T14:59:59.853953+00:00<br>结束 UTC：2026-12-23T15:00:04.816868+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>使用合成小票夹具，验证24/6/120预算、候选真值隔离、跨集合泄漏、图像篡改和路径越界的拒绝行为。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe -m pytest tests/test_data_protocol.py -vv</code></div>
+<pre>============================================ test session starts ============================================
+platform win32 -- Python 3.11.14, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_data_protocol.py::test_initial_counts_and_cold_start PASSED                                 [ 12%]
+tests/test_data_protocol.py::test_candidate_truth_is_rejected_without_opening_it PASSED                [ 25%]
+tests/test_data_protocol.py::test_group_leakage_is_rejected PASSED                                     [ 37%]
+tests/test_data_protocol.py::test_image_tampering_is_rejected PASSED                                   [ 50%]
+tests/test_data_protocol.py::test_manifest_path_cannot_escape_snapshot PASSED                          [ 62%]
+tests/test_data_protocol.py::test_protocol_edits_invalidate_lock PASSED                                [ 75%]
+tests/test_data_protocol.py::test_undeclared_training_sample_is_rejected PASSED                        [ 87%]
+tests/test_data_protocol.py::test_test_rows_are_not_accepted_as_training_input PASSED                  [100%]
+
+============================================= 8 passed in 4.54s =============================================
+</pre><div class="note"><strong>适用范围：</strong>这是实际执行的工程测试截图；合成夹具不是CORD数据，不能作为正式训练或效果提升证据。</div>
+<div class="meta">原始日志：output.log · SHA256：6a677f7d7c75dd059017debb4f21903b6fd25a1e605ce36ef1aee030a485c91c</div></div></html>

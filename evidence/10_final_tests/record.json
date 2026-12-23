@@ -1,0 +1,18 @@
+{
+  "title": "成员B最终工程验证",
+  "meaning": "实际运行最终代码全部工程测试，包含格式转换、选样重放、指标、账本、准入及Windows中文路径别名的文件一致性与清理检查。",
+  "limitation": "工程测试及合成夹具的结果，不能代替真实CORD训练、七条模型账本或最终测试成绩。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-23T15:50:52.132913+00:00",
+  "finished_at": "2026-12-23T15:51:04.196131+00:00",
+  "exit_code": 0,
+  "log_sha256": "5ac8a01b18665bc2881fbf1d2b685aeb9d4ba22cf8af5ac9f7b4056be0233fcd",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1abddca45b509053a79a443b417e37e293b3e9230cdd21fbb5791531d3f6cdcf",
+  "captured_at": "2026-12-23T15:51:04.688205+00:00"
+}

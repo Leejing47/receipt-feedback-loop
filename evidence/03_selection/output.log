@@ -1,0 +1,15 @@
+============================================ test session starts ============================================
+platform win32 -- Python 3.11.14, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票
+configfile: pyproject.toml
+collecting ... collected 6 items
+
+tests/test_selection.py::test_random_reproducible_and_no_within_branch_repeats PASSED                  [ 16%]
+tests/test_selection.py::test_history_cannot_skip_a_round PASSED                                       [ 33%]
+tests/test_selection.py::test_feedback_must_be_real_and_sufficient PASSED                              [ 50%]
+tests/test_selection.py::test_feedback_priority_and_idempotency PASSED                                 [ 66%]
+tests/test_selection.py::test_stale_feedback_is_rejected PASSED                                        [ 83%]
+tests/test_selection.py::test_uncertainty_requires_every_remaining_candidate PASSED                    [100%]
+
+============================================= 6 passed in 3.32s =============================================

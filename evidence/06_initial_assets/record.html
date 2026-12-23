@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>共用初始权重与官方训练源码核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>共用初始权重与官方训练源码核验</h1>
+<div class="meta">开始 UTC：2026-12-23T15:27:20.312617+00:00<br>结束 UTC：2026-12-23T15:27:20.474769+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对YOLO与OCR初始预训练权重的文件摘要、字节数和固定PaddleOCR源码提交，为后续各分支公平重训保留来源证据。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/check_assets.py</code></div>
+<pre>{
+  &quot;status&quot;: &quot;verified&quot;,
+  &quot;assets&quot;: [
+    {
+      &quot;file&quot;: &quot;yolo11n.pt&quot;,
+      &quot;source_url&quot;: &quot;https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt&quot;,
+      &quot;sha256&quot;: &quot;0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1&quot;,
+      &quot;bytes&quot;: 5613764
+    },
+    {
+      &quot;file&quot;: &quot;en_PP-OCRv4_mobile_rec_pretrained.pdparams&quot;,
+      &quot;source_url&quot;: &quot;https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/en_PP-OCRv4_mobile_rec_pretrained.pdparams&quot;,
+      &quot;sha256&quot;: &quot;d44bb3a571b719cfd8ac2949ecc8a5777107ced0a00b98808ab5112b74ee8a46&quot;,
+      &quot;bytes&quot;: 68857874
+    }
+  ],
+  &quot;ocr_source_commit&quot;: &quot;b03f46425e8ff4442b268ce449e3eef758146cd4&quot;,
+  &quot;scope&quot;: &quot;Shared initial pretrained weights only. Not trained R0 or experiment results.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>这里只证明共用起点已准备并通过完整性核验；这些权重尚未在小票数据上微调，不能称为R0成果。</div>
+<div class="meta">原始日志：output.log · SHA256：a95e8173aea947bd72abf5115c3c70b6bce091b3dc0a36b0761a44fbaed9b6a1</div></div></html>

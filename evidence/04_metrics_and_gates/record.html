@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>指标口径与测试/部署准入检查</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>指标口径与测试/部署准入检查</h1>
+<div class="meta">开始 UTC：2026-12-23T15:08:52.863121+00:00<br>结束 UTC：2026-12-23T15:08:54.857895+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际验证AP50、严格整行准确率/CER、端到端与金额统计，以及提前读取测试集和未加载模型时的拒绝行为。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe -m pytest tests/test_metrics.py tests/test_gates.py -vv</code></div>
+<pre>============================================ test session starts ============================================
+platform win32 -- Python 3.11.14, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests/test_metrics.py::test_perfect_prediction_metrics PASSED                                          [  5%]
+tests/test_metrics.py::test_missing_detection_does_not_destroy_gt_crop_ocr_accuracy PASSED             [ 11%]
+tests/test_metrics.py::test_high_confidence_false_positive_reduces_ap_and_e2e_precision PASSED         [ 16%]
+tests/test_metrics.py::test_strict_character_error_rate_keeps_case_and_spaces PASSED                   [ 22%]
+tests/test_metrics.py::test_missing_crop_or_receipt_cannot_silently_improve_denominator PASSED         [ 27%]
+tests/test_metrics.py::test_unknown_amount_truth_is_not_reported_as_zero_accuracy PASSED               [ 33%]
+tests/test_metrics.py::test_amount_normalization[Rp 12.500-12500.00] PASSED                            [ 38%]
+tests/test_metrics.py::test_amount_normalization[12,500-12500.00] PASSED                               [ 44%]
+tests/test_metrics.py::test_amount_normalization[12.500,00-12500.00] PASSED                            [ 50%]
+tests/test_metrics.py::test_amount_normalization[12,500.00-12500.00] PASSED                            [ 55%]
+tests/test_metrics.py::test_amount_normalization[100.50-100.50] PASSED                                 [ 61%]
+tests/test_metrics.py::test_amount_normalization[12.34.56-None] PASSED                                 [ 66%]
+tests/test_metrics.py::test_amount_normalization[total-None] PASSED                                    [ 72%]
+tests/test_metrics.py::test_amount_rule_excludes_subtotal_and_uses_split_row_boxes PASSED              [ 77%]
+tests/test_gates.py::test_test_truth_gate_runs_before_any_test_file_is_opened PASSED                   [ 83%]
+tests/test_gates.py::test_service_health_is_not_ready_before_loading_real_models PASSED                [ 88%]
+tests/test_gates.py::test_bundle_detects_modified_or_unlisted_files PASSED                             [ 94%]
+tests/test_gates.py::test_admission_uses_validation_only_and_reports_failed_thresholds PASSED          [100%]
+
+============================================ 18 passed in 1.16s =============================================
+</pre><div class="note"><strong>适用范围：</strong>工程验证记录；不是正式 CORD 训练成绩。</div>
+<div class="meta">原始日志：output.log · SHA256：72aee1394631f1b857d387367de49549310dda0db08c8fdd6f1dd76155242142</div></div></html>

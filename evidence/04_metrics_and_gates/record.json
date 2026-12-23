@@ -1,0 +1,20 @@
+{
+  "title": "指标口径与测试/部署准入检查",
+  "meaning": "实际验证AP50、严格整行准确率/CER、端到端与金额统计，以及提前读取测试集和未加载模型时的拒绝行为。",
+  "limitation": "工程验证记录；不是正式 CORD 训练成绩。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_metrics.py",
+    "tests/test_gates.py",
+    "-vv"
+  ],
+  "started_at": "2026-12-23T15:08:52.863121+00:00",
+  "finished_at": "2026-12-23T15:08:54.857895+00:00",
+  "exit_code": 0,
+  "log_sha256": "72aee1394631f1b857d387367de49549310dda0db08c8fdd6f1dd76155242142",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "3d1920abf092986e046cc5746a716e86b3653505610b1a935d92023ca1c50255",
+  "captured_at": "2026-12-23T15:08:55.326185+00:00"
+}

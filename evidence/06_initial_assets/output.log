@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "assets": [
+    {
+      "file": "yolo11n.pt",
+      "source_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "bytes": 5613764
+    },
+    {
+      "file": "en_PP-OCRv4_mobile_rec_pretrained.pdparams",
+      "source_url": "https://paddle-model-ecology.bj.bcebos.com/paddlex/official_pretrained_model/en_PP-OCRv4_mobile_rec_pretrained.pdparams",
+      "sha256": "d44bb3a571b719cfd8ac2949ecc8a5777107ced0a00b98808ab5112b74ee8a46",
+      "bytes": 68857874
+    }
+  ],
+  "ocr_source_commit": "b03f46425e8ff4442b268ce449e3eef758146cd4",
+  "scope": "Shared initial pretrained weights only. Not trained R0 or experiment results."
+}

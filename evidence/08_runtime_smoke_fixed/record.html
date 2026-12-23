@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>修复中文路径后的真实模型图验证</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>修复中文路径后的真实模型图验证</h1>
+<div class="meta">开始 UTC：2026-12-23T15:45:13.683548+00:00<br>结束 UTC：2026-12-23T15:45:27.521406+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>使用临时ASCII盘符别名再次执行相同的初始图导出和OCR裁图识别检查，验证中文项目目录下的实际导出/加载能力。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/smoke_runtime.py</code></div>
+<pre>INFO: Could not find files for the given pattern(s).
+C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+{
+  &quot;purpose&quot;: &quot;SYNTHETIC_PRETRAINED_RUNTIME_SMOKE_ONLY&quot;,
+  &quot;receipt_fine_tuning_performed&quot;: false,
+  &quot;detector_device&quot;: &quot;0&quot;,
+  &quot;detector_initial_class_count&quot;: 80,
+  &quot;detector_graph_executed&quot;: true,
+  &quot;detector_output_boxes&quot;: 0,
+  &quot;ocr_graph_exported&quot;: true,
+  &quot;ocr_crop_method_executed&quot;: true,
+  &quot;synthetic_crop_recognized_text&quot;: &quot;TOTAL 12500&quot;,
+  &quot;synthetic_crop_recognition_confidence&quot;: 0.9913010001182556,
+  &quot;production_health_ready&quot;: false,
+  &quot;ocr_source_commit&quot;: &quot;b03f46425e8ff4442b268ce449e3eef758146cd4&quot;,
+  &quot;synthetic_input_sha256&quot;: &quot;9f571d1a07563b5b2a9c5c8b0e977dc632f10eefe84ae5d7bcfac1896edb7e66&quot;,
+  &quot;export_log_sha256&quot;: &quot;8d94b16f56811c58f82289f5989fdfa7bc958838bcd6336d5349029a13514cd5&quot;,
+  &quot;artifacts&quot;: &quot;C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\runtime-smoke\\20261223-154515&quot;,
+  &quot;limitation&quot;: &quot;Initial COCO detector and initial OCR weights only; no receipt dataset, R0, strategy comparison or accuracy measurement.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>这是初始预训练图在合成文字图上的功能验证；没有CORD训练或测试结果。临时别名只引用原目录，进程退出时移除。</div>
+<div class="meta">原始日志：output.log · SHA256：0485c45eb854a32f4f8da36f57cc5809bb572c96f919c9657a8e6b06002cb3dc</div></div></html>

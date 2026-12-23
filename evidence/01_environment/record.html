@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>独立环境与双框架实际计算检查</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>独立环境与双框架实际计算检查</h1>
+<div class="meta">开始 UTC：2026-12-23T15:40:37.034263+00:00<br>结束 UTC：2026-12-23T15:40:53.841764+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>记录本机GPU、独立Python和依赖版本；实际导入Torch、PaddleOCR，并在同一进程执行Torch GPU与Paddle CPU张量计算。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe -m receipt_b envcheck --probe</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-23T15:40:37.167036+00:00&quot;,
+  &quot;python&quot;: &quot;3.11.14&quot;,
+  &quot;python_executable&quot;: &quot;C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe&quot;,
+  &quot;platform&quot;: &quot;Windows-10-10.0.26100-SP0&quot;,
+  &quot;packages&quot;: {
+    &quot;torch&quot;: &quot;2.6.0+cu118&quot;,
+    &quot;torchvision&quot;: &quot;0.21.0+cu118&quot;,
+    &quot;paddlepaddle&quot;: &quot;3.3.1&quot;,
+    &quot;paddlepaddle-gpu&quot;: null,
+    &quot;paddleocr&quot;: &quot;3.7.0&quot;,
+    &quot;ultralytics&quot;: &quot;8.4.183&quot;,
+    &quot;Pillow&quot;: &quot;10.4.0&quot;,
+    &quot;numpy&quot;: &quot;1.26.4&quot;,
+    &quot;opencv-python&quot;: &quot;4.10.0.84&quot;,
+    &quot;onnxruntime&quot;: &quot;1.19.2&quot;,
+    &quot;PyYAML&quot;: &quot;6.0.2&quot;
+  },
+  &quot;gpu&quot;: &quot;NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 546.60&quot;,
+  &quot;runtime_probes&quot;: {
+    &quot;torch&quot;: {
+      &quot;ok&quot;: true,
+      &quot;output&quot;: &quot;{\&quot;version\&quot;: \&quot;2.6.0+cu118\&quot;, \&quot;cuda\&quot;: true, \&quot;cuda_runtime\&quot;: \&quot;11.8\&quot;}\n&quot;,
+      &quot;error&quot;: &quot;&quot;
+    },
+    &quot;paddle&quot;: {
+      &quot;ok&quot;: true,
+      &quot;output&quot;: &quot;{\&quot;version\&quot;: \&quot;3.3.1\&quot;, \&quot;cuda\&quot;: false}\n&quot;,
+      &quot;error&quot;: &quot;&quot;
+    },
+    &quot;paddleocr&quot;: {
+      &quot;ok&quot;: true,
+      &quot;output&quot;: &quot;TextRecognition import succeeded\n&quot;,
+      &quot;error&quot;: &quot;&quot;
+    },
+    &quot;dual_runtime&quot;: {
+      &quot;ok&quot;: true,
+      &quot;output&quot;: &quot;{\&quot;torch_device\&quot;: \&quot;cuda\&quot;, \&quot;torch_sum\&quot;: 4.0, \&quot;paddle_device\&quot;: \&quot;cpu\&quot;, \&quot;paddle_sum\&quot;: 4.0}\n&quot;,
+      &quot;error&quot;: &quot;&quot;
+    }
+  },
+  &quot;training_runtime_ready&quot;: true
+}
+</pre><div class="note"><strong>适用范围：</strong>验证的是工程运行环境，不代表已完成小票微调。当前固定YOLO使用GPU、OCR使用CPU；OCR GPU安装的网络失败日志另行保留。</div>
+<div class="meta">原始日志：output.log · SHA256：490b14eeff3e6bae10d09b11af20591f9992d36c57cf66d93f757def921262d8</div></div></html>
