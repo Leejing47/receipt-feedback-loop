@@ -1,0 +1,18 @@
+{
+  "title": "接入A契约后的完整工程回归",
+  "meaning": "实际运行接入首张样本和Label Studio输出适配后的全套工程测试，核对已有数据隔离、选样、训练格式和评估逻辑。",
+  "limitation": "这是工程回归记录，不是R0训练或正式测试成绩。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-23T16:52:36.378330+00:00",
+  "finished_at": "2026-12-23T16:52:57.885775+00:00",
+  "exit_code": 0,
+  "log_sha256": "53e2f289c651de3ad8651fa3d78b7c3953985f12edf3d58eeafb9fb0fe140004",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1e3873bc374529b279a85cac188b2d5f02e7c2fdf6396efc91f4184e7a18cd66",
+  "captured_at": "2026-12-23T16:52:58.572168+00:00"
+}

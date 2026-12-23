@@ -16,6 +16,10 @@
 - `08_runtime_smoke_fixed`：采用临时英文盘符后，同样的初始图导出与 OCR 裁图识别**通过**。
 - `09_training_entry`：固定官方训练入口的实际依赖导入与参数检查，不执行训练。
 - `10_final_tests`：包含中文路径兼容检查的最终工程测试，以该记录中的数量和结果为准。
+- `11_a_legacy_readability`：收到 A 的真实旧格式包后，实际核对 ZIP SHA256、全部 662 个文件以及 24/6 数据和 597 张 OCR 裁图；不作为 ds-r0 验收。
+- `12_a_contract_tests`：不可读行、金额真值、单样本和 Label Studio 格式等 21 项新测试通过。
+- `13_after_a_contract_all_tests`：接入 A 最终契约后的完整回归，59 项通过，以此为当前回归数量。
+- `14_a_training_compatibility`：在隔离副本上的 YOLO/OCR 各 1 轮实际训练，验证反传和保存，不作为正式 R0 或最终精度成绩。
 
 以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 CORD 数据训练、七条主账、策略提升和轻量化效果目前均无成绩截图，必须在真实任务完成后补充。
 
@@ -24,7 +28,7 @@
 在仓库根目录使用独立环境运行，例如：
 
 ```powershell
-& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 11_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
+& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 15_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
 ```
 
 每次使用新的 ID，不能覆盖历史证据。运行失败也保留失败日志和截图；成功重试应使用另一 ID 并注明修复项。正式日志可能含本地路径或样本信息，分享前由成员 B 检查脱敏。

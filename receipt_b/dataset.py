@@ -13,9 +13,59 @@ POOL_FORBIDDEN = {"annotation_path", "annotation_sha256", "lines", "labels",
                   "text", "total_amount", "ground_truth"}
 
 
+def validate_annotation(annotation, width, height, sample_id="single-sample"):
+    if not isinstance(annotation, dict):
+        raise ValueError("Reviewed annotation must be a JSON object: " + sample_id)
+    lines = annotation.get("lines")
+    if not isinstance(lines, list) or not lines:
+        raise ValueError("Reviewed receipt must contain text_line boxes: " + sample_id)
+    line_ids = set()
+    for line in lines:
+        if not isinstance(line, dict):
+            raise ValueError("Each text line must be a JSON object.")
+        line_id = line.get("line_id")
+        if not isinstance(line_id, str) or not line_id or line_id in line_ids:
+            raise ValueError("Missing/duplicate line_id: " + sample_id)
+        line_ids.add(line_id)
+        box = line.get("bbox")
+        if not isinstance(box, list) or len(box) != 4:
+            raise ValueError("bbox must be pixel [x1,y1,x2,y2].")
+        x1, y1, x2, y2 = [finite_number(v, "bbox") for v in box]
+        if not (0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height):
+            raise ValueError("Out-of-bounds or zero-area box: " + sample_id)
+        if not isinstance(line.get("legible"), bool):
+            raise ValueError("legible must be an explicit boolean.")
+        if not isinstance(line.get("text"), str):
+            raise ValueError("line text must be a string.")
+        if line["legible"] and not line["text"]:
+            raise ValueError("Legible line has empty text: " + sample_id)
+        if any(character in line["text"] for character in "\n\r\t"):
+            raise ValueError("One line must not contain tab/newline characters.")
+    if "total_amount" not in annotation:
+        raise ValueError("Explicit total_amount is required; use null for genuinely unknown truth.")
+    amount = annotation["total_amount"]
+    if amount is not None and (not isinstance(amount, str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]{1,2})?", amount)):
+        raise ValueError("total_amount truth must be an ungrouped decimal string or null, never a float.")
+    legible = sum(line["legible"] for line in lines)
+    return {"detection_boxes": len(lines), "legible_lines": legible,
+            "unreadable_lines": len(lines) - legible, "amount_truth_available": amount is not None}
+
+
+def validate_reviewed_sample(image_path, annotation_path):
+    with Image.open(image_path) as image:
+        width, height = image.size
+        image.verify()
+    stats = validate_annotation(read_json(annotation_path), width, height)
+    return {"scope": "single-reviewed-sample-format-only", "status": "format_valid",
+            "width": width, "height": height, "image_sha256": sha256_file(image_path),
+            "annotation_sha256": sha256_file(annotation_path), **stats}
+
+
 def validate_snapshot(snapshot_path, allow_test=False):
     snapshot_path = Path(snapshot_path).resolve()
     metadata = read_json(snapshot_path)
+    if metadata.get("schema_version") != "receipt-dataset-v1":
+        raise ValueError("Snapshot schema_version must be receipt-dataset-v1.")
     for key in ("dataset_version", "source_revision", "label_schema_version",
                 "locked_test_sha256", "samples_file"):
         if not isinstance(metadata.get(key), str) or not metadata[key]:
@@ -64,32 +114,7 @@ def validate_snapshot(snapshot_path, allow_test=False):
             annotation_path = local_file(snapshot_path.parent, row.get("annotation_path"))
             if row.get("annotation_sha256") != sha256_file(annotation_path):
                 raise ValueError("Annotation hash mismatch: " + sample_id)
-            annotation = read_json(annotation_path)
-            lines = annotation.get("lines")
-            if not isinstance(lines, list) or not lines:
-                raise ValueError("Reviewed receipt must contain text_line boxes: " + sample_id)
-            line_ids = set()
-            for line in lines:
-                line_id = line.get("line_id")
-                if not isinstance(line_id, str) or not line_id or line_id in line_ids:
-                    raise ValueError("Missing/duplicate line_id: " + sample_id)
-                line_ids.add(line_id)
-                box = line.get("bbox")
-                if not isinstance(box, list) or len(box) != 4:
-                    raise ValueError("bbox must be pixel [x1,y1,x2,y2].")
-                x1, y1, x2, y2 = [finite_number(v, "bbox") for v in box]
-                if not (0 <= x1 < x2 <= width and 0 <= y1 < y2 <= height):
-                    raise ValueError("Out-of-bounds or zero-area box: " + sample_id)
-                if not isinstance(line.get("legible"), bool):
-                    raise ValueError("legible must be an explicit boolean.")
-                if not isinstance(line.get("text"), str):
-                    raise ValueError("line text must be a string.")
-                if line["legible"] and not line["text"]:
-                    raise ValueError("Legible line has empty text: " + sample_id)
-                if "\n" in line["text"] or "\r" in line["text"] or "\t" in line["text"]:
-                    raise ValueError("One line must not contain tab/newline characters.")
-            if not isinstance(annotation.get("total_amount"), (str, type(None))):
-                raise ValueError("total_amount must be a string or null, never a float.")
+            validate_annotation(read_json(annotation_path), width, height, sample_id)
     return metadata, rows
 
 

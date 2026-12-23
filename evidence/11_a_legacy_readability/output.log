@@ -1,0 +1,40 @@
+{
+  "scope": "legacy-v000-file-readability-only",
+  "status": "readability_checks_passed",
+  "archive": {
+    "sha256": "052a21ab69c0f92c937418cc4fb23ef3c224fea395476eeb3f47e29047221ec7",
+    "bytes": 79385036,
+    "matches_A_sha256": true,
+    "members_verified_against_unpacked_files": 662
+  },
+  "counts": {
+    "train": {
+      "images": 24,
+      "text_lines": 438,
+      "ocr_crops": 438
+    },
+    "val": {
+      "images": 6,
+      "text_lines": 159,
+      "ocr_crops": 159
+    }
+  },
+  "total_text_lines": 597,
+  "non_ascii_lines": 0,
+  "lines_over_100_characters": 0,
+  "maximum_line_characters": 26,
+  "unsupported_ocr_characters": 0,
+  "maximum_normalized_yolo_rounding_error": 5.000000000143778e-07,
+  "all_crop_pixels_and_text_match_annotations": true,
+  "legacy_yolo_path": ".",
+  "ds_r0_validation": "not_run_as_requested_legacy_format",
+  "formal_training": "not_started_pending_final_snapshot_and_experiment_freeze",
+  "missing_for_final_snapshot": [
+    "snapshot.json",
+    "samples.jsonl",
+    "per-image bbox/legible/total_amount annotations",
+    "120 blind candidate images",
+    "final test manifest hash only"
+  ],
+  "manifest_sha256": "6219b017449978c00fe1feb36c284795d09faf429110fe8a6ea33e65efbcec39"
+}

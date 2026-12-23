@@ -20,6 +20,14 @@ def parser():
     env.add_argument("--probe", action="store_true")
     validate = commands.add_parser("validate", help="Accept a reviewed A -> B snapshot")
     validate.add_argument("--snapshot", required=True)
+    sample = commands.add_parser("validate-sample", help="Check A's first reviewed image/annotation pair, without a dataset freeze")
+    sample.add_argument("--image", required=True)
+    sample.add_argument("--annotation", required=True)
+    sample.add_argument("--out")
+    label_studio = commands.add_parser("label-studio", help="Convert a saved B prediction to A's Label Studio prediction format")
+    label_studio.add_argument("--prediction", required=True)
+    label_studio.add_argument("--task-id", required=True, type=int)
+    label_studio.add_argument("--out", required=True)
     freeze = commands.add_parser("freeze", help="Freeze agreed settings, splits and initial weights")
     freeze.add_argument("--config", default="configs/experiment.json")
     freeze.add_argument("--snapshot", required=True)
@@ -61,6 +69,7 @@ def parser():
         command.add_argument("--out", required=True)
         if name == "predict":
             command.add_argument("--image", required=True)
+            command.add_argument("--sample-id")
         else:
             command.add_argument("--snapshot", required=True)
         if name in {"evaluate", "benchmark"}:
@@ -91,6 +100,18 @@ def dispatch(args):
     if args.command == "validate":
         from .dataset import snapshot_summary
         return snapshot_summary(args.snapshot)
+    if args.command == "validate-sample":
+        from .dataset import validate_reviewed_sample
+        result = validate_reviewed_sample(args.image, args.annotation)
+        if args.out:
+            write_json(args.out, result)
+        return result
+    if args.command == "label-studio":
+        from .label_studio import to_label_studio_prediction
+        result = to_label_studio_prediction(read_json(args.prediction), args.task_id)
+        write_json(args.out, result)
+        return {"output": args.out, "task": result["task"], "model_version": result["model_version"],
+                "predicted_regions": len(result["result"]) // 2}
     if args.command == "freeze":
         from .protocol import freeze
         return freeze(args.config, args.snapshot, args.out, ROOT)
@@ -124,7 +145,7 @@ def dispatch(args):
     model = ReceiptModel(backend=args.backend, detector_device=args.device, ocr_device=args.ocr_device, threads=args.threads)
     model.load_directory(args.bundle)
     if args.command == "predict":
-        result = model.predict(args.image)
+        result = model.predict(args.image, sample_id=args.sample_id)
         write_json(args.out, result)
         # Receipt text is saved locally, not printed into the task/terminal log.
         return {"output": args.out, "prediction_id": result["prediction_id"], "model_version": result["model_version"]}

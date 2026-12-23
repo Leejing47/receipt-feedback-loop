@@ -1,0 +1,16 @@
+{
+  "title": "A旧包双模型短程训练兼容性检查",
+  "meaning": "在隔离复制的24/6冷启动数据上，实际执行YOLO和OCR各1个epoch，验证数据加载、损失反传和检查点写入。",
+  "limitation": "只检查工程可执行性，检测尺寸320且各1轮，与正式R0的960和40/30轮不同；不记入R0或实验账本，不改A的原包和共用初始权重。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/smoke_a_training.py"
+  ],
+  "started_at": "2026-12-23T16:58:27.519661+00:00",
+  "finished_at": "2026-12-23T17:08:37.460670+00:00",
+  "exit_code": 0,
+  "log_sha256": "3c86740ae3cd8ff1109b907eaa5f68757ebca68e5f158757d3a75181470c44a4",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "a4439a08aebd09fc910c714e1c1692d49a05b6887f1a76254af54011c6b8fc95",
+  "captured_at": "2026-12-23T17:08:38.598897+00:00"
+}

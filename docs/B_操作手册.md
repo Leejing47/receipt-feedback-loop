@@ -43,6 +43,8 @@ $pythonB = '.\.venv-b\Scripts\python.exe'
 
 ## R0：真实数据验收与训练
 
+A 当前提供的旧 `b_cold_start_v000` 已单独完成 ZIP/YOLO/OCR 读入检查，不能直接当作 `ds-r0`。双方最终口径见 [给 A 的最终确认](给成员A_数据契约最终确认与预标注接口_v1.md)。首张原图/标注可先用 `validate-sample --image ... --annotation ...` 检查，无需完整数据快照。
+
 ```powershell
 & $pythonB -m receipt_b validate --snapshot data/snapshots/ds-r0/snapshot.json
 & $pythonB -m receipt_b freeze --snapshot data/snapshots/ds-r0/snapshot.json --out outputs/protocol.json

@@ -28,6 +28,8 @@ htmlcov/
 # Local datasets, uploads and model artifacts
 /data/
 /datasets/
+/b_cold_start_v000/
+/b_cold_start_v000.zip
 /models/
 /weights/
 /runs/

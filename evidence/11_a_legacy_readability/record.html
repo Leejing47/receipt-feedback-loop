@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>A的旧格式冷启动包完整性与读入检查</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>A的旧格式冷启动包完整性与读入检查</h1>
+<div class="meta">开始 UTC：2026-12-23T16:45:13.860828+00:00<br>结束 UTC：2026-12-23T16:45:21.314861+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对原ZIP摘要、全部解压文件、24/6划分、YOLO框和OCR裁图像素/文字对应；这是旧格式读入检查。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/check_a_legacy_package.py --out outputs/a_handoff/legacy-readability.json</code></div>
+<pre>{
+  &quot;scope&quot;: &quot;legacy-v000-file-readability-only&quot;,
+  &quot;status&quot;: &quot;readability_checks_passed&quot;,
+  &quot;archive&quot;: {
+    &quot;sha256&quot;: &quot;052a21ab69c0f92c937418cc4fb23ef3c224fea395476eeb3f47e29047221ec7&quot;,
+    &quot;bytes&quot;: 79385036,
+    &quot;matches_A_sha256&quot;: true,
+    &quot;members_verified_against_unpacked_files&quot;: 662
+  },
+  &quot;counts&quot;: {
+    &quot;train&quot;: {
+      &quot;images&quot;: 24,
+      &quot;text_lines&quot;: 438,
+      &quot;ocr_crops&quot;: 438
+    },
+    &quot;val&quot;: {
+      &quot;images&quot;: 6,
+      &quot;text_lines&quot;: 159,
+      &quot;ocr_crops&quot;: 159
+    }
+  },
+  &quot;total_text_lines&quot;: 597,
+  &quot;non_ascii_lines&quot;: 0,
+  &quot;lines_over_100_characters&quot;: 0,
+  &quot;maximum_line_characters&quot;: 26,
+  &quot;unsupported_ocr_characters&quot;: 0,
+  &quot;maximum_normalized_yolo_rounding_error&quot;: 5.000000000143778e-07,
+  &quot;all_crop_pixels_and_text_match_annotations&quot;: true,
+  &quot;legacy_yolo_path&quot;: &quot;.&quot;,
+  &quot;ds_r0_validation&quot;: &quot;not_run_as_requested_legacy_format&quot;,
+  &quot;formal_training&quot;: &quot;not_started_pending_final_snapshot_and_experiment_freeze&quot;,
+  &quot;missing_for_final_snapshot&quot;: [
+    &quot;snapshot.json&quot;,
+    &quot;samples.jsonl&quot;,
+    &quot;per-image bbox/legible/total_amount annotations&quot;,
+    &quot;120 blind candidate images&quot;,
+    &quot;final test manifest hash only&quot;
+  ],
+  &quot;manifest_sha256&quot;: &quot;6219b017449978c00fe1feb36c284795d09faf429110fe8a6ea33e65efbcec39&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>遵循A的最新说明，不将旧格式包当作ds-r0验收，不启动正式R0训练；legible、金额真值和最终快照待A补交。</div>
+<div class="meta">原始日志：output.log · SHA256：86b36ea8dd055c75e7265533a355d466d1f90f4ca7c216588c4ed7747cc44e84</div></div></html>

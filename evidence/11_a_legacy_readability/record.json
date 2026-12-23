@@ -1,0 +1,18 @@
+{
+  "title": "A的旧格式冷启动包完整性与读入检查",
+  "meaning": "实际核对原ZIP摘要、全部解压文件、24/6划分、YOLO框和OCR裁图像素/文字对应；这是旧格式读入检查。",
+  "limitation": "遵循A的最新说明，不将旧格式包当作ds-r0验收，不启动正式R0训练；legible、金额真值和最终快照待A补交。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/check_a_legacy_package.py",
+    "--out",
+    "outputs/a_handoff/legacy-readability.json"
+  ],
+  "started_at": "2026-12-23T16:45:13.860828+00:00",
+  "finished_at": "2026-12-23T16:45:21.314861+00:00",
+  "exit_code": 0,
+  "log_sha256": "86b36ea8dd055c75e7265533a355d466d1f90f4ca7c216588c4ed7747cc44e84",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "b2b68b751253ff7a59811b94c41ef4ef7efc41c515d8ad568eee2118294b42eb",
+  "captured_at": "2026-12-23T16:45:22.125922+00:00"
+}
