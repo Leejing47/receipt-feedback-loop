@@ -9,14 +9,14 @@
 - 冷启动包位于本地 `datasets/a_v0/a_cold_start_source_v000/`，24 张训练和 6 张验证，含原始 CORD 转换的标签，共 471 个文本行和同数 OCR 裁图，约 89.6 MB。**这是待 Label Studio 人工复核的来源包，不能称为已审核训练集。**
 - 仅含图片与 ID 的候选池位于本地 `datasets/a_v0/candidate_images_v000/`，120 张，约 278.2 MB。包内无原始文本行真值或总额真值。
 - 已生成 Label Studio 冷启动任务文件 `datasets/a_v0/label_studio/tasks_v000.json`，30 条任务不含任何真值。标注界面配置为 `label_studio/config.xml`。
-- Label Studio 1.22.0 项目 ID 为 1，已通过公开 API 导入 30 条任务；PaddleOCR 3.2.0 英文预训练模型生成 30 条预测，共 663 个文本行框并通过公开 API 导入。预标注范围为 0–84 框/图；`cord_train_0100` 为 0 框，需人工从头标注。接口核验见 `docs/evidence/A_api_import_summary.json`。**当前人工标注 0/30。**
+- Label Studio 1.22.0 项目 ID 为 1，已通过公开 API 导入 30 条任务；PaddleOCR 3.2.0 英文预训练模型生成 30 条预测，共 663 个文本行框并通过公开 API 导入。预标注范围为 0–84 框/图；`cord_train_0100` 为 0 框，需人工从头标注。接口核验见 `docs/evidence/A_api_import_summary.json`。**人工已提交 30/30。**
+- 已通过公开导出 API 生成正式 `datasets/a_v0/b_cold_start_v000/`：训练 24 图/438 文本行，验证 6 图/159 文本行，合计 597 个 YOLO 行框、597 张 OCR 裁图。导出 JSON SHA256 为 `be19b292ff2db0fe786c105f6ce06e19d8c92a4d7283e00dfdef9caa3fa2435d`。压缩包 `datasets/a_v0/b_cold_start_v000.zip` 为 79,385,036 字节，SHA256 为 `052a21ab69c0f92c937418cc4fb23ef3c224fea395476eeb3f47e29047221ec7`，需通过组内私有渠道传给 B，不提交 Git。
 
 ## 下一步执行顺序
 
-1. 真人登录 `http://127.0.0.1:8080/projects/1/data`，逐张检查模型框和文字，补漏、改框、改字后提交。尤其检查 `cord_train_0100` 的空预标注。原始 CORD 真值没有进入预测字段。
-2. 单独做纯人工和预标注纠错的交叉计时，保留逐图耗时、漏标与错字原始记录。对照图不能提前向标注员展示 CORD 真值。
-3. 全部 30 张提交后，运行 `.venv/Scripts/python.exe scripts/export_reviewed.py`。该脚本经公开导出 API 拉取任务，要求每张恰好一份有效人工标注，并生成**审核后**的 `datasets/a_v0/b_cold_start_v000` 数据包和 manifest，供 B 加载。版本包不可覆盖旧版。
-4. 将 Label Studio 导入、预标注、纠错、导出、版本统计的截图与 JSON 证据放在 `evidence/A/`。截图露出项目名、任务 ID/数量和时间；遮盖访问令牌与个人信息。自动保存网页截图受当前浏览器安全策略阻止，需人工在电脑上截图保存。
+1. 将正式压缩包私下传给 B，并让 B 核对上述 SHA256；同时发送仓库分支链接和类别/格式说明。包内已含 `data.yaml`、YOLO `images/labels`、OCR `ocr/{train,val}.txt`、裁图、`manifest.json`。B 仍需提供 YOLO 预标注后端契约与训练实验结果。
+2. 单独做纯人工和预标注纠错的交叉计时，保留逐图耗时、漏标与错字原始记录。现有标注过程并未形成严格计时对照，**报告不得虚构耗时或漏标率**。
+3. 将 Label Studio 导入、预标注、纠错、导出、版本统计的截图与 JSON 证据放在 `evidence/A/`。已留任务 1/2 前后和 30/30 总览截图；还需保存导出 manifest/压缩包的证据图。自动保存网页截图受当前浏览器安全策略阻止，用户提供的截图已经归档。
 
 ## 本机复现命令
 

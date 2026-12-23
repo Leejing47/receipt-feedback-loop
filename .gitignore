@@ -33,6 +33,7 @@ htmlcov/
 /logs/
 /label-studio-data/
 /label_studio_data/
+/evidence/
 *.pt
 *.pth
 *.onnx

@@ -3,7 +3,7 @@
   "project_title": "CORD v2 小票文本行冷启动 v000",
   "task_count": 30,
   "prediction_count": 30,
-  "annotation_count": 0,
+  "annotation_count": 30,
   "model_versions": [
     "paddleocr-3.2.0-pretrained-en-v000"
   ],
