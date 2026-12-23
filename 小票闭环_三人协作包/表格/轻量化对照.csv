@@ -1,0 +1,1 @@
+model_version,variant,hardware,threads,input_size,warmup_runs,timed_runs,yolo_map50,ocr_line_accuracy,end_to_end_accuracy,latency_median_ms,latency_p95_ms,model_bytes,conversion_config_sha256,decision,notes

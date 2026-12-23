@@ -1,0 +1,1 @@
+round,branch,dataset_version,model_version,train_image_count,added_image_count,added_line_count,selection_reason,annotation_minutes,yolo_map50,ocr_line_accuracy,ocr_cer,end_to_end_accuracy,total_amount_accuracy,latency_median_ms,latency_p95_ms,model_bytes,delta_map50,delta_ocr_pp,delta_e2e_pp,locked_test_sha256,config_sha256,code_commit,notes

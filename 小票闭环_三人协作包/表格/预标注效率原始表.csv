@@ -1,0 +1,1 @@
+sample_id,annotator,mode,scene,start_time,end_time,inference_wait_seconds,manual_seconds,ground_truth_boxes,missed_boxes,wrong_text_lines,reviewer,notes
