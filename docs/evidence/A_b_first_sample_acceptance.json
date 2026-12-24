@@ -1,0 +1,14 @@
+{
+  "sample_id": "cord_train_0026",
+  "acceptance_package": "A_sample_0026_acceptance_pass_v2.zip",
+  "sample_acceptance": "passed_after_scope_confirmation",
+  "format_result": "format_valid",
+  "image_sha256": "973282ec60c140c6c1b971c458df9f0ad188905a36005dee50c8c57e09021311",
+  "annotation_sha256": "c6954c3313150ecd3ab22f988a2bc65ff7b02834053020796767783dd176c342",
+  "detection_boxes": 14,
+  "legible_lines": 14,
+  "unreadable_lines": 0,
+  "total_amount": "16500",
+  "confirmed_scope": "irreversible masks excluded; naturally unreadable real text lines kept with legible=false",
+  "full_snapshot_acceptance": "not_yet_run"
+}
