@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>A标注范围补充核对与首样本通过依据</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>A标注范围补充核对与首样本通过依据</h1>
+<div class="meta">开始 UTC：2026-12-24T07:05:31.507009+00:00<br>结束 UTC：2026-12-24T07:05:31.535103+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际读取A固定提交中的范围说明，确认人工不可逆脱敏块排除、自然不可读行保框以及所有划分使用同一范围。首样本通过结论结合第15组结构结果与既有逐框视觉复核。</div><div><strong>执行命令：</strong><code>git show 21c73e9ab34714ee8dc2d609955f2edbe26b596b:docs/data/text_line_v1_scope.md</code></div>
+<pre># `text_line-v1` 标注范围补充
+
+适用于冷启动 train/val、后续回流训练样本及锁定测试集。此文件记录 B 首张样本验收后 A 对范围歧义的统一口径，生效前由 B 确认。
+
+1. **可读文本行：**原图中能可靠读出的文字，保留有效检测框，`legible=true`，逐行准确转写。数字、货币符号和标点按原图保留。
+2. **自然不可读文本行：**因拍摄模糊、弱光、折痕、褪色等原因无法可靠转写，但仍能确认其为真实文本行的区域，保留框，`legible=false`，`text=&quot;&quot;`。进入检测训练与评估，不进入 OCR 训练及可读真值分母。
+3. **人工不可逆脱敏块：**已被数据发布方打码或模糊替换、无法确认原有行边界与文字的区域，不作为 `text_line` 目标；不恢复、猜测或从其它来源补出内容。该区域在当前评估器中属于非目标背景，预测框可能被计为误检，报告须说明这一限制。
+4. **非文本：**分隔线、纯星号遮盖串、污渍、背景和重复框不标注。含可读文字的部分遮盖行按可见内容处理，不能补全隐藏字符。
+
+首张 `cord_train_0026` 的 14 个可读框和 `total_amount=&quot;16500&quot;` 不需因人工打码块而修改。B 的单样本 CLI 状态是 `format_valid`；完整覆盖范围待 B 对本口径确认。旧 Label Studio 项目没有 `legible` 控件，也没有保存已删除的自然不可读框，因此完整新快照仍需逐图复核，不能自动从原有 597 行推断不可读行数。
+</pre><div class="note"><strong>适用范围：</strong>截图证明所读范围文件及其来源提交；不代表完整快照验收或新增模型精度实验，图片和标注没有修改。</div>
+<div class="meta">原始日志：output.log · SHA256：86bc542f8390e89c4525a34121379e172690d49aa2a4ec1f8861ca8600484871</div></div></html>

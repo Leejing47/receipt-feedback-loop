@@ -32,7 +32,9 @@
 
 ### 1. 不可读行：保留框，明确标记
 
-确认是文本行但不能可靠转写时，**必须保留有效框并设置 `legible=false`**，文字推荐置空：
+范围补充已于 2026-12-24 经 B 确认：A 提交 `21c73e9ab34714ee8dc2d609955f2edbe26b596b` 的 [text_line-v1 标注范围](https://github.com/Leejing47/receipt-feedback-loop/blob/21c73e9ab34714ee8dc2d609955f2edbe26b596b/docs/data/text_line_v1_scope.md)统一用于 train、val、后续回流样本与锁定 test。人工不可逆脱敏、无法确认原有行边界及文字的块不属于 `text_line`，按非目标背景处理；当前评估器没有忽略区域机制，预测到其中的框仍可能计为误检。自然模糊、折痕、褪色等造成的真实不可读文本行仍执行以下保框规则。首张 `cord_train_0026` 已按该口径完成 [验收通过确认](给成员A_cord_train_0026_首样本验收.md)。
+
+确认是自然不可读的真实文本行但不能可靠转写时，**必须保留有效框并设置 `legible=false`**，文字推荐置空：
 
 ```json
 {"line_id":"line-002","bbox":[20,80,240,105],"text":"","legible":false}
