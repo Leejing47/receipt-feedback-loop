@@ -18,7 +18,9 @@ def main() -> None:
                              for result in prediction.get("result", [])),
               "rectangles": sum(result.get("type") == "rectanglelabels" for prediction in predictions
                                 for result in prediction.get("result", []))}
-    if counts != {"tasks": 30, "predictions": 30, "annotations": 0, "choices": 597, "rectangles": 597}:
+    if (counts["tasks"] != 30 or counts["predictions"] != 30 or
+            counts["choices"] != 597 or counts["rectangles"] != 597 or
+            not 0 <= counts["annotations"] <= 30):
         raise RuntimeError(f"Unexpected review project state: {counts}")
     print(json.dumps(counts, ensure_ascii=False))
 

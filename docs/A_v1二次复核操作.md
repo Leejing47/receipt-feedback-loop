@@ -11,7 +11,7 @@
 
 ## 金额独立复核
 
-本地 `data/audits/a_amount_review_v1.csv` 是 30 张金额候选清单，来源金额和人工文字行只是定位线索。按 `image_id` 打开对应原图，找**最终应付总额**，不要把小计、税、付款或找零当总额；逐张填写 `visual_total_amount`（无货币符号和千分位的 ASCII 数字字符串，无法可靠判断时填 `null`）、`reviewer`、`reviewed_at`、`review_note`。金额并不在 Label Studio 的框内选择，单独在此表审核。`cord_train_0653` 重点核对逗号后的空格与金额数值。
+本地 `data/audits/a_amount_review_blind_v1.csv` 是**不显示 CORD 来源金额的独立核对表**，30 行各有 `task_url` 直达对应小票。先看原图，找 **Total / Grand Total / Amount Due 等最终应付总额**，不要把小计、税、付款或找零当总额。逐张填写 `visual_total_amount`（无货币符号和千分位的 ASCII 数字字符串，例如原图 `Rp 16.500` 填 `16500`；无法可靠判断时填字面值 `null`）、`reviewer`（你的姓名或代号）、`reviewed_at`（如 `2026-12-24 16:00`）、`review_note`（写依据，例如 `Total 行`，或无法判定原因）。不要先查看另一个含 CORD 候选值的 `a_amount_review_v1.csv`，以免影响独立判断。填完后 A 的脚本再与固定来源语义字段比对，差异才逐张复核。
 
 ## A 的报告截图
 
