@@ -32,6 +32,8 @@ htmlcov/
 /logs/
 /label-studio-data/
 /label_studio_data/
+/service/data/
+/service-test-data-*/
 *.pt
 *.pth
 *.onnx
