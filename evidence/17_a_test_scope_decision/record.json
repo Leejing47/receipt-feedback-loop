@@ -1,0 +1,23 @@
+{
+  "title": "B确认测试集逐图复核及冻结方案",
+  "meaning": "实际读取本次给A的确认文档，留存100张test统一口径复核、缺失金额处理、有效分母和冻结交付顺序。",
+  "limitation": "这是确认文档读取记录，不是测试数据验收；587框和5张缺金额为A报告，B未读取测试图或标签，未验证候选包，未启动正式训练。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-c",
+    "from pathlib import Path; print(Path('docs/给成员A_测试集复核与冻结确认_v1.md').read_text(encoding='utf-8'))"
+  ],
+  "started_at": "2026-12-24T08:05:44.851665+00:00",
+  "finished_at": "2026-12-24T08:05:44.902335+00:00",
+  "exit_code": 0,
+  "log_sha256": "d54328bdc1e9cf4232bc01d3a277c35d7c88bafa6efe9488160201f98bbc8977",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "654a8876a79c1a1b03735a938407aeb4f16169c1462fb4a9c6b96857ace4fa7c",
+  "captured_at": "2026-12-24T08:10:43.634671+00:00",
+  "initial_captured_at": "2026-12-24T08:05:45.500224+00:00",
+  "capture_viewport": [
+    1440,
+    2500
+  ],
+  "rerender_reason": "Increase viewport to include the long wrapped document, limitation and footer; original command and log unchanged."
+}

@@ -22,6 +22,7 @@
 - `14_a_training_compatibility`：在隔离副本上的 YOLO/OCR 各 1 轮实际训练，验证反传和保存，不作为正式 R0 或最终精度成绩。
 - `15_a_sample_0026_validation`：对 A 首张最终结构样本实际运行 `validate-sample`，14 框结构通过；视觉复核结果和打码区范围待办见 [首样本验收](../docs/给成员A_cord_train_0026_首样本验收.md)。
 - `16_a_scope_confirmation`：实际读取 A 固定提交 `21c73e9` 中的标注范围补充；与既有视觉复核结合后，首样本的覆盖待办解除，验收通过。截图证明所读文档内容，不是整包验证或新增模型精度实验。
+- `17_a_test_scope_decision`：测试集逐图复核与冻结确认文档的实际读取记录，记录 100 图复核方案、5 张缺金额的处理和分母规则；不代表测试图已复核、测试已锁定或候选包已通过。
 
 以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 CORD 数据训练、七条主账、策略提升和轻量化效果目前均无成绩截图，必须在真实任务完成后补充。
 
@@ -30,7 +31,7 @@
 在仓库根目录使用独立环境运行，例如：
 
 ```powershell
-& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 17_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
+& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 18_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
 ```
 
 每次使用新的 ID，不能覆盖历史证据。运行失败也保留失败日志和截图；成功重试应使用另一 ID 并注明修复项。正式日志可能含本地路径或样本信息，分享前由成员 B 检查脱敏。
