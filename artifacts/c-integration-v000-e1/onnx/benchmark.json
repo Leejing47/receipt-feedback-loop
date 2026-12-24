@@ -1,0 +1,186 @@
+{
+  "artifact_purpose": "integration_only",
+  "admission_status": "integration_only_not_for_deployment",
+  "model_version": "C-INTEGRATION-v000-e1",
+  "bundle_sha256": "ea6e3e3d872b7f10c7b323fd395f4a0725aa1e3d1422fa978b6cee5a55bca74c",
+  "backend": "onnx",
+  "protocol_sha256": null,
+  "validation_sha256": null,
+  "evaluation_split": "legacy_val_integration_only",
+  "integration_validation_sha256": "2ca37fffaa6bf551c4b2f4eaf8214b0cbaee67880d6517096cf7fc79774b6250",
+  "legacy_dataset": "b_cold_start_v000",
+  "health": {
+    "ready": true,
+    "model_version": "C-INTEGRATION-v000-e1",
+    "bundle_sha256": "ea6e3e3d872b7f10c7b323fd395f4a0725aa1e3d1422fa978b6cee5a55bca74c",
+    "backend": "onnx",
+    "detector_device": "cpu",
+    "ocr_device": "cpu",
+    "cpu_threads": 4,
+    "postprocess_version": "idr-total-v1",
+    "artifact_purpose": "integration_only",
+    "admission_status": "integration_only_not_for_deployment"
+  },
+  "measured_at": "2026-12-24T14:24:57.147464+00:00",
+  "hardware": "Windows-10-10.0.26100-SP0",
+  "cpu_threads": 4,
+  "warmup_runs": 3,
+  "timed_runs": 5,
+  "sample_count": 6,
+  "latency_median_ms": 28.00464996835217,
+  "latency_p95_ms": 31.07050506514497,
+  "model_bytes": 18324568,
+  "measurements": [
+    {
+      "repetition": 0,
+      "sample_id": "cord_train_0000",
+      "elapsed_ms": 32.960599986836314
+    },
+    {
+      "repetition": 0,
+      "sample_id": "cord_train_0171",
+      "elapsed_ms": 27.902400004677474
+    },
+    {
+      "repetition": 0,
+      "sample_id": "cord_train_0412",
+      "elapsed_ms": 17.132199951447546
+    },
+    {
+      "repetition": 0,
+      "sample_id": "cord_train_0553",
+      "elapsed_ms": 17.35530002042651
+    },
+    {
+      "repetition": 0,
+      "sample_id": "cord_train_0698",
+      "elapsed_ms": 30.704999924637377
+    },
+    {
+      "repetition": 0,
+      "sample_id": "cord_train_0703",
+      "elapsed_ms": 31.164600048214197
+    },
+    {
+      "repetition": 1,
+      "sample_id": "cord_train_0000",
+      "elapsed_ms": 28.589800000190735
+    },
+    {
+      "repetition": 1,
+      "sample_id": "cord_train_0171",
+      "elapsed_ms": 30.878399964421988
+    },
+    {
+      "repetition": 1,
+      "sample_id": "cord_train_0412",
+      "elapsed_ms": 18.381300033070147
+    },
+    {
+      "repetition": 1,
+      "sample_id": "cord_train_0553",
+      "elapsed_ms": 17.406499944627285
+    },
+    {
+      "repetition": 1,
+      "sample_id": "cord_train_0698",
+      "elapsed_ms": 29.45719996932894
+    },
+    {
+      "repetition": 1,
+      "sample_id": "cord_train_0703",
+      "elapsed_ms": 30.95550008583814
+    },
+    {
+      "repetition": 2,
+      "sample_id": "cord_train_0000",
+      "elapsed_ms": 29.04970000963658
+    },
+    {
+      "repetition": 2,
+      "sample_id": "cord_train_0171",
+      "elapsed_ms": 28.405899996869266
+    },
+    {
+      "repetition": 2,
+      "sample_id": "cord_train_0412",
+      "elapsed_ms": 17.215299885720015
+    },
+    {
+      "repetition": 2,
+      "sample_id": "cord_train_0553",
+      "elapsed_ms": 20.11470007710159
+    },
+    {
+      "repetition": 2,
+      "sample_id": "cord_train_0698",
+      "elapsed_ms": 29.22919997945428
+    },
+    {
+      "repetition": 2,
+      "sample_id": "cord_train_0703",
+      "elapsed_ms": 28.15680007915944
+    },
+    {
+      "repetition": 3,
+      "sample_id": "cord_train_0000",
+      "elapsed_ms": 28.740900103002787
+    },
+    {
+      "repetition": 3,
+      "sample_id": "cord_train_0171",
+      "elapsed_ms": 27.82449999358505
+    },
+    {
+      "repetition": 3,
+      "sample_id": "cord_train_0412",
+      "elapsed_ms": 17.05490006133914
+    },
+    {
+      "repetition": 3,
+      "sample_id": "cord_train_0553",
+      "elapsed_ms": 17.15860003605485
+    },
+    {
+      "repetition": 3,
+      "sample_id": "cord_train_0698",
+      "elapsed_ms": 27.62770000845194
+    },
+    {
+      "repetition": 3,
+      "sample_id": "cord_train_0703",
+      "elapsed_ms": 27.91929990053177
+    },
+    {
+      "repetition": 4,
+      "sample_id": "cord_train_0000",
+      "elapsed_ms": 28.726499993354082
+    },
+    {
+      "repetition": 4,
+      "sample_id": "cord_train_0171",
+      "elapsed_ms": 29.142000013962388
+    },
+    {
+      "repetition": 4,
+      "sample_id": "cord_train_0412",
+      "elapsed_ms": 17.333899973891675
+    },
+    {
+      "repetition": 4,
+      "sample_id": "cord_train_0553",
+      "elapsed_ms": 17.443299992009997
+    },
+    {
+      "repetition": 4,
+      "sample_id": "cord_train_0698",
+      "elapsed_ms": 27.50299999024719
+    },
+    {
+      "repetition": 4,
+      "sample_id": "cord_train_0703",
+      "elapsed_ms": 28.09000003617257
+    }
+  ],
+  "timing_scope": "local read/hash/decode + YOLO + OCR + amount rule; no HTTP; integration only, B hardware"
+}

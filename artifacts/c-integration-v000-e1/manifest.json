@@ -1,0 +1,56 @@
+{
+  "schema_version": "receipt-c-handoff-v1",
+  "artifact_purpose": "integration_only",
+  "model_version": "C-INTEGRATION-v000-e1",
+  "bundle_sha256": "ea6e3e3d872b7f10c7b323fd395f4a0725aa1e3d1422fa978b6cee5a55bca74c",
+  "artifact_code_commit": "4ba0bc00630294bb7d52ad84fea01b95e430c00b",
+  "runtime_package_code_commit": "1cb76f9d675e4e575ec42455874fb096c63853f9",
+  "wheel_version": "0.1.1",
+  "formal_r0_available": false,
+  "formal_protocol_available": false,
+  "formal_snapshot_status": "validated",
+  "formal_validation_sha256": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+  "pending_formal_items": [
+    "A/B/C signoff",
+    "five agreed admission thresholds",
+    "protocol freeze",
+    "formal R0 training and validation"
+  ],
+  "low_threshold_example": {
+    "confidence": 0.001,
+    "line_count": 300,
+    "nonempty_text_lines": 157
+  },
+  "default_threshold_example": {
+    "confidence": 0.25,
+    "line_count": 0
+  },
+  "test_content_received_or_read": false,
+  "release_url": "https://github.com/Leejing47/receipt-feedback-loop/releases/tag/b-c-integration-v000-e1",
+  "assets": [
+    {
+      "name": "receipt_b-0.1.1-py3-none-any.whl",
+      "bytes": 35321,
+      "sha256": "50ee89c1d9c8ca89b30b02beb937e9287bc1ceff6dcd306a444e205532876cf5",
+      "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-c-integration-v000-e1/receipt_b-0.1.1-py3-none-any.whl"
+    },
+    {
+      "name": "c-integration-v000-e1.zip",
+      "bytes": 21342192,
+      "sha256": "3eca2d64c36932a9c8217a8d6df9b7ecda687ed07d2129aa01f5886edd4d5701",
+      "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-c-integration-v000-e1/c-integration-v000-e1.zip"
+    },
+    {
+      "name": "C_INTEGRATION_README.md",
+      "bytes": 9829,
+      "sha256": "47449c8d6dc501a86fde7607b784e4dda65ed415ae4671e4db510ba3effa9e14",
+      "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-c-integration-v000-e1/C_INTEGRATION_README.md"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 281,
+      "sha256": "dfa9e5d82f32b0016a1577e6fd9a104d2473ccf716396d5e951c14265b62c3f0",
+      "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-c-integration-v000-e1/SHA256SUMS.txt"
+    }
+  ]
+}

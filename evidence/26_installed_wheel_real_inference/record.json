@@ -1,0 +1,17 @@
+{
+  "title": "已安装wheel真实加载及非空预测样例",
+  "meaning": "通过隔离安装目录导入receipt_b 0.1.1，而非源码；实际加载联调权重并以0.001阈值生成非空行JSON，验证中文服务工作目录及联调结果拒绝正式准入。",
+  "limitation": "低阈值样例仅用于UI字段联调，默认0.25阈值下旧6图检测为0；样例不改变默认配置、验证指标或计时结果，不是正式R0。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-I",
+    ".cache/verify_c_wheel.py"
+  ],
+  "started_at": "2026-12-24T14:35:50.967912+00:00",
+  "finished_at": "2026-12-24T14:37:04.290903+00:00",
+  "exit_code": 0,
+  "log_sha256": "74e153d06c3a1652c1cc3b95ebae241af912df1e27faa2825b1cd53216738966",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "8edeab05620a9d8853a762fbbd6126d829ed53778fe28888dc07f0dd425972d3",
+  "captured_at": "2026-12-24T14:37:04.997477+00:00"
+}

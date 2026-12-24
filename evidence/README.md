@@ -27,6 +27,11 @@
 - `19_b_c_integration_tests`：新增联调模型用途和准入隔离检查后的完整回归，63 项通过。
 - `20_ds_r0_v1_validation`：实际对正式 R0 目录运行 `receipt_b validate`，24/6/120 通过；运行时原 ZIP 尚未定位。
 - `21_ds_r0_v1_archive`：随后找到原 ZIP，实际核对 320,685,635 字节、A 提供的 SHA256 及全部 182 个成员与目录一致性，补齐上一组的原 ZIP 核验。
+- `22_c_real_integration_bundle`：真实 OCR 与 ONNX 已导出，但低阈值 AP 输入出现裁剪后零面积框而失败；保留该失败，不作为联调通过。
+- `23_c_empty_box_regression`：统一空框过滤后的完整回归，64 项通过。
+- `24_c_real_integration_retry`：修复后在独立目录重跑，Torch/ONNX 实际推理、旧 6 图评估和 CPU 计时通过；只作为联调产物，默认阈值检测为空。
+- `25_installed_workspace_regression`：wheel 在另一服务中文工作目录中使用模型路径的回归及完整测试，65 项通过。
+- `26_installed_wheel_real_inference`：隔离安装 wheel 后真实加载、0.001 阈值输出 300 个框/157 条非空转录，准入检查明确拒绝联调用途；样例不是可靠识别成绩。
 
 以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 CORD 数据训练、七条主账、策略提升和轻量化效果目前均无成绩截图，必须在真实任务完成后补充。
 
@@ -35,7 +40,7 @@
 在仓库根目录使用独立环境运行，例如：
 
 ```powershell
-& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 23_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
+& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 28_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
 ```
 
 每次使用新的 ID，不能覆盖历史证据。运行失败也保留失败日志和截图；成功重试应使用另一 ID 并注明修复项。正式日志可能含本地路径或样本信息，分享前由成员 B 检查脱敏。
