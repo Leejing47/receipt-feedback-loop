@@ -114,7 +114,10 @@ class ReceiptModel:
                 "bundle_sha256": self.metadata["bundle_sha256"] if self.metadata else None,
                 "backend": self.backend, "detector_device": self.detector_device,
                 "ocr_device": self.ocr_device, "cpu_threads": self.threads,
-                "postprocess_version": VERSION, "admission_status": "requires_separate_validation"}
+                "postprocess_version": VERSION,
+                "artifact_purpose": self.metadata.get("artifact_purpose", "formal_experiment") if self.metadata else None,
+                "admission_status": self.metadata.get("admission_status", "requires_separate_validation")
+                if self.metadata else "requires_separate_validation"}
 
     def recognize_crops(self, crops):
         import numpy as np
@@ -171,7 +174,9 @@ class ReceiptModel:
                 "protocol_sha256": self.metadata["protocol_sha256"],
                 "width": rgb.width, "height": rgb.height, "lines": lines, **total,
                 "inference_ms": (time.perf_counter() - started) * 1000,
-                "backend": self.backend, "confidence_threshold": confidence}
+                "backend": self.backend, "confidence_threshold": confidence,
+                "artifact_purpose": self.health()["artifact_purpose"],
+                "admission_status": self.health()["admission_status"]}
 
     def model_bytes(self):
         detector_path = self.metadata["detector_path"] if self.backend == "torch" else self.metadata["onnx_path"]

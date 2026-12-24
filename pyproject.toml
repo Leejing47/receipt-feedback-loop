@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "receipt-b"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reproducible receipt detection and OCR experiments for member B"
 requires-python = ">=3.9"
 dependencies = ["numpy==1.26.4", "Pillow==10.4.0", "PyYAML==6.0.2"]

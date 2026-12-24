@@ -1,0 +1,18 @@
+{
+  "title": "C联调包状态与准入隔离回归",
+  "meaning": "运行完整测试，包括真实联调模型ready与正式准入状态分离、联调结果拒绝准入，以及原有数据/选样/评估和中文路径检查。",
+  "limitation": "测试通过说明工程行为符合检查，不代表正式R0、固定验证指标或三人协议已经完成。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-24T13:50:32.263544+00:00",
+  "finished_at": "2026-12-24T13:50:49.436420+00:00",
+  "exit_code": 0,
+  "log_sha256": "c41afcdaa54f5f6ecc440d0ff0716a1043fc11e29ad0dc652ce0170d191ff561",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "b890dd5ad891887c64ed370163cfcbc4047dd876e19e206aec7bf8d2ba2335fe",
+  "captured_at": "2026-12-24T13:50:49.948238+00:00"
+}

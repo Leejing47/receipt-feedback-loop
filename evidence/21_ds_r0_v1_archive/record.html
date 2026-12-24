@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>正式R0原ZIP摘要及182文件核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>正式R0原ZIP摘要及182文件核对</h1>
+<div class="meta">开始 UTC：2026-12-24T14:03:07.830943+00:00<br>结束 UTC：2026-12-24T14:03:09.918311+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>已在所给微信交接目录找到原ZIP，实际核对320685635字节与A给定SHA256，并将182个成员逐一和已验证目录比较，读取过程同时校验ZIP CRC。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/check_r0_archive.py --archive D:/李唐熹/xwechat_files/wxid_09bfj01azo5w22_e2ba/msg/file/2026-12/ds-r0-v1.zip --snapshot-dir data/snapshots/ds-r0-v1 --expected-sha256 541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36 --expected-bytes 320685635 --out outputs/a_handoff/ds-r0-v1/archive-check.json</code></div>
+<pre>{
+  &quot;status&quot;: &quot;archive_and_all_members_match&quot;,
+  &quot;archive_bytes&quot;: 320685635,
+  &quot;archive_sha256&quot;: &quot;541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36&quot;,
+  &quot;expected_sha256_matches&quot;: true,
+  &quot;files_compared&quot;: 182,
+  &quot;manifest_sha256&quot;: &quot;9b15651befb3917073b53d409e1e6502f3a587180e309e495bdb9852876eb532&quot;,
+  &quot;scope&quot;: &quot;R0 train/val/pool only; no test images, labels, manifest or amount table received/read&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>只核对已确认的R0 train/val/pool文件集合；测试内容未接收或查看。第20组运行时ZIP尚未定位，本组补齐该项校验。</div>
+<div class="meta">原始日志：output.log · SHA256：912b4102ea6012645988f6eeeca85d84bc2ebd1412be9ef92feece0b3342d347</div></div></html>

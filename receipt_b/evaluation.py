@@ -127,6 +127,10 @@ def benchmark_model(model, snapshot_path, protocol, output, split="val", final_l
 
 def admission_check(metrics, benchmark, protocol):
     """C must validate these fields before prewarming/switching a model."""
+    if any(result.get("artifact_purpose") == "integration_only" for result in (metrics, benchmark)):
+        return {"eligible": False, "failed_checks": ["integration_only"],
+                "model_version": metrics.get("model_version"), "bundle_sha256": metrics.get("bundle_sha256"),
+                "backend": metrics.get("backend"), "checked_at": utc_now()}
     if metrics["evaluation_split"] != "val" or benchmark["evaluation_split"] != "val":
         raise ValueError("Deployment thresholds may only use fixed validation results.")
     for key in ("model_version", "bundle_sha256", "protocol_sha256", "backend"):
