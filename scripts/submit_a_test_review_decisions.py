@@ -58,15 +58,23 @@ def main() -> None:
         overrides = decision.get("text_overrides", {})
         region_ids = {item["id"] for item in result}
         drops = set(decision.get("drop_regions", []))
-        if not set(overrides) <= region_ids or not drops <= region_ids or drops & set(overrides):
+        unreadable = set(decision.get("unreadable_regions", []))
+        if (not set(overrides) <= region_ids or not drops <= region_ids or
+                not unreadable <= region_ids or drops & (set(overrides) | unreadable) or
+                set(overrides) & unreadable):
             raise ValueError(f"Unknown region override in {sample_id}")
         # A region has both a rectangle and a textarea with the same ID.
         result = [item for item in result if item["id"] not in drops]
         for item in result:
             if item["type"] == "textarea" and item["id"] in overrides:
                 item["value"]["text"] = [overrides[item["id"]]]
+            if item["id"] in unreadable:
+                if item["type"] == "textarea":
+                    item["value"]["text"] = [""]
+                elif item["type"] == "choices":
+                    item["value"]["choices"] = ["不可读"]
         replacements = decision.get("replace_regions", {})
-        if not set(replacements) <= region_ids or set(replacements) & (drops | set(overrides)):
+        if not set(replacements) <= region_ids or set(replacements) & (drops | set(overrides) | unreadable):
             raise ValueError(f"Invalid replacement source in {sample_id}")
         if replacements:
             result = [item for item in result if item["id"] not in replacements]
