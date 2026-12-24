@@ -15,6 +15,11 @@ from .training import crop_box
 from .windows_paths import native_path
 
 
+def _nonempty_detections(detections):
+    """Clipping can collapse edge detections; neither backend sends those to OCR."""
+    return [(box, score) for box, score in detections if box[2] > box[0] and box[3] > box[1]]
+
+
 class OnnxDetector:
     """Run the exported YOLO11 single-class graph using ONNX Runtime, including NMS."""
 
@@ -162,7 +167,7 @@ class ReceiptModel:
                      zip(prediction.boxes.xyxy.cpu().tolist(), prediction.boxes.conf.cpu().tolist())]
         else:
             boxes = self.detector.detect(bgr, confidence, options["nms_iou"], options["max_detections"])
-        boxes = sorted(boxes, key=lambda item: (item[0][1], item[0][0]))
+        boxes = sorted(_nonempty_detections(boxes), key=lambda item: (item[0][1], item[0][0]))
         recognitions = self.recognize_crops([crop_box(rgb, box) for box, _ in boxes])
         lines = [{"line_id": "pred-" + str(index), "bbox": box, "det_confidence": score,
                   "text": text, "rec_confidence": rec_confidence}

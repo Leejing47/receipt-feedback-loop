@@ -28,7 +28,7 @@ from PIL import Image
 from receipt_b.bundle import verify_bundle
 from receipt_b.io import digest, read_json, read_jsonl, sha256_file, utc_now, write_json, write_jsonl
 from receipt_b.metrics import evaluate_predictions
-from receipt_b.pipeline import ReceiptModel
+from receipt_b.pipeline import ReceiptModel, _nonempty_detections
 from receipt_b.training import _run_logged, crop_box
 from receipt_b.windows_paths import native_path
 
@@ -49,7 +49,7 @@ def ap_predictions(model, image_path, sample_id):
     # AP only uses boxes/scores. Empty text here is not an OCR prediction or truth.
     return {"sample_id": sample_id, "total_amount": None,
             "lines": [{"bbox": list(map(float, box)), "det_confidence": float(score), "text": ""}
-                      for box, score in detections]}
+                      for box, score in _nonempty_detections(detections)]}
 
 
 def run_checks(bundle, output, legacy, config, metadata):

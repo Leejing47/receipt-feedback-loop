@@ -1,0 +1,18 @@
+{
+  "title": "C真实联调模型导出及Torch与ONNX实跑",
+  "meaning": "从旧包上实际各训练1轮的YOLO/OCR检查点导出独立联调包，真实执行两后端预测、旧6图指标及CPU计时；正式R0与协议仍未完成。",
+  "limitation": "模型仅用于C服务接入，不是正式R0或部署准入结果。指标基于旧包6图，金额真值未提供所以金额分母为0、准确率为null；未读取测试内容。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/package_c_integration.py",
+    "--out",
+    "outputs/c_handoff/integration-v000-e1"
+  ],
+  "started_at": "2026-12-24T14:12:50.902849+00:00",
+  "finished_at": "2026-12-24T14:13:37.747693+00:00",
+  "exit_code": 1,
+  "log_sha256": "8dae30b8f8daefcd56468054977c55b145dbce92844af2029b124ffcadebf9b4",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "90091568f04f8e1fa019585103dfd08bc70be8f9d87a49be53147f0708c02e8a",
+  "captured_at": "2026-12-24T14:13:38.303766+00:00"
+}
