@@ -1,3 +1,4 @@
 owner,module,ai_tool,generated_content,human_changes,verification_method,evidence_path,date
 B（待补姓名）,训练与实验工程,Codex,数据验收与选样及训练评估封装；协作交接文档；过程截图脚本,待成员B逐项人工审阅并用真实数据联调,38项工程测试通过；初始模型图真实导出与推理检查通过；无CORD训练成绩,evidence/10_final_tests/说明.md；evidence/08_runtime_smoke_fixed/说明.md；docs/B_本阶段工作记录.md,2026-12-23
 B（待补姓名）,A-B数据契约与预标注接口,Codex,旧包读入检查；最终契约确认；单样本与Label Studio适配；双模型短程兼容验证,按A澄清区分旧包读入与新快照验收；待成员B人工审阅代码,ZIP及662文件核对通过；59项回归通过；YOLO和OCR各1轮兼容训练通过且不计正式R0,evidence/11_a_legacy_readability/说明.md；evidence/13_after_a_contract_all_tests/说明.md；evidence/14_a_training_compatibility/说明.md,2026-12-23
+B（待补姓名）,A首样本验收,Codex,实际运行validate-sample；逐框视觉复核；金额核对；可转发验收文档与图示,待成员B审阅视觉结论并转发A；人工打码区范围需统一后再冻结,CLI格式通过；现有14框及文字和总额16500通过；未批准整包冻结,evidence/15_a_sample_0026_validation/说明.md；docs/给成员A_cord_train_0026_首样本验收.md,2026-12-24

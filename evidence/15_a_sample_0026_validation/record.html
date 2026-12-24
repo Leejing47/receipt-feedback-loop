@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>A首张样本cord_train_0026格式校验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>A首张样本cord_train_0026格式校验</h1>
+<div class="meta">开始 UTC：2026-12-24T06:34:38.858300+00:00<br>结束 UTC：2026-12-24T06:34:39.115498+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>对用户指定原图和逐图JSON的原样副本实际运行receipt_b validate-sample，核对边界、文本、可读性和金额字段的结构。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe -m receipt_b validate-sample --image data/incoming/cord_train_0026_v1/cord_train_0026.png --annotation data/incoming/cord_train_0026_v1/cord_train_0026.json --out outputs/a_handoff/cord_train_0026/validate-sample.json</code></div>
+<pre>{
+  &quot;scope&quot;: &quot;single-reviewed-sample-format-only&quot;,
+  &quot;status&quot;: &quot;format_valid&quot;,
+  &quot;width&quot;: 1108,
+  &quot;height&quot;: 1478,
+  &quot;image_sha256&quot;: &quot;973282ec60c140c6c1b971c458df9f0ad188905a36005dee50c8c57e09021311&quot;,
+  &quot;annotation_sha256&quot;: &quot;c6954c3313150ecd3ab22f988a2bc65ff7b02834053020796767783dd176c342&quot;,
+  &quot;detection_boxes&quot;: 14,
+  &quot;legible_lines&quot;: 14,
+  &quot;unreadable_lines&quot;: 0,
+  &quot;amount_truth_available&quot;: true
+}
+</pre><div class="note"><strong>适用范围：</strong>这是单张结构检查，不能自动判断文字真伪、漏标或整包可冻结；原始数据副本保存在Git忽略的数据目录。</div>
+<div class="meta">原始日志：output.log · SHA256：15730e4437255f66d27848401424b67d3fe7626c8843fe7d8a93ec4071c7b2e9</div></div></html>

@@ -30,6 +30,7 @@ htmlcov/
 /datasets/
 /b_cold_start_v000/
 /b_cold_start_v000.zip
+/cord_train_0026.json
 /models/
 /weights/
 /runs/
