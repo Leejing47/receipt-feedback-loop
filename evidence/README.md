@@ -32,6 +32,7 @@
 - `24_c_real_integration_retry`：修复后在独立目录重跑，Torch/ONNX 实际推理、旧 6 图评估和 CPU 计时通过；只作为联调产物，默认阈值检测为空。
 - `25_installed_workspace_regression`：wheel 在另一服务中文工作目录中使用模型路径的回归及完整测试，65 项通过。
 - `26_installed_wheel_real_inference`：隔离安装 wheel 后真实加载、0.001 阈值输出 300 个框/157 条非空转录，准入检查明确拒绝联调用途；样例不是可靠识别成绩。
+- `27_b_github_publication`：实际创建私有仓库联调预发布、上传 4 个附件并核对 GitHub 返回的 SHA256，以及创建 [PR #1](https://github.com/Leejing47/receipt-feedback-loop/pull/1)；main 未合并。
 
 以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 CORD 数据训练、七条主账、策略提升和轻量化效果目前均无成绩截图，必须在真实任务完成后补充。
 

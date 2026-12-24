@@ -1,0 +1,18 @@
+{
+  "title": "B联调附件与Pull Request发布",
+  "meaning": "使用现有Git授权向指定私有仓库上传wheel和真实联调模型预发布附件，核对GitHub资产摘要，并创建面向main的B代码评审PR。",
+  "limitation": "预发布仅为开发联调，不是正式R0或部署准入；未合并main、未发布测试内容。授权凭据只保留在进程内，不输出或写入记录。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/publish_b_handoff.py",
+    "--request",
+    "outputs/publishing/request.json"
+  ],
+  "started_at": "2026-12-24T14:55:26.593058+00:00",
+  "finished_at": "2026-12-24T14:56:31.813478+00:00",
+  "exit_code": 0,
+  "log_sha256": "a72fa7ad97ab8fd40aea0dc1e0c4c041c16494973a81057ea9592a2ff2047524",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "3d8c9bae60ff9d963f3e6a0a0d99515f851bb6951773892cebd6f6465aebbb55",
+  "captured_at": "2026-12-24T14:56:32.310977+00:00"
+}
