@@ -32,15 +32,67 @@ def main() -> None:
             continue
         task_id = by_sample[sample_id]["id"]
         task = api(settings, "GET", f"/api/tasks/{task_id}/")
-        if task.get("annotations"):
+        annotations = task.get("annotations", [])
+        if annotations:
+            # Earlier split-region submissions missed the legibility choice.
+            # Repair only those known replacement IDs without changing any
+            # existing boxes, text, or other reviewer edits.
+            if len(annotations) != 1:
+                raise ValueError(f"Unexpected annotation count in {sample_id}")
+            replacement_ids = {region["id"] for regions in decision.get("replace_regions", {}).values()
+                               for region in regions}
+            current = annotations[0]["result"]
+            present = {item["id"] for item in current if item["type"] == "choices"}
+            missing = replacement_ids - present
+            if missing:
+                for region_id in sorted(missing):
+                    if not any(item["id"] == region_id and item["type"] == "rectanglelabels"
+                               for item in current):
+                        raise ValueError(f"Missing replacement box {region_id} in {sample_id}")
+                    current.append({"id": region_id, "from_name": "legibility", "to_name": "image",
+                                    "type": "choices", "value": {"choices": ["可读"]}})
+                api(settings, "PATCH", f"/api/annotations/{annotations[0]['id']}/", {"result": current})
+                submitted.append(f"{sample_id}:repaired-{len(missing)}")
             continue
         result = prediction_result(records[sample_id])
         overrides = decision.get("text_overrides", {})
-        if not set(overrides) <= {item["id"] for item in result}:
+        region_ids = {item["id"] for item in result}
+        drops = set(decision.get("drop_regions", []))
+        if not set(overrides) <= region_ids or not drops <= region_ids or drops & set(overrides):
             raise ValueError(f"Unknown region override in {sample_id}")
+        # A region has both a rectangle and a textarea with the same ID.
+        result = [item for item in result if item["id"] not in drops]
         for item in result:
             if item["type"] == "textarea" and item["id"] in overrides:
                 item["value"]["text"] = [overrides[item["id"]]]
+        replacements = decision.get("replace_regions", {})
+        if not set(replacements) <= region_ids or set(replacements) & (drops | set(overrides)):
+            raise ValueError(f"Invalid replacement source in {sample_id}")
+        if replacements:
+            result = [item for item in result if item["id"] not in replacements]
+            existing = {item["id"] for item in result}
+            for old_id, regions in replacements.items():
+                if not regions:
+                    raise ValueError(f"Empty replacement for {old_id}")
+                for region in regions:
+                    new_id = region["id"]
+                    x, y, width, height = (float(region[key]) for key in ("x", "y", "width", "height"))
+                    if (new_id in existing or not region["text"] or x < 0 or y < 0 or
+                            width <= 0 or height <= 0 or x + width > 100 or y + height > 100):
+                        raise ValueError(f"Invalid replacement region {new_id} in {sample_id}")
+                    existing.add(new_id)
+                    result.extend([
+                        {"id": new_id, "from_name": "label", "to_name": "image",
+                         "type": "rectanglelabels",
+                         "value": {"x": x, "y": y, "width": width, "height": height,
+                                   "rotation": 0, "rectanglelabels": ["text_line"]}},
+                        {"id": new_id, "from_name": "transcription", "to_name": "image",
+                         "type": "textarea",
+                         "value": {"x": x, "y": y, "width": width, "height": height,
+                                   "rotation": 0, "text": [region["text"]]}},
+                        {"id": new_id, "from_name": "legibility", "to_name": "image",
+                         "type": "choices", "value": {"choices": ["可读"]}},
+                    ])
         response = api(settings, "POST", f"/api/tasks/{task_id}/annotations/", {"result": result})
         if not isinstance(response, dict) or not response.get("id"):
             raise RuntimeError(f"Annotation creation failed for {sample_id}: {response}")
