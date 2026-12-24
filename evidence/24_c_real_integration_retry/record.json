@@ -1,0 +1,18 @@
+{
+  "title": "过滤空框后真实联调包重跑",
+  "meaning": "在独立新目录重跑实际OCR和单类ONNX导出、Torch与ONNX预测、旧6图评估和CPU计时，保留第22组失败及第23组修复回归。",
+  "limitation": "真实1轮兼容权重仅供C接入，不是正式R0；旧包6图指标不作为正式准入，金额无真值因此分母0、准确率null。未读取测试内容。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/package_c_integration.py",
+    "--out",
+    "outputs/c_handoff/integration-v000-e1-r1"
+  ],
+  "started_at": "2026-12-24T14:23:59.471839+00:00",
+  "finished_at": "2026-12-24T14:24:58.094268+00:00",
+  "exit_code": 0,
+  "log_sha256": "14e2b4af0d29fbb631f48f89e4b610d74a00cb8ad4aa6aef8e724d576de56739",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "26cfdb7dcb7b0cd5f8bdd2ec65d82ca58ee1d82edaa562ee536f169474f04026",
+  "captured_at": "2026-12-24T14:24:58.713701+00:00"
+}

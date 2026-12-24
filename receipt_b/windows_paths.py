@@ -7,7 +7,8 @@ import subprocess
 import threading
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# The service workspace owns its models; installed wheels live in site-packages.
+ROOT = Path.cwd().resolve()
 _mapping = None
 _mutex = threading.RLock()
 

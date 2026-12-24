@@ -1,0 +1,18 @@
+{
+  "title": "安装包在C工作目录运行的路径回归",
+  "meaning": "修复wheel安装后模型在C项目中文路径中的定位：临时盘符绑定服务工作目录，而不是site-packages；并运行完整回归。",
+  "limitation": "回归检查真实本地别名及清理，不代表正式模型效果或部署准入。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-24T14:32:03.999178+00:00",
+  "finished_at": "2026-12-24T14:32:18.229560+00:00",
+  "exit_code": 0,
+  "log_sha256": "63f93e8435bb4f0f9e6887760eef91917bdba2b38e36ed84b1462f3fce6b0b57",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "2ec5cd598e93d4d262e065fd845443a1c6832988f40b821683be008f85470ff8",
+  "captured_at": "2026-12-24T14:32:18.693360+00:00"
+}
