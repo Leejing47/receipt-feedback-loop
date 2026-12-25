@@ -11,3 +11,4 @@
 # Preserve evidence bytes, including original whitespace and line endings.
 evidence/**/output.log -text -diff
 evidence/**/record.html -text -diff
+evidence/**/rendered-page.html -text -diff

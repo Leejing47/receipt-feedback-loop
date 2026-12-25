@@ -52,6 +52,10 @@
 
 - `37_a_protocol_reply_verification`：临时诊断脚本未加入项目导入路径，导入 `receipt_b` 失败；保留真实错误，不作为规则验收通过。
 - `38_a_protocol_reply_verification_fixed`：修正诊断脚本导入路径后，原协议字节、冻结源码及选样口径清单摘要核对一致，7 项选样合成测试通过；运行快照显示 OCR 第 26/30 轮。该记录不构成真实 FB 反馈或最终精度。
+- `39_R0_completed_validation_and_handoff`：72 项回归通过；R0 实际双模型及内部摘要核对通过，完整 6 图/157 行验证保存，检测、端到端和金额三项未达门槛，B 机器结果单独记录。
+- `40_R0_wheel_runtime_and_RD1`：receipt_b 0.1.2 wheel 隔离导入、加载 Torch/ONNX 和真实默认阈值预测成功；不是 pool 反馈，RD1 尚未训练。
+- `41_R0_completed_dashboard`：保留完成页首次视觉复核发现的显示问题，API 字段变量覆盖导致页面渲染中断；模型及指标未受影响，不作为显示验收通过。
+- `42_R0_completed_dashboard_fixed`：修正显示问题并新增回归后完整 73 项通过，浏览器渲染后的 DOM 和真实指标检查通过，保存完成页截图、API 快照与说明。
 
 在仓库根目录使用独立环境运行，例如：
 

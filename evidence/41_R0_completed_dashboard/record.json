@@ -1,0 +1,26 @@
+{
+  "captured_at": "2026-12-25T11:19:34.738389+00:00",
+  "url": "http://127.0.0.1:8766",
+  "capture_type": "headless_browser_screenshot_of_actual_completed_local_dashboard",
+  "meaning": "Actual completed R0 full validation on B; three quality gates fail. Not deployment admission. RD1 deterministic replay verified separately.",
+  "status_sha256": "fc86053824dfc427a1c49cd0e6313cb794ab87f484860f6e1b754f3de4dd0766",
+  "screenshot_sha256": "14156b922b198ad41ad7b494dda44557097cc7ebaed3f820cdec7caba471d293",
+  "http_and_javascript_checks_passed": true,
+  "rd1_deterministic_replay_verified": true,
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-background-networking",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=1",
+    "--user-data-dir=C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\evidence-browser\\41_R0_completed_dashboard",
+    "--window-size=1440,2360",
+    "--virtual-time-budget=3000",
+    "--screenshot=C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\evidence\\41_R0_completed_dashboard\\screenshot.png",
+    "http://127.0.0.1:8766"
+  ]
+}

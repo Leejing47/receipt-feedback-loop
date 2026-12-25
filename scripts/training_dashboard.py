@@ -110,9 +110,9 @@ def snapshot() -> dict:
     for backend in ("torch", "onnx"):
         directory = ROOT / "outputs/R0/preliminary-validation" / backend
         if (directory / "metrics.json").exists() and (directory / "benchmark.json").exists():
-            metrics = json.loads((directory / "metrics.json").read_text(encoding="utf-8"))
+            final_metrics = json.loads((directory / "metrics.json").read_text(encoding="utf-8"))
             timing = json.loads((directory / "benchmark.json").read_text(encoding="utf-8"))
-            final_results[backend] = {"metrics": metrics, "latency_p95_ms": timing["latency_p95_ms"]}
+            final_results[backend] = {"metrics": final_metrics, "latency_p95_ms": timing["latency_p95_ms"]}
     return {
         "read_at": now.isoformat(), "root": str(ROOT), "status": status,
         "heartbeat_age_seconds": max(0, (now - updated).total_seconds()),

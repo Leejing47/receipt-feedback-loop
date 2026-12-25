@@ -1,0 +1,17 @@
+{
+  "title": "R0 新 wheel 隔离安装与真实推理",
+  "meaning": "从新建 0.1.2 wheel 隔离目录导入，加载 R0 Torch/ONNX，实际生成默认阈值完整预测样例，并确认未达标版本不会被写为已准入。",
+  "limitation": "样例来自固定验证图，不是 pool 真实反馈；B 机器实测不代替 C 机器复评；RD1 清单单独冻结，未训练。",
+  "command": [
+    ".venv-b\\Scripts\\python.exe",
+    "-I",
+    ".cache/verify_r0_wheel.py"
+  ],
+  "started_at": "2026-12-25T11:14:15.909516+00:00",
+  "finished_at": "2026-12-25T11:14:27.056132+00:00",
+  "exit_code": 0,
+  "log_sha256": "f6599ffe54db287cae7508342944313b83f5633692518168c90e7a3bf80ed158",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "8f3a0a664c8de79b05a24cb24553441b18a985035cac46fe3a757724ebd99d0e",
+  "captured_at": "2026-12-25T11:14:27.561886+00:00"
+}

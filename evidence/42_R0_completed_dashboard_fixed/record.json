@@ -1,0 +1,28 @@
+{
+  "captured_at": "2026-12-25T11:24:42.966085+00:00",
+  "capture_type": "headless_browser_screenshot_of_actual_completed_dashboard_after_fix",
+  "url": "http://127.0.0.1:8766",
+  "tests_exit_code": 0,
+  "tests_log_sha256": "755120a7bf7a96b35dc4974c3e01c307241fc862e7d5e8ba60a98ab23c4bceec",
+  "status_sha256": "40a4a72b6640e4b12dd7fcf5d5653e97e35b2a610348bc80b55faf4933c5138f",
+  "screenshot_sha256": "e0ffdd6c01f45c3f1afe64c6bf9128b0e26fa7c60548c06b604ca1cb12a38bd1",
+  "ocr_curve_list_type_verified": true,
+  "rendered_completion_headline_and_actual_metrics_verified": true,
+  "command": [
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "--headless",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-background-networking",
+    "--hide-scrollbars",
+    "--force-device-scale-factor=1",
+    "--user-data-dir=C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\evidence-browser\\42_R0_completed_dashboard_fixed",
+    "--window-size=1440,2600",
+    "--virtual-time-budget=3000",
+    "--dump-dom",
+    "--screenshot=C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\evidence\\42_R0_completed_dashboard_fixed\\screenshot.png",
+    "http://127.0.0.1:8766"
+  ]
+}
