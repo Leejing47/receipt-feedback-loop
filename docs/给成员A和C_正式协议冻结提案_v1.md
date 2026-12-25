@@ -57,6 +57,8 @@ ONNX 使用 `--backend onnx`，评估目录为 `artifacts/R0/validation/onnx`，
 - A/B/C 各自实际姓名与确认日期，填入 `signoff.A/B/C`，不写“AI 已确认”或替其他成员签字。
 - A 提供 C 的候选/验证数据与 Label Studio 配置；C 修复原始事件导出和合并请求幂等问题，见 [给 C 的修正说明](给成员C_需求核对回复与反馈导出修正_v1.md)。
 
+数据交接和反馈修复可与 B 的 R0 训练并行；它们不是 R0 的额外启动条件。B 需先取得协议确认及签名，C 的原始事件修复则须在首轮正式 FB 导出/选样前完成复验。
+
 确认后，B 将定稿写回 `configs/experiment.json` 并提交干净代码，再运行：
 
 ```powershell
