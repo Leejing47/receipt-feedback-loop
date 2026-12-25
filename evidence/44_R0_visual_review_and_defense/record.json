@@ -1,0 +1,16 @@
+{
+  "title": "R0 六张验证图真实效果页与答辩准备",
+  "meaning": "将已保存的真实验证输出按固定 0.25 工作点重放为原图/人工框/预测框对照，实际在浏览器验证全部 6 张图片加载与渲染。",
+  "limitation": "这是真实保存结果回放，不是新训练、实时推理或正式反馈。含原图和标注的效果页/截图仅本机保留，Git 仅保存无原图标注的摘要与命令记录。",
+  "command": [
+    ".venv-b\\Scripts\\python.exe",
+    ".cache/verify_r0_visual_review.py"
+  ],
+  "started_at": "2026-12-25T14:02:53.171777+00:00",
+  "finished_at": "2026-12-25T14:02:58.273718+00:00",
+  "exit_code": 0,
+  "log_sha256": "ae94ce6476f304723ba66e79975757ba31470c4772e69d5cb7d6d5a670a55a57",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "79d38011f894426968227458093b5c868e6a659f4c74ca16bd1de4d607debc8f",
+  "captured_at": "2026-12-25T14:02:59.245346+00:00"
+}

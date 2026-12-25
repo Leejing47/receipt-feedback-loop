@@ -1,0 +1,59 @@
+{
+  "output": "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\outputs\\R0\\visual-review\\index.html",
+  "html_sha256": "aaf01a998f0791f4413c413ac5ddcdc66943c10ed9822dd95924d28624f45bc2",
+  "validation_images": 6,
+  "ground_truth_lines": 157,
+  "predicted_boxes": 216,
+  "correct_total_receipts": 4,
+  "source_metrics_sha256": "49bd207bde81c4b402400e24c8738d7c8af7e6b6632268edc63ec8e2f0349b25",
+  "source_predictions_sha256": "4968c7a668f626d575a134d79572ef6ce4f4bb82ddabc482e4074cd55245730f",
+  "contains_local_validation_images_and_truth": true,
+  "share_policy": "Local-only report; do not commit or publish image/annotation content.",
+  "checked_at": "2026-12-25T14:02:58.242326+00:00",
+  "browser_checked_cases": [
+    {
+      "sample_id": "cord_train_0703",
+      "total_match": true,
+      "screenshot": "outputs\\R0\\visual-review\\captures\\cord_train_0703.png",
+      "screenshot_sha256": "38064882bbd6660ef7d2fc85ecba0d08a2748671b9c2ee6bea16879cbf72401d",
+      "actual_image_and_render_verified": true
+    },
+    {
+      "sample_id": "cord_train_0000",
+      "total_match": false,
+      "screenshot": "outputs\\R0\\visual-review\\captures\\cord_train_0000.png",
+      "screenshot_sha256": "4f3029d9adc9a44586f6559a4ea65a6ce52186509d82b5bfa0ea5a4d4b2b03d5",
+      "actual_image_and_render_verified": true
+    },
+    {
+      "sample_id": "cord_train_0553",
+      "total_match": false,
+      "screenshot": "outputs\\R0\\visual-review\\captures\\cord_train_0553.png",
+      "screenshot_sha256": "58c127f8ad48d74bb2c2f1e3fb291f0d6194744b58988f050b4bc70ce7ff8fdd",
+      "actual_image_and_render_verified": true
+    },
+    {
+      "sample_id": "cord_train_0171",
+      "total_match": true,
+      "screenshot": "outputs\\R0\\visual-review\\captures\\cord_train_0171.png",
+      "screenshot_sha256": "a1e685d491d7a444d04be48463974935d615305c88feddfa2f96a8b47691eb84",
+      "actual_image_and_render_verified": true
+    },
+    {
+      "sample_id": "cord_train_0412",
+      "total_match": true,
+      "screenshot": "outputs\\R0\\visual-review\\captures\\cord_train_0412.png",
+      "screenshot_sha256": "755a611b62deb5c056d5f9dce3d0d441d83e05b8f2e76707b0a707a6ff036472",
+      "actual_image_and_render_verified": true
+    },
+    {
+      "sample_id": "cord_train_0698",
+      "total_match": true,
+      "screenshot": "outputs\\R0\\visual-review\\captures\\cord_train_0698.png",
+      "screenshot_sha256": "5849e67f7d18e108633d4c80036a1a5726e5efd3ed977f7add4a2e06ecc40fb0",
+      "actual_image_and_render_verified": true
+    }
+  ],
+  "first_total_correct_sample": "cord_train_0703",
+  "first_total_incorrect_sample": "cord_train_0000"
+}

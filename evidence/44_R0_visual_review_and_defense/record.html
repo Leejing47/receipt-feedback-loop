@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>R0 六张验证图真实效果页与答辩准备</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>R0 六张验证图真实效果页与答辩准备</h1>
+<div class="meta">开始 UTC：2026-12-25T14:02:53.171777+00:00<br>结束 UTC：2026-12-25T14:02:58.273718+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>将已保存的真实验证输出按固定 0.25 工作点重放为原图/人工框/预测框对照，实际在浏览器验证全部 6 张图片加载与渲染。</div><div><strong>执行命令：</strong><code>.venv-b\Scripts\python.exe .cache/verify_r0_visual_review.py</code></div>
+<pre>{
+  &quot;output&quot;: &quot;C:\\Users\\\u674e\u5510\u71b9\\Desktop\\\u4f5c\u4e1a\\\u4eba\u5de5\u667a\u80fd\u5b9e\u8bad\\\u5927\u4f5c\u4e1a\\\u5c0f\u7968\\outputs\\R0\\visual-review\\index.html&quot;,
+  &quot;html_sha256&quot;: &quot;aaf01a998f0791f4413c413ac5ddcdc66943c10ed9822dd95924d28624f45bc2&quot;,
+  &quot;validation_images&quot;: 6,
+  &quot;ground_truth_lines&quot;: 157,
+  &quot;predicted_boxes&quot;: 216,
+  &quot;correct_total_receipts&quot;: 4,
+  &quot;source_metrics_sha256&quot;: &quot;49bd207bde81c4b402400e24c8738d7c8af7e6b6632268edc63ec8e2f0349b25&quot;,
+  &quot;source_predictions_sha256&quot;: &quot;4968c7a668f626d575a134d79572ef6ce4f4bb82ddabc482e4074cd55245730f&quot;,
+  &quot;contains_local_validation_images_and_truth&quot;: true,
+  &quot;share_policy&quot;: &quot;Local-only report; do not commit or publish image/annotation content.&quot;,
+  &quot;checked_at&quot;: &quot;2026-12-25T14:02:58.242326+00:00&quot;,
+  &quot;browser_checked_cases&quot;: [
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0703&quot;,
+      &quot;total_match&quot;: true,
+      &quot;screenshot&quot;: &quot;outputs\\R0\\visual-review\\captures\\cord_train_0703.png&quot;,
+      &quot;screenshot_sha256&quot;: &quot;38064882bbd6660ef7d2fc85ecba0d08a2748671b9c2ee6bea16879cbf72401d&quot;,
+      &quot;actual_image_and_render_verified&quot;: true
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0000&quot;,
+      &quot;total_match&quot;: false,
+      &quot;screenshot&quot;: &quot;outputs\\R0\\visual-review\\captures\\cord_train_0000.png&quot;,
+      &quot;screenshot_sha256&quot;: &quot;4f3029d9adc9a44586f6559a4ea65a6ce52186509d82b5bfa0ea5a4d4b2b03d5&quot;,
+      &quot;actual_image_and_render_verified&quot;: true
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0553&quot;,
+      &quot;total_match&quot;: false,
+      &quot;screenshot&quot;: &quot;outputs\\R0\\visual-review\\captures\\cord_train_0553.png&quot;,
+      &quot;screenshot_sha256&quot;: &quot;58c127f8ad48d74bb2c2f1e3fb291f0d6194744b58988f050b4bc70ce7ff8fdd&quot;,
+      &quot;actual_image_and_render_verified&quot;: true
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0171&quot;,
+      &quot;total_match&quot;: true,
+      &quot;screenshot&quot;: &quot;outputs\\R0\\visual-review\\captures\\cord_train_0171.png&quot;,
+      &quot;screenshot_sha256&quot;: &quot;a1e685d491d7a444d04be48463974935d615305c88feddfa2f96a8b47691eb84&quot;,
+      &quot;actual_image_and_render_verified&quot;: true
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0412&quot;,
+      &quot;total_match&quot;: true,
+      &quot;screenshot&quot;: &quot;outputs\\R0\\visual-review\\captures\\cord_train_0412.png&quot;,
+      &quot;screenshot_sha256&quot;: &quot;755a611b62deb5c056d5f9dce3d0d441d83e05b8f2e76707b0a707a6ff036472&quot;,
+      &quot;actual_image_and_render_verified&quot;: true
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0698&quot;,
+      &quot;total_match&quot;: true,
+      &quot;screenshot&quot;: &quot;outputs\\R0\\visual-review\\captures\\cord_train_0698.png&quot;,
+      &quot;screenshot_sha256&quot;: &quot;5849e67f7d18e108633d4c80036a1a5726e5efd3ed977f7add4a2e06ecc40fb0&quot;,
+      &quot;actual_image_and_render_verified&quot;: true
+    }
+  ],
+  &quot;first_total_correct_sample&quot;: &quot;cord_train_0703&quot;,
+  &quot;first_total_incorrect_sample&quot;: &quot;cord_train_0000&quot;
+}
+All six actual validation images and rendered overlays verified; local screenshots contain validation data and are not committed.
+</pre><div class="note"><strong>适用范围：</strong>这是真实保存结果回放，不是新训练、实时推理或正式反馈。含原图和标注的效果页/截图仅本机保留，Git 仅保存无原图标注的摘要与命令记录。</div>
+<div class="meta">原始日志：output.log · SHA256：ae94ce6476f304723ba66e79975757ba31470c4772e69d5cb7d6d5a670a55a57</div></div></html>
