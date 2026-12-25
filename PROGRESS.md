@@ -9,6 +9,7 @@
 | A 来源/划分 | CORD v2 固定 revision `7f0115a4b758a71d6473b8d085751692da2fef98`；冷启动 24 train + 6 val，pool 120；测试 100 隔离 | `docs/data/split_v1.json`、`docs/data/text_line_v1_scope.md`、A 脚本；均为公开数据，本项目没有自采场景证据 |
 | A 标注 | Label Studio 项目 1 冷启动 30/30、项目 2 二次复核 30/30；正式 R0 为 train 430 框、val 157 框，合计 587 个可读行 | `docs/evidence/A_review_v1_export_summary.json`、`docs/evidence/A_r0_test_lock_summary.md`、本机 `evidence/A/` |
 | A 数据快照 | `ds-r0-v1` 为 24/6/120，pool 不含真值；ZIP 320,685,635 字节，SHA256 `541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36` | 本机 `data/snapshots/ds-r0-v1/`、ZIP；B 的验收文件记录 ZIP CRC、182 文件一致和 `receipt_b validate=validated` |
+| A→C 候选池交接包 | 已从正式 R0 精确筛出 120 张 pool 原图，ZIP 247,755,443 字节、SHA256 `781f22f1af85c9019d4336bdbcb1a6818122e1629850d8aa8d1a5099dab2ead0`；清单仅 ID/路径/图片 SHA256；尚未发给 C | `scripts/package_a_c_pool_v1.py`、`docs/A_C候选池交接_v1.md`；ZIP 在本机 Git 忽略目录 `data/handoffs/`，121 条目 CRC 和逐图哈希核对通过 |
 | A 测试锁 | 100 图，1326 检测框、1325 可读行、1 自然不可读行；94 图有可靠最终金额、6 图 `null`；`samples.jsonl` 锁摘要 `b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27` | 本机 `data/snapshots/locked-test-v1/`，不进入 Git；B/C 尚未接收内容 |
 | B 工程代码 | B 分支存在训练、选样、评估、协议、模型打包与 Label Studio 预测适配实现；正式 R0 数据包已由 B 结构验收 | `origin/feat/b-training-experiments` @ `e711694` 与 B 验收文件；本次未重跑 B 测试 |
 | B→C 联调 | Git 标签 `b-c-integration-v000-e1`、wheel/模型 ZIP 清单存在，模型用途 `integration_only`；C 文档记录本机真实加载、合成小票识别、反馈、回滚 | `artifacts/c-integration-v000-e1/manifest.json`（B 分支）、C 分支 `README_C.md`；不是正式 R0 或正式准入 |
@@ -17,12 +18,12 @@
 
 ## 当前正在进行的工作
 
-- 本轮只做交接核查，创建根目录 `AGENTS.md`、`HANDOFF.md`、`PROGRESS.md`、`DECISIONS.md`；没有改动业务代码。原有两处未提交图片显示修复保持原样。
-- A→C 的候选池图片包与真实回流项目尚未开始制作/接通；B 的协议冻结提案正在等待三人确认。**当前开发阻塞点是从已验收 R0 进入正式协议和真实反馈采集，而不是重复标注冷启动集。**
+- 本轮已制作并核验 A→C 的纯图片候选池包，尚待用户经私有渠道交给 C。下一步正在准备真实回流 Label Studio 项目与 C 的接口契约；尚无真实 C 推送/复核/导出结果。
+- B 的协议冻结提案仍待三人确认。**当前开发停点是从已验收 R0 进入正式协议和真实反馈采集，而不是重复标注冷启动集。**
 
 ## 尚未完成的工作
 
-1. A 将正式 R0 中的 120 张 pool 原图、ID 和 SHA256 清单私下交给 C；C 还需拿到与 B 验收一致的验证数据作固定 6 图本地评测。不得交测试内容或 pool 真值。
+1. A 请用户将已核验的 120 张 pool 原图交接 ZIP 私下转给 C，并收回 C 的哈希验收结果；C 还需拿到与 B 验收一致的验证数据作固定 6 图本地评测。不得交测试内容或 pool 真值。
 2. A/C 确定独立反馈回流 Label Studio 项目、XML、服务 URL、图片可达方式和令牌环境变量；走通一次 C 推送 → A 复核 → API 导出 → 新版快照。当前 C 的假客户端测试不能代替此实测。
 3. 三人确认 FB/UC 策略、设备、训练超参、五个准入阈值及本人姓名/日期；B 才能将提案写入正式配置并冻结协议。`configs/experiment.json` 目前签名为空、阈值为空；不能代签。
 4. B 正式 R0 双模型微调和验证、Torch/ONNX 同环境定量对照、C 目标机器准入/正式部署；两分支各三轮各 20 图同预算补样，A 审核每轮增量并保留版本，完成七模型账本与锁定测试统一评估。旧一轮兼容权重不计入正式实验。
@@ -40,14 +41,14 @@
 
 ## 本轮修改过的重要文件与工作区状态
 
-- 本轮新增：`AGENTS.md`、`HANDOFF.md`、`PROGRESS.md`、`DECISIONS.md`（交接文档）。
-- 本轮只读核对：`README.md`、`docs/data/split_v1.json`、`docs/evidence/A_r0_test_lock_summary.md`、正式快照 `snapshot.json`、A/B/C 远端提交与 B/C 代码。
-- 本轮开始前已存在且保持未提交：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**下一位不要清理、覆盖或混入文档提交。**
+- 上一轮建立：`AGENTS.md`、`HANDOFF.md`、`PROGRESS.md`、`DECISIONS.md`。
+- 本轮新增：`scripts/package_a_c_pool_v1.py`、`docs/A_C候选池交接_v1.md`；更新本进度和交接/决策文档。私有输出为 `data/handoffs/a_to_c_pool_v1/`、同名 ZIP 与 `.audit.json`，均不入 Git。
+- 前一轮已存在且本轮未改：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**不要清理、覆盖或混入当前任务提交。**
 - 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
 
 ## 下一步具体做什么
 
-第一条可直接执行的任务见 [HANDOFF.md](HANDOFF.md) 末尾：从正式 R0 清单制作 **仅含 120 张 pool 原图 + ID/SHA256 清单** 的 A→C 交接包，核对总数、哈希、无真值和无 test/train/val 内容，留在 Git 忽略目录供用户私下传给 C。随后联调独立反馈项目，协议签名与正式实验按三人确认推进。
+候选池包已做好，下一条可直接执行的任务见 [HANDOFF.md](HANDOFF.md) 末尾：核对 C 的任务字段、图片访问方式与 A 的标注配置，建立独立反馈回流项目并用公开 API 做一条受控联调。包仍需用户私下传给 C，正式协议签名与实验按三人确认推进。
 
 ## 如何验证当前成果
 
@@ -57,6 +58,7 @@ git status --short --branch
 git branch -a
 Get-FileHash -Algorithm SHA256 -LiteralPath 'data/snapshots/ds-r0-v1.zip'
 Get-FileHash -Algorithm SHA256 -LiteralPath 'data/snapshots/locked-test-v1/samples.jsonl'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'data/handoffs/a_to_c_pool_v1.zip'
 
 # 若 Label Studio 正在本机 8080 运行，检查图片接口；正常为 200 image/png
 & .\.venv\Scripts\python.exe scripts\diagnose_local_image.py

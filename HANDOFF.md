@@ -45,6 +45,8 @@ git branch -a
 
 本机正式 R0：`data/snapshots/ds-r0-v1/` 与 `data/snapshots/ds-r0-v1.zip`（320,685,635 字节；ZIP SHA256 `541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36`）。B 的[验收文件](../给成员A_ds-r0-v1_验收结果.md)记录了实际 `receipt_b validate` 退出码 0、状态 `validated`。本次也读取了本机 `snapshot.json` 并重新核对 ZIP/测试清单 SHA256；未重建或修改冻结数据。
 
+A→C 候选池原图交接包已在本机 `data/handoffs/a_to_c_pool_v1.zip` 生成，247,755,443 字节，SHA256 `781f22f1af85c9019d4336bdbcb1a6818122e1629850d8aa8d1a5099dab2ead0`。ZIP 只有 120 张正式 R0 pool 图片和 `pool_images.jsonl`（ID、图片相对路径、SHA256），无标注和测试内容；121 条目 CRC 与逐图哈希已核对。具体见 [A_C候选池交接_v1.md](docs/A_C候选池交接_v1.md)。**尚未发送给 C，需用户经组内私有渠道传输并收回哈希验收。**
+
 Label Studio 本机项目：1 为冷启动 30 图，2 为第二轮可读性复核 30 图，3 为锁定测试逐图复核 100 图。A 截图在本机忽略目录 `evidence/A/`；`13_锁定测试集100张复核完成.png` 显示 100/100 提交。C 要接入回流时应新建独立项目，不应写入已冻结的 1/2/3 项目；项目配置与安全边界仍需和 C 对齐。
 
 B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A 分支不含 `receipt_b/`、`service/`，也没有正式 R0 权重。B 的实际启动/训练命令见其 `docs/B_操作手册.md`，C 的启动命令见其 `README_C.md`。不要用旧联调包的空检测或低阈值性能代替正式准入数据。
@@ -59,6 +61,6 @@ B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A �
 
 ## 下一位 Codex 直接执行的第一条任务
 
-**制作 A→C 的“120 张候选池纯图片交接包”。** 从已冻结的 `data/snapshots/ds-r0-v1/samples.jsonl` 精确筛选 `usage=pool`，只复制对应 120 张 `images/` 原图，另写 `sample_id`、相对图片路径、`image_sha256` 清单；逐张核对哈希、ID 唯一和总数。包内禁止出现 `annotations/`、文字、金额、框、train/val/test 图或标签。输出放 Git 忽略目录，先留在本机供用户私下转交 C；**不要未经授权直接向他人发送或上传**。执行前先读本文件、`PROGRESS.md`、`DECISIONS.md`，核对 `git status` 并保护上述未提交改动。完成后按 `AGENTS.md` 更新三份文档中的实际状态。
+**建立独立的 Label Studio 反馈回流项目并验证 C 的一条任务契约。** 先只读核对 C 分支 `service/label_studio.py`、任务 `data` 字段和图片 URL 生成方式，再用 A 的 `label_studio/review_config.xml` 或经过明确记录的新配置，在 A 本机新建与项目 1/2/3 隔离的反馈项目。通过公开 API 导入一张候选池图的受控联调任务并附旧预测，确认图片可见、框和文字能复核、导出字段包含 `feedback_id`/`sample_id`/`image_sha256`/模型版本；不得把联调标注自动纳入训练快照。若 C 服务图片 URL 在 A 的 Label Studio 不可达，先记录并与 C 约定共享目录或可达服务地址。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
 
 后续依次：与 C 约定独立回流项目和可访问图片 URL → 一次真实反馈到 Label Studio 并复核导出 → 构建首轮增量快照；同时完成计时对照和表格；三人对实验协议、签名和准入阈值作真实确认。具体待办见 [PROGRESS.md](PROGRESS.md)。
