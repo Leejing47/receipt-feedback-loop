@@ -10,10 +10,12 @@
 4. `POST /feedback` 以上述预测创建 `missing_box` 联调事件，ID `feedback-14e9962b2e1443929cd2f3a7a2267874`。`POST /queue/{id}/push` 返回 `pushed=true`、任务 **161**、`prediction_status=attached`、`prediction_attached=true`；第二次同样推送返回 `duplicate=true`，仍为任务 161。
 5. A 通过 Label Studio 公开 API 读取项目 4：当前 **1** 个任务，任务 161 的 `feedback_id`、`sample_id`、图片 SHA256、模型版本正确；旧预测数 **1**、人工标注数 **0**。无令牌摘要保存在本机 Git 忽略文件 `data/handoffs/a_c_local_integration_task161_audit.json`。
 6. C `GET /queue` 返回 `pending=0`、`pushed=1`、`reviewed=0`、`retry=0`；`GET /feedback/export?official_only=true` 返回 `count=0`，Mock 事件未进入正式反馈导出。
+7. 初次在浏览器打开任务 161 时，C 的 `/uploads/...` GET 返回 200 但没有 `Access-Control-Allow-Origin`，Label Studio 页面报图片加载失败。A 核对原 C 上传图与本地正式 pool 图 SHA256 完全一致后，运行 `scripts/repair_a_feedback_task_image.py 161`：通过公开 API 给项目 4 挂载 A 的候选图目录、把任务 `data.image` 改成同源 `/data/local-files/?d=candidate_images_v001/images/cord_train_0009.png`，并保留 `data.source_image_url`。同源图经鉴权 GET 返回 `200 image/png`、1,964,317 字节；Edge 刷新后小票原图可见，旧预测与 0 标注状态未变。重复运行修复脚本结果相同。
+8. A 界面截图已保存在忽略目录 `evidence/A/14_反馈回流任务161原图可见.jpg`（1280×752），画面显示项目/任务 161、`R0-mock` 旧预测标签和原图。此截图证明任务可查看，**不证明人工已复核或正式模型识别成功**。
 
 ## 尚未完成
 
-- A 的浏览器尚未登录 Label Studio，任务 161 的界面截图和人工复核提交仍待完成；API 记录不能冒充人工已复核。
+- 任务 161 的人工复核提交仍待完成；截图和 API 记录不能冒充人工已复核。
 - 复核后 API 导出、与 C 反馈事件核对、新数据快照尚未完成。
 - Mock 没有检测框，其“旧预测已附上”是空预测结构，不是 PaddleOCR 智能预标注的效果，也不计正式 R0/FB 数据或评估。
 - `127.0.0.1` 只在 A 电脑有效；如未来要由 C 电脑直接调用 A 的服务，仍需解决异地网络，不可把本次本机联调写成跨机互通。
