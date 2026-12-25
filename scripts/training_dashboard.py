@@ -21,6 +21,9 @@ FILES = {
     "detector-csv": ROOT / "runs/R0/detector/results.csv",
     "detector-curves": ROOT / "runs/R0/detector/results.png",
     "detector-preview": ROOT / "runs/R0/detector/val_batch0_pred.jpg",
+    "torch-metrics": ROOT / "outputs/R0/preliminary-validation/torch/metrics.json",
+    "onnx-metrics": ROOT / "outputs/R0/preliminary-validation/onnx/metrics.json",
+    "torch-benchmark": ROOT / "outputs/R0/preliminary-validation/torch/benchmark.json",
 }
 
 
@@ -103,12 +106,20 @@ def snapshot() -> dict:
             count = int(status["validation_crops"])
             eval_scope = {"expected_crops": max(0, (math.ceil(count / batch) - 1) * batch),
                           "full_crops": count, "reason": "upstream_windows_skips_last_batch"}
+    final_results = {}
+    for backend in ("torch", "onnx"):
+        directory = ROOT / "outputs/R0/preliminary-validation" / backend
+        if (directory / "metrics.json").exists() and (directory / "benchmark.json").exists():
+            metrics = json.loads((directory / "metrics.json").read_text(encoding="utf-8"))
+            timing = json.loads((directory / "benchmark.json").read_text(encoding="utf-8"))
+            final_results[backend] = {"metrics": metrics, "latency_p95_ms": timing["latency_p95_ms"]}
     return {
         "read_at": now.isoformat(), "root": str(ROOT), "status": status,
         "heartbeat_age_seconds": max(0, (now - updated).total_seconds()),
         "worker_alive": process_alive(status.get("pid")),
         "detector": rows, "ocr_metrics": metrics, "ocr_best": best_metric,
         "ocr_loss": loss, "ocr_internal_eval_scope": eval_scope,
+        "final_results": final_results,
         "ocr_log_tail": "\n".join(log.splitlines()[-16:]),
         "previews": {k: p.exists() for k, p in FILES.items()},
         "bundle_manifest_exists": (ROOT / "models/R0/bundle.json").exists(),

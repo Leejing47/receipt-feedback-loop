@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>R0 真实训练完成与完整验证交接</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>R0 真实训练完成与完整验证交接</h1>
+<div class="meta">开始 UTC：2026-12-25T11:05:12.983686+00:00<br>结束 UTC：2026-12-25T11:05:30.806669+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对实际双模型权重和协议，保存全部 6 图/157 行的实测指标、未过线结果和 B 机器计时，准备 C 交接包。</div><div><strong>执行命令：</strong><code>.venv-b\Scripts\python.exe .cache/r0_verify_and_prepare.py</code></div>
+<pre>........................................................................                               [100%]
+============================================= warnings summary ==============================================
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: &#x27;oneOf&#x27; deprecated - use &#x27;one_of&#x27;
+    prop = Group((name + Suppress(&quot;=&quot;) + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: &#x27;parseString&#x27; deprecated - use &#x27;parse_string&#x27;
+    parse = parser.parseString(pattern)
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: &#x27;resetCache&#x27; deprecated - use &#x27;reset_cache&#x27;
+    parser.resetCache()
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: &#x27;enablePackrat&#x27; deprecated - use &#x27;enable_packrat&#x27;
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+72 passed, 14 warnings in 15.70s
+{
+  &quot;schema_version&quot;: &quot;receipt-r0-handoff-v1&quot;,
+  &quot;recorded_at&quot;: &quot;2026-12-25T11:05:30.732158+00:00&quot;,
+  &quot;model_version&quot;: &quot;R0&quot;,
+  &quot;protocol_sha256&quot;: &quot;27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2&quot;,
+  &quot;bundle_sha256&quot;: &quot;505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef&quot;,
+  &quot;code_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;measurement_owner&quot;: &quot;B&quot;,
+  &quot;deployment_target_authoritative&quot;: false,
+  &quot;deployment_admitted&quot;: false,
+  &quot;next_action&quot;: &quot;C target replay and controlled real-error feedback collection&quot;,
+  &quot;training_images&quot;: 24,
+  &quot;training_lines&quot;: 430,
+  &quot;validation_images&quot;: 6,
+  &quot;validation_lines&quot;: 157,
+  &quot;backends&quot;: {
+    &quot;torch&quot;: {
+      &quot;yolo_map50&quot;: 0.6019907046342506,
+      &quot;ocr_line_accuracy&quot;: 0.9363057324840764,
+      &quot;end_to_end_accuracy&quot;: 0.5159235668789809,
+      &quot;total_amount_accuracy&quot;: 0.6666666666666666,
+      &quot;ocr_correct_lines&quot;: 147,
+      &quot;end_to_end_correct_lines&quot;: 81,
+      &quot;correct_total_receipts&quot;: 4,
+      &quot;line_denominator&quot;: 157,
+      &quot;amount_denominator&quot;: 6,
+      &quot;latency_p95_ms&quot;: 19607.14963505161,
+      &quot;failed_checks&quot;: [
+        &quot;yolo_map50&quot;,
+        &quot;end_to_end_accuracy&quot;,
+        &quot;total_amount_accuracy&quot;
+      ]
+    },
+    &quot;onnx&quot;: {
+      &quot;yolo_map50&quot;: 0.6019907046342506,
+      &quot;ocr_line_accuracy&quot;: 0.9363057324840764,
+      &quot;end_to_end_accuracy&quot;: 0.5159235668789809,
+      &quot;total_amount_accuracy&quot;: 0.6666666666666666,
+      &quot;ocr_correct_lines&quot;: 147,
+      &quot;end_to_end_correct_lines&quot;: 81,
+      &quot;correct_total_receipts&quot;: 4,
+      &quot;line_denominator&quot;: 157,
+      &quot;amount_denominator&quot;: 6,
+      &quot;latency_p95_ms&quot;: 19696.71455498319,
+      &quot;failed_checks&quot;: [
+        &quot;yolo_map50&quot;,
+        &quot;end_to_end_accuracy&quot;,
+        &quot;total_amount_accuracy&quot;
+      ]
+    }
+  }
+}
+Actual immutable bundle verified. Handoff preparation complete; archive assembly follows separately.
+</pre><div class="note"><strong>适用范围：</strong>正式 R0 基线已训练，但检测、端到端和金额三项未达门槛；B 机器计时不代表 C 机器准入，仅一个 R0 模型，未打开锁定测试集。</div>
+<div class="meta">原始日志：output.log · SHA256：5d9992308f7566bc8b0774af4cbfdfc7307a85146770b6866dededddb5c92fd3</div></div></html>

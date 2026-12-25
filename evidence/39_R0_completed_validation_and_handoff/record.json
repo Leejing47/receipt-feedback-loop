@@ -1,0 +1,16 @@
+{
+  "title": "R0 真实训练完成与完整验证交接",
+  "meaning": "核对实际双模型权重和协议，保存全部 6 图/157 行的实测指标、未过线结果和 B 机器计时，准备 C 交接包。",
+  "limitation": "正式 R0 基线已训练，但检测、端到端和金额三项未达门槛；B 机器计时不代表 C 机器准入，仅一个 R0 模型，未打开锁定测试集。",
+  "command": [
+    ".venv-b\\Scripts\\python.exe",
+    ".cache/r0_verify_and_prepare.py"
+  ],
+  "started_at": "2026-12-25T11:05:12.983686+00:00",
+  "finished_at": "2026-12-25T11:05:30.806669+00:00",
+  "exit_code": 0,
+  "log_sha256": "5d9992308f7566bc8b0774af4cbfdfc7307a85146770b6866dededddb5c92fd3",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "4f8dd01de0a73e621e913398df02585ad378cc9a47c2905eb96e314bb0537d02",
+  "captured_at": "2026-12-25T11:05:31.362987+00:00"
+}
