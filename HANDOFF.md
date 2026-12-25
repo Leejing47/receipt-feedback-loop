@@ -6,7 +6,7 @@
 
 B 远端 `feat/b-training-experiments` 的提交 `c71a76d0f7ec8dc619f3791a7209d6152e15ff44` 已包含 `artifacts/protocol.json`（原始 SHA256 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`）、`artifacts/selection-policy-v1.json` 和 `artifacts/selections/RD1.json`（原始 SHA256 `a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030`）。协议逻辑摘要 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`。A 独立重算 `Random(2027)`，20 张与本机冻结 pool 完全一致。B 称 R0 双模型及其机器固定验证已完成；A 未重跑模型结果。
 
-A 已将 B 清单原始字节保存为 `docs/data/RD1_selection.json`，新增 `scripts/prepare_a_rd1_review.py`。脚本校验选样摘要、20 个 pool 身份和逐图 SHA256，通过 Label Studio 公开 API 幂等建项目 7 和任务 174–193；运行输出在私有 `data/handoffs/a_rd1_review_plan.json`。项目 URL：<http://127.0.0.1:8080/projects/7/data>。目前 20/20 导入、0 标注、0 预测，首图图片接口 200/image/png，截图 `evidence/A/21_RD1冻结20图导入待标注.png` 已保存。**RD1 人工标注、金额复核、44/6/100 快照和交 B 均未完成。**项目 7 目前没有预标注；不得用原始 pool 标签代替模型预测或复核。运行验证：`& .\.venv\Scripts\python.exe scripts\prepare_a_rd1_review.py`（需本机 Label Studio 在线；隔离命令行可能无法连接 8080）。
+A 已将 B 清单原始字节保存为 `docs/data/RD1_selection.json`，新增 `scripts/prepare_a_rd1_review.py`。脚本校验选样摘要、20 个 pool 身份和逐图 SHA256，通过 Label Studio 公开 API 幂等建项目 7 和任务 174–193；运行输出在私有 `data/handoffs/a_rd1_review_plan.json`。项目 URL：<http://127.0.0.1:8080/projects/7/data>。首图图片接口 200/image/png，截图 `evidence/A/21_RD1冻结20图导入待标注.png` 记录导入后、预测前状态。新增 `scripts/preannotate_a_rd1_paddleocr.py` 用本机缓存的预训练 PaddleOCR 对原图预测，私有逐图结果在 `data/handoffs/a_rd1_paddleocr_predictions/`；现有 20/20 任务、0 标注、20 预测，共 428 个预测行，截图 `evidence/A/22_RD1预标注20图待人工复核.png`。首张 0 行，须重点补漏。B 的 R0 Release 在未认证 GitHub API 下返回 404，本次预标注不是 B 的正式 R0 权重。**RD1 人工标注、金额复核、44/6/100 快照和交 B 均未完成。**不得用原始 pool 标签代替模型预测或复核。运行验证：`& .\.venv\Scripts\python.exe scripts\prepare_a_rd1_review.py`（需本机 Label Studio 在线；隔离命令行可能无法连接 8080）。
 
 ## 当前停留的环节
 
@@ -76,6 +76,6 @@ B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A �
 
 ## 下一位 Codex 直接执行的第一条任务
 
-**A 侧下一条任务：为项目 7 的 20 张 RD1 图片获取 B 的 R0 模型预测作为预标注（如可用），然后由操作者逐张纠错、确认可读性和金额并提交。**不得读取原始 pool 真值来生成预标注。提交后通过 API 导出并生成 `ds-rd1-v1`（44 train/6 val/100 无真值 pool），以 B 冻结清单和协议摘要作验收；数据包仍走组内受控交付。之前的 12 图计时质量逐行复核仍为独立未完成事项。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
+**A 侧下一条任务：让操作者打开项目 7，逐张修正现有 PaddleOCR 预标注框和转写，确认可读性，独立核对金额后提交全部 20 张。**首张 `cord_train_0080` 是 0 行预测，需从原图补框；其他预测亦可能有大量误检。不得读取原始 pool 真值来生成预标注或替代人工复核。提交后通过 API 导出并生成 `ds-rd1-v1`（44 train/6 val/100 无真值 pool），以 B 冻结清单和协议摘要作验收；数据包仍走组内受控交付。之前的 12 图计时质量逐行复核仍为独立未完成事项。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
 
 后续依次：与 C 确认项目 4 的跨机地址和可访问图片 URL → 一次真实反馈到 Label Studio 并复核导出 → 构建首轮增量快照；同时完成计时对照和表格；三人对实验协议、签名和准入阈值作真实确认。具体待办见 [PROGRESS.md](PROGRESS.md)。

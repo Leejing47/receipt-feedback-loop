@@ -11,6 +11,13 @@
 - **替代：**直接搬用 CORD 原始标注或现有 pool 草稿作预测，容易造成真值泄漏；未实施。可在下一步用 B 正式 R0 模型生成预标注，再由人逐框纠错。
 - **证据：**`docs/data/RD1_selection.json`、`scripts/prepare_a_rd1_review.py`、私有 `data/handoffs/a_rd1_review_plan.json`；项目 7 页面 20/20、0 标注、0 预测，截图 `evidence/A/21_RD1冻结20图导入待标注.png`。
 
+### D-最新 RD1 预标注来源
+
+- **决定：**B 文档所给正式 R0 Release 在未认证 GitHub API 下返回 404；本轮先使用 A 本机已有的预训练 PaddleOCR 对 RD1 原图生成预标注，通过 Label Studio 公开 API 导入。模型版本与 B 的正式 R0 权重分开记录，所有预测必须人工逐框复核。
+- **理由：**已有冷启动预标注流程可复用、模型文件在本机缓存，不读取 pool 真值。20 图实际生成 20 条预测、428 个预测行，首图 0 行显示必须人工补漏。
+- **替代：**等待 B 权重可访问后再用 R0 推理；会延后标注。直接用 CORD 原始 pool 标签作预标注会泄漏真值，未采用。
+- **证据：**`scripts/preannotate_a_rd1_paddleocr.py`、私有 `data/handoffs/a_rd1_paddleocr_predictions/`；项目 7 界面 20 预测/0 标注，截图 `evidence/A/22_RD1预标注20图待人工复核.png`。
+
 ### D-01 固定 CORD v2 来源与样本身份
 
 - **决定：**公开数据使用 `naver-clova-ix/cord-v2` revision `7f0115a4b758a71d6473b8d085751692da2fef98`；冷启动 train 24、val 6，pool 120，官方 test 100 隔离。
