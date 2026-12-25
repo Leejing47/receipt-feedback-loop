@@ -1,0 +1,65 @@
+# 开发进度
+
+核查时间：2026-12-25 UTC。本文件依据本机 A 工作区、远端 A/B/C 分支、现有快照摘要和组员交接文件整理；计划、提案、合成测试和正式实验结果分别标明。新任务开始前先读本文件，任务结束前更新。
+
+## 已完成的工作（有代码或执行证据）
+
+| 范围 | 实际结果 | 证据/限制 |
+| --- | --- | --- |
+| A 来源/划分 | CORD v2 固定 revision `7f0115a4b758a71d6473b8d085751692da2fef98`；冷启动 24 train + 6 val，pool 120；测试 100 隔离 | `docs/data/split_v1.json`、`docs/data/text_line_v1_scope.md`、A 脚本；均为公开数据，本项目没有自采场景证据 |
+| A 标注 | Label Studio 项目 1 冷启动 30/30、项目 2 二次复核 30/30；正式 R0 为 train 430 框、val 157 框，合计 587 个可读行 | `docs/evidence/A_review_v1_export_summary.json`、`docs/evidence/A_r0_test_lock_summary.md`、本机 `evidence/A/` |
+| A 数据快照 | `ds-r0-v1` 为 24/6/120，pool 不含真值；ZIP 320,685,635 字节，SHA256 `541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36` | 本机 `data/snapshots/ds-r0-v1/`、ZIP；B 的验收文件记录 ZIP CRC、182 文件一致和 `receipt_b validate=validated` |
+| A 测试锁 | 100 图，1326 检测框、1325 可读行、1 自然不可读行；94 图有可靠最终金额、6 图 `null`；`samples.jsonl` 锁摘要 `b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27` | 本机 `data/snapshots/locked-test-v1/`，不进入 Git；B/C 尚未接收内容 |
+| B 工程代码 | B 分支存在训练、选样、评估、协议、模型打包与 Label Studio 预测适配实现；正式 R0 数据包已由 B 结构验收 | `origin/feat/b-training-experiments` @ `e711694` 与 B 验收文件；本次未重跑 B 测试 |
+| B→C 联调 | Git 标签 `b-c-integration-v000-e1`、wheel/模型 ZIP 清单存在，模型用途 `integration_only`；C 文档记录本机真实加载、合成小票识别、反馈、回滚 | `artifacts/c-integration-v000-e1/manifest.json`（B 分支）、C 分支 `README_C.md`；不是正式 R0 或正式准入 |
+| C 工程代码 | C 分支有 FastAPI/网页/反馈事件与合并去重/队列/导出/准入切换回滚；原始事件幂等与导出修复已提交 | `origin/feat/c-feedback-api` @ `4d76466`、`service/`、`tests/test_service.py`；真实 A Label Studio 尚未联调 |
+| 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py` 的**未提交改动**；服务重启或当前在线状态未再次保证 |
+
+## 当前正在进行的工作
+
+- 本轮只做交接核查，创建根目录 `AGENTS.md`、`HANDOFF.md`、`PROGRESS.md`、`DECISIONS.md`；没有改动业务代码。原有两处未提交图片显示修复保持原样。
+- A→C 的候选池图片包与真实回流项目尚未开始制作/接通；B 的协议冻结提案正在等待三人确认。**当前开发阻塞点是从已验收 R0 进入正式协议和真实反馈采集，而不是重复标注冷启动集。**
+
+## 尚未完成的工作
+
+1. A 将正式 R0 中的 120 张 pool 原图、ID 和 SHA256 清单私下交给 C；C 还需拿到与 B 验收一致的验证数据作固定 6 图本地评测。不得交测试内容或 pool 真值。
+2. A/C 确定独立反馈回流 Label Studio 项目、XML、服务 URL、图片可达方式和令牌环境变量；走通一次 C 推送 → A 复核 → API 导出 → 新版快照。当前 C 的假客户端测试不能代替此实测。
+3. 三人确认 FB/UC 策略、设备、训练超参、五个准入阈值及本人姓名/日期；B 才能将提案写入正式配置并冻结协议。`configs/experiment.json` 目前签名为空、阈值为空；不能代签。
+4. B 正式 R0 双模型微调和验证、Torch/ONNX 同环境定量对照、C 目标机器准入/正式部署；两分支各三轮各 20 图同预算补样，A 审核每轮增量并保留版本，完成七模型账本与锁定测试统一评估。旧一轮兼容权重不计入正式实验。
+5. A 补做纯人工与预标注纠错的真实计时/漏标对照；`小票闭环_三人协作包/表格/预标注效率原始表.csv` 仍只有表头。数据版本、交接验收、AI 协作表同样只有表头，需按真实记录填写。报告与答辩证据需三人汇总，不得虚构结果。
+6. 更新过时的 README 和 A 历史状态文档；审核本机未提交的图片挂载修复，并核对项目 2 对项目 1 图片 storage 的依赖在迁移/重启后是否可靠。不要覆盖已冻结测试或正式 R0 数据字节。
+
+## 已知 Bug 和风险
+
+- **已确认但代码未提交：**项目 3 在原代码未注册 local-files storage 时图片接口返回 404。已通过公开 API 给本机项目 3 挂载目录，运行时单图返回 200；若在新实例按旧提交初始化，问题可能重现。未提交改动见下节。
+- **待验证风险：**项目 2 的建项脚本没有单独注册本地图片 storage，但复用项目 1 的图片和账号，可能由项目 1 的挂载覆盖；迁移或变更项目 1 后需重验。本次核查时服务已停止，未确认项目 2 当前页面状态。
+- **集成缺口：**C 的 `POST /api/projects/{id}/import` 与 `POST /api/predictions` 尚未对 A 的真实 Label Studio 实例实测；C 图片 URL 从 A 的服务环境能否读取未知。
+- **性能/实验限制：**联调包默认阈值 0.25 的样例为 0 框；低阈值 0.001 可能出现 300 噪声框和约 90 秒 CPU HTTP 识别。该结果不能证明正式模型时延、精度或准入。
+- **文档漂移：**旧 `README.md` 和若干 A 文档仍称测试未冻结或正式包未交付，见 [HANDOFF.md](HANDOFF.md)。`main` 只有初始化，三角色代码未合并。
+- **实验真实性：**本项目目前仅有公开 CORD 数据和合成反馈验证；没有真实候选反馈达到首轮 FB 的至少 20 张不同图，也没有严格计时对照及正式测试指标。
+
+## 本轮修改过的重要文件与工作区状态
+
+- 本轮新增：`AGENTS.md`、`HANDOFF.md`、`PROGRESS.md`、`DECISIONS.md`（交接文档）。
+- 本轮只读核对：`README.md`、`docs/data/split_v1.json`、`docs/evidence/A_r0_test_lock_summary.md`、正式快照 `snapshot.json`、A/B/C 远端提交与 B/C 代码。
+- 本轮开始前已存在且保持未提交：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**下一位不要清理、覆盖或混入文档提交。**
+- 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
+
+## 下一步具体做什么
+
+第一条可直接执行的任务见 [HANDOFF.md](HANDOFF.md) 末尾：从正式 R0 清单制作 **仅含 120 张 pool 原图 + ID/SHA256 清单** 的 A→C 交接包，核对总数、哈希、无真值和无 test/train/val 内容，留在 Git 忽略目录供用户私下传给 C。随后联调独立反馈项目，协议签名与正式实验按三人确认推进。
+
+## 如何验证当前成果
+
+```powershell
+# 在仓库根目录执行；检查工作区，不改数据
+git status --short --branch
+git branch -a
+Get-FileHash -Algorithm SHA256 -LiteralPath 'data/snapshots/ds-r0-v1.zip'
+Get-FileHash -Algorithm SHA256 -LiteralPath 'data/snapshots/locked-test-v1/samples.jsonl'
+
+# 若 Label Studio 正在本机 8080 运行，检查图片接口；正常为 200 image/png
+& .\.venv\Scripts\python.exe scripts\diagnose_local_image.py
+```
+
+B 的结构验收命令为 `python -m receipt_b validate --snapshot data/snapshots/ds-r0-v1/snapshot.json`；本轮没有在 A 分支运行它，因为 A 分支不含 `receipt_b`。B 验收文件记录已实际运行且退出码 0。对 B/C 的最新代码，本轮只做只读分支和文件核查，没有宣称在本机重新通过全部测试。
