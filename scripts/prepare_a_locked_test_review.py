@@ -86,6 +86,17 @@ def main() -> None:
             "description": "A 独立复核固定 100 张 CORD test；暂不对 B/C 开放测试图或真值。",
             "label_config": config,
         })["id"]
+    # The local-files URL requires a project-scoped storage permission. Merely
+    # importing tasks with such URLs is insufficient in current Label Studio.
+    storages = api(settings, "GET", f"/api/storages/localfiles/?project={project_id}")
+    image_root = str(IMAGES.resolve())
+    if not any(storage.get("path") == image_root for storage in storages):
+        api(settings, "POST", "/api/storages/localfiles/", {
+            "project": project_id,
+            "title": "locked-test-review-images",
+            "path": image_root,
+            "synchronizable": False,
+        })
     tasks = paged(settings, f"/api/tasks/?project={project_id}&page_size=100")
     existing = {task["data"].get("sample_id"): task for task in tasks}
     missing = [{"data": {"image": f"/data/local-files/?d=a_locked_test_review_v1/images/{image_id}.png",

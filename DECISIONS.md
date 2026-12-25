@@ -18,6 +18,20 @@
 - **替代：**等待 B 权重可访问后再用 R0 推理；会延后标注。直接用 CORD 原始 pool 标签作预标注会泄漏真值，未采用。
 - **证据：**`scripts/preannotate_a_rd1_paddleocr.py`、私有 `data/handoffs/a_rd1_paddleocr_predictions/`；项目 7 界面 20 预测/0 标注，截图 `evidence/A/22_RD1预标注20图待人工复核.png`。
 
+### D-最新 RD1 文字复核与 AI 协作边界
+
+- **决定：**对 45 条低置信未改行 + 3 条不可读框生成放大裁片与 AI 候选读法，由 A 在本地确认页逐条对照原图确认（其中 A 对复核消息回复“按建议改”的 16 条由 `scripts/apply_a_rd1_text_confirm.py` 代录）；其余 326 条高置信未改行未逐字人工复读，故摘要 `visual_text_accuracy_certified` 保持 `false`。
+- **理由：**AI 只提供候选与裁图，最终判断与签名仍是人工；不批量把清晰可读行误标为不可读。0416 竖排数量列拆为 5 框各写 `1`；0012 原已有上下两框，仅将跨行框贴合各自行；0555 删除 1 个 20×26 像素噪声碎片框；0147 高分辨率回看确认 `Gula Merah 100g`（曾误为 1Kg 后更正）。最终 v2：20 图 / 384 框 = 374 可读 + 10 不可读。
+- **替代：**由 AI 直接代读并当成人工复核（未采用，违反契约与真实性）；把全部模糊/低置信行一律不可读（会丢失真值，未采用）。
+- **证据：**`data/handoffs/a_rd1_review_export_final_v2.json`、`data/audits/a_rd1_text_confirm_applied_v1.json`、`scripts/make_a_rd1_text_confirm.py`、`scripts/apply_a_rd1_text_confirm.py`；图 `evidence/A/24_RD1文字修正后导出核对.png`（导出渲染，非界面截图）。
+
+### D-最新 RD1 金额独立复核与 ds-rd1-v1 构建
+
+- **决定：**20 张金额采用盲表：AI 仅给候选与总额区放大裁图（16 行预填候选、4 行标“需你判”），由 A 逐行对照原图在确认页确认；`0544=196000`（扣除 Pembulatan -350 后 KARTU KREDIT）、`0147=17000`（Rounding -1 后 FLAZZ）、`0555=90000`、`0535=14000` 由 A 判定；20/20 可靠非空，复核人陈泳锟，时间 2026-12-26 01:08。随后按 B 契约构建 `ds-rd1-v1`：44 train（原 24 + RD1 20）/6 val/100 pool，`parent_version=ds-r0-v1`，同 `source_revision` 与 `locked_test_sha256`，原 30 图字节不变，pool 无真值；ZIP SHA256 `a2bece7e14b89bcc67dfda081b256e579a3b5610a91ad5febdf54c6d78499151`。
+- **理由：**金额不能靠模型预测或自行加总；A 的逐行确认为唯一真值来源，AI 候选与裁图仅减少翻找成本。真实人工耗时未用秒表记录，只保留 Label Studio `lead_time` 1468.599s（页面停留时间）并注明，不估算倒填。
+- **替代：**直接由 AI 填明确行不逐行确认（未采用）；把小计/税额/付款额当总额（未采用，字段与依据行已核对）。
+- **证据：**`data/audits/a_rd1_amount_review_v1.csv`、`data/audits/a_rd1_amount_apply_v1.json`、`scripts/make_a_rd1_amount_confirm.py`、`scripts/apply_a_rd1_amount_confirm.py`、`scripts/build_a_rd1_v1.py`、`docs/evidence/A_rd1_delivery_summary_v1.json`。
+
 ### D-01 固定 CORD v2 来源与样本身份
 
 - **决定：**公开数据使用 `naver-clova-ix/cord-v2` revision `7f0115a4b758a71d6473b8d085751692da2fef98`；冷启动 train 24、val 6，pool 120，官方 test 100 隔离。

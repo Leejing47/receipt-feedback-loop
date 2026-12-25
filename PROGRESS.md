@@ -39,7 +39,7 @@
 
 ## 尚未完成的工作
 
-0. RD1 项目 7 的 20 张仍为 0 已提交，未做独立金额复核、正式 `ds-rd1-v1` 快照、ZIP 或 B 验收。现有 PaddleOCR 预测不等于 B 正式 R0 模型预测，更不等于人工真值；原始 pool 参考真值不能直接充当预标注或人工审核。
+0. RD1 项目 7 已完成首轮提交（20/20）、48 条标记行文字修正、20 张金额独立复核，并构建自检 `ds-rd1-v1`（44/6/100；ZIP SHA256 `a2bece7e14b89bcc67dfda081b256e579a3b5610a91ad5febdf54c6d78499151`）。**尚未交 B 验收、尚未交 C 固定验证包、未提交 git。** 摘要中 `visual_text_accuracy_certified=false`（仅复核 48 条标记行，其余 326 条高置信可读行未逐字人工复读）；`amount_review_complete=true`。现有 PaddleOCR 预测不等于 B 正式 R0 预测；原始 pool 参考真值未用于预标注或复核。新增脚本/审计见 `HANDOFF.md` 最新段。
 1. A→C 候选池包已按 C 回传完成接收核验；C 还需拿到与 B 验收一致的验证数据作固定 6 图本地评测。不得交测试内容或 pool 真值。
 2. 任务 161 的人工提交与 API 导出已经完成，但转写准确性没有第二人独立复核；若要证明 C 电脑跨机推送，还需另解决双向地址可达。正式模型与真实 FB 事件需在协议冻结后重新采集，本机 Mock 联调任务不能并入训练快照。
 3. B 回传其已生成 R0 技术冻结协议，参数和五阈值已定，签名改为可选；A 仍需获取最新 B 协议文件、摘要和源码提交核对，不把旧工作树 `e711694` 的空阈值状态误写为 B 当前状态。C 需确认目标设备和真实 FB 采集计划；首轮 20 张不同候选图正式错误反馈尚未取得，FB1/RD1 尚未启动。
@@ -87,7 +87,7 @@
 
 ## 下一步具体做什么
 
-**最新下一步：**对项目 7 的 20 张 RD1 任务进行真实逐框纠错/可读性和转写审核，并独立复核金额；已有 PaddleOCR 预标注供纠错，不得使用 pool 原始真值。提交后经 API 导出、核对 20 ID，构建 `ds-rd1-v1` 44/6/100，给 B 验收。命令 `& .\.venv\Scripts\python.exe scripts\prepare_a_rd1_review.py` 可幂等核验项目 7；需本机 Label Studio 和 `.env`。
+**最新下一步：**把 `ds-rd1-v1.zip`（SHA256 `a2bece7e…`）与 `docs/evidence/A_rd1_delivery_summary_v1.json` 经组内受控渠道交 B 验收并等其 `receipt_b validate`；同时把固定验证包 `ds-r0-v1.zip` 交 C 并拿回执。之后：B 验收反馈（若要求全量逐字复读 326 条高置信行需补做）、更新报告配图/证据与表格、审核并提交本机新增脚本与文档（勿覆盖 `scripts/prepare_a_locked_test_review.py`、`scripts/diagnose_local_image.py` 原有未提交改动）。构建命令：`& .\.venv\Scripts\python.exe scripts\build_a_rd1_v1.py`；文字/金额复核脚本 `apply_a_rd1_text_confirm.py`、`apply_a_rd1_amount_confirm.py`；需本机 Label Studio 与 `.env`。
 
 **本次修改的重要文件与验证：**新增 `docs/data/RD1_selection.json`（保留 B 原始字节）、`scripts/prepare_a_rd1_review.py`；更新 `PROGRESS.md`、`HANDOFF.md`、`DECISIONS.md`。首次导入 20、第二次重跑导入 0，项目保持 20 任务；首图授权图片接口返回 200/image/png，浏览器缩略图和 20/20 计数正常。未触碰原有未提交的 `scripts/prepare_a_locked_test_review.py` 和 `scripts/diagnose_local_image.py`。本次未运行 RD1 模型预测、标注、快照构建或 B 的训练与验证。
 

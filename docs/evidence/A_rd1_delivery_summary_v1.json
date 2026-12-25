@@ -1,0 +1,169 @@
+{
+  "dataset_version": "ds-rd1-v1",
+  "parent_version": "ds-r0-v1",
+  "created_at": "2026-12-25T17:18:20.822040+00:00",
+  "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "counts": {
+    "train": 44,
+    "val": 6,
+    "pool": 100
+  },
+  "original_30_unchanged": true,
+  "rd1_new_20": {
+    "sample_ids": [
+      "cord_train_0080",
+      "cord_train_0794",
+      "cord_train_0416",
+      "cord_train_0070",
+      "cord_train_0012",
+      "cord_train_0544",
+      "cord_train_0272",
+      "cord_train_0650",
+      "cord_train_0337",
+      "cord_train_0540",
+      "cord_train_0779",
+      "cord_train_0661",
+      "cord_train_0156",
+      "cord_train_0295",
+      "cord_train_0514",
+      "cord_train_0147",
+      "cord_train_0244",
+      "cord_train_0247",
+      "cord_train_0555",
+      "cord_train_0535"
+    ],
+    "boxes": 384,
+    "legible": 374,
+    "unreadable": 10,
+    "reliable_total_amounts": 20,
+    "amount_null": 0,
+    "per_sample_lines": {
+      "cord_train_0080": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0794": {
+        "boxes": 23,
+        "legible": 22,
+        "unreadable": 1
+      },
+      "cord_train_0416": {
+        "boxes": 23,
+        "legible": 23,
+        "unreadable": 0
+      },
+      "cord_train_0070": {
+        "boxes": 16,
+        "legible": 16,
+        "unreadable": 0
+      },
+      "cord_train_0012": {
+        "boxes": 21,
+        "legible": 21,
+        "unreadable": 0
+      },
+      "cord_train_0544": {
+        "boxes": 81,
+        "legible": 74,
+        "unreadable": 7
+      },
+      "cord_train_0272": {
+        "boxes": 13,
+        "legible": 13,
+        "unreadable": 0
+      },
+      "cord_train_0650": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0337": {
+        "boxes": 14,
+        "legible": 14,
+        "unreadable": 0
+      },
+      "cord_train_0540": {
+        "boxes": 17,
+        "legible": 17,
+        "unreadable": 0
+      },
+      "cord_train_0779": {
+        "boxes": 21,
+        "legible": 21,
+        "unreadable": 0
+      },
+      "cord_train_0661": {
+        "boxes": 22,
+        "legible": 22,
+        "unreadable": 0
+      },
+      "cord_train_0156": {
+        "boxes": 20,
+        "legible": 20,
+        "unreadable": 0
+      },
+      "cord_train_0295": {
+        "boxes": 16,
+        "legible": 16,
+        "unreadable": 0
+      },
+      "cord_train_0514": {
+        "boxes": 14,
+        "legible": 14,
+        "unreadable": 0
+      },
+      "cord_train_0147": {
+        "boxes": 17,
+        "legible": 17,
+        "unreadable": 0
+      },
+      "cord_train_0244": {
+        "boxes": 13,
+        "legible": 13,
+        "unreadable": 0
+      },
+      "cord_train_0247": {
+        "boxes": 9,
+        "legible": 9,
+        "unreadable": 0
+      },
+      "cord_train_0555": {
+        "boxes": 12,
+        "legible": 10,
+        "unreadable": 2
+      },
+      "cord_train_0535": {
+        "boxes": 8,
+        "legible": 8,
+        "unreadable": 0
+      }
+    }
+  },
+  "original_30_annotation_stats": {
+    "boxes": 587,
+    "legible": 587,
+    "unreadable": 0
+  },
+  "timing": {
+    "actual_manual_seconds": null,
+    "note": "未用秒表记录真实人工耗时；Label Studio 项目 7 lead_time 合计 1468.599 秒为首轮提交时的页面停留时间（含查看/闲置，且早于复核修正），不作实测耗时。不估算不倒填。"
+  },
+  "provenance": {
+    "rd1_selection_json_sha256": "a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030",
+    "rd1_selection_protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+    "review_export_v2_sha256": "492b2ca81a40237302a38548ec7232304ce95ad078c630f42873714506093e73",
+    "review_summary_v2_sha256": "98c9ce98722dae916ecbe639ed5df57629473fd4b1b454403afee536a3274b60",
+    "text_confirm_applied_audit_sha256": "caeddc58a5828c4c764a2d0e5ab909f91a65d807a2aa40fde657c0962c926161",
+    "amount_audit_csv_sha256": "d26a90db389a35975fe3deacdc583c491428e88a21d19f05397e961c50748c6b",
+    "amount_apply_audit_sha256": "f89d80446b08617c2c070d71e5adcf092953f267bb593726853b19f45c7ecb05"
+  },
+  "artifacts": {
+    "snapshot_json_sha256": "53573ee3087d808fd74d5fc19de97d49adac59bc5aec64660b244bf32fb10a36",
+    "samples_jsonl_sha256": "fc9ea548c47f963a30f9ac9208aae4cf98708ea4df8326a0c7d2b5123ea64ab7",
+    "zip_path": "data/snapshots/ds-rd1-v1.zip",
+    "zip_sha256": "a2bece7e14b89bcc67dfda081b256e579a3b5610a91ad5febdf54c6d78499151",
+    "zip_bytes": 320702487
+  }
+}
