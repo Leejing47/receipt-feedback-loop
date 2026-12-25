@@ -13,7 +13,7 @@
 | A 测试锁 | 100 图，1326 检测框、1325 可读行、1 自然不可读行；94 图有可靠最终金额、6 图 `null`；`samples.jsonl` 锁摘要 `b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27` | 本机 `data/snapshots/locked-test-v1/`，不进入 Git；B/C 尚未接收内容 |
 | B 工程代码 | B 分支存在训练、选样、评估、协议、模型打包与 Label Studio 预测适配实现；正式 R0 数据包已由 B 结构验收 | `origin/feat/b-training-experiments` @ `e711694` 与 B 验收文件；本次未重跑 B 测试 |
 | B→C 联调 | Git 标签 `b-c-integration-v000-e1`、wheel/模型 ZIP 清单存在，模型用途 `integration_only`；C 文档记录本机真实加载、合成小票识别、反馈、回滚 | `artifacts/c-integration-v000-e1/manifest.json`（B 分支）、C 分支 `README_C.md`；不是正式 R0 或正式准入 |
-| C 工程代码 | C 分支有 FastAPI/网页/反馈事件与合并去重/队列/导出/准入切换回滚；C 回传称任务导入幂等及预标注状态修复已提交 `7580920`、16 项测试通过 | 本机远端跟踪分支仍为 `4d76466`；2026-12-25 命令行代理端口 `127.0.0.1:10808` 无监听且直连 DNS 失败，未能拉取并独立核对新提交；真实 A Label Studio 尚未联调 |
+| C 工程代码 | C 分支有 FastAPI/网页/反馈事件与合并去重/队列/导出/准入切换回滚；`7580920` 已增加任务导入 ID 解析、按 `feedback_id` 幂等和预标注状态记录；C 回传 16 项测试通过 | 主机网络下已拉取 `origin/feat/c-feedback-api` @ `888a2b8` 并只读核对代码；A 未重跑 C 测试，真实 A Label Studio 尚未联调 |
 | A 反馈项目准备 | 通过公开 API 建立独立 Label Studio 项目 4，沿用 `review_config.xml`；重复运行脚本未重复建项，当前 0 任务 | `scripts/prepare_a_feedback_project.py`、`docs/A_C反馈回流接口交接_v1.md`；尚无 C 的真实推送或复核标注 |
 | 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py` 的**未提交改动**；服务重启或当前在线状态未再次保证 |
 
@@ -25,7 +25,7 @@
 ## 尚未完成的工作
 
 1. A→C 候选池包已按 C 回传完成接收核验；C 还需拿到与 B 验收一致的验证数据作固定 6 图本地评测。不得交测试内容或 pool 真值。
-2. A/C 在已建项目 4 上确认 C 服务能访问的 Label Studio 地址、A 能读取的 C 图片 URL 和令牌环境变量；A 独立核对 C 新提交后，走通一次 C 推送 → A 复核 → API 导出 → 新版快照。C 回传的自测不能代替此实测。
+2. A/C 在已建项目 4 上确认 C 服务能访问的 Label Studio 地址、A 能读取的 C 图片 URL 和令牌环境变量；走通一次 C 推送 → A 复核 → API 导出 → 新版快照。C 回传的自测不能代替此实测。
 3. 三人确认 FB/UC 策略、设备、训练超参、五个准入阈值及本人姓名/日期；B 才能将提案写入正式配置并冻结协议。`configs/experiment.json` 目前签名为空、阈值为空；不能代签。
 4. B 正式 R0 双模型微调和验证、Torch/ONNX 同环境定量对照、C 目标机器准入/正式部署；两分支各三轮各 20 图同预算补样，A 审核每轮增量并保留版本，完成七模型账本与锁定测试统一评估。旧一轮兼容权重不计入正式实验。
 5. A 补做纯人工与预标注纠错的真实计时/漏标对照；`小票闭环_三人协作包/表格/预标注效率原始表.csv` 仍只有表头。数据版本、交接验收、AI 协作表同样只有表头，需按真实记录填写。报告与答辩证据需三人汇总，不得虚构结果。
@@ -36,8 +36,8 @@
 - **已确认但代码未提交：**项目 3 在原代码未注册 local-files storage 时图片接口返回 404。已通过公开 API 给本机项目 3 挂载目录，运行时单图返回 200；若在新实例按旧提交初始化，问题可能重现。未提交改动见下节。
 - **待验证风险：**项目 2 的建项脚本没有单独注册本地图片 storage，但复用项目 1 的图片和账号，可能由项目 1 的挂载覆盖；迁移或变更项目 1 后需重验。项目 2 当前页面状态未核查。
 - **集成缺口：**C 的 `POST /api/projects/{id}/import` 与 `POST /api/predictions` 尚未对 A 的真实 Label Studio 实例实测；C 图片 URL 从 A 的服务环境能否读取未知。
-- **接口修复仅有 C 回传、待 A 核验和实测：**旧 C 分支导入响应 ID 解析与 Label Studio 1.22.0 不兼容；C 回传称已在 `7580920` 加 `return_task_ids=true`、按 `feedback_id` 幂等查重及测试。A 本机 GitHub 拉取受无监听代理和直连 DNS 问题阻断，未独立看到提交；尚未执行真实 C→A 调用。
-- **本机连接阻断：**2026-12-25 检查时 8080 无监听；尝试启动 Label Studio 停在访问 PyPI，未成功提供服务。命令行 `HTTP_PROXY`/`HTTPS_PROXY` 指向未监听的 `127.0.0.1:10808`，`curl --noproxy '*'` 直连 GitHub 无法解析域名。恢复服务及 Git 拉取后重验。
+- **接口修复已读代码、待实测：**旧 C 分支导入响应 ID 解析与 Label Studio 1.22.0 不兼容；新 `7580920` 已加 `return_task_ids=true`、按 `feedback_id` 幂等查重和预标注状态记录。C 回传 16 项测试通过，A 尚未重跑 C 测试或执行真实 C→A 调用。
+- **环境边界已定位：**普通命令行沙箱看不到桌面 v2rayN 的 `127.0.0.1:10808` 和主机 Label Studio 的 8080，导致之前误判为服务未运行；主机网络下两端口有监听，GitHub 代理可达，公开 API 复查项目 4 为 0 任务。后续本机网络/Label Studio 操作需在主机网络环境执行；C 跨机器可达性仍未验证。
 - **性能/实验限制：**联调包默认阈值 0.25 的样例为 0 框；低阈值 0.001 可能出现 300 噪声框和约 90 秒 CPU HTTP 识别。该结果不能证明正式模型时延、精度或准入。
 - **文档漂移：**旧 `README.md` 和若干 A 文档仍称测试未冻结或正式包未交付，见 [HANDOFF.md](HANDOFF.md)。`main` 只有初始化，三角色代码未合并。
 - **实验真实性：**本项目目前仅有公开 CORD 数据和合成反馈验证；没有真实候选反馈达到首轮 FB 的至少 20 张不同图，也没有严格计时对照及正式测试指标。
@@ -49,12 +49,13 @@
 - 本轮新增：`scripts/package_a_c_pool_v1.py`、`docs/A_C候选池交接_v1.md`、`scripts/prepare_a_feedback_project.py`、`docs/A_C反馈回流接口交接_v1.md`；更新本进度和交接/决策文档。私有输出为 `data/handoffs/a_to_c_pool_v1/`、同名 ZIP、`.audit.json` 及 `a_feedback_project_v1.json`，均不入 Git。
 - 本次截图清点更新：`docs/evidence/A_报告配图清单.md`，补记 `13_` 和仍缺的真实回流/计时证据；没有新截图。
 - 本次 C 回传核查更新：`PROGRESS.md`、`HANDOFF.md`、`DECISIONS.md`；没有新截图，也没有业务代码改动。
+- 本次网络边界修复：主机网络下拉取并核对 C `7580920`，公开 API 验证项目 4 为 0 任务；更正先前代理/服务误判。无新截图。
 - 前一轮已存在且本轮未改：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**不要清理、覆盖或混入当前任务提交。**
 - 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
 
 ## 下一步具体做什么
 
-候选池包已由 C 回传核验通过，A 侧项目 4 已建立；下一条任务见 [HANDOFF.md](HANDOFF.md) 末尾：恢复本机代理和 Label Studio，拉取核验 C 的 `7580920`，再确认可达 URL 与私有令牌并执行一条真实推送/复核/导出联调。正式协议签名与实验仍按三人确认推进。
+候选池包已由 C 回传核验通过，C 修复提交已只读核对，A 侧项目 4 在线且 0 任务；下一条任务见 [HANDOFF.md](HANDOFF.md) 末尾：确认 A/C 双向可达 URL 与私有令牌并执行一条真实推送/复核/导出联调。正式协议签名与实验仍按三人确认推进。
 
 ## 如何验证当前成果
 
