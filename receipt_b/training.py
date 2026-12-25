@@ -159,6 +159,7 @@ def _run_logged(command, cwd, log_path, environment=None):
 
 
 def execute_training(output, root):
+    import torch
     from ultralytics import YOLO
 
     output, root = Path(output).resolve(), Path(root).resolve()
@@ -166,7 +167,11 @@ def execute_training(output, root):
     if run["status"] != "prepared":
         raise ValueError("Only a fresh prepared run can be trained; no resume/branch warm-start.")
     config = run["config"]
+    cpu_threads = config["training_runtime"].get("cpu_threads", 4)
+    torch.set_num_threads(cpu_threads)
     run["status"] = "training"
+    run["training_stage"] = "detector"
+    run["stage_started_at"] = utc_now()
     write_json(output / "run.json", run, overwrite=True)
     try:
         # A new model is created from the SAME base checkpoint for every round.
@@ -175,8 +180,12 @@ def execute_training(output, root):
         detector.train(data=str(output / "prepared" / "data.yaml"), device=run["detector_device"],
                        project=str(output), name="detector", exist_ok=False, seed=config["seed"],
                        plots=True, **options)
+        run["training_stage"] = "ocr"
+        run["stage_started_at"] = utc_now()
+        write_json(output / "run.json", run, overwrite=True)
         ocr_root = root / config["ocr"]["source_dir"]
-        process_environment = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+        process_environment = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8",
+                                   OMP_NUM_THREADS=str(cpu_threads), MKL_NUM_THREADS=str(cpu_threads))
         if run["ocr_device"].startswith("gpu"):
             process_environment["CUDA_VISIBLE_DEVICES"] = run["ocr_device"].split(":")[-1] if ":" in run["ocr_device"] else "0"
         _run_logged([sys.executable, "tools/train.py", "-c", str(output / "ocr_train.yaml")],
@@ -185,16 +194,23 @@ def execute_training(output, root):
         best_detector = output / "detector" / "weights" / "best.pt"
         if not best_ocr.is_file() or not best_detector.is_file():
             raise RuntimeError("Both fine-tuned checkpoints are required; no pretrained fallback.")
+        run["training_stage"] = "ocr_export"
+        run["stage_started_at"] = utc_now()
+        write_json(output / "run.json", run, overwrite=True)
         _run_logged([sys.executable, "tools/export_model.py", "-c", str(output / "ocr_train.yaml"), "-o",
                      "Global.pretrained_model=" + native_path(best_ocr),
                      "Global.save_inference_dir=" + native_path(output / "ocr_inference")],
                     native_path(ocr_root), output / "ocr_export.log", process_environment)
         run["status"] = "trained"
+        run["training_stage"] = "completed"
         run["trained_at"] = utc_now()
         run["yolo_weight_sha256"] = sha256_file(best_detector)
         run["ocr_weight_sha256"] = sha256_file(best_ocr)
-    except Exception:
+    except Exception as error:
         run["status"] = "failed"
+        run["failed_stage"] = run.get("training_stage")
+        run["error_type"] = type(error).__name__
+        run["error"] = str(error)
         raise
     finally:
         write_json(output / "run.json", run, overwrite=True)
