@@ -1,0 +1,14 @@
+All 961 readable lines now pass the unchanged frozen dictionary, length and whitespace checks.
+{
+  "dataset_version": "ds-rd1-v1-dotfix1",
+  "counts": {
+    "train": 44,
+    "val": 6,
+    "pool": 100
+  },
+  "validation_sha256": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "status": "validated"
+}
+{"event": "prepared", "model_version": "RD1", "train_images": 44, "train_crops": 804, "validation_crops": 157, "code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25"}
+{"accepted_version": "ds-rd1-v1-dotfix1", "status": "accepted_for_training", "train_images": 44, "train_detection_boxes": 814, "train_ocr_crops": 804, "validation_crops": 157, "full_visual_text_certification": false}

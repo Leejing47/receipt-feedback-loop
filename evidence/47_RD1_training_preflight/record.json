@@ -1,0 +1,33 @@
+{
+  "title": "RD1 冻结源码训练格式预检",
+  "meaning": "使用原协议 3fea6f2 干净源码和 RD1 选样历史实际生成 YOLO 标签和 OCR 裁图，检查字典、行长、共同初始权重及设备配置。",
+  "limitation": "此步仅预检，不代表已训练、已准入或字段完全人工认证。不改原协议和 R0 模型。",
+  "command": [
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\frozen-training\\3fea6f2b2d99\\scripts\\run_training_worker.py",
+    "--project-root",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\frozen-training\\3fea6f2b2d99",
+    "--snapshot",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\data\\snapshots\\ds-rd1-v1\\snapshot.json",
+    "--protocol",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\artifacts\\protocol.json",
+    "--branch",
+    "RD",
+    "--round",
+    "1",
+    "--selections",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\artifacts\\selections\\RD1.json",
+    "--out",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\runs\\RD1-preflight",
+    "--status-file",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\outputs\\training\\RD1\\preflight-status.json",
+    "--prepare-only"
+  ],
+  "started_at": "2026-12-25T17:34:53.427064+00:00",
+  "finished_at": "2026-12-25T17:34:54.644874+00:00",
+  "exit_code": 1,
+  "log_sha256": "6f4c4fbc79d518c5d1c8a7b16ccbd2ec98c8859ae024e1bf8e1ce14249376bbe",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "a690ca7be6492a443e86eaef65b0b7d17f7b152ebea61ef6129fd0d9edb3ec69",
+  "captured_at": "2026-12-25T17:34:55.116376+00:00"
+}

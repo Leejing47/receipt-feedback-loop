@@ -1,0 +1,16 @@
+{
+  "title": "RD1 修订副本 validate 与冻结训练预检通过",
+  "meaning": "根据 A 的明确确认应用单字符修订后，重扫全部 961 可读行，实际重跑 validate 与原冻结源码预检，生成 44 训练图/804 OCR 裁图与 157 验证裁图。",
+  "limitation": "47 保留原失败。原 v1、字典和协议不变；本步是训练准备，不代表完成模型或全量人工认证。",
+  "command": [
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe",
+    ".cache/rd1_revised_preflight.py"
+  ],
+  "started_at": "2026-12-25T17:53:55.830797+00:00",
+  "finished_at": "2026-12-25T17:54:24.149614+00:00",
+  "exit_code": 0,
+  "log_sha256": "7e6f2ec92f91546c1d1f7a8140f6fd8cd4778f7325e0aa331ce4b69bfb5c0234",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "f2896e86b80e122b6da1f5338f9b198a788016ca535b19cfaed6822843e7b922",
+  "captured_at": "2026-12-25T17:54:24.622717+00:00"
+}

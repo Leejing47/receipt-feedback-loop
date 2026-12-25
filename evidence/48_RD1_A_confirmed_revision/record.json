@@ -1,0 +1,16 @@
+{
+  "title": "A 确认单字符修订与快照摘要自洽",
+  "meaning": "核对 A 提交 483d9b8 的明确确认，保留原 v1，另建 dotfix1 快照，仅修订 1 个字符并更新相应标注/清单/快照摘要。",
+  "limitation": "不改字典、模型配置或原始数据包；A 未全量逐字复读限制继续保留，本步不代表已开训或已准入。",
+  "command": [
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe",
+    "scripts/revise_rd1_ascii_dot.py"
+  ],
+  "started_at": "2026-12-25T17:52:20.267557+00:00",
+  "finished_at": "2026-12-25T17:52:23.173837+00:00",
+  "exit_code": 0,
+  "log_sha256": "5ed98573ba90094c48d480cafcece27c915d14e85312bc988ff868bbcde84452",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "5910920ada530d13fdd5f998c695161d2ecab44bdaba6065afcd462e3aaf4c9e",
+  "captured_at": "2026-12-25T17:52:23.670917+00:00"
+}

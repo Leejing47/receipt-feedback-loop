@@ -1,0 +1,51 @@
+{
+  "checked_at": "2026-12-25T17:33:49.627689+00:00",
+  "dataset_version": "ds-rd1-v1",
+  "zip_bytes": 320702487,
+  "zip_sha256": "a2bece7e14b89bcc67dfda081b256e579a3b5610a91ad5febdf54c6d78499151",
+  "zip_crc_verified": true,
+  "archive_and_received_and_working_copy_identical": true,
+  "verified_files": 202,
+  "snapshot_sha256": "53573ee3087d808fd74d5fc19de97d49adac59bc5aec64660b244bf32fb10a36",
+  "samples_sha256": "fc9ea548c47f963a30f9ac9208aae4cf98708ea4df8326a0c7d2b5123ea64ab7",
+  "counts": {
+    "train": 44,
+    "val": 6,
+    "pool": 100
+  },
+  "new20": {
+    "boxes": 384,
+    "legible": 374,
+    "unreadable": 10,
+    "known_amount": 20
+  },
+  "training": {
+    "boxes": 814,
+    "legible": 804,
+    "unreadable": 10,
+    "known_amount": 44
+  },
+  "validation": {
+    "boxes": 157,
+    "legible": 157,
+    "unreadable": 0,
+    "known_amount": 6
+  },
+  "original30_images_annotations_byte_identical": true,
+  "all150_images_byte_identical_to_R0": true,
+  "remaining100_pool_has_no_truth": true,
+  "RD1_selection_sha256": "a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030",
+  "RD1_history_and_budget_verified": true,
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "parent_version": "ds-r0-v1",
+  "free_disk_bytes_before_copy": 11615563776,
+  "delivery_summary_file_sha256": "83ff90f9c9e2c3ae20697db7751613cb87bfa2ae9f63b398b28407100d622ddf",
+  "visual_text_accuracy_certified": false,
+  "quality_disclosure_source": "A user message and remote HANDOFF; the supplied delivery-summary JSON does not itself contain this field.",
+  "reported_high_confidence_lines_not_reread": 326,
+  "actual_manual_seconds": null,
+  "lead_time_is_not_manual_annotation_seconds": true,
+  "scope": "integrity_format_identity_and_training_contract_only; no claim of full visual or human transcription certification"
+}

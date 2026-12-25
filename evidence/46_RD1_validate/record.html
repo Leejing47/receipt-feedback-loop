@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>ds-rd1-v1 完整性与正式 validate 验收</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>ds-rd1-v1 完整性与正式 validate 验收</h1>
+<div class="meta">开始 UTC：2026-12-25T17:34:51.828716+00:00<br>结束 UTC：2026-12-25T17:34:52.729173+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>对已核对 ZIP/202 文件字节的 RD1 工作副本实际运行 receipt_b validate，核对 44/6/100 划分及原验证指纹。</div><div><strong>执行命令：</strong><code>C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe -m receipt_b validate --snapshot C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\data\snapshots\ds-rd1-v1\snapshot.json</code></div>
+<pre>{
+  &quot;dataset_version&quot;: &quot;ds-rd1-v1&quot;,
+  &quot;counts&quot;: {
+    &quot;train&quot;: 44,
+    &quot;val&quot;: 6,
+    &quot;pool&quot;: 100
+  },
+  &quot;validation_sha256&quot;: &quot;af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11&quot;,
+  &quot;locked_test_sha256&quot;: &quot;b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27&quot;,
+  &quot;status&quot;: &quot;validated&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>此命令验证格式、字节摘要和身份，不证明全部文字经人工逐字复读。A 披露的 326 条未复读高置信行保留为数据质量限制，未打开测试集。</div>
+<div class="meta">原始日志：output.log · SHA256：adba1b4ec4a7d2cac2f76c12f1ab51c34508bca7aba21f6ab855bc9ac34b22a6</div></div></html>

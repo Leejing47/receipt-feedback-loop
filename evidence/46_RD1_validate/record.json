@@ -1,0 +1,20 @@
+{
+  "title": "ds-rd1-v1 完整性与正式 validate 验收",
+  "meaning": "对已核对 ZIP/202 文件字节的 RD1 工作副本实际运行 receipt_b validate，核对 44/6/100 划分及原验证指纹。",
+  "limitation": "此命令验证格式、字节摘要和身份，不证明全部文字经人工逐字复读。A 披露的 326 条未复读高置信行保留为数据质量限制，未打开测试集。",
+  "command": [
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "receipt_b",
+    "validate",
+    "--snapshot",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\data\\snapshots\\ds-rd1-v1\\snapshot.json"
+  ],
+  "started_at": "2026-12-25T17:34:51.828716+00:00",
+  "finished_at": "2026-12-25T17:34:52.729173+00:00",
+  "exit_code": 0,
+  "log_sha256": "adba1b4ec4a7d2cac2f76c12f1ab51c34508bca7aba21f6ab855bc9ac34b22a6",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "adc504a034c0a5fbd3cc66ef25e5ff66903dfe3e17e4e6f90188078d96103a3d",
+  "captured_at": "2026-12-25T17:34:53.253863+00:00"
+}
