@@ -70,6 +70,6 @@ B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A �
 
 ## 下一位 Codex 直接执行的第一条任务
 
-**A 侧下一条可立即执行的任务是组织项目 5/6 的真实计时。** 按 [A_预标注效率计时操作_v1.md](docs/A_预标注效率计时操作_v1.md) 让操作者按 CSV 交替完成 12 张任务，实际记录时间；提交前不填写效率结论。完成后经公开 API 导出、复核和统计，并截两项目完成画面。跨组仍需取得 B 协议原件按回传 SHA256 复验；把已核验的完整 R0 快照通过组内私有渠道交 C 并收 C 的验收。A 本轮 `git fetch` 后 B 远端仍为 `e711694`，没有 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`。C 另需回传首轮真实错误反馈计划、目标 CPU 4 线程环境确认，以及 Pillow/CORS 修复结果。不得将 Mock 任务当正式 FB。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
+**A 侧下一条可立即执行的任务是组织项目 5/6 的真实计时。** 按 [A_预标注效率计时操作_v1.md](docs/A_预标注效率计时操作_v1.md) 让操作者按 CSV 交替完成 12 张任务，尽量每张连续操作；Label Studio 已确认有 `lead_time`，提交后运行 `scripts/sync_a_annotation_timing.py` 自动填界面用时，再按中断记录筛除无效行。当前运行结果为 updated=0/pending=12，尚无真实时间。完成后经公开 API 导出、复核和统计，并截两项目完成画面。跨组仍需取得 B 协议原件按回传 SHA256 复验；把已核验的完整 R0 快照通过组内私有渠道交 C 并收 C 的验收。A 本轮 `git fetch` 后 B 远端仍为 `e711694`，没有 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`。C 另需回传首轮真实错误反馈计划、目标 CPU 4 线程环境确认，以及 Pillow/CORS 修复结果。不得将 Mock 任务当正式 FB。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
 
 后续依次：与 C 确认项目 4 的跨机地址和可访问图片 URL → 一次真实反馈到 Label Studio 并复核导出 → 构建首轮增量快照；同时完成计时对照和表格；三人对实验协议、签名和准入阈值作真实确认。具体待办见 [PROGRESS.md](PROGRESS.md)。

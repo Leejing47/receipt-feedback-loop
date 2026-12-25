@@ -21,6 +21,7 @@
 | A 正式协议提案核对 | 已对照 B 提案文件、提案 JSON、正式配置和 A 快照，确认 24/6/120 及文本行口径一致；列出 FB 样本、跨组 ID 规则、训练预算和 C 准入设备等冻结前问题 | `docs/A_正式实验协议提案核对_v1.md`；这是技术核对，不是 A/B/C 签名或协议冻结 |
 | A→C 固定验证数据交接准备 | 复核现有 `ds-r0-v1.zip` 为 320,685,635 字节、SHA256 `541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36`；182 条目 CRC 全通过；清单 24/6/120 | `docs/A_C固定验证数据交接准备_v1.md`；尚未实际发送给 C，待 C 回传其机器上的哈希与 validate 结果 |
 | A 预标注效率计时准备 | 通过公开 API 创建项目 5 纯人工 6 图/0 预测、项目 6 PaddleOCR 预标注 6 图/6 预测；两组图片互不重复，均 0 条已提交标注；重跑脚本幂等；原始表 12 行只有任务身份，无计时结果 | `scripts/prepare_a_annotation_timing.py`、`docs/A_预标注效率计时操作_v1.md`、`小票闭环_三人协作包/表格/预标注效率原始表.csv`；初始界面截图 `evidence/A/17_`、`18_`；操作者曾看过冷启动图片，报告须披露记忆效应 |
+| A 计时自动提取准备 | 已确认既有 Label Studio 标注导出含 `lead_time`；新增脚本可把已提交任务的界面用时填入原始表，保留已有人工填值。当前 12 张均未提交，运行返回 updated=0/pending=12 | `scripts/sync_a_annotation_timing.py`；`lead_time` 包含页面停留，操作者若中断须告知任务 ID，不能当纯人工秒表时间 |
 | 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py` 的**未提交改动**；服务重启或当前在线状态未再次保证 |
 
 ## 当前正在进行的工作
@@ -71,6 +72,7 @@
 - 本次 B 回复核查：只读 `../给成员A和C_A提案核对回复与选样口径_v1.md`，更新本进度和决策记录；未拿到并本机核对其最新协议文件或训练日志，无新截图，无业务代码改动。
 - 本次 A→C 固定验证数据准备：只读核验 `data/snapshots/ds-r0-v1.zip` 的大小、SHA256、182 个 ZIP 条目 CRC 和 24/6/120 清单；新增 `docs/A_C固定验证数据交接准备_v1.md`。远端 B 分支经 fetch 仍为旧提交，协议原件缺失；无新截图、无业务代码修改。
 - 本次效率对照准备：新增 `scripts/prepare_a_annotation_timing.py`、`docs/A_预标注效率计时操作_v1.md`；原始 CSV 增加 12 条未计时任务；通过公开 API 建项目 5/6，分别为 6/0 与 6/6 任务/预测，均 0 标注。保存截图 `evidence/A/17_`、`18_` 时均已立即告知用户；不修改 R0/测试快照。
+- 本次自动计时准备：新增 `scripts/sync_a_annotation_timing.py`，更新计时操作说明；对 12 张未提交任务运行得到 updated=0/pending=12，原始时间字段仍空。无新截图，无业务模型代码修改。
 - 前一轮已存在且本轮未改：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**不要清理、覆盖或混入当前任务提交。**
 - 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
 
