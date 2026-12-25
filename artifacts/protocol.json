@@ -1,0 +1,1313 @@
+{
+  "schema_version": "receipt-protocol-v1",
+  "created_at": "2026-12-25T06:30:27.694329+00:00",
+  "config": {
+    "experiment_id": "cord-feedback-v1",
+    "seed": 2026,
+    "initial_train_count": 24,
+    "validation_count": 6,
+    "initial_pool_count": 120,
+    "rounds": 3,
+    "round_budget": 20,
+    "strategy_branch": "FB",
+    "label_schema_version": "text_line-v1",
+    "postprocess_version": "idr-total-v1",
+    "training_runtime": {
+      "detector_device": "0",
+      "ocr_device": "cpu",
+      "cpu_threads": 4
+    },
+    "signoff": {
+      "A": "",
+      "B": "",
+      "C": ""
+    },
+    "deployment_gate": {
+      "yolo_map50_min": 0.7,
+      "ocr_line_accuracy_min": 0.8,
+      "end_to_end_accuracy_min": 0.6,
+      "total_amount_accuracy_min": 0.8,
+      "latency_p95_ms_max": 20000
+    },
+    "detector": {
+      "pretrained": "weights/yolo11n.pt",
+      "epochs": 40,
+      "imgsz": 960,
+      "batch": 4,
+      "optimizer": "AdamW",
+      "lr0": 0.001,
+      "workers": 0,
+      "patience": 0,
+      "amp": false,
+      "deterministic": true,
+      "resume": false
+    },
+    "ocr": {
+      "model_name": "en_PP-OCRv4_mobile_rec",
+      "source_commit": "b03f46425e8ff4442b268ce449e3eef758146cd4",
+      "source_dir": "third_party/PaddleOCR",
+      "source_config": "configs/rec/PP-OCRv4/en_PP-OCRv4_mobile_rec.yml",
+      "pretrained": "weights/en_PP-OCRv4_mobile_rec_pretrained.pdparams",
+      "epochs": 30,
+      "batch": 16,
+      "learning_rate": 0.0005,
+      "max_text_length": 100,
+      "image_shape": [
+        3,
+        48,
+        320
+      ],
+      "workers": 0
+    },
+    "inference": {
+      "confidence": 0.25,
+      "evaluation_confidence": 0.001,
+      "nms_iou": 0.7,
+      "match_iou": 0.5,
+      "max_detections": 300,
+      "cpu_threads": 4,
+      "warmup_runs": 3,
+      "timed_runs": 5
+    },
+    "benchmark_target": {
+      "hardware_id": "C-demo-cpu4",
+      "owner": "C",
+      "os": "Windows 11 (10.0.26200)",
+      "cpu": "AMD Ryzen 7 H 255, 8 cores / 16 threads",
+      "detector_device": "cpu",
+      "ocr_device": "cpu",
+      "cpu_threads": 4,
+      "python": "3.11.18",
+      "torch": "2.6.0+cpu",
+      "torchvision": "0.21.0+cpu",
+      "timing_scope": "local full pipeline; no model load or HTTP; 3 warmups; 5 runs per fixed validation image",
+      "target_quality_replay_required": true
+    },
+    "configuration_record": {
+      "plan_version": "B-R0-v1",
+      "selected_by": "member_B",
+      "basis": "User-assigned B training work; published technical proposal fixed before formal R0",
+      "team_signature_claim": false,
+      "attribution": "No personal names or approvals fabricated"
+    }
+  },
+  "training_config_sha256": "97ce941c4819c27aefc1ad058c1ceed1d58fb562169d8a81ca065fe72b123eef",
+  "initial_weights": {
+    "detector": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "ocr": "d44bb3a571b719cfd8ac2949ecc8a5777107ced0a00b98808ab5112b74ee8a46"
+  },
+  "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "label_schema_version": "text_line-v1",
+  "base_dataset_version": "ds-r0-v1",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "validation_sha256": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+  "validation": [
+    {
+      "sample_id": "cord_train_0703",
+      "group_id": "receipt-cord_train_0703",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "3d81d71732150be1883da994958189348d81b9090fae362c1239ff0f3385dca1",
+      "annotation_sha256": "2f9d8e4af41d8079023aa7b9605212cadbefaff6cf553f00458acaedce666356"
+    },
+    {
+      "sample_id": "cord_train_0000",
+      "group_id": "receipt-cord_train_0000",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "a36cd6a022b3ddce17c8bc9639c9cc19fbede010ea89c3357a8c8c81a06939eb",
+      "annotation_sha256": "c369401dc32d8bbe7888c59274615020e3e92d89860e2d027fdef8470fffc6ed"
+    },
+    {
+      "sample_id": "cord_train_0553",
+      "group_id": "receipt-cord_train_0553",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b8ecb987672d179152590283e18405872cfb8c63ff5433887b1d74c4e51ab902",
+      "annotation_sha256": "40ae7b1acda5a332ba569a221f095d87ba7fa2abf6b18cbc78585e4b3c43f4a6"
+    },
+    {
+      "sample_id": "cord_train_0171",
+      "group_id": "receipt-cord_train_0171",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "e933017d78705a3dd333880c4fcc5959b8c0e398fb94d68b6b14cc4d5e091356",
+      "annotation_sha256": "5aef1abad45334bc3f7d2ecc2d63816fde832c0da3c21059ad0c969c6b35edda"
+    },
+    {
+      "sample_id": "cord_train_0412",
+      "group_id": "receipt-cord_train_0412",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "5d1ac2dcd8f3605d5591500980877efc9d6b5ec9e822cc76cc7a93825a64a47d",
+      "annotation_sha256": "f6b80da3b3806da240aed5ec8ad3e34c3754f9fd4e4563e1c2aa33a123289dbe"
+    },
+    {
+      "sample_id": "cord_train_0698",
+      "group_id": "receipt-cord_train_0698",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "1e0a485b83e4e4d0bc80bbda22a0b34014daddd729be50e4110068acaa66fe1c",
+      "annotation_sha256": "a84604bcbeaef042cf637e6a80d48190a4fea7a38d93611ac5616d04c35d946a"
+    }
+  ],
+  "initial_train": [
+    {
+      "sample_id": "cord_train_0175",
+      "group_id": "receipt-cord_train_0175",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "20af6f7dd28923358bf1667da4d3af825e39c658a573db0fa658637f4ece0cf4",
+      "annotation_sha256": "0e9b0b255e99756bf4bf81bd51f3d3ce77102838adac31f95bc38af51b3bd42b"
+    },
+    {
+      "sample_id": "cord_train_0575",
+      "group_id": "receipt-cord_train_0575",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "486f9afe47da61c26610d6d1e918203c8fec7a0b0d5a1f20401e97c55c53fc36",
+      "annotation_sha256": "3905c9564d260cd17df981b2079838c0e48889e40ce18474a70378acd90014ef"
+    },
+    {
+      "sample_id": "cord_train_0073",
+      "group_id": "receipt-cord_train_0073",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "fb0ac12040c7f1dc66beb360d0b316a8c94d21c75a9f2fb9f63a33bad8b43509",
+      "annotation_sha256": "872bb9bcf0af059e48632dd86c25a01a89619f0608af0c7edb18e8ae69e1905a"
+    },
+    {
+      "sample_id": "cord_train_0046",
+      "group_id": "receipt-cord_train_0046",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "3608d0b5981da4b3e798ec9ab23076f1f08052738fded9528fe9cb8b64a2936c",
+      "annotation_sha256": "005d224f4905bc109278bd200cffdb55e88a53da1aec297e65c9959cb54ba4c7"
+    },
+    {
+      "sample_id": "cord_train_0467",
+      "group_id": "receipt-cord_train_0467",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "626e963cf61b58a57f1d407a589b5a2a1c8d9ad2c35cb7b2aa637f9b6aa2398d",
+      "annotation_sha256": "721d1f8ab216d105c7435c7412c7a5585b2880fc4e43868e51cc97e5123825e4"
+    },
+    {
+      "sample_id": "cord_train_0094",
+      "group_id": "receipt-cord_train_0094",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "21c8c5af7cea10b7f5f4a15a9252d1c77bc99759389d2681526595f6664dbc4a",
+      "annotation_sha256": "721710aa508cef4af69a618e181fb7191c9a2e17e9fc8b549dfc3493faee4ca9"
+    },
+    {
+      "sample_id": "cord_train_0789",
+      "group_id": "receipt-cord_train_0789",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "2d1179ea50a54e55296ebd1643e50ce009a314b3437f99b0eed0d609d884f4c2",
+      "annotation_sha256": "4272d3556987d485b2af28d944f5c5d71107cb0659b502bc08d08f37f5b30620"
+    },
+    {
+      "sample_id": "cord_train_0280",
+      "group_id": "receipt-cord_train_0280",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b05ed56258be7298d203b5cf1b24288d6f10bd65dc818d09998431a1b9f2f5fd",
+      "annotation_sha256": "a0e2bd86e21a3c4bfe61ca49d5c7cf75d96785f96a4ce377508069d4ee417ab6"
+    },
+    {
+      "sample_id": "cord_train_0047",
+      "group_id": "receipt-cord_train_0047",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "4afcd589a72fe9e12b4086ed48a928814f0bf4fd563548e5d283639b164ca91c",
+      "annotation_sha256": "25728742e573c030c25ee0aaa92905b914c094b7c6eb5c862358ba64751f906d"
+    },
+    {
+      "sample_id": "cord_train_0151",
+      "group_id": "receipt-cord_train_0151",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "d85b90a89d581aeb4b3bfeffe3fd8848144e4a069dd8bfeadafba76361ee7d3a",
+      "annotation_sha256": "73d46f64638b4cf9b524a1a8374c6eee09d014d74027908dfa3af9416dbd3fe5"
+    },
+    {
+      "sample_id": "cord_train_0306",
+      "group_id": "receipt-cord_train_0306",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "174dea80d12d4f3ff8d490b18679f56276538e8df3d35ab958d2412df4bcbbfe",
+      "annotation_sha256": "b5fec1c9a929f9d1e3442d50facacc2b9c3da4f1194ff0182148f8fa12f0304e"
+    },
+    {
+      "sample_id": "cord_train_0527",
+      "group_id": "receipt-cord_train_0527",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "aebea18b352b784dcd1070a58f28af397a6989f2540fd751d90520c7efc29735",
+      "annotation_sha256": "babf02bb5d32d210417023822f399979c821849e189d5c7dac800c0886f0dc7f"
+    },
+    {
+      "sample_id": "cord_train_0637",
+      "group_id": "receipt-cord_train_0637",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8d7ade1b352529971beccea0ae4f5f2917e0fb636bdcb5d1bafc565fd2774058",
+      "annotation_sha256": "9b3e67443ee703515f826f466f047ff6e6ab20f33619d70cdee9e7ba1f9f8318"
+    },
+    {
+      "sample_id": "cord_train_0774",
+      "group_id": "receipt-cord_train_0774",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "6c8cc62e192dff8af3f96072ec103130e74d145a388a4806aa68321cd971360d",
+      "annotation_sha256": "fb6eac526fe586e786b307440ee81686a84381888b7f8c15066dfeea6e8324bc"
+    },
+    {
+      "sample_id": "cord_train_0334",
+      "group_id": "receipt-cord_train_0334",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "fcacac64babda45efd8fc30fc74ee928806af72667557d6090d8b359f716c219",
+      "annotation_sha256": "0c1a99b008796b0cee612da830cd37e07b3ce05cc7ce581d4adc3b62e6d7a734"
+    },
+    {
+      "sample_id": "cord_train_0426",
+      "group_id": "receipt-cord_train_0426",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "52b18c2ff9a501ab015b323aa95dd7a531bfaae38e798531c1ed872725a7aa8b",
+      "annotation_sha256": "8d8eab7bd914cd8bf003f024107380358c437c553d3afa623b4312c0865d80ca"
+    },
+    {
+      "sample_id": "cord_train_0653",
+      "group_id": "receipt-cord_train_0653",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "4554388f01e1d05290266abf98f3458799224b4c782ecf9c446270df678dbd3a",
+      "annotation_sha256": "236d704f895c1b21c5060234647d46c995b7fed7d57fdcd089c2a330adf73551"
+    },
+    {
+      "sample_id": "cord_train_0486",
+      "group_id": "receipt-cord_train_0486",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "090289d0ef6aa2626182f423cd4e3315355f7dd01ed2810836c43c15d2a21403",
+      "annotation_sha256": "056b3564688b8ac73e072aa171e54555bc2cf33d97f9c985d2ad4e7ceccf45f7"
+    },
+    {
+      "sample_id": "cord_train_0100",
+      "group_id": "receipt-cord_train_0100",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "3cc7c13e84296fba3e71cc6e0ca3ddf4ca2c73a8c2d226c1acce6e5273815ff3",
+      "annotation_sha256": "0005453ef61171292ec04ec762b7a63754eab8dc0b001dc944af33f3b7c9d0a0"
+    },
+    {
+      "sample_id": "cord_train_0691",
+      "group_id": "receipt-cord_train_0691",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0be8409b6366ffc7598c0e5d940596b365373c734935f08e1ca12af31db8910a",
+      "annotation_sha256": "d2bad51a9a87dc2e3c269bedbf91f668d08a071179a465bedef8b847baf3559b"
+    },
+    {
+      "sample_id": "cord_train_0170",
+      "group_id": "receipt-cord_train_0170",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "02fe924805cb4b4cc7074e38d80d192185aadab3189a20d1f4be84d211b1ff9a",
+      "annotation_sha256": "79bff8be21aee8d2a633a7b6dece62f4e922613a28c41e2888fa45315f70c70f"
+    },
+    {
+      "sample_id": "cord_train_0297",
+      "group_id": "receipt-cord_train_0297",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8c2140b155660e9d0e2499de0543110d880d322e12508c8b6ae7d51de0287139",
+      "annotation_sha256": "41c9ef1adea8f95c4f9be475cbfa4e1dc44be9a3517f83e2a3308c01f8eef450"
+    },
+    {
+      "sample_id": "cord_train_0026",
+      "group_id": "receipt-cord_train_0026",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "973282ec60c140c6c1b971c458df9f0ad188905a36005dee50c8c57e09021311",
+      "annotation_sha256": "6769569532109db945473848ff5f3a751e6d0a8168aad0c883d3da7d0cd695f7"
+    },
+    {
+      "sample_id": "cord_train_0255",
+      "group_id": "receipt-cord_train_0255",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "7d12194d956a43e3bf4ac987e3c36e1748991ba878e8cb12320210716d9ddd11",
+      "annotation_sha256": "4ce1de0d0c23c9fb670fbec4600c3f5156f83e89ebac4c3961daaba82afabeeb"
+    }
+  ],
+  "pool": [
+    {
+      "sample_id": "cord_train_0545",
+      "group_id": "receipt-cord_train_0545",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b9b8d3c542de67144a03cf2b8d3b8fa82649d61717b62a37347593aac8220ca7",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0069",
+      "group_id": "receipt-cord_train_0069",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "65d702da496794e45d475084719934d75511e1431f4a4bd221286215f74cf6d7",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0114",
+      "group_id": "receipt-cord_train_0114",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8b22de9da33f3f3ba2414d093afba139048bd46ef48aa71a1e6d243c9386848f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0098",
+      "group_id": "receipt-cord_train_0098",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "35196ca9f3b601ecb150d40fd8b3f7349feb5a8a024ce0ed24ef3d9ae0b6ce36",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0520",
+      "group_id": "receipt-cord_train_0520",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "775b82c12eedf6b68258e2e8aafef3d80ac490ccd608a9a87104fee3d6e6d2dc",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0779",
+      "group_id": "receipt-cord_train_0779",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "9c0f5a3f0d19dd7c62f2bf711d9126e8e2fbd5247f3b608b049d6840afee0282",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0450",
+      "group_id": "receipt-cord_train_0450",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "06168c7459b90acd8dd9610edc84429b4bbfb80b2bfecfc8b3b1676949cda270",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0536",
+      "group_id": "receipt-cord_train_0536",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8d675fe59655afbc5cc3969290e88b1777b06b75d0d3ea689bb948abee5ff6f3",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0260",
+      "group_id": "receipt-cord_train_0260",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "2777c11d8da066df8a949c882b2977782ffec084baff56c8ef62e9e1ae0a3688",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0544",
+      "group_id": "receipt-cord_train_0544",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "a8fc653e4c54c4cb9b84182ef502fcde5b72719efcda184fab1c72c62cb88929",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0625",
+      "group_id": "receipt-cord_train_0625",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "c4896cba7aef8ab8ea674a694cc6eb7dae47edb03470534d7df8c60966dd0477",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0555",
+      "group_id": "receipt-cord_train_0555",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "791cffa1346555788a2166c5b85e640f109be284be6912c8f284676229232b04",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0381",
+      "group_id": "receipt-cord_train_0381",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "e9646b02a8d58fa116f521f9298904d9a585b20f5d0579d38608afea546011cb",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0321",
+      "group_id": "receipt-cord_train_0321",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8f066ba8e09bf72a7325dbb0699103865ff3d95207205d51e2719d7f2ff45d66",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0713",
+      "group_id": "receipt-cord_train_0713",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "c2dbffbe2da9da264a839ad124875ba91b5d0b17377552e15efa0bba215b8c05",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0416",
+      "group_id": "receipt-cord_train_0416",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "bfbad7c6705c82332e73d4e503febd81a44102991fa9010f0fe84de3ba3546e0",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0542",
+      "group_id": "receipt-cord_train_0542",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "2b78b5c40e8d63bd8d1450cff60316c07b55c3d07dfcc042e6d3e5af6b46851b",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0541",
+      "group_id": "receipt-cord_train_0541",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "e1b72ff10ed0408bc2aae61c4e80b842e34bddfd9c7d4c19621600ce3eee2d4f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0214",
+      "group_id": "receipt-cord_train_0214",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "adff42ccf075453121825ac23cb0adf4029a2f7a3eba2420b78c9c5b8be13807",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0630",
+      "group_id": "receipt-cord_train_0630",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "abc0fe9eeb49c78a00e0f16df140da1c898c773975fa19587c132d91ae98ce14",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0373",
+      "group_id": "receipt-cord_train_0373",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "6553fffe65838e5e4158e56b558f39d9e78d23143251d531e34ea90b7c9a34da",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0457",
+      "group_id": "receipt-cord_train_0457",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "a2afb1bc077d5bc09dab7b02e813537764f66327eaebcf474736abea084e3653",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0262",
+      "group_id": "receipt-cord_train_0262",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "f71d1f9cb2603134a4eb30865e56bd90c1f90599d04120dc3abf5841de48d553",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0158",
+      "group_id": "receipt-cord_train_0158",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "33e98a48c6c0f989db7e6e9b63b4bfd977a059e1120cd2583f1c8a57e9137593",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0338",
+      "group_id": "receipt-cord_train_0338",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "ec3cb1d9b0b26f1becb1e9dad4cd1ef68ec941131496e2bd4863d5d61add0e01",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0272",
+      "group_id": "receipt-cord_train_0272",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "885a1144feb4e8f49db8b8793dfbf7d9ca807d40972e0e2ca5e0409a39996774",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0115",
+      "group_id": "receipt-cord_train_0115",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8018917cdf5d83d687454d1b81073eff43539168f304b15fa55d47a85e1f155c",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0777",
+      "group_id": "receipt-cord_train_0777",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "cdd87c0aaf6c2063777bdc0a07845543c7ce969a136e2f50a1c668c4cf3dc278",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0191",
+      "group_id": "receipt-cord_train_0191",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "4a7c57d49fcc39960d743afeb3c86b68471d6100782ac0606b1c46eddf9a0395",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0233",
+      "group_id": "receipt-cord_train_0233",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "5f0fa4fc74feafc2025fef1cf484dfe61104ed0634fcc341b3c15dcca3962a21",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0364",
+      "group_id": "receipt-cord_train_0364",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "ec9ca5a22d38786147682c6dc43f936d901df80af7745f693a3247f688b098e8",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0337",
+      "group_id": "receipt-cord_train_0337",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "bfe41c8a6b8209994aa856bbf51be486847ba57345a4088d88f92d70671215b7",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0037",
+      "group_id": "receipt-cord_train_0037",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "c9ae237889ae6a78bc5bade9a8d4ab672876a115c6c5d96b7209025f8a63a100",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0074",
+      "group_id": "receipt-cord_train_0074",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "98fd4aa92c515d5173ce9a311467605e541abc1b75ec0ab7587192f75ad6f359",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0733",
+      "group_id": "receipt-cord_train_0733",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "2a41ef2c9cb13f45fce2237888285be9afbe844526ad193ddd1cec1ff020977c",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0554",
+      "group_id": "receipt-cord_train_0554",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "67d46af328d879941cab248cee4a3dba1d57c82a73b8ef84f5f88b9686a33106",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0080",
+      "group_id": "receipt-cord_train_0080",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "2768e3a49c141df16e24bc899bd247cfc647d15b087142a26f8f7e63c75644ec",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0717",
+      "group_id": "receipt-cord_train_0717",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0a4ea51bd8c94e5c8806e552132280dc7d2a801514bcd5914f1d5b7e3726a0ba",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0706",
+      "group_id": "receipt-cord_train_0706",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b925e7c33a47a2907d69107d02cbba0b1580c53744ceced5d0dd7478883759a6",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0275",
+      "group_id": "receipt-cord_train_0275",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "bbb91eba9417c88fb696385ac8c048906b44bd64c254ca641b1f1bba34ba731f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0104",
+      "group_id": "receipt-cord_train_0104",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "6dc0d52983e80ef130bacae03217486ddb083dba4445f7a756b11f6613589ce3",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0400",
+      "group_id": "receipt-cord_train_0400",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b37d05d22d826efbc31a4cfc2244e561cbab008176f45ca152ce8facd34cf921",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0295",
+      "group_id": "receipt-cord_train_0295",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "a176d1fb65d8220bd7eba7fe3a291f50f590c9f0b3a49810e4b38278e2b05108",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0286",
+      "group_id": "receipt-cord_train_0286",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "5e33994b14eb06b1c7f6ff6ea7df0e41adf66671f1486c3a3edaaefe0f75699f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0009",
+      "group_id": "receipt-cord_train_0009",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0422ba24bb9491b49c2f0e9e39379d6adb32792633519ef884bcc8baf8d98936",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0320",
+      "group_id": "receipt-cord_train_0320",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "72357d9b4b3d830fc2751cc6b7e838b8f04ee3368972a7013c6796b0e203a27e",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0418",
+      "group_id": "receipt-cord_train_0418",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "d8bdc8bb985940d0ac907f9a0065a4b2596f1735ac0de4bb5f19ffcd2fdce707",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0454",
+      "group_id": "receipt-cord_train_0454",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "cd3527a65de509e02c2dc38850c1a3f23ace4158aa5180c76d99fdf6cc07f520",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0535",
+      "group_id": "receipt-cord_train_0535",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "71ce613e89fb06d29c3d05c06cbe91f7c804aa18d6955c63b4f53871436d66f4",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0157",
+      "group_id": "receipt-cord_train_0157",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "09404fae85c8b9d68f62326709a3bfeda40a439103a8ae4a3ef7aa8a7d62e61f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0012",
+      "group_id": "receipt-cord_train_0012",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "79d2dc2e4118ec1c7a3620c79885eded2929f76055ad5f5d81cbc2f19fe2597b",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0183",
+      "group_id": "receipt-cord_train_0183",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "c4c746d1540f7b200d7a21d9e908bc82b3287a0bc612defe6124883781b4dda2",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0793",
+      "group_id": "receipt-cord_train_0793",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "60188ad69ab374bbf0236438e3cc1d0709da3289f31e10e030c7b3f230d08faa",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0102",
+      "group_id": "receipt-cord_train_0102",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0ad7a2334660fd5a487a900ba1d3e14f1060c612848e6eafccd4bc4a205c2f86",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0671",
+      "group_id": "receipt-cord_train_0671",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "e4b7c964a170ab0ea5962ef4e91477801c4751a7af5885be2d6623e29412084f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0015",
+      "group_id": "receipt-cord_train_0015",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "5d670211f51f14ffe05609b036abe67254f88262f9cba08c2d7c680d5f9bb18f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0552",
+      "group_id": "receipt-cord_train_0552",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "55e9f69caf3827bb4ac7d55474c2ff80c7fda90d3c22c7c82ec02bc58acb3b87",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0374",
+      "group_id": "receipt-cord_train_0374",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "d61774665a6e97f16dc2a950920c4aff9716be67f12ddfb97d4b46dbce313101",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0059",
+      "group_id": "receipt-cord_train_0059",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "40a0b12c648fa31f510c73bbc071a2ac1814d3de400eaa2af161a6c55fe11530",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0076",
+      "group_id": "receipt-cord_train_0076",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "9135858b51792269271463fca53e6e66bb9dda0199db9537b5c8ba790efdaf52",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0370",
+      "group_id": "receipt-cord_train_0370",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "f9890ea76fd10085ae192d0ec69af934a32d122ef96d5273d4861d046109ac56",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0310",
+      "group_id": "receipt-cord_train_0310",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "6ab1b4c30540a032ea5f0bf8c42d54ecba4d18ef7dc36c718a76b98f2a7f8317",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0120",
+      "group_id": "receipt-cord_train_0120",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0d29ebcd099d2cc567998e195e1f9681b1627f0783e33511e85369ad199622e3",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0203",
+      "group_id": "receipt-cord_train_0203",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8d1015f9a863ce6273d5dddbbd07dceb0e27c3187c440b9e68aa1ea474300700",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0514",
+      "group_id": "receipt-cord_train_0514",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "e7b6641650655f3b7afb52badbec4bd184b7d1bf7c021137271e711802d38734",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0244",
+      "group_id": "receipt-cord_train_0244",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "2acfe5354fc5378a9d9a387268f7445dc9e70315e99d1d569273e1cea70d24f2",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0241",
+      "group_id": "receipt-cord_train_0241",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "a178bbba3f0828814448740eaca06ba50ca2be52e945d1a72c2d6ad32cf11591",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0725",
+      "group_id": "receipt-cord_train_0725",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b6064c6451140dd47cdb01a5199386378059e642cb844529507061ba7ea422db",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0304",
+      "group_id": "receipt-cord_train_0304",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "5c5ec626be28b25bff1d422f941421a0e62990215ca0dbfd199a58a9394c036d",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0589",
+      "group_id": "receipt-cord_train_0589",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "4469b8d95574f2a41b37cf55bace7401c72ef6c8cba4689e67131a754360f0bb",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0087",
+      "group_id": "receipt-cord_train_0087",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "52ae81bc87616583591ca538bab6124901f5feb17b6846538df4b8e18d9be72b",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0576",
+      "group_id": "receipt-cord_train_0576",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "50f4c5e62337c4c95ed761cadd1b3eac439a23391a2823164efc097d2bfd6021",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0070",
+      "group_id": "receipt-cord_train_0070",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8867317b5c79de72188d1708a7c98290018348115fabd3d5e947121098f8fdd2",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0564",
+      "group_id": "receipt-cord_train_0564",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b5ddd5cc57f247b165ba76276a6f0b6d0bff023836b96cd9f2a3153d61316487",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0794",
+      "group_id": "receipt-cord_train_0794",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "9131fa02ca7ca6e55b65315ba9bb1bd7c495f94c9fb0250423b708b26521c0aa",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0017",
+      "group_id": "receipt-cord_train_0017",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0a163171afef516072127f6d8374a4c206cc8351b6a739ed28751eb9b70dec91",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0261",
+      "group_id": "receipt-cord_train_0261",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "08258b14ad5ca9ac1eda8878406d6352c8b29523cd81d8e062b1c42b6402792f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0440",
+      "group_id": "receipt-cord_train_0440",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0c554c938ead55825dfc65fae39e217aa6ecc6849f011ed94e0dec6262f6d08f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0693",
+      "group_id": "receipt-cord_train_0693",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "15e4be73319e7c57ee3c129bd4e56f9fbed95f0b2260124840d1428ba96a4656",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0156",
+      "group_id": "receipt-cord_train_0156",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0be67dbd71d60ec49a7ebbe60d8bf94442bf4749721d0658f17848a2a2f1d987",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0247",
+      "group_id": "receipt-cord_train_0247",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "73f105d3f60bd12726e8f4da1b49b3cefdfa6885fbe9db6c369ab8aedc0c14df",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0562",
+      "group_id": "receipt-cord_train_0562",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "da9c8b301134565eea633e1188d0a666592a80e2cfa08bda672956dd5d443019",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0324",
+      "group_id": "receipt-cord_train_0324",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "5c2072a98a709de76ead05e2c63b5f9e6444359ab8db954cbbb0d6705652d03d",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0471",
+      "group_id": "receipt-cord_train_0471",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "201a601b54b25793bc581964a1bababc91a76adae6ec22144dd1a12e98be2290",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0603",
+      "group_id": "receipt-cord_train_0603",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "44b395a14930467d2a1dd37dfda3c0ee08996c625b2b96dd8c2be9997d410f4a",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0595",
+      "group_id": "receipt-cord_train_0595",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "825c888d0b2356517897c722273ad85c29b7c27ed80d293dfe98903267d67f8f",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0509",
+      "group_id": "receipt-cord_train_0509",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "426daee57656fcd6420c3ce2f4d054fb1d0fc0021e78bed97a76f73b1592f04d",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0660",
+      "group_id": "receipt-cord_train_0660",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "7b1717839f4fe7b0f88d0be3a66f998373a3b38b7711f4958e0ceaf1fbb3a695",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0557",
+      "group_id": "receipt-cord_train_0557",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "02454f62cfda1ae6d9f195d1fc9375abed998e1166a9455e0297db38192b6511",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0692",
+      "group_id": "receipt-cord_train_0692",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "72dad67ead0aa618d3d94cbe43c43af348f038a41bc96a4fc9f2df2bff545c42",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0501",
+      "group_id": "receipt-cord_train_0501",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8fda5261d036449b91156dff8afd10012fcfe97d91c24025b709c854c835e9bd",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0599",
+      "group_id": "receipt-cord_train_0599",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "fafa7ec015fda8cba0fd28cb839606f165f832aee0d709f55733b003a51c47dc",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0195",
+      "group_id": "receipt-cord_train_0195",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "84475c0f32440f0e369e111fa0c8808e230bdaa4020ccd76bfbabb9179b81ee7",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0464",
+      "group_id": "receipt-cord_train_0464",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "3d3956ee849b9bc1086ad1bf0c6e1b637415f5c9756821ae8e6a05dd7749243d",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0461",
+      "group_id": "receipt-cord_train_0461",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "c741e8d06381e161603152a6652cf04048d7ffbd2af1cdf1c09e04c526d898a4",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0728",
+      "group_id": "receipt-cord_train_0728",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "38611c98caf0c684180fc00510eea4ffd8fcfcb52ca5bffb88f40817c0442148",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0579",
+      "group_id": "receipt-cord_train_0579",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "ec7df13df95768ba0acac93b64456fd9eb11d54d82b73fade45e953a50148fb1",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0476",
+      "group_id": "receipt-cord_train_0476",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "6214bf97616c88dcfd36a232c4fe73907c0826297b52e2b967d7eced91f5b22b",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0060",
+      "group_id": "receipt-cord_train_0060",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "1a091c3da858f283e92409cdff13cfec01a3e319e8ca54d9d6aa653c8866c31b",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0182",
+      "group_id": "receipt-cord_train_0182",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "8c6fb303691abc03f16c56eb5488bf09fcb4a728a25216aea7356fdc8e54bc05",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0030",
+      "group_id": "receipt-cord_train_0030",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b41e7422a0b56dc4ff35fe68826da3fde5e0cdbd396b3a726d47dc93eff01ffc",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0506",
+      "group_id": "receipt-cord_train_0506",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "0cadf3910f5c91ec172b66d0bac345afc31dd3f088fae79f4bdab594f0c51786",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0424",
+      "group_id": "receipt-cord_train_0424",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "f2a326be82aeecff3540760ac8bc7483d2f5ddae104f105606ff35f00858bf58",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0205",
+      "group_id": "receipt-cord_train_0205",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "85c5a076fe86641776e08ef57d82d335b73eb2c24dba9a36e51094008afe6076",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0650",
+      "group_id": "receipt-cord_train_0650",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "f70f48df83bf6e40b074b20e3b963abcd472964f5444a3080735f8202982533a",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0574",
+      "group_id": "receipt-cord_train_0574",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "4d158d7bf6fb951d9c24816020368ca3306bbc45ee46a9309a2af74445dabe4e",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0661",
+      "group_id": "receipt-cord_train_0661",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "2dee05d99a3e51ebacee79f996ae78084c068a0905bfc491727fd29ef56c2de5",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0483",
+      "group_id": "receipt-cord_train_0483",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "990ee0c8421eb8cc516a45970bd0c20bd9436686f387781f6709c6441a883f97",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0493",
+      "group_id": "receipt-cord_train_0493",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "4e3aa8fe745f5bb78ed23ad7690edb6762a0fae9ceca49a5b2b6ef4377ed5854",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0147",
+      "group_id": "receipt-cord_train_0147",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "42739a41ddf693ed71b15dd2c3680053eed7b424c6c1cdebfa52ac8ee11c9569",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0121",
+      "group_id": "receipt-cord_train_0121",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "a518cde0c7a1863ff6df3bbce1b6c8f535e655a8ad818760450f7f86edc3c9d1",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0308",
+      "group_id": "receipt-cord_train_0308",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "07f4fd0c7b06d2177bf2d79c842c5e6fb316f72c0e42eabdfa542abde206124c",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0058",
+      "group_id": "receipt-cord_train_0058",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "1b33fb5d38247bba78c081bb89e85fab8a10e4f84531a63de8517478e7742110",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0634",
+      "group_id": "receipt-cord_train_0634",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "b8cb8f90082587c6d8121d095a3d6b193be714dc965cfee615fb95856a6d6e7d",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0271",
+      "group_id": "receipt-cord_train_0271",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "edf6d39802b63c0a0c38d9544a9a0dc635ef24af74da7ac7b4742e83951498eb",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0695",
+      "group_id": "receipt-cord_train_0695",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "9e99d761d42a03c7c6592e1c666e3cb5ed840cfe9746c113c3974dc6f43f2461",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0795",
+      "group_id": "receipt-cord_train_0795",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "18d8688c3073c897cefb884affe903c37ffd63a9e792aa18b7e82f1dbaee16a9",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0540",
+      "group_id": "receipt-cord_train_0540",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "03d659cf8bb1101bb6b391e2f8233ef38a668813b36037c2dd6eda2a0232bf86",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0503",
+      "group_id": "receipt-cord_train_0503",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "781eafcff58d0c72be1ef27d267b8e0453af5affa877fdcdcf90682f049609ef",
+      "annotation_sha256": null
+    },
+    {
+      "sample_id": "cord_train_0783",
+      "group_id": "receipt-cord_train_0783",
+      "source": "naver-clova-ix/cord-v2",
+      "original_split": "train",
+      "image_sha256": "58ef9f49bd9cc8a81e582aadffabf9c933ba513a48aa4e1f4ba4643b51ecb6f8",
+      "annotation_sha256": null
+    }
+  ],
+  "code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "code_dirty": false,
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2"
+}

@@ -37,15 +37,19 @@
 - `29_c_feedback_schema_regression`：增加 C 额外字段、无协议反馈拒绝与独立事件计数检查后的完整回归，68 项通过；这不代表 C 的聚合导出已修复。
 - `30_protocol_optional_attribution`：取消助手自行加入的实名签名硬门槛后，空/缺省归属信息可冻结、缺阈值仍拒绝，完整 71 项回归通过；没有生成正式实验协议。
 - `31_c_feedback_fix_acceptance`：C `04fcfd6` 修复复验通过，22 行原样例摘要匹配；合成存储的重试、事件、过滤和排序均符合要求，原 Mock 样例仍被正式 FB 拒绝。
+- `32_formal_training_entry_regression`：采用正式技术参数、训练阶段记录及固定线程设置后的完整回归，71 项通过。
+- `33_formal_protocol_freeze`：实际生成正式技术协议，固定配置、共同初始权重、数据身份和干净代码提交；归属备注空白，不声明三方签署。
+- `34_formal_R0_preflight`：从固定提交的独立工作树实际准备 24 图/430 训练行、6 图/157 验证行的两种训练格式，未执行训练。
+- `35_R0_live_training`：后台正式 R0 的真实进度快照：YOLO 40 轮完成且损失有限，OCR 30 轮进行中；不是双网络已完成或准入成功。
 
-以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 CORD 数据训练、七条主账、策略提升和轻量化效果目前均无成绩截图，必须在真实任务完成后补充。
+以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 R0 已有训练过程截图；完整双模型最终质量、七条主账、策略提升和轻量化效果仍需真实完成后补充，不把进度记录当最终成绩。
 
 ## 补充截图的方法
 
 在仓库根目录使用独立环境运行，例如：
 
 ```powershell
-& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 32_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
+& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id YYYYMMDD_new_training_record --title '实际任务名称' --meaning '实际记录所证明的内容' --limitation '本次记录的实际限制' -- <真实命令及参数>
 ```
 
 每次使用新的 ID，不能覆盖历史证据。运行失败也保留失败日志和截图；成功重试应使用另一 ID 并注明修复项。正式日志可能含本地路径或样本信息，分享前由成员 B 检查脱敏。

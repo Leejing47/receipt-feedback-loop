@@ -1,6 +1,6 @@
 # 给 A 和 C：正式协议冻结提案 v1
 
-日期：2026-12-25。**这是供定稿的具体提案，尚未生效、未生成正式 `outputs/protocol.json`。** 可核对的配置草案见 [experiment.proposal-v1.json](../configs/experiment.proposal-v1.json)。当前正式配置 `configs/experiment.json` 保持原状。
+日期：2026-12-25。**本提案数值已由 B 作为技术方案 B-R0-v1 固定，正式协议已生成，R0 已启动。** 当前以 [正式协议](../artifacts/protocol.json)及[启动记录](R0_训练已启动与操作说明.md)为准；[原配置提案](../configs/experiment.proposal-v1.json)用于保留参数来源。本次不声称三方签署，不按训练结果倒改阈值。
 
 流程更正：取消旧版“必须收齐三人实名与手填日期”的要求。`signoff` 只是可选备注，不作为技术冻结前置条件；用成员代号/账号和 Git 提交记录来源即可，创建时间由系统自动记录，不代填他人同意。详见 [追溯要求更正及 C 修复复验](给成员C_修复复验与协议追溯更正_v1.md)。
 

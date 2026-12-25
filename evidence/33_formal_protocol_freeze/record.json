@@ -1,0 +1,24 @@
+{
+  "title": "正式R0技术协议冻结",
+  "meaning": "在任何正式训练前固定B-R0-v1参数、24/6/120数据身份、共同初始权重和干净代码提交，生成真实outputs/protocol.json；归属备注留空，不声称三方签署。",
+  "limitation": "这是技术配置冻结，不等于模型已训练或质量已过线；最终部署计时和质量仍需C机器复验，测试内容继续隔离。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "receipt_b",
+    "freeze",
+    "--config",
+    "configs/experiment.json",
+    "--snapshot",
+    "data/snapshots/ds-r0-v1/snapshot.json",
+    "--out",
+    "outputs/protocol.json"
+  ],
+  "started_at": "2026-12-25T06:30:26.145354+00:00",
+  "finished_at": "2026-12-25T06:30:27.721366+00:00",
+  "exit_code": 0,
+  "log_sha256": "1af37b73909246bd55827426b5d0a8a0eacc80219edee56ec1cd296e45f283ed",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "206ab40c036b0620307a8a3b61bc9347e7f861a9e5ca8016ef663515a31f5897",
+  "captured_at": "2026-12-25T06:30:28.561576+00:00"
+}
