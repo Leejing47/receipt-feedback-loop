@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-25T14:17:27.330632+00:00",
+  "A_source_commit": "8c432b90f4c468c0824e37bb3e6fc6233f4e6a53",
+  "A_handoff_sha256": "c8dc7e05674e01c97c25722e8ed14f84595f92eaecf9748867d9eb8580584fed",
+  "A_progress_is_reported_not_live_API_checked": true,
+  "A_RD1_tasks": 20,
+  "A_RD1_preannotated_tasks": 20,
+  "A_RD1_prediction_lines": 428,
+  "A_RD1_manual_submissions_reported": 0,
+  "C_source_commit": "e86474e106752168a3d9af54a4a4a791b0ea63a0",
+  "C_run_not_reexecuted_by_B": true,
+  "B_local_snapshots": [
+    "ds-r0-v1"
+  ],
+  "B_formal_model_versions": [
+    "R0"
+  ],
+  "B_formal_selections": [
+    "RD1.json"
+  ],
+  "B_remaining_formal_models": [
+    "FB1",
+    "RD1",
+    "FB2",
+    "RD2",
+    "FB3",
+    "RD3"
+  ],
+  "B_R0_failed_quality_checks": [
+    "yolo_map50",
+    "end_to_end_accuracy",
+    "total_amount_accuracy"
+  ],
+  "B_target_machine_acceptance_is_not_C_acceptance": true,
+  "offline_R0_archive_ready_for_user_forwarding": true,
+  "offline_archive_sha256": "c31c9421f7d33d591f1cfe49bca9acefb90de67164a4c0d533319e8bb25aede2",
+  "task_list_links_verified": true,
+  "task_list_sha256": "40128def440640bbbc9d9a25ce07900b1820d5af38b0742dfd2e7949ac0d7db3",
+  "note": "Read-only source and workspace inspection. Missing B acceptance is not a claim that another member did no local work."
+}
