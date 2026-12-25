@@ -2,6 +2,8 @@
 
 日期：2026-12-24（UTC）。本次解决代码可见性及真实推理接入，不宣称正式 R0、七模型实验或部署准入已完成。
 
+2026-12-25 流程更正：本文及旧预发布附件中“等待三人姓名/日期签名”的旧说明已撤销，见 [最新更正](给成员C_修复复验与协议追溯更正_v1.md)。追溯备注可空，自动时间和 Git 提交保留；正式参数仍须定稿。现有 C 推理包无需为了这项 B 冻结入口调整而更换。
+
 ## 分支与可下载交付
 
 - B 分支：[feat/b-training-experiments](https://github.com/Leejing47/receipt-feedback-loop/tree/feat/b-training-experiments)。最新 commit 以该分支和 Pull Request 的 head 为准，另由 B 随交接消息提供完整 hash；不要求先合并 main 才能联调。

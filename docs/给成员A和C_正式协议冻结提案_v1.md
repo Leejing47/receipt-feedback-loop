@@ -1,6 +1,8 @@
 # 给 A 和 C：正式协议冻结提案 v1
 
-日期：2026-12-25。**这是供三人确认的具体提案，尚未生效、未生成正式 `outputs/protocol.json`，没有替任何成员签名。** 可核对的配置草案见 [experiment.proposal-v1.json](../configs/experiment.proposal-v1.json)。当前正式配置 `configs/experiment.json` 保持原状。
+日期：2026-12-25。**这是供定稿的具体提案，尚未生效、未生成正式 `outputs/protocol.json`。** 可核对的配置草案见 [experiment.proposal-v1.json](../configs/experiment.proposal-v1.json)。当前正式配置 `configs/experiment.json` 保持原状。
+
+流程更正：取消旧版“必须收齐三人实名与手填日期”的要求。`signoff` 只是可选备注，不作为技术冻结前置条件；用成员代号/账号和 Git 提交记录来源即可，创建时间由系统自动记录，不代填他人同意。详见 [追溯要求更正及 C 修复复验](给成员C_修复复验与协议追溯更正_v1.md)。
 
 ## 建议确认的设置
 
@@ -51,13 +53,13 @@ ONNX 使用 `--backend onnx`，评估目录为 `artifacts/R0/validation/onnx`，
 
 计时固定 3 次预热、6 图各运行 5 次，共 30 个测量；包括本地图像读取、摘要、解码、检测、真实检测裁图 OCR 和金额规则，不含模型加载或 HTTP。接口 HTTP 延迟可由 C 另报，不能拿来替换本地流水线字段。实际机器/环境记录与目标设备还需人工核对；当前准入函数不会仅凭一个设备名称自动证明硬件一致。
 
-## 三方需要回填的内容
+## 定稿需要落实的内容
 
 - 是否同意本提案的 FB、设备、超参、C 机器评测及五个阈值；修改请在首次训练前一起定稿。
-- A/B/C 各自实际姓名与确认日期，填入 `signoff.A/B/C`，不写“AI 已确认”或替其他成员签字。
-- A 提供 C 的候选/验证数据与 Label Studio 配置；C 修复原始事件导出和合并请求幂等问题，见 [给 C 的修正说明](给成员C_需求核对回复与反馈导出修正_v1.md)。
+- 可以用成员代号/账号记录实际操作者和方案来源；`signoff` 可空或省略，不要求收集三人实名、手填日期或逐一签字，更不自动制造同意记录。
+- A 提供 C 的候选/验证数据与 Label Studio 配置；C `04fcfd6` 的原始事件与幂等修复已通过 B [复验](给成员C_修复复验与协议追溯更正_v1.md)，正式 FB 前使用真实 R0/协议再次确认导出来源。
 
-数据交接和反馈修复可与 B 的 R0 训练并行；它们不是 R0 的额外启动条件。B 需先取得协议确认及签名，C 的原始事件修复则须在首轮正式 FB 导出/选样前完成复验。
+数据交接和 C 的服务工作可与 B 的 R0 训练并行，不是 R0 的额外启动条件。B 根据选定的完整实验参数冻结配置；不再额外等待实名签名表。
 
 确认后，B 将定稿写回 `configs/experiment.json` 并提交干净代码，再运行：
 
@@ -65,6 +67,6 @@ ONNX 使用 `--backend onnx`，评估目录为 `artifacts/R0/validation/onnx`，
 python -m receipt_b freeze --config configs/experiment.json --snapshot data/snapshots/ds-r0-v1/snapshot.json --out outputs/protocol.json
 ```
 
-`receipt_b/protocol.py` 的现有冻结入口会拒绝空签名、空阈值或未提交修改；这也是当前没有正式协议的具体原因。`protocol_sha256` 是规范化协议内容的逻辑摘要，不等同于 JSON 文件原始字节 SHA256；正式交付时两者都可记录，并将同一份协议复制到 C 的 `artifacts/protocol.json`。
+`receipt_b/protocol.py` 会拒绝空阈值、不符预算/数据身份或未提交修改；不会拒绝空/缺省 `signoff`，也不会补造签名。`created_at` 自动记录技术冻结时间。`protocol_sha256` 是规范化协议内容的逻辑摘要，不等同于 JSON 文件原始字节 SHA256；正式交付时两者都可记录，并将同一份协议复制到 C 的 `artifacts/protocol.json`。
 
 正式训练和选样仍遵循 R0 → 冻结真实反馈/随机入选 ID → A 审核增量 → 后续版本的顺序。至少两版正式训练包可用于切换/回滚，模型是否过线照实保留；Torch/ONNX 不计作两次独立训练。七模型账本和最终测试在真实完成后再填。

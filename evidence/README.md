@@ -35,6 +35,8 @@
 - `27_b_github_publication`：实际创建私有仓库联调预发布、上传 4 个附件并核对 GitHub 返回的 SHA256，以及创建 [PR #1](https://github.com/Leejing47/receipt-feedback-loop/pull/1)；main 未合并。
 - `28_c_feedback_contract_review`：只读核对 C 固定提交 6ed5b16，在独立 SQLite/合成候选中复现合并请求重复计票和队列导出改变 FB 排名；退出码 2 为发现契约问题，不是实际实验结果。
 - `29_c_feedback_schema_regression`：增加 C 额外字段、无协议反馈拒绝与独立事件计数检查后的完整回归，68 项通过；这不代表 C 的聚合导出已修复。
+- `30_protocol_optional_attribution`：取消助手自行加入的实名签名硬门槛后，空/缺省归属信息可冻结、缺阈值仍拒绝，完整 71 项回归通过；没有生成正式实验协议。
+- `31_c_feedback_fix_acceptance`：C `04fcfd6` 修复复验通过，22 行原样例摘要匹配；合成存储的重试、事件、过滤和排序均符合要求，原 Mock 样例仍被正式 FB 拒绝。
 
 以实际存在的目录及各自说明为准；尚未生成的条目不代表已经完成。正式 CORD 数据训练、七条主账、策略提升和轻量化效果目前均无成绩截图，必须在真实任务完成后补充。
 
@@ -43,7 +45,7 @@
 在仓库根目录使用独立环境运行，例如：
 
 ```powershell
-& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 30_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
+& .\.venv-b\Scripts\python.exe scripts/capture_evidence.py --id 32_r0_training --title 'R0正式训练' --meaning '记录ds-r0上的YOLO和OCR实际微调命令、日志及退出码' --limitation '仅证明本次训练执行情况，效果以独立评估结果为准' -- .\.venv-b\Scripts\python.exe -m receipt_b train --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
 ```
 
 每次使用新的 ID，不能覆盖历史证据。运行失败也保留失败日志和截图；成功重试应使用另一 ID 并注明修复项。正式日志可能含本地路径或样本信息，分享前由成员 B 检查脱敏。

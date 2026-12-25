@@ -2,9 +2,9 @@
 
 ## 当前先做什么
 
-把 [给 A 的需求](给成员A_数据交接需求.md)和[给 C 的需求](给成员C_接口与反馈交接.md)分别转发。A 交付真实 R0 快照后才能训练；C 负责真实反馈和服务联调。
+正式 `ds-r0-v1` 已验收，见 [验收结果](给成员A_ds-r0-v1_验收结果.md)。接下来定稿实验参数并冻结配置，再启动正式 R0；C 负责真实反馈和服务联调。
 
-当前代码已实现数据验收、协议冻结、FB/RD/UC 选样、双模型训练封装、模型包、固定验证/最终测试评估、计时、准入检查和账本绘图。测试使用合成夹具；没有真实 CORD 数据训练成果，不应填写七条成果记录。
+当前代码已实现数据验收、协议冻结、FB/RD/UC 选样、双模型训练封装、模型包、固定验证/最终测试评估、计时、准入检查和账本绘图。旧包已有真实 1 轮双模型联调产物，正式 R0 和七条主账仍未生成，不能混写。
 
 ## 环境与入口
 
@@ -31,13 +31,13 @@ $pythonB = '.\.venv-b\Scripts\python.exe'
 
 本机中文路径触发了 Paddle C++ 导出接口的目录错误，已通过实际模型图检查定位并修复。入口会在运行期间将项目临时映射到空闲英文盘符，并在退出时移除**该别名**；文件仍保存在原目录。生成的 OCR YAML 里可能出现临时盘符，应使用本项目入口执行训练/导出，而非在映射已移除后手动运行那份 YAML。C 的模型目录放在同一项目内或使用纯英文路径。
 
-## 首次冻结前由三人确认
+## 首次冻结前定稿的参数
 
-- A/B/C 对应姓名、时间和交接责任。
+- 明确各成员交接责任；可用成员代号/账号记录来源，不必收集三人实名或手填日期。
 - C 能否收集真实反馈：能则保留 `strategy_branch=FB`，否则首次冻结前改为 UC。
 - 初始划分 24/6/120、每轮每组 20 张、三个轮次，以及候选/测试真值隔离。
 - 固定 YOLO/OCR 训练超参、字典、最大行长、阈值与相同金额规则。
-- 在 `configs/experiment.json` 填入实际 `signoff` 和五项 `deployment_gate` 阈值。这些当前留空，程序会拒绝把未确认的提案当作正式协议。
+- 在 `configs/experiment.json` 填入定稿的五项 `deployment_gate` 阈值。`signoff` 只是可选备注，可空或省略，程序不会因此拒绝冻结，也不会替别人填写同意记录。协议自动记录创建时间和代码提交。
 
 修改代码/配置后先提交到 Git，再冻结。`freeze` 要求工作区干净，并将数据身份、权重摘要、配置和代码提交一起记录；不要在一个实验中途改协议或原地覆盖旧快照。
 
@@ -46,14 +46,14 @@ $pythonB = '.\.venv-b\Scripts\python.exe'
 A 当前提供的旧 `b_cold_start_v000` 已单独完成 ZIP/YOLO/OCR 读入检查，不能直接当作 `ds-r0`。双方最终口径见 [给 A 的最终确认](给成员A_数据契约最终确认与预标注接口_v1.md)。首张原图/标注可先用 `validate-sample --image ... --annotation ...` 检查，无需完整数据快照。
 
 ```powershell
-& $pythonB -m receipt_b validate --snapshot data/snapshots/ds-r0/snapshot.json
-& $pythonB -m receipt_b freeze --snapshot data/snapshots/ds-r0/snapshot.json --out outputs/protocol.json
+& $pythonB -m receipt_b validate --snapshot data/snapshots/ds-r0-v1/snapshot.json
+& $pythonB -m receipt_b freeze --snapshot data/snapshots/ds-r0-v1/snapshot.json --out outputs/protocol.json
 
 # 可先使用新的独立输出目录检查转换产物，不执行训练。
-& $pythonB -m receipt_b train --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0-preflight --dry-run
+& $pythonB -m receipt_b train --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0-preflight --dry-run
 
 # 正式训练另外使用新目录；YOLO和OCR都从同一份各自预训练权重重新开始。
-& $pythonB -m receipt_b train --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
+& $pythonB -m receipt_b train --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --branch R0 --round 0 --out runs/R0 --device 0 --ocr-device cpu
 & $pythonB -m receipt_b bundle --run runs/R0 --out models/R0 --with-onnx
 ```
 
@@ -64,8 +64,8 @@ CPU 路线在首次冻结前修改 `training_runtime`，命令使用 `--device c
 ## 固定验证集、完整流水线计时和 C 的准入
 
 ```powershell
-& $pythonB -m receipt_b evaluate --bundle models/R0 --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --out outputs/validation/R0-torch
-& $pythonB -m receipt_b benchmark --bundle models/R0 --snapshot data/snapshots/ds-r0/snapshot.json --protocol outputs/protocol.json --out outputs/validation/R0-torch-benchmark.json
+& $pythonB -m receipt_b evaluate --bundle models/R0 --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --out outputs/validation/R0-torch
+& $pythonB -m receipt_b benchmark --bundle models/R0 --snapshot data/snapshots/ds-r0-v1/snapshot.json --protocol outputs/protocol.json --out outputs/validation/R0-torch-benchmark.json
 & $pythonB -m receipt_b gate --metrics outputs/validation/R0-torch/metrics.json --benchmark outputs/validation/R0-torch-benchmark.json --protocol outputs/protocol.json --out outputs/validation/R0-admission.json
 ```
 
