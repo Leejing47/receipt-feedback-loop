@@ -49,7 +49,7 @@ A→C 候选池原图交接包已在本机 `data/handoffs/a_to_c_pool_v1.zip` �
 
 供 C 固定 6 张验证评测的完整 `ds-r0-v1.zip` 已由 A 再核验：320,685,635 字节、SHA256 `541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36`、182 条目 CRC 无误；**尚未实际发送给 C**。交接操作与不包含锁定测试的边界见 [A_C固定验证数据交接准备_v1.md](docs/A_C固定验证数据交接准备_v1.md)。
 
-Label Studio 本机项目：1 为冷启动 30 图，2 为第二轮可读性复核 30 图，3 为锁定测试逐图复核 100 图；**4 为反馈回流复核项目，现有 1 条本机 Mock 联调任务 161、1 条已提交人工标注、1 条旧预测**，沿用 `label_studio/review_config.xml`。A 截图在本机忽略目录 `evidence/A/`；`13_` 显示锁定测试 100/100，`14_` 至 `16_` 显示任务原图、标注提交和项目 1/1 完成。任务 161 的私有 API 导出在 `data/handoffs/a_c_local_integration_task161_export.json`，SHA256 `42b0c1efde8bd345ecf3812466c0b263f3cce8df18ed2f4b2cbe5e8a1e2307c7`；公开摘要见 [A_feedback_local_integration_summary.json](docs/evidence/A_feedback_local_integration_summary.json)。项目 4 的联调记录见 [A_C本机联调回流_v1.md](docs/A_C本机联调回流_v1.md)，不能把 Mock 任务当正式反馈。
+Label Studio 本机项目：1 为冷启动 30 图，2 为第二轮可读性复核 30 图，3 为锁定测试逐图复核 100 图；**4 为反馈回流复核项目，现有 1 条本机 Mock 联调任务 161、1 条已提交人工标注、1 条旧预测**；5/6 是效率计时对照项目，分别有 6 张纯人工任务/0 预测和 6 张预标注任务/6 预测，均尚未提交标注。项目 5/6 的创建脚本为 `scripts/prepare_a_annotation_timing.py`，操作说明见 [A_预标注效率计时操作_v1.md](docs/A_预标注效率计时操作_v1.md)。A 截图在本机忽略目录 `evidence/A/`；`13_` 显示锁定测试 100/100，`14_` 至 `16_` 显示反馈任务，`17_`、`18_` 显示效率对照初始状态。任务 161 的私有 API 导出在 `data/handoffs/a_c_local_integration_task161_export.json`，SHA256 `42b0c1efde8bd345ecf3812466c0b263f3cce8df18ed2f4b2cbe5e8a1e2307c7`；公开摘要见 [A_feedback_local_integration_summary.json](docs/evidence/A_feedback_local_integration_summary.json)。项目 4 的联调记录见 [A_C本机联调回流_v1.md](docs/A_C本机联调回流_v1.md)，不能把 Mock 任务当正式反馈。
 
 异地联调采用本机集成替代跨机网络：同级独立工作树 `../receipt-feedback-loop-c-local` @ `888a2b8`、`../receipt-feedback-loop-b-local` @ `e711694`。C 虚拟环境位于前者的 `.venv-c`，额外安装 `Pillow 11.3.0`（C 的 `requirements-c.txt` 漏声明，已通知其修复）；C 服务只监听 `127.0.0.1:8000`，通过本机私有 `.env` 的 Label Studio Token 对接项目 4，Token 不写入 Git/交接文件。B 工作树通过 `PYTHONPATH` 提供 `receipt_b.label_studio` 预标注转换，未加载正式模型。服务是否仍运行要检查 `GET http://127.0.0.1:8000/health`；若重启须在进程环境重新配置 `LABEL_STUDIO_URL`、`LABEL_STUDIO_PROJECT_ID=4`、`LABEL_STUDIO_TOKEN`、`C_PUBLIC_BASE_URL=http://127.0.0.1:8000` 和 `PYTHONPATH`，不得在命令或截图中明文输出令牌。
 
@@ -66,10 +66,10 @@ B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A �
 - C 回传其访问 A `172.29.43.87:8080` 超时；A 重启 Label Studio 后本机经该 IP 得 HTTP 302，项目 4 公开 API 正常，但 A 访问 C `10.57.145.187:8000/health` 与图片 URL 均超时。两台电脑当前不互通；详见 `../给C_A地址实测回传_v1.md`。目前不向 C 电脑交令牌、不做跨机推送。
 - A 电脑的本机 C 服务已向项目 4 推送联调任务 161（旧预测 1，已提交人工标注 1），导出后将本机 C 队列置为 reviewed；和“C 电脑跨机不可达”并存。该服务的 Mock 预测 0 行，不能用于预标注效率或模型性能报告。C 的依赖清单缺 Pillow，本机已临时补装；A 未改 C 业务代码。详见 [本机联调记录](docs/A_C本机联调回流_v1.md)。
 - C 图片服务 GET 200 但无跨域响应头，Label Studio 初次打开任务 161 显示图片错误。A 的 `scripts/repair_a_feedback_task_image.py 161` 已验证 A 本地图与 C 上传图 SHA256 一致，通过公开 API 注册项目 4 本地候选图 storage、把任务图片改为同源 URL，并保留原 C URL。浏览器刷新后原图可见；此操作不等于 C 端通用 CORS 修复。C 后续异机图片服务仍须处理跨域或受控转存。
-- 预标注纠错与纯人工计时原始表、数据版本/交接/AI 协作表目前只有表头；没有可报告的严格计时对照。未见正式 R0、三轮 FB/RD、七模型账本、最终测试指标和正式轻量化对照成果。
+- 预标注纠错与纯人工计时原始表已填入 12 条任务身份，但无真实时间或结果；数据版本/交接/AI 协作表仍需填写。没有可报告的计时对照。未见正式 R0、三轮 FB/RD、七模型账本、最终测试指标和正式轻量化对照成果。
 
 ## 下一位 Codex 直接执行的第一条任务
 
-**取得 B 协议原件并按回传 SHA256 复验；把已核验的完整 R0 快照通过组内私有渠道交 C 并收 C 的验收。** A 本轮 `git fetch` 后 B 远端仍为 `e711694`，没有 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`；请 B 推送新提交或交文件。B 回传的协议逻辑摘要是 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`，文件 SHA256 是 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`。A 的完整 ZIP 和交付步骤见 [A_C固定验证数据交接准备_v1.md](docs/A_C固定验证数据交接准备_v1.md)；本轮未发送。C 另需回传首轮真实错误反馈计划、目标 CPU 4 线程环境确认，以及 Pillow/CORS 修复结果。不得将 Mock 任务当正式 FB。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
+**A 侧下一条可立即执行的任务是组织项目 5/6 的真实计时。** 按 [A_预标注效率计时操作_v1.md](docs/A_预标注效率计时操作_v1.md) 让操作者按 CSV 交替完成 12 张任务，实际记录时间；提交前不填写效率结论。完成后经公开 API 导出、复核和统计，并截两项目完成画面。跨组仍需取得 B 协议原件按回传 SHA256 复验；把已核验的完整 R0 快照通过组内私有渠道交 C 并收 C 的验收。A 本轮 `git fetch` 后 B 远端仍为 `e711694`，没有 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`。C 另需回传首轮真实错误反馈计划、目标 CPU 4 线程环境确认，以及 Pillow/CORS 修复结果。不得将 Mock 任务当正式 FB。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
 
 后续依次：与 C 确认项目 4 的跨机地址和可访问图片 URL → 一次真实反馈到 Label Studio 并复核导出 → 构建首轮增量快照；同时完成计时对照和表格；三人对实验协议、签名和准入阈值作真实确认。具体待办见 [PROGRESS.md](PROGRESS.md)。

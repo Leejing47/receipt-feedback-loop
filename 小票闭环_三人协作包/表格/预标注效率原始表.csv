@@ -1,1 +1,13 @@
 sample_id,annotator,mode,scene,start_time,end_time,inference_wait_seconds,manual_seconds,ground_truth_boxes,missed_boxes,wrong_text_lines,reviewer,notes
+cord_train_0047,,manual,,,,,,,,,,http://127.0.0.1:8080/projects/5/data?tab=2&task=162
+cord_train_0100,,prelabel,,,,,,,,,,http://127.0.0.1:8080/projects/6/data?tab=2&task=168
+cord_train_0073,,manual,,,,,,,,,,http://127.0.0.1:8080/projects/5/data?tab=2&task=163
+cord_train_0789,,prelabel,,,,,,,,,,http://127.0.0.1:8080/projects/6/data?tab=2&task=169
+cord_train_0486,,manual,,,,,,,,,,http://127.0.0.1:8080/projects/5/data?tab=2&task=164
+cord_train_0026,,prelabel,,,,,,,,,,http://127.0.0.1:8080/projects/6/data?tab=2&task=170
+cord_train_0255,,manual,,,,,,,,,,http://127.0.0.1:8080/projects/5/data?tab=2&task=165
+cord_train_0170,,prelabel,,,,,,,,,,http://127.0.0.1:8080/projects/6/data?tab=2&task=171
+cord_train_0575,,manual,,,,,,,,,,http://127.0.0.1:8080/projects/5/data?tab=2&task=166
+cord_train_0094,,prelabel,,,,,,,,,,http://127.0.0.1:8080/projects/6/data?tab=2&task=172
+cord_train_0426,,manual,,,,,,,,,,http://127.0.0.1:8080/projects/5/data?tab=2&task=167
+cord_train_0653,,prelabel,,,,,,,,,,http://127.0.0.1:8080/projects/6/data?tab=2&task=173
