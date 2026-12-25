@@ -25,6 +25,12 @@
 - **替代：**由 AI 直接代读并当成人工复核（未采用，违反契约与真实性）；把全部模糊/低置信行一律不可读（会丢失真值，未采用）。
 - **证据：**`data/handoffs/a_rd1_review_export_final_v2.json`、`data/audits/a_rd1_text_confirm_applied_v1.json`、`scripts/make_a_rd1_text_confirm.py`、`scripts/apply_a_rd1_text_confirm.py`；图 `evidence/A/24_RD1文字修正后导出核对.png`（导出渲染，非界面截图）。
 
+### D-最新 RD1 字符规范化确认（B 预检反馈）
+
+- **决定：**`cord_train_0650` 行 `7af1e20597e3` 金额前点号统一转写为 ASCII 句点 `.`：`·100,000` → `.100,000`（仅 1 个字符 U+00B7→U+002E，bbox/line_id/legible/金额不变）。同类行（0047 的 `.20,000`、0175 的 `.18.000`）已用 ASCII `.`；全量扫描 ds-rd1-v1 共 971 框（可读 961 行含 RD1 374 行 + 不可读 10 框），非 ASCII 仅此 1 处。
+- **理由：**该符号为金额前分隔点，不保留中点以符合字典与数据集全 ASCII 约定；交付的 `ds-rd1-v1.zip` 原字节与 SHA256 保持不变，由 B 在训练副本按确认执行单字符规范化；若需修订快照包另起版本重出。
+- **证据：**`docs/A_给B_0650行点号转写确认_v1.md`、`data/audits/a_rd1_char_normalization_v1.json`、裁片 `data/handoffs/crop_0650_line7_zoom.png`。
+
 ### D-最新 RD1 金额独立复核与 ds-rd1-v1 构建
 
 - **决定：**20 张金额采用盲表：AI 仅给候选与总额区放大裁图（16 行预填候选、4 行标“需你判”），由 A 逐行对照原图在确认页确认；`0544=196000`（扣除 Pembulatan -350 后 KARTU KREDIT）、`0147=17000`（Rounding -1 后 FLAZZ）、`0555=90000`、`0535=14000` 由 A 判定；20/20 可靠非空，复核人陈泳锟，时间 2026-12-26 01:08。随后按 B 契约构建 `ds-rd1-v1`：44 train（原 24 + RD1 20）/6 val/100 pool，`parent_version=ds-r0-v1`，同 `source_revision` 与 `locked_test_sha256`，原 30 图字节不变，pool 无真值；ZIP SHA256 `a2bece7e14b89bcc67dfda081b256e579a3b5610a91ad5febdf54c6d78499151`。
