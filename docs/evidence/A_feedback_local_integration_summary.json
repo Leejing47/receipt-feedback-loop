@@ -1,0 +1,32 @@
+{
+  "kind": "a_local_c_code_integration_only",
+  "official_experiment": false,
+  "model_version": "R0-mock",
+  "sample_id": "cord_train_0009",
+  "image_sha256": "0422ba24bb9491b49c2f0e9e39379d6adb32792633519ef884bcc8baf8d98936",
+  "feedback_id": "feedback-14e9962b2e1443929cd2f3a7a2267874",
+  "prediction_id": "pred-23238a1438cc4cca9e583ae0709535ce",
+  "label_studio_project_id": 4,
+  "label_studio_task_id": 161,
+  "label_studio_annotation_id": 161,
+  "prediction_count": 1,
+  "submitted_annotation_count": 1,
+  "region_count": 12,
+  "rectangle_result_count": 12,
+  "legibility_result_count": 12,
+  "transcription_result_count": 12,
+  "local_export_path": "data/handoffs/a_c_local_integration_task161_export.json",
+  "local_export_sha256": "42b0c1efde8bd345ecf3812466c0b263f3cce8df18ed2f4b2cbe5e8a1e2307c7",
+  "export_feedback_id_matches": true,
+  "export_image_sha256_matches": true,
+  "original_c_image_url_retained": true,
+  "c_queue_reviewed_after_export": true,
+  "c_queue_reviewed_count": 1,
+  "c_official_only_export_count_before_review": 0,
+  "screenshots": [
+    "evidence/A/14_反馈回流任务161原图可见.jpg",
+    "evidence/A/15_反馈回流任务161人工提交完成.jpg",
+    "evidence/A/16_反馈回流项目1任务1提交1预测.jpg"
+  ],
+  "limits": "A 电脑运行 C 代码的 Mock 联调；非 C 电脑跨机推送，非正式 FB 事件；标注已提交但未作独立质量复核。"
+}

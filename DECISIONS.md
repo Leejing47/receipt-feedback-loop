@@ -20,7 +20,7 @@
 
 ### D-03 Label Studio 作为外部服务
 
-- **决定：**任务、预测、提交标注和导出通过 Label Studio 公开 REST API；项目数据库不由本项目直接读写。项目 1/2/3 分别用于冷启动、二次复核、锁定测试；项目 4 独立用于反馈回流复核，当前仍空。
+- **决定：**任务、预测、提交标注和导出通过 Label Studio 公开 REST API；项目数据库不由本项目直接读写。项目 1/2/3 分别用于冷启动、二次复核、锁定测试；项目 4 独立用于反馈回流复核，现有 1 条本机 Mock 联调任务。
 - **理由：**明确接口边界、保留平台记录并方便重放。
 - **替代：**直接写平台数据库或把用户反馈直接当训练真值，不采用。
 - **证据：**`scripts/local_label_studio.py`、`scripts/prepare_a_review_project.py`、`scripts/prepare_a_locked_test_review.py`、`scripts/audit_a_test_review_export.py`。**项目 3 图片 storage 修复仍未提交；项目 2 目前复用项目 1 图片目录，其依赖在迁移后待核查。**
@@ -58,21 +58,28 @@
 - **决定：**在 A 本机 Label Studio 公开 API 建立独立项目 4“CORD v2 反馈回流复核 v1”，使用 `label_studio/review_config.xml`。项目 1/2/3 的已提交冷启动和锁定测试任务不接受 C 的新反馈。
 - **理由：**避免真实反馈和旧预测混入已冻结标注/测试项目；同一行框和可读性控件可继续由 A 人工复核。
 - **替代：**直接向项目 2/3 导入回流任务可能改变既有统计与测试隔离，不采用。
-- **证据：**`scripts/prepare_a_feedback_project.py` 建项时连续运行分别报告 `newly_created=true`、`false`，项目 ID 均为 4；现有 A 电脑本机联调任务 161、人工标注 0，正式 C 电脑跨机推送未执行。
+- **证据：**`scripts/prepare_a_feedback_project.py` 建项时连续运行分别报告 `newly_created=true`、`false`，项目 ID 均为 4；现有 A 电脑本机联调任务 161、已提交人工标注 1，正式 C 电脑跨机推送未执行。
 
 ### D-09 异地成员的本机代码集成联调
 
 - **决定：**A/C 两台电脑无法跨网段互访时，先在 A 电脑的独立工作树运行 C 已提交的服务代码，以本机 `127.0.0.1` 对接 A 的 Label Studio 项目 4；用 `R0-mock` 验证接口和幂等，不把结果写成 C 电脑跨机推送或正式 FB。
 - **理由：**可在不公开 Label Studio 和令牌、不额外安装隧道的条件下验证真实 C 代码→公开 API→A 标注项目的行为；成员 C 仍维护其分支。
 - **替代：**异地双向隧道会引入外部连接和额外配置；当前仅一条 Mock 接口联调没有必要开放标注平台。若后续确需两机演示，可在单独授权和可达性验证后再实施。
-- **证据：**`docs/A_C本机联调回流_v1.md`、忽略目录的任务 161 API 审计；首次推送生成 161、附旧预测，二次推送 `duplicate=true`；人工复核仍为 0。
+- **证据：**`docs/A_C本机联调回流_v1.md`、任务 161 API 导出与摘要；首次推送生成 161、附旧预测，二次推送 `duplicate=true`；随后用户提交 1 条标注，A 通过公开 API 导出。
 
 ### D-10 回流任务图像使用校验过的本地同源副本
 
 - **决定：**对任务 161，在 A 已持有且 SHA256 与 C 上传原图完全一致的正式 pool 图片上，用 Label Studio 公开 API 注册项目 4 本地 storage，并把 `data.image` 改为同源 `/data/local-files/`；原 C 地址保留在 `data.source_image_url`。不改预测和人工标注。
 - **理由：**C 的 `/uploads/...` 图片 GET 200 但无跨域响应头，Label Studio 前端无法加载；同源 URL 可让 A 浏览器显示与 C 原图逐字节一致的图片，同时保留来源链路。
 - **替代：**直接改 C 分支的 CORS 中间件属于 C 的代码职责，且异机地址仍不通；临时开放公网隧道会引入外部服务。此轮选择可验证的 A 本地副本，仅用于这条 Mock 联调任务。
-- **证据：**`scripts/repair_a_feedback_task_image.py` 两次运行一致；带本机鉴权的图片接口返回 `200 image/png`、1,964,317 字节；`evidence/A/14_反馈回流任务161原图可见.jpg` 显示浏览器原图可见；人工标注仍为 0。
+- **证据：**`scripts/repair_a_feedback_task_image.py` 两次运行一致；带本机鉴权的图片接口返回 `200 image/png`、1,964,317 字节；`evidence/A/14_反馈回流任务161原图可见.jpg` 显示浏览器原图可见；之后用户提交了 1 条人工标注。
+
+### D-11 导出核对后回写反馈队列状态
+
+- **决定：**任务 161 提交后先通过 Label Studio 公开 API 导出并核对 `feedback_id`、图片 SHA256、标注结构，再调用本机 C 队列复核接口置为 reviewed。本次仅用于 Mock 联调，不生成正式训练快照。
+- **理由：**让回流队列状态以可追溯的标注结果为依据，并保留原始反馈与导出记录。
+- **替代：**提交前直接标记 reviewed 或把未经复核的反馈并入正式训练集，均未采用。
+- **证据：**`docs/evidence/A_feedback_local_integration_summary.json`、私有单任务导出 SHA256 `42b0c1efde8bd345ecf3812466c0b263f3cce8df18ed2f4b2cbe5e8a1e2307c7`；C 队列接口返回 reviewed=true，队列 reviewed=1。转写准确性没有第二人独立复核。
 
 ## 提案或待确认，尚未生效
 

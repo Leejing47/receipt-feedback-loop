@@ -12,12 +12,17 @@
 6. C `GET /queue` 返回 `pending=0`、`pushed=1`、`reviewed=0`、`retry=0`；`GET /feedback/export?official_only=true` 返回 `count=0`，Mock 事件未进入正式反馈导出。
 7. 初次在浏览器打开任务 161 时，C 的 `/uploads/...` GET 返回 200 但没有 `Access-Control-Allow-Origin`，Label Studio 页面报图片加载失败。A 核对原 C 上传图与本地正式 pool 图 SHA256 完全一致后，运行 `scripts/repair_a_feedback_task_image.py 161`：通过公开 API 给项目 4 挂载 A 的候选图目录、把任务 `data.image` 改成同源 `/data/local-files/?d=candidate_images_v001/images/cord_train_0009.png`，并保留 `data.source_image_url`。同源图经鉴权 GET 返回 `200 image/png`、1,964,317 字节；Edge 刷新后小票原图可见，旧预测与 0 标注状态未变。重复运行修复脚本结果相同。
 8. A 界面截图已保存在忽略目录 `evidence/A/14_反馈回流任务161原图可见.jpg`（1280×752），画面显示项目/任务 161、`R0-mock` 旧预测标签和原图。此截图证明任务可查看，**不证明人工已复核或正式模型识别成功**。
+9. 用户在 Label Studio 界面提交任务 161 后，A 通过公开 API 读到 **1 条 annotation、36 个结果项**，按 region ID 组成 **12 个文本行框**，每个都有 `label`、`legibility`、`transcription` 三种结果；本次 12 行均填了文字、均选择可读。这证明字段结构完整，不等于已独立核验转写逐字准确。已保存 `evidence/A/15_反馈回流任务161人工提交完成.jpg`。
+10. A 调用 `GET /api/projects/4/export?exportType=JSON&ids[]=161`，仅导出任务 161；私有完整结果在 Git 忽略文件 `data/handoffs/a_c_local_integration_task161_export.json`，SHA256 `42b0c1efde8bd345ecf3812466c0b263f3cce8df18ed2f4b2cbe5e8a1e2307c7`。导出里 `feedback_id`、原图 SHA256 与 C 事件一致，原 C 图片 URL 保留。项目列表截图 `evidence/A/16_反馈回流项目1任务1提交1预测.jpg` 显示 Tasks 1/1、Submitted annotations 1、Predictions 1。
+11. A 在导出核对后调用本机 C `POST /queue/{feedback_id}/review`，返回 `reviewed=true`；`GET /queue` 为 `pending=0`、`pushed=0`、`reviewed=1`、`retry=0`。汇总证据见 `docs/evidence/A_feedback_local_integration_summary.json`。
 
 ## 尚未完成
 
-- 任务 161 的人工复核提交仍待完成；截图和 API 记录不能冒充人工已复核。
-- 复核后 API 导出、与 C 反馈事件核对、新数据快照尚未完成。
+- 用户已提交任务 161 的人工标注，但逐字转写和每个框的正确性尚未经过第二人独立质量复核；不能把“已提交”写成“已独立验收”。
+- 本次已完成 API 导出与 C 事件身份核对；**不创建正式增量数据快照**，因为该事件来自 `R0-mock`，不满足正式实验协议。
 - Mock 没有检测框，其“旧预测已附上”是空预测结构，不是 PaddleOCR 智能预标注的效果，也不计正式 R0/FB 数据或评估。
 - `127.0.0.1` 只在 A 电脑有效；如未来要由 C 电脑直接调用 A 的服务，仍需解决异地网络，不可把本次本机联调写成跨机互通。
 
-下一步：A 在本机浏览器打开 `http://127.0.0.1:8080/projects/4/data?tab=2&task=161`，确认原图可见，保存截图并通知用户；实际复核后提交，再通过公开 API 导出核对。截图与审计中不包含令牌。
+11. API 导出和身份核对后，A 调用本机 C 的队列复核接口；该反馈现为 `reviewed=true`，队列计数 pending 0、pushed 0、reviewed 1。`official_only=true` 在复核前导出为 0 条；本次 Mock 事件不进入正式训练数据版本。
+
+下一步：与 B/C 确认正式实验协议、R0 模型和真实反馈的采集方式。任务 161 的本机 Mock 联调已完成提交、API 导出与队列状态回写；需要独立核验文字准确性时，应另行逐框复核。截图与审计中不包含令牌。
