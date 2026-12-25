@@ -40,11 +40,13 @@
 - **性能/实验限制：**联调包默认阈值 0.25 的样例为 0 框；低阈值 0.001 可能出现 300 噪声框和约 90 秒 CPU HTTP 识别。该结果不能证明正式模型时延、精度或准入。
 - **文档漂移：**旧 `README.md` 和若干 A 文档仍称测试未冻结或正式包未交付，见 [HANDOFF.md](HANDOFF.md)。`main` 只有初始化，三角色代码未合并。
 - **实验真实性：**本项目目前仅有公开 CORD 数据和合成反馈验证；没有真实候选反馈达到首轮 FB 的至少 20 张不同图，也没有严格计时对照及正式测试指标。
+- **A 配图核查：**`evidence/A/` 当前有 `02` 至 `13` 共 12 张界面截图；`13_` 显示测试项目 100/100，但项目 4 真实回流与后续迭代尚无截图。详见 `docs/evidence/A_报告配图清单.md`。
 
 ## 本轮修改过的重要文件与工作区状态
 
 - 上一轮建立：`AGENTS.md`、`HANDOFF.md`、`PROGRESS.md`、`DECISIONS.md`。
 - 本轮新增：`scripts/package_a_c_pool_v1.py`、`docs/A_C候选池交接_v1.md`、`scripts/prepare_a_feedback_project.py`、`docs/A_C反馈回流接口交接_v1.md`；更新本进度和交接/决策文档。私有输出为 `data/handoffs/a_to_c_pool_v1/`、同名 ZIP、`.audit.json` 及 `a_feedback_project_v1.json`，均不入 Git。
+- 本次截图清点更新：`docs/evidence/A_报告配图清单.md`，补记 `13_` 和仍缺的真实回流/计时证据；没有新截图。
 - 前一轮已存在且本轮未改：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**不要清理、覆盖或混入当前任务提交。**
 - 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
 
