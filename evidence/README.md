@@ -56,6 +56,7 @@
 - `40_R0_wheel_runtime_and_RD1`：receipt_b 0.1.2 wheel 隔离导入、加载 Torch/ONNX 和真实默认阈值预测成功；不是 pool 反馈，RD1 尚未训练。
 - `41_R0_completed_dashboard`：保留完成页首次视觉复核发现的显示问题，API 字段变量覆盖导致页面渲染中断；模型及指标未受影响，不作为显示验收通过。
 - `42_R0_completed_dashboard_fixed`：修正显示问题并新增回归后完整 73 项通过，浏览器渲染后的 DOM 和真实指标检查通过，保存完成页截图、API 快照与说明。
+- `43_R0_private_release_publication`：真实 R0 私有仓库预发布，4 个附件均核对 GitHub 返回的字节数及 SHA256，PR #1 更新且未合并；不代表模型已准入或已完成真实 FB。
 
 在仓库根目录使用独立环境运行，例如：
 

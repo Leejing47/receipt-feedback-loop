@@ -1,0 +1,51 @@
+{
+  "observed_at": "2026-12-25T11:31:04.040866+00:00",
+  "release": {
+    "release_url": "https://github.com/Leejing47/receipt-feedback-loop/releases/tag/b-r0-v1",
+    "tag": "b-r0-v1",
+    "prerelease": true,
+    "artifact_code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+    "assets": [
+      {
+        "name": "receipt-b-R0-v1.zip",
+        "bytes": 21381027,
+        "sha256": "c31c9421f7d33d591f1cfe49bca9acefb90de67164a4c0d533319e8bb25aede2",
+        "remote_digest_verified": true,
+        "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-r0-v1/receipt-b-R0-v1.zip"
+      },
+      {
+        "name": "receipt_b-0.1.2-py3-none-any.whl",
+        "bytes": 35519,
+        "sha256": "499d9250fa241350e108246990999eb06d294bd10b2b009396733b2b5593a556",
+        "remote_digest_verified": true,
+        "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-r0-v1/receipt_b-0.1.2-py3-none-any.whl"
+      },
+      {
+        "name": "R0_HANDOFF_README.md",
+        "bytes": 5746,
+        "sha256": "bd55b2b1dedc9d7bfde864249c5b0cac0a8cb06195381094541851bb13bd7d40",
+        "remote_digest_verified": true,
+        "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-r0-v1/R0_HANDOFF_README.md"
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 275,
+        "sha256": "2420b1a969ef45affdb21f0820c706b0f284c849926c448ab6956a5856567839",
+        "remote_digest_verified": true,
+        "url": "https://github.com/Leejing47/receipt-feedback-loop/releases/download/b-r0-v1/SHA256SUMS.txt"
+      }
+    ]
+  },
+  "pull_request_at_publication": {
+    "url": "https://github.com/Leejing47/receipt-feedback-loop/pull/1",
+    "number": 1,
+    "head": "feat/b-training-experiments",
+    "head_sha": "aa4f52451ff534dd66a394c6faaa15002aac2974",
+    "base": "main",
+    "state": "open",
+    "merged": false,
+    "draft": false
+  },
+  "all_four_remote_asset_digests_verified": true,
+  "deployment_admitted": false
+}

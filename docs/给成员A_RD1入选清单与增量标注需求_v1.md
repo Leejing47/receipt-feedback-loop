@@ -34,6 +34,8 @@ R0 双模型已完成训练和 B 机器固定验证。现从冻结的 120 张 po
 
 ## 请 A 交付
 
+A 可从 [R0 模型预发布](https://github.com/Leejing47/receipt-feedback-loop/releases/tag/b-r0-v1) 获取同一版 `models/R0/detector.pt` 用于预标注：YOLO 单类 `class_id=0`、标签 `text_line`，推理尺寸 960、默认置信度 0.25，框为原图像素 `xyxy`。如使用 Label Studio，沿用现有坐标转换；预标注需人工逐框复核和补漏，不直接视作真值。
+
 1. 只对上述 20 张做 `text_line-v1` 人工复核标注：人工不可逆打码块不算 text_line；自然不可读文字保框并设 `legible=false`，可读行审核文字；总额独立复核，无可靠真值保留 null 并说明。
 2. 生成独立 RD1 增量快照（建议版本 `ds-rd1-v1`）：44 train（原 24 + 入选 20） / 6 val / 100 无真值 pool。初始 24 图标注、6 张验证的图和标注保持原字节；所有图的身份、group/source/original_split 不变；存留的 100 张 pool 不带真值。
 3. 快照保留同一来源 revision 和锁定测试摘要，`parent_version=ds-r0-v1`；附 `snapshot.json`、`samples.jsonl`、逐图标注及完整文件摘要，打包后给 ZIP SHA256。请另附新增可读/不可读行数、可靠金额张数及实际人工标注耗时；未记录的耗时可保留未知，不倒填估算当实测。

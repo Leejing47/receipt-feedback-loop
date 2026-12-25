@@ -1,0 +1,20 @@
+{
+  "title": "R0 模型包私有仓库发布与远端摘要核对",
+  "meaning": "将真实 R0 模型 ZIP、0.1.2 wheel、交接说明和 SHA256 清单发布到已授权的私有仓库，核对 GitHub 附件字节数及摘要，更新 B 的 PR。",
+  "limitation": "发布为研究基线预发布，R0 三项质量未达门槛；不代表已准入、已完成真实 FB 或已合并 main；不含原图、标注或锁定测试内容。",
+  "command": [
+    ".venv-b\\Scripts\\python.exe",
+    ".cache/publish_b_handoff.py",
+    "--request",
+    "outputs/publishing/r0/request.json",
+    "--phase",
+    "all"
+  ],
+  "started_at": "2026-12-25T11:27:38.837544+00:00",
+  "finished_at": "2026-12-25T11:27:55.665875+00:00",
+  "exit_code": 0,
+  "log_sha256": "f7f7cbe84c606a8fad9de1fda61995e229f186c1fff2c9a24cd8ba7ad52132fc",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "05d46e087ce425a58291f5ebcb40e5a7558aa5bcea301e5618030735380efbd7",
+  "captured_at": "2026-12-25T11:27:56.126189+00:00"
+}
