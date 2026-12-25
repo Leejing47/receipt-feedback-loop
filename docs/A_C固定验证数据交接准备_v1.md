@@ -13,6 +13,8 @@
 2. 请 C 回传接收文件的字节数、SHA256，以及在其机器上的 `python -m receipt_b validate --snapshot <解压目录>/snapshot.json` 结果。收到一致验收后才记为 C 已接收固定验证集。
 3. B 的正式 R0 包与协议原件到位后，C 按 B 的命令在本机固定 6 张 val 上重放 `evaluate` 和 `benchmark`；记录真实设备、线程数、指标与计时。不能把 B 机器开发计时当成 C 答辩机准入计时。
 
-## B 协议原件待取得
+## B 协议原件核对（2026-12-26 更新）
 
-B 的《A提案核对回复与选样口径 v1》回传了协议逻辑 SHA256 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`、协议 JSON 字节 SHA256 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`，并称已生成 `artifacts/protocol.json`。A 本次 `git fetch origin feat/b-training-experiments` 后远端仍为 `e711694`，该提交没有 `artifacts/protocol.json` 或 `artifacts/selection-policy-v1.json`，本机独立 B 工作树亦为 `e711694`。因此 A **尚未核对到协议原字节**；请 B 推送其新提交或私下交付这两个文件及训练源码提交号，再核对上述摘要。
+B 的《A提案核对回复与选样口径 v1》回传了协议逻辑 SHA256 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`、协议 JSON 字节 SHA256 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`。
+
+A 于 2026-12-26 再次 `git fetch origin feat/b-training-experiments`，远端已更新到 `5040571`，包含 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`、`artifacts/selections`、`artifacts/R0`。A 从远端读取 `artifacts/protocol.json` 原字节（49,325 字节），计算 SHA256 为 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`，与 B 回传的字节摘要一致（逻辑摘要未重算，沿用 B 回传值）；此前“远端仍为 `e711694`、缺协议原件”的结论已过时。
