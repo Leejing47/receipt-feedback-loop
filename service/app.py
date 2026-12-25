@@ -8,6 +8,7 @@ from typing import Any, Literal
 
 from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse
+from PIL import Image
 from pydantic import BaseModel, Field
 
 from .admission import check_admission
@@ -157,6 +158,12 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
             raise HTTPException(status_code=500, detail=f"inference failed: {type(exc).__name__}: {exc}") from exc
         payload["deployment_id"] = deployment["deployment_id"]
         payload["image_url"] = f"/uploads/{target.name}"
+        # Pre-annotation regions need positive original image dimensions; Mock backend
+        # reports None, so fill them from the stored upload without altering real outputs.
+        if not (isinstance(payload.get("width"), int) and payload["width"] > 0
+                and isinstance(payload.get("height"), int) and payload["height"] > 0):
+            with Image.open(target) as image:
+                payload["width"], payload["height"] = int(image.width), int(image.height)
         storage.insert_prediction(payload, str(target), deployment["deployment_id"])
         return payload
 
@@ -256,9 +263,14 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
                 prediction_attached = True
             except Exception as exc:  # task import already succeeded; keep it and report the gap
                 prediction_error = f"{type(exc).__name__}: {exc}"
-        storage.update_feedback(feedback_id, review_status="pushed", label_studio_task_id=task_id)
+        prediction_status = "attached" if prediction_attached else ("failed" if prediction else "not_attempted")
+        # Task creation succeeded; pre-annotation failure is stored explicitly and never
+        # marks the task as reviewed (review_status stays 'pushed' until A submits it).
+        storage.update_feedback(feedback_id, review_status="pushed", label_studio_task_id=task_id,
+                                ls_prediction_status=prediction_status, ls_prediction_error=prediction_error)
         return {"pushed": True, "duplicate": False, "label_studio_task_id": task_id,
-                "prediction_attached": prediction_attached, "prediction_error": prediction_error}
+                "prediction_attached": prediction_attached, "prediction_error": prediction_error,
+                "prediction_status": prediction_status}
 
     @app.post("/queue/{feedback_id}/review")
     def mark_reviewed(feedback_id: str) -> dict[str, Any]:
@@ -317,6 +329,8 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
                 "queue_duplicate_count": event["queue_duplicate_count"],
                 "review_status": event["review_status"],
                 "label_studio_task_id": event["label_studio_task_id"],
+                "label_studio_prediction_status": event["ls_prediction_status"],
+                "label_studio_prediction_error": event["ls_prediction_error"],
             }
             lines.append(json.dumps(record, ensure_ascii=False))
         content = "\n".join(lines) + ("\n" if lines else "")

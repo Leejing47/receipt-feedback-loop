@@ -32,6 +32,7 @@ class FakeLabelStudio:
         self.tasks: list[dict] = []
         self.predictions: list[tuple[str, dict]] = []
         self.fail_next = False
+        self.fail_prediction = False
 
     def create_task(self, payload: dict) -> str:
         if self.fail_next:
@@ -41,6 +42,8 @@ class FakeLabelStudio:
         return str(1000 + len(self.tasks))
 
     def create_prediction(self, task_id, payload: dict) -> dict:
+        if self.fail_prediction:
+            raise RuntimeError("simulated prediction outage")
         self.predictions.append((str(task_id), payload))
         return {"id": len(self.predictions)}
 
@@ -168,6 +171,7 @@ def test_push_retry_and_export(tmp_path: Path) -> None:
     ok = client.post(f"/queue/{fb['feedback_id']}/push").json()
     assert ok["pushed"] is True and ok["duplicate"] is False
     assert ok["label_studio_task_id"] == "1001"
+    assert ok["prediction_status"] == "attached"
     again = client.post(f"/queue/{fb['feedback_id']}/push").json()
     assert again["duplicate"] is True and len(fake_ls.tasks) == 1
     task_data = fake_ls.tasks[0]["data"]
@@ -189,6 +193,35 @@ def test_push_retry_and_export(tmp_path: Path) -> None:
     assert record["feedback_id"] == fb["feedback_id"]
     assert "protocol_sha256" in record and record["protocol_sha256"] is None
     assert record["review_status"] == "reviewed"
+    assert record["label_studio_prediction_status"] == "attached"
+    assert record["label_studio_prediction_error"] is None
+
+
+def test_preannotation_failure_is_recorded_without_marking_reviewed(tmp_path: Path) -> None:
+    client, fake_ls = _new_app(tmp_path)
+    pred = _predict(client)
+    fb = client.post("/feedback", json={
+        "prediction_id": pred["prediction_id"], "idempotency_key": "pf1",
+        "correct": False, "error_type": "wrong_text", "corrected_text": "25000",
+    }).json()["feedback"]
+
+    fake_ls.fail_prediction = True
+    pushed = client.post(f"/queue/{fb['feedback_id']}/push").json()
+    assert pushed["pushed"] is True and pushed["label_studio_task_id"] == "1001"
+    assert pushed["prediction_attached"] is False
+    assert pushed["prediction_status"] == "failed"
+    assert "simulated prediction outage" in pushed["prediction_error"]
+
+    # Task exists and is pushed for review, but never auto-marked reviewed.
+    item = client.get("/queue").json()["items"][0]
+    assert item["review_status"] == "pushed"
+    assert item["ls_prediction_status"] == "failed"
+    assert "simulated prediction outage" in item["ls_prediction_error"]
+
+    exported = client.get("/feedback/export", params={"model_version": "R0-mock"}).json()
+    record = json.loads(Path(exported["path"]).read_text(encoding="utf-8").splitlines()[0])
+    assert record["label_studio_prediction_status"] == "failed"
+    assert "simulated prediction outage" in record["label_studio_prediction_error"]
 
 
 def test_switch_requires_admin_and_rolls_back(tmp_path: Path) -> None:

@@ -54,7 +54,8 @@ class Storage:
                     corrected_text TEXT NOT NULL, duplicate_count INTEGER NOT NULL DEFAULT 0,
                     report_count INTEGER NOT NULL DEFAULT 1,
                     priority INTEGER NOT NULL DEFAULT 0, review_status TEXT NOT NULL DEFAULT 'pending',
-                    label_studio_task_id TEXT, created_at TEXT NOT NULL,
+                    label_studio_task_id TEXT, ls_prediction_status TEXT, ls_prediction_error TEXT,
+                    created_at TEXT NOT NULL,
                     protocol_sha256 TEXT, backend TEXT, threshold REAL,
                     correct INTEGER NOT NULL DEFAULT 0, legacy INTEGER NOT NULL DEFAULT 0
                 );
@@ -114,6 +115,8 @@ class Storage:
                 "threshold": "REAL",
                 "correct": "INTEGER NOT NULL DEFAULT 0",
                 "legacy": "INTEGER NOT NULL DEFAULT 0",
+                "ls_prediction_status": "TEXT",
+                "ls_prediction_error": "TEXT",
             })
             self._ensure_columns(db, "feedback_conflicts", {"event_id": "TEXT"})
             if not had_event_log:
@@ -304,7 +307,7 @@ class Storage:
             return self._feedback_row(db, feedback_id)
 
     def update_feedback(self, feedback_id: str, **fields: Any) -> None:
-        allowed = {"review_status", "label_studio_task_id"}
+        allowed = {"review_status", "label_studio_task_id", "ls_prediction_status", "ls_prediction_error"}
         values = {key: value for key, value in fields.items() if key in allowed}
         if not values:
             return
@@ -325,6 +328,7 @@ class Storage:
                              official_only: bool = False) -> list[dict[str, Any]]:
         """Return independent raw feedback events joined with their queue row metadata."""
         query = """SELECT e.*, f.review_status, f.label_studio_task_id, f.report_count,
+                          f.ls_prediction_status, f.ls_prediction_error,
                           f.duplicate_count AS queue_duplicate_count, f.priority
                    FROM feedback_events e
                    LEFT JOIN feedback f ON f.feedback_id = e.queue_feedback_id

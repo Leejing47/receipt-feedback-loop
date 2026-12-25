@@ -62,7 +62,7 @@ C 的答辩电脑使用 CPU 推理：`torch==2.6.0+cpu` 即可（无需 CUDA，�
 | POST | `/feedback` | 正确/有误、四类错误、修正文字；带幂等、合并、冲突处理 |
 | GET | `/queue` | 队列列表 + 各状态计数（pending / pushed / reviewed / retry / correct） |
 | GET | `/queue/{id}/conflicts` | 同一问题的不同修正意见（冲突记录） |
-| POST | `/queue/{id}/push` | 调 Label Studio 公开导入 API 建任务并附旧预测；失败置 `retry`，已推送不重复建 |
+| POST | `/queue/{id}/push` | 调 Label Studio 公开导入 API 建任务并附旧预测；已推送不重复建，同一 `feedback_id` 先查已有任务再建（幂等）；导入用 `?return_task_ids=true` 并用 `task_count`/`task_ids` 校验；预标注成功/失败状态与错误保存到队列记录，失败不改变 `review_status=pushed`（不自动标记已复核） |
 | POST | `/queue/{id}/review` | 标记已复核（后续由 A 导出并生成新数据快照） |
 | GET | `/feedback/export` | 从**原始事件日志**导出行级 JSONL（每个独立反馈事件一行）；可选 `model_version`、`protocol_sha256`、`official_only`、`include_correct`；默认只导有误反馈 |
 | GET | `/models` | 列出 `models/` 下的模型包及其用途/准入标记 |
@@ -117,7 +117,8 @@ C 的答辩电脑使用 CPU 推理：`torch==2.6.0+cpu` 即可（无需 CUDA，�
 .\.venv-c\Scripts\python.exe -m pytest tests -q
 ```
 
-当前 9 项测试全部通过（使用 TestClient + Mock 模型 + 假 Label Studio），覆盖：识别与上传回读、非图片拒绝、反馈幂等/合并/冲突、**合并请求重试幂等（key1/key2/key2 → 2 原始事件、1 队列行、report_count=2、1 次重试）**、**21 图/22 独立事件导出 22 行（重复候选可见）**、**导出过滤正确反馈/跨版本/无协议与冻结协议字段**、正确反馈不入队、Label Studio 失败重试与重复推送不建新任务、导出字段、管理员鉴权、切换失败保留旧部署、回滚、联调包未开开发模式被拒。
+当前 16 项测试全部通过（使用 TestClient + Mock 模型 + 假 Label Studio，另含针对模拟 Label Studio 1.22 HTTP 服务的客户端测试），覆盖：识别与上传回读、非图片拒绝、反馈幂等/合并/冲突、合并请求重试幂等（key1/key2/key2 → 2 原始事件、1 队列行、report_count=2、1 次重试）、21 图/22 独立事件导出 22 行（重复候选可见）、导出过滤正确反馈/跨版本/无协议与冻结协议字段、正确反馈不入队、Label Studio 失败重试与重复推送不建新任务、预标注失败显式记录且不标已复核、管理员鉴权、切换失败保留旧部署、回滚、联调包未开开发模式被拒。
+Label Studio 客户端专项测试覆盖：`?return_task_ids=true` 请求与 `task_count=1`/`task_ids=[id]` 校验、已有 `feedback_id` 任务复用不重复导入、响应缺任务 ID 时按 `feedback_id` 反查、响应丢失后重试不重复建任务、`task_count=0` 或多任务报错、旧版列表响应兼容。
 
 合成导出样例（21 张合成候选图、22 个独立事件、1 次重试、1 条正确反馈；队列 21 行、导出 22 行，`cand_20` 占 2 行）：
 
