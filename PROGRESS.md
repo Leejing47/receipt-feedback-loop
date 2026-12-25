@@ -18,12 +18,14 @@
 | A 电脑本机 C→Label Studio 联调 | 独立 C 工作树运行 `R0-mock`，用 pool 图 `cord_train_0009` 识别并上报漏框；推送到项目 4 生成任务 161，附旧预测；重复推送不增任务；用户已提交 1 条标注，A 已经 API 导出并将 C 队列置为 reviewed；`official_only=true` 复核前导出 0 条 | `docs/A_C本机联调回流_v1.md`、`docs/evidence/A_feedback_local_integration_summary.json`；**本机 Mock 集成，非 C 电脑跨机推送，不计正式 FB，未作独立标注质量复核** |
 | A 反馈图像修复与截图 | C 图片 URL GET 200 但无跨域响应头，Label Studio 页面加载失败；A 经两份原图 SHA256 一致核验，通过公开 API 将任务 161 图片改为同源本地图像 URL 并保留原 C URL；刷新后原图可见 | `scripts/repair_a_feedback_task_image.py`、`evidence/A/14_反馈回流任务161原图可见.jpg`；旧预测 1、人工标注 0，截图仅为联调可见性证据 |
 | A 反馈标注导出与回写 | 用户提交任务 161；公开 API 返回 1 条 annotation、12 个文本框、36 个结果项；单任务导出身份和图片摘要一致，原 C URL 保留；C 队列 reviewed=1 | 忽略目录 `data/handoffs/a_c_local_integration_task161_export.json`，SHA256 `42b0c1efde8bd345ecf3812466c0b263f3cce8df18ed2f4b2cbe5e8a1e2307c7`；截图 `15_`、`16_`；结构已核对，转写准确性未独立复核 |
+| A 正式协议提案核对 | 已对照 B 提案文件、提案 JSON、正式配置和 A 快照，确认 24/6/120 及文本行口径一致；列出 FB 样本、跨组 ID 规则、训练预算和 C 准入设备等冻结前问题 | `docs/A_正式实验协议提案核对_v1.md`；这是技术核对，不是 A/B/C 签名或协议冻结 |
 | 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py` 的**未提交改动**；服务重启或当前在线状态未再次保证 |
 
 ## 当前正在进行的工作
 
 - C 已回传候选池接收/核验结果，A 已只读核对其接口修复提交；A 的独立反馈项目 4 已完成一条本机 Mock 联调任务（161）的提交、API 导出和队列状态回写，截图 `14_` 至 `16_` 已保存。当前需把联调结论交给 C，并推进正式协议与模型。C 电脑跨机互通仍未解决。
 - B 的协议冻结提案仍待三人确认。**当前开发停点是从已验收 R0 进入正式协议和真实反馈采集，而不是重复标注冷启动集。**
+- A 已完成技术核对并写好给 B/C 的确认请求；目前没有可证明首轮 20 张不同候选图真实错误反馈的材料，也没有三方签名。
 
 ## 尚未完成的工作
 
@@ -60,12 +62,13 @@
 - 本次本机联调新增：独立 B/C 工作树和 C 虚拟环境（在仓库同级目录，未改分支业务代码）、`docs/A_C本机联调回流_v1.md`、`../给C_本机回流联调结果与依赖缺口_v1.md`；保存忽略目录 API 审计。当前尚无新截图。
 - 本次任务 161 图片修复新增：`scripts/repair_a_feedback_task_image.py`、`evidence/A/14_反馈回流任务161原图可见.jpg`；更新报告配图清单和 C 联调记录，截图保存后已立即告知用户。未改 C 业务代码。
 - 本次任务 161 提交与导出新增：`evidence/A/15_反馈回流任务161人工提交完成.jpg`、`evidence/A/16_反馈回流项目1任务1提交1预测.jpg`，保存时均已立即告知用户；私有导出在 `data/handoffs/a_c_local_integration_task161_export.json`。跟踪摘要 `docs/evidence/A_feedback_local_integration_summary.json`；更新本文件、交接、决策和本机联调记录。未改业务代码。
+- 本次协议核对新增：`docs/A_正式实验协议提案核对_v1.md`；只读核对 B 提案 JSON 与正式配置，未写入任何成员签名、阈值或协议产物，未修改业务代码，无新截图。
 - 前一轮已存在且本轮未改：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**不要清理、覆盖或混入当前任务提交。**
 - 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
 
 ## 下一步具体做什么
 
-候选池包已由 C 回传核验通过；A 项目 4 的本机 Mock 联调任务 161 已提交、导出、状态回写并保存截图。**当前具体停在把联调结论交给 C、三人确认正式实验协议与取得正式 R0 模型；后续真实反馈尚未启动。**下一条任务见 [HANDOFF.md](HANDOFF.md) 末尾。
+候选池包已由 C 回传核验通过；A 项目 4 的本机 Mock 联调任务 161 已提交、导出、状态回写并保存截图；A 已核对 B 的正式协议提案并整理冻结前问题。**当前具体停在 B/C 回答 FB 样本与分组规则、三人确认正式协议及取得正式 R0 模型；后续真实反馈尚未启动。**下一条任务见 [HANDOFF.md](HANDOFF.md) 末尾。
 
 ## 如何验证当前成果
 
