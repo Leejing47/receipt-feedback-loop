@@ -1,0 +1,34 @@
+{
+  "scope": "isolated synthetic contract reproduction; no actual candidate/test/feedback data",
+  "reviewed_c_commit": "6ed5b16d1b4c85d8b7dfe4ddfe974028a14c2b20",
+  "storage_source_sha256": "94e3be4ccb0e4462c45b13a5f7ead122cdfce69fb4826839a4854b8162d03f03",
+  "original_key_retry": {
+    "passed": true,
+    "report_count": 1,
+    "duplicate_count": 1
+  },
+  "merged_key_retry": {
+    "passed": false,
+    "expected_report_count": 2,
+    "expected_duplicate_count": 1,
+    "actual_report_count": 3,
+    "actual_duplicate_count": 0,
+    "actual_meta": {
+      "duplicate": false,
+      "merged": true,
+      "conflict": false
+    }
+  },
+  "queue_export_vs_raw_events": {
+    "compatible": false,
+    "queue_rows": 21,
+    "raw_events": 22,
+    "merged_sample_report_count": 2,
+    "merged_sample_selected_from_queue": false,
+    "merged_sample_selected_from_raw": true,
+    "queue_first_selected": "SYNTHETIC-000",
+    "raw_first_selected": "SYNTHETIC-020"
+  },
+  "status": "needs_C_changes",
+  "limitation": "Pinned queue exporter only. A future event-log exporter requires endpoint retesting. Synthetic files never enter the experiment ledger."
+}

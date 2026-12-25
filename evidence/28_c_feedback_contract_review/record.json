@@ -1,0 +1,20 @@
+{
+  "title": "C反馈导出与幂等契约合成复现",
+  "meaning": "在独立SQLite库运行已核对的C 6ed5b16存储代码，复现合并后请求重试被重复计票，以及队列聚合导出改变B的FB选样结果。",
+  "limitation": "退出码2表示发现接口问题，不是B正式实验失败；所有输入、协议和选样文件均明确为合成测试，不读取真实候选或测试真值，不修改C分支。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/check_c_feedback_contract.py",
+    "--storage",
+    ".cache/c-review/6ed5b16d1b4c85d8b7dfe4ddfe974028a14c2b20/storage.py",
+    "--out",
+    "outputs/c_handoff/c-contract-review-6ed5-v1"
+  ],
+  "started_at": "2026-12-25T02:41:52.132554+00:00",
+  "finished_at": "2026-12-25T02:41:52.986808+00:00",
+  "exit_code": 2,
+  "log_sha256": "db04a2d1c8c36ae4cbed798e8d0df807cfd130c1151b90d95ac30566af907802",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "4dea497e88798e0da99160d5f4672b164a54062c0712610cc52d79f241233d22",
+  "captured_at": "2026-12-25T02:41:53.944628+00:00"
+}

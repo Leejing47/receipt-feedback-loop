@@ -1,0 +1,18 @@
+{
+  "title": "C字段兼容及原始事件计数回归",
+  "meaning": "验证C额外字段可读、无正式协议的联调反馈拒绝、report_count不冒充独立事件、原始独立事件与幂等重试的实际选样行为，并运行全部回归。",
+  "limitation": "仅为合成软件测试，不生成正式protocol或训练/评估成绩；不能据此认定C当前聚合导出已兼容原始事件契约。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-25T02:41:52.470577+00:00",
+  "finished_at": "2026-12-25T02:42:15.718834+00:00",
+  "exit_code": 0,
+  "log_sha256": "fecbee2ac2727733ab70d099ddb322bf59b21fc4026daf51b0e7d0d41c6ffcf7",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "dba033865a2c95742906ac2be626c078fff59b68beb3a4e578fbd2edc82f12a5",
+  "captured_at": "2026-12-25T02:42:16.449175+00:00"
+}
