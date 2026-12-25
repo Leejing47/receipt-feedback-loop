@@ -11,7 +11,7 @@
 | 位置 | 本次核到的提交 | 内容与限制 |
 | --- | --- | --- |
 | 本机 `feat/a-data-foundation` | 业务代码基线 `bc83af5` | A 数据/Label Studio/版本脚本；本次另提交交接文档，有两处未提交代码改动，见下文 |
-| `origin/feat/b-training-experiments` | `e711694` | `receipt_b/`、训练/评估/协议/选样/打包工具；正式配置签名为空、门槛为空 |
+| `origin/feat/b-training-experiments` | 本轮 fetch 后仍为 `e711694` | `receipt_b/`、训练/评估/协议/选样/打包工具；此旧提交正式配置签名为空、门槛为空，且无 B 新回传所称的协议原件；需 B 推送或私下交付 |
 | `origin/feat/c-feedback-api` | `888a2b8`，含修复 `7580920` | C 回传 16 项测试通过，A 未重跑；A 电脑本机运行 C 代码已联调真实 Label Studio 的 Mock 任务，C 电脑跨机仍未联调 |
 | `origin/main` | `1b1f4d2` | 仅项目初始化；A/B/C 工作尚未合并，不能从 `main` 启动完整系统 |
 | 标签 `b-c-integration-v000-e1` | `4ba0bc0` | 旧一轮兼容训练模型的联调发行物；不是正式 R0 |
@@ -47,6 +47,8 @@ git branch -a
 
 A→C 候选池原图交接包已在本机 `data/handoffs/a_to_c_pool_v1.zip` 生成，247,755,443 字节，SHA256 `781f22f1af85c9019d4336bdbcb1a6818122e1629850d8aa8d1a5099dab2ead0`。ZIP 只有 120 张正式 R0 pool 图片和 `pool_images.jsonl`（ID、图片相对路径、SHA256），无标注和测试内容；121 条目 CRC 与逐图哈希已核对。具体见 [A_C候选池交接_v1.md](docs/A_C候选池交接_v1.md)。C 的 `../给A_候选池核验与反馈回流接口修复回传_v1.md` 报告已接收，ZIP/清单/120 张逐图哈希一致；A 未在 C 机器重跑。
 
+供 C 固定 6 张验证评测的完整 `ds-r0-v1.zip` 已由 A 再核验：320,685,635 字节、SHA256 `541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36`、182 条目 CRC 无误；**尚未实际发送给 C**。交接操作与不包含锁定测试的边界见 [A_C固定验证数据交接准备_v1.md](docs/A_C固定验证数据交接准备_v1.md)。
+
 Label Studio 本机项目：1 为冷启动 30 图，2 为第二轮可读性复核 30 图，3 为锁定测试逐图复核 100 图；**4 为反馈回流复核项目，现有 1 条本机 Mock 联调任务 161、1 条已提交人工标注、1 条旧预测**，沿用 `label_studio/review_config.xml`。A 截图在本机忽略目录 `evidence/A/`；`13_` 显示锁定测试 100/100，`14_` 至 `16_` 显示任务原图、标注提交和项目 1/1 完成。任务 161 的私有 API 导出在 `data/handoffs/a_c_local_integration_task161_export.json`，SHA256 `42b0c1efde8bd345ecf3812466c0b263f3cce8df18ed2f4b2cbe5e8a1e2307c7`；公开摘要见 [A_feedback_local_integration_summary.json](docs/evidence/A_feedback_local_integration_summary.json)。项目 4 的联调记录见 [A_C本机联调回流_v1.md](docs/A_C本机联调回流_v1.md)，不能把 Mock 任务当正式反馈。
 
 异地联调采用本机集成替代跨机网络：同级独立工作树 `../receipt-feedback-loop-c-local` @ `888a2b8`、`../receipt-feedback-loop-b-local` @ `e711694`。C 虚拟环境位于前者的 `.venv-c`，额外安装 `Pillow 11.3.0`（C 的 `requirements-c.txt` 漏声明，已通知其修复）；C 服务只监听 `127.0.0.1:8000`，通过本机私有 `.env` 的 Label Studio Token 对接项目 4，Token 不写入 Git/交接文件。B 工作树通过 `PYTHONPATH` 提供 `receipt_b.label_studio` 预标注转换，未加载正式模型。服务是否仍运行要检查 `GET http://127.0.0.1:8000/health`；若重启须在进程环境重新配置 `LABEL_STUDIO_URL`、`LABEL_STUDIO_PROJECT_ID=4`、`LABEL_STUDIO_TOKEN`、`C_PUBLIC_BASE_URL=http://127.0.0.1:8000` 和 `PYTHONPATH`，不得在命令或截图中明文输出令牌。
@@ -68,6 +70,6 @@ B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A �
 
 ## 下一位 Codex 直接执行的第一条任务
 
-**取得并核对 B 已生成的协议产物，同时收 C 的反馈采集和设备回复。** B 的回传在 `../给成员A和C_A提案核对回复与选样口径_v1.md`：其声称已技术冻结 R0 协议，逻辑摘要 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`，JSON 文件 SHA256 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`；A 尚未本机复验。B 明确 FB/RD 同池独立、跨组可重复、同分支跨轮不可重复；R0 在回传时仍在训练，FB1/RD1 未启动。C 应回传首轮真实错误反馈收集计划、目标 CPU 4 线程环境确认，以及 Pillow/CORS 修复结果。不得将 Mock 任务当正式 FB。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
+**取得 B 协议原件并按回传 SHA256 复验；把已核验的完整 R0 快照通过组内私有渠道交 C 并收 C 的验收。** A 本轮 `git fetch` 后 B 远端仍为 `e711694`，没有 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`；请 B 推送新提交或交文件。B 回传的协议逻辑摘要是 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`，文件 SHA256 是 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`。A 的完整 ZIP 和交付步骤见 [A_C固定验证数据交接准备_v1.md](docs/A_C固定验证数据交接准备_v1.md)；本轮未发送。C 另需回传首轮真实错误反馈计划、目标 CPU 4 线程环境确认，以及 Pillow/CORS 修复结果。不得将 Mock 任务当正式 FB。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
 
 后续依次：与 C 确认项目 4 的跨机地址和可访问图片 URL → 一次真实反馈到 Label Studio 并复核导出 → 构建首轮增量快照；同时完成计时对照和表格；三人对实验协议、签名和准入阈值作真实确认。具体待办见 [PROGRESS.md](PROGRESS.md)。
