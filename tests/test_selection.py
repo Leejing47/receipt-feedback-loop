@@ -31,6 +31,18 @@ def test_history_cannot_skip_a_round(protocol, tmp_path):
         freeze_selection(protocol, "RD", 2, [], tmp_path / "invalid.json")
 
 
+def test_branches_may_overlap_but_cannot_share_selection_history(protocol, tmp_path):
+    rd_path = tmp_path / "SYNTHETIC_rd1.json"
+    rd = freeze_selection(protocol, "RD", 1, [], rd_path)
+    events_path = tmp_path / "SYNTHETIC_feedback.jsonl"
+    write_jsonl(events_path, feedback(protocol, rd["selected_ids"]))
+    fb_path = tmp_path / "SYNTHETIC_fb1.json"
+    fb = freeze_selection(protocol, "FB", 1, [], fb_path, events=events_path)
+    assert set(fb["selected_ids"]) == set(rd["selected_ids"])
+    with pytest.raises(ValueError, match="another branch"):
+        freeze_selection(protocol, "RD", 2, [fb_path], tmp_path / "invalid.json")
+
+
 def test_feedback_must_be_real_and_sufficient(protocol, tmp_path):
     with pytest.raises(ValueError, match="real, traceable"):
         freeze_selection(protocol, "FB", 1, [], tmp_path / "invalid.json")

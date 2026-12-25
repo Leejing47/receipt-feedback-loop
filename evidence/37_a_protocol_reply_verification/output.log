@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\verify_a_protocol_reply.py", line 3, in <module>
+    from receipt_b.io import digest
+ModuleNotFoundError: No module named 'receipt_b'
