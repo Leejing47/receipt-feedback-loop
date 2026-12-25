@@ -180,6 +180,7 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
             "image_sha256": prediction["image_sha256"],
             "protocol_sha256": prediction_payload.get("protocol_sha256"),
             "deployment_id": prediction["deployment_id"],
+            "bundle_sha256": prediction_payload.get("bundle_sha256"),
             "backend": prediction_payload.get("backend"),
             "threshold": prediction_payload.get("confidence_threshold"),
             "error_type": request.error_type or "",
@@ -195,6 +196,7 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
             "duplicate": meta["duplicate"],
             "merged": meta["merged"],
             "conflict": meta["conflict"],
+            "event_id": saved.get("event_id"),
             "feedback": saved,
         }
 
@@ -270,45 +272,62 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
 
     @app.get("/feedback/export")
     def export_feedback(model_version: str | None = None,
+                        protocol_sha256: str | None = None,
+                        official_only: bool = Query(default=False),
                         include_correct: bool = Query(default=False)) -> dict[str, Any]:
-        items = [
-            item for item in storage.queue(include_correct=include_correct)
-            if model_version is None or item["model_version"] == model_version
-        ]
+        """Export independent raw feedback events (one line per logical feedback).
+
+        The queue table aggregates repeated reports of the same issue, but FB selection
+        counts independent events; history cannot be reconstructed from aggregates, so
+        this endpoint reads the append-only ``feedback_events`` log.
+        ``official_only=true`` drops events without a frozen protocol digest
+        (mock / integration-only bundles), and ``model_version`` / ``protocol_sha256``
+        restrict the export to one round's model and protocol.
+        """
+        events = storage.list_feedback_events(
+            model_version=model_version, protocol_sha256=protocol_sha256,
+            include_correct=include_correct, official_only=official_only,
+        )
         export_dir = base_dir / "feedback"
         export_dir.mkdir(parents=True, exist_ok=True)
-        name = f"{model_version or 'all'}_events.jsonl"
+        suffix = "_official" if official_only else ""
+        name = f"{model_version or 'all'}{suffix}_events.jsonl"
         path = export_dir / name
         lines: list[str] = []
-        for item in items:
-            row = storage.get_prediction(item["prediction_id"])
-            prediction = json.loads(row["payload_json"]) if row else {}
+        for event in events:
             record = {
-                "feedback_id": item["feedback_id"],
-                "prediction_id": item["prediction_id"],
-                "idempotency_key": item["idempotency_key"],
-                "sample_id": item["sample_id"],
-                "model_version": item["model_version"],
-                "image_sha256": item["image_sha256"],
-                "protocol_sha256": prediction.get("protocol_sha256", item.get("protocol_sha256")),
-                "deployment_id": item["deployment_id"],
-                "error_type": item["error_type"],
-                "corrected_text": item["corrected_text"],
-                "created_at": item["created_at"],
-                "correct": bool(item["correct"]),
-                "report_count": item["report_count"],
-                "duplicate_count": item["duplicate_count"],
-                "review_status": item["review_status"],
-                "label_studio_task_id": item["label_studio_task_id"],
+                "feedback_id": event["event_id"],
+                "queue_feedback_id": event["queue_feedback_id"],
+                "prediction_id": event["prediction_id"],
+                "idempotency_key": event["idempotency_key"],
+                "sample_id": event["sample_id"],
+                "model_version": event["model_version"],
+                "image_sha256": event["image_sha256"],
+                "protocol_sha256": event["protocol_sha256"],
+                "deployment_id": event["deployment_id"],
+                "bundle_sha256": event["bundle_sha256"],
+                "backend": event["backend"],
+                "confidence_threshold": event["confidence_threshold"],
+                "error_type": event["error_type"],
+                "corrected_text": event["corrected_text"],
+                "created_at": event["created_at"],
+                "correct": bool(event["correct"]),
+                "retry_count": event["retry_count"],
+                "queue_report_count": event["report_count"],
+                "queue_duplicate_count": event["queue_duplicate_count"],
+                "review_status": event["review_status"],
+                "label_studio_task_id": event["label_studio_task_id"],
             }
             lines.append(json.dumps(record, ensure_ascii=False))
         content = "\n".join(lines) + ("\n" if lines else "")
         path.write_text(content, encoding="utf-8")
         return {
             "path": str(path),
-            "count": len(items),
+            "count": len(events),
             "sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
             "model_version": model_version,
+            "protocol_sha256": protocol_sha256,
+            "official_only": official_only,
             "include_correct": include_correct,
         }
 

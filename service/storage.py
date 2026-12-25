@@ -35,6 +35,9 @@ class Storage:
 
     def initialize(self) -> None:
         with self.connect() as db:
+            had_event_log = db.execute(
+                "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'feedback_events'"
+            ).fetchone() is not None
             db.executescript(
                 """
                 CREATE TABLE IF NOT EXISTS predictions (
@@ -53,14 +56,37 @@ class Storage:
                     priority INTEGER NOT NULL DEFAULT 0, review_status TEXT NOT NULL DEFAULT 'pending',
                     label_studio_task_id TEXT, created_at TEXT NOT NULL,
                     protocol_sha256 TEXT, backend TEXT, threshold REAL,
-                    correct INTEGER NOT NULL DEFAULT 0
+                    correct INTEGER NOT NULL DEFAULT 0, legacy INTEGER NOT NULL DEFAULT 0
+                );
+                -- Append-only log of independent logical feedback events.
+                -- Every client idempotency_key lives here exactly once, including
+                -- requests that were merged into an earlier queue issue row.
+                CREATE TABLE IF NOT EXISTS feedback_events (
+                    event_id TEXT PRIMARY KEY,
+                    prediction_id TEXT NOT NULL,
+                    idempotency_key TEXT NOT NULL UNIQUE,
+                    sample_id TEXT NOT NULL,
+                    model_version TEXT NOT NULL,
+                    image_sha256 TEXT NOT NULL,
+                    protocol_sha256 TEXT,
+                    deployment_id TEXT NOT NULL,
+                    bundle_sha256 TEXT,
+                    backend TEXT,
+                    confidence_threshold REAL,
+                    error_type TEXT NOT NULL,
+                    corrected_text TEXT NOT NULL,
+                    correct INTEGER NOT NULL DEFAULT 0,
+                    created_at TEXT NOT NULL,
+                    queue_feedback_id TEXT,
+                    retry_count INTEGER NOT NULL DEFAULT 0
                 );
                 CREATE TABLE IF NOT EXISTS feedback_conflicts (
                     conflict_id TEXT PRIMARY KEY, feedback_id TEXT NOT NULL,
                     prediction_id TEXT NOT NULL, sample_id TEXT NOT NULL,
                     image_sha256 TEXT NOT NULL, model_version TEXT NOT NULL,
                     error_type TEXT NOT NULL, corrected_text TEXT NOT NULL,
-                    idempotency_key TEXT NOT NULL, created_at TEXT NOT NULL
+                    idempotency_key TEXT NOT NULL, created_at TEXT NOT NULL,
+                    event_id TEXT
                 );
                 CREATE TABLE IF NOT EXISTS deployments (
                     deployment_id TEXT PRIMARY KEY, model_version TEXT NOT NULL,
@@ -87,7 +113,13 @@ class Storage:
                 "backend": "TEXT",
                 "threshold": "REAL",
                 "correct": "INTEGER NOT NULL DEFAULT 0",
+                "legacy": "INTEGER NOT NULL DEFAULT 0",
             })
+            self._ensure_columns(db, "feedback_conflicts", {"event_id": "TEXT"})
+            if not had_event_log:
+                # Pre-event-log rows have no original request evidence; mark them as
+                # development history so they are never exported as formal FB events.
+                db.execute("UPDATE feedback SET legacy = 1")
 
     @staticmethod
     def _ensure_columns(db: sqlite3.Connection, table: str, columns: dict[str, str]) -> None:
@@ -113,80 +145,139 @@ class Storage:
             return db.execute("SELECT * FROM predictions WHERE prediction_id = ?", (prediction_id,)).fetchone()
 
     # ----- feedback -----
-    def _feedback_row(self, db: sqlite3.Connection, feedback_id: str) -> sqlite3.Row:
+    def _feedback_row(self, db: sqlite3.Connection, feedback_id: str) -> sqlite3.Row | None:
         return db.execute("SELECT * FROM feedback WHERE feedback_id = ?", (feedback_id,)).fetchone()
 
-    def insert_feedback(self, item: dict[str, Any]) -> tuple[dict[str, Any], dict[str, bool]]:
-        """Insert one feedback event with idempotency, merge and conflict handling.
+    def get_feedback_event(self, idempotency_key: str) -> dict[str, Any] | None:
+        with self.connect() as db:
+            row = db.execute("SELECT * FROM feedback_events WHERE idempotency_key = ?", (idempotency_key,)).fetchone()
+            return dict(row) if row else None
 
-        - Same ``idempotency_key`` is a client retry: it only bumps ``duplicate_count``.
-        - Same image + same error_type + same model version is the same issue:
-          it bumps ``report_count`` instead of creating a second queue row.
-        - A different correction text for the same issue is kept in feedback_conflicts.
+    def insert_feedback(self, item: dict[str, Any]) -> tuple[dict[str, Any], dict[str, bool]]:
+        """Record one feedback request.
+
+        Two layers are kept:
+        - ``feedback_events``: append-only log of independent logical events. Every
+          ``idempotency_key`` is stored here once, including requests later merged into
+          an existing queue issue row, so retries of merged requests are still detected.
+        - ``feedback``: aggregated issue rows shown in the UI queue.
+
+        Rules:
+        - Same ``idempotency_key`` anywhere in the event log -> client retry only:
+          bump the event and queue retry counters, never ``report_count``.
+        - New key for the same image + error_type + model_version -> new raw event row,
+          merged into the existing queue issue (``report_count`` +1).
+        - A different correction text for the same issue is kept in ``feedback_conflicts``.
         """
         meta = {"duplicate": False, "merged": False, "conflict": False}
         correct = bool(item.get("correct"))
         with self.connect() as db:
-            existing_retry = db.execute(
-                "SELECT * FROM feedback WHERE idempotency_key = ?", (item["idempotency_key"],)
+            existing_event = db.execute(
+                "SELECT * FROM feedback_events WHERE idempotency_key = ?", (item["idempotency_key"],)
             ).fetchone()
-            if existing_retry:
+            if existing_event:
                 db.execute(
-                    "UPDATE feedback SET duplicate_count = duplicate_count + 1 WHERE feedback_id = ?",
-                    (existing_retry["feedback_id"],),
+                    "UPDATE feedback_events SET retry_count = retry_count + 1 WHERE event_id = ?",
+                    (existing_event["event_id"],),
                 )
+                queue_id = existing_event["queue_feedback_id"] or existing_event["event_id"]
+                if db.execute("SELECT 1 FROM feedback WHERE feedback_id = ?", (queue_id,)).fetchone():
+                    db.execute(
+                        "UPDATE feedback SET duplicate_count = duplicate_count + 1 WHERE feedback_id = ?",
+                        (queue_id,),
+                    )
+                    meta["duplicate"] = True
+                    saved = dict(self._feedback_row(db, queue_id))
+                    saved["event_id"] = existing_event["event_id"]
+                    return saved, meta
                 meta["duplicate"] = True
-                return dict(self._feedback_row(db, existing_retry["feedback_id"])), meta
+                saved = dict(existing_event)
+                saved["feedback_id"] = existing_event["event_id"]
+                return saved, meta
 
-            if not correct:
+            event_id = item["feedback_id"]
+            if correct:
+                queue_id = event_id
+                db.execute(
+                    """INSERT INTO feedback
+                    (feedback_id, prediction_id, idempotency_key, sample_id, model_version,
+                     image_sha256, deployment_id, error_type, corrected_text, priority, created_at,
+                     protocol_sha256, backend, threshold, correct, review_status)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (event_id, item["prediction_id"], item["idempotency_key"], item["sample_id"],
+                     item["model_version"], item["image_sha256"], item["deployment_id"],
+                     "", "", 0, item["created_at"], item.get("protocol_sha256"),
+                     item.get("backend"), item.get("threshold"), 1, "correct"),
+                )
+            else:
                 target = db.execute(
                     """SELECT * FROM feedback
-                    WHERE image_sha256 = ? AND error_type = ? AND model_version = ? AND correct = 0
+                    WHERE image_sha256 = ? AND error_type = ? AND model_version = ?
+                      AND correct = 0 AND legacy = 0
                     ORDER BY created_at LIMIT 1""",
                     (item["image_sha256"], item["error_type"], item["model_version"]),
                 ).fetchone()
                 if target:
+                    queue_id = target["feedback_id"]
                     report_count = int(target["report_count"]) + 1
                     priority = combined_priority(target["error_type"], report_count)
                     db.execute(
                         "UPDATE feedback SET report_count = ?, priority = ? WHERE feedback_id = ?",
-                        (report_count, priority, target["feedback_id"]),
+                        (report_count, priority, queue_id),
                     )
                     corrected = (item.get("corrected_text") or "").strip()
                     if corrected and corrected != (target["corrected_text"] or "").strip():
                         duplicate_conflict = db.execute(
                             """SELECT 1 FROM feedback_conflicts
                             WHERE feedback_id = ? AND corrected_text = ?""",
-                            (target["feedback_id"], corrected),
+                            (queue_id, corrected),
                         ).fetchone()
                         if not duplicate_conflict:
                             db.execute(
                                 """INSERT INTO feedback_conflicts
                                 (conflict_id, feedback_id, prediction_id, sample_id, image_sha256,
-                                 model_version, error_type, corrected_text, idempotency_key, created_at)
-                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                                (f"conflict-{uuid.uuid4().hex}", target["feedback_id"], item["prediction_id"],
+                                 model_version, error_type, corrected_text, idempotency_key,
+                                 created_at, event_id)
+                                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                                (f"conflict-{uuid.uuid4().hex}", queue_id, item["prediction_id"],
                                  item["sample_id"], item["image_sha256"], item["model_version"],
-                                 item["error_type"], corrected, item["idempotency_key"], utc_now()),
+                                 item["error_type"], corrected, item["idempotency_key"], utc_now(),
+                                 event_id),
                             )
                             meta["conflict"] = True
                     meta["merged"] = True
-                    return dict(self._feedback_row(db, target["feedback_id"])), meta
+                else:
+                    queue_id = event_id
+                    db.execute(
+                        """INSERT INTO feedback
+                        (feedback_id, prediction_id, idempotency_key, sample_id, model_version,
+                         image_sha256, deployment_id, error_type, corrected_text, priority, created_at,
+                         protocol_sha256, backend, threshold, correct, review_status)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                        (event_id, item["prediction_id"], item["idempotency_key"], item["sample_id"],
+                         item["model_version"], item["image_sha256"], item["deployment_id"],
+                         item["error_type"], item.get("corrected_text", ""), item["priority"],
+                         item["created_at"], item.get("protocol_sha256"), item.get("backend"),
+                         item.get("threshold"), 0, "pending"),
+                    )
 
             db.execute(
-                """INSERT INTO feedback
-                (feedback_id, prediction_id, idempotency_key, sample_id, model_version,
-                 image_sha256, deployment_id, error_type, corrected_text, priority, created_at,
-                 protocol_sha256, backend, threshold, correct, review_status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (item["feedback_id"], item["prediction_id"], item["idempotency_key"], item["sample_id"],
-                 item["model_version"], item["image_sha256"], item["deployment_id"],
-                 "" if correct else item["error_type"], "" if correct else item.get("corrected_text", ""),
-                 0 if correct else item["priority"], item["created_at"],
-                 item.get("protocol_sha256"), item.get("backend"), item.get("threshold"),
-                 1 if correct else 0, "correct" if correct else "pending"),
+                """INSERT INTO feedback_events
+                (event_id, prediction_id, idempotency_key, sample_id, model_version,
+                 image_sha256, protocol_sha256, deployment_id, bundle_sha256, backend,
+                 confidence_threshold, error_type, corrected_text, correct, created_at,
+                 queue_feedback_id, retry_count)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0)""",
+                (event_id, item["prediction_id"], item["idempotency_key"], item["sample_id"],
+                 item["model_version"], item["image_sha256"], item.get("protocol_sha256"),
+                 item["deployment_id"], item.get("bundle_sha256"), item.get("backend"),
+                 item.get("threshold"), "" if correct else item["error_type"],
+                 "" if correct else item.get("corrected_text", ""), 1 if correct else 0,
+                 item["created_at"], queue_id),
             )
-            return dict(self._feedback_row(db, item["feedback_id"])), meta
+            saved = dict(self._feedback_row(db, queue_id))
+            saved["event_id"] = event_id
+            return saved, meta
 
     def queue(self, status: str | None = None, include_correct: bool = False) -> list[dict[str, Any]]:
         query = """SELECT f.*, (SELECT COUNT(*) FROM feedback_conflicts c WHERE c.feedback_id = f.feedback_id) AS conflict_count
@@ -227,6 +318,31 @@ class Storage:
                 "SELECT * FROM feedback_conflicts WHERE feedback_id = ? ORDER BY created_at", (feedback_id,)
             ).fetchall()
             return [dict(row) for row in rows]
+
+    def list_feedback_events(self, model_version: str | None = None,
+                             protocol_sha256: str | None = None,
+                             include_correct: bool = False,
+                             official_only: bool = False) -> list[dict[str, Any]]:
+        """Return independent raw feedback events joined with their queue row metadata."""
+        query = """SELECT e.*, f.review_status, f.label_studio_task_id, f.report_count,
+                          f.duplicate_count AS queue_duplicate_count, f.priority
+                   FROM feedback_events e
+                   LEFT JOIN feedback f ON f.feedback_id = e.queue_feedback_id
+                   WHERE 1 = 1"""
+        params: list[Any] = []
+        if not include_correct:
+            query += " AND e.correct = 0"
+        if model_version:
+            query += " AND e.model_version = ?"
+            params.append(model_version)
+        if protocol_sha256:
+            query += " AND e.protocol_sha256 = ?"
+            params.append(protocol_sha256)
+        if official_only:
+            query += " AND e.protocol_sha256 IS NOT NULL AND e.protocol_sha256 != ''"
+        query += " ORDER BY e.created_at, e.event_id"
+        with self.connect() as db:
+            return [dict(row) for row in db.execute(query, params).fetchall()]
 
     # ----- deployments -----
     def add_deployment(self, item: dict[str, Any]) -> dict[str, Any]:

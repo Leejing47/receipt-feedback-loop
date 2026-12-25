@@ -64,7 +64,7 @@ C 的答辩电脑使用 CPU 推理：`torch==2.6.0+cpu` 即可（无需 CUDA，�
 | GET | `/queue/{id}/conflicts` | 同一问题的不同修正意见（冲突记录） |
 | POST | `/queue/{id}/push` | 调 Label Studio 公开导入 API 建任务并附旧预测；失败置 `retry`，已推送不重复建 |
 | POST | `/queue/{id}/review` | 标记已复核（后续由 A 导出并生成新数据快照） |
-| GET | `/feedback/export` | 导出有误事件 JSONL（可选 `model_version`、`include_correct`），带 `protocol_sha256` |
+| GET | `/feedback/export` | 从**原始事件日志**导出行级 JSONL（每个独立反馈事件一行）；可选 `model_version`、`protocol_sha256`、`official_only`、`include_correct`；默认只导有误反馈 |
 | GET | `/models` | 列出 `models/` 下的模型包及其用途/准入标记 |
 | POST | `/models/switch` | 校验包摘要与准入 → 新建实例加载 → 预热 → 健康检查 → 原子切换 |
 | POST | `/models/rollback` | 用上一个部署记录重新加载旧包/旧后端/旧阈值并切换 |
@@ -73,11 +73,26 @@ C 的答辩电脑使用 CPU 推理：`torch==2.6.0+cpu` 即可（无需 CUDA，�
 
 ### 反馈去重、合并与优先级
 
-- `idempotency_key` 相同：视为客户端重试，只增加 `duplicate_count`，不新建单；
-- 同一 `image_sha256 + error_type + model_version`：视为同一问题，合并计数 `report_count`，优先级随之提高（`base + (report_count-1)*5`，上限 +100）；
-- 同一问题但 `corrected_text` 不同：原记录保留，同时写入 `feedback_conflicts` 表，导出仍按原始事件保留；
-- 优先级基数：漏检/漏框、总额错误 = 100，错框/错字 = 50；
-- “识别正确”的反馈写入库（`review_status=correct`），不进入待复核队列，默认不导出给 B。
+两层存储，职责分离：
+
+- **`feedback_events`（追加式原始事件日志）**：每个独立逻辑反馈事件一行，`event_id` 唯一，`idempotency_key` 全局唯一；包含 `prediction_id/sample_id/model_version/image_sha256/protocol_sha256/deployment_id/bundle_sha256/backend/confidence_threshold/error_type/corrected_text/created_at/queue_feedback_id/retry_count`。**所有请求的幂等键（包括后来被合并进已有问题的请求）都在这一层统一查重**。
+- **`feedback`（UI 聚合问题行）**：同一 `image_sha256 + error_type + model_version` 的多条独立事件合并成一条队列问题，便于页面展示与 Label Studio 复核；`report_count` 仅在新增独立事件时 +1。
+
+规则：
+
+- `idempotency_key` 在事件日志中已存在：视为客户端重试，只增加该事件的 `retry_count` 与所属问题行的 `duplicate_count`，不新增事件、不增加 `report_count`；
+- 新幂等键、同一 `image_sha256 + error_type + model_version`：先写一条新的原始事件，再合并进已有问题行（`report_count + 1`，`feedback.duplicate_count` 不变）；
+- 同一问题但 `corrected_text` 不同：原记录保留，新修正写入 `feedback_conflicts`（带对应 `event_id`），且新修正的原始事件仍独立保留；
+- 优先级基数：漏检/漏框、总额错误 = 100，错框/错字 = 50；合并加成 `min(report_count-1, 20) * 5`；
+- “识别正确”的反馈写入事件日志与 `feedback`（`review_status=correct`），不进入待复核队列，默认不导出给 B。
+
+### 反馈导出（与 B 的 FB 选样口径对齐）
+
+`/feedback/export` 从 `feedback_events` 导出，**每个独立原始事件一行**（不是每个聚合队列问题一行），因此 21 张候选图、22 个独立事件会导出 22 行，同一张图的两条独立反馈 `feedback_id` 不同、`queue_feedback_id` 相同，B 按独立 `feedback_id/idempotency_key` 计数选样时不会丢事件。
+
+- 必需字段：`feedback_id`（= 原始事件 ID，唯一）、`queue_feedback_id`、`prediction_id`、`idempotency_key`、`sample_id`、`model_version`、`image_sha256`、`protocol_sha256`、`error_type`、`corrected_text`、`created_at`；另含 `deployment_id`、`bundle_sha256`、`backend`、`confidence_threshold`、`correct`、`retry_count`、`queue_report_count`、`queue_duplicate_count`、`review_status`、`label_studio_task_id`。
+- 默认 `include_correct=false`（正确反馈不导出）；`official_only=true` 过滤掉 `protocol_sha256` 为空的 Mock / 联调包反馈；`model_version` 与 `protocol_sha256` 用于限定某一轮正式 FB 的模型与冻结协议。
+- 历史兼容：旧库首次迁移时，原有 `feedback` 聚合记录没有原始请求依据，全部标记 `legacy=1`，**不会**被造出原始事件或进入正式导出。
 
 ### 模型切换与回滚（对应 B 的 `admission_check`）
 
@@ -102,7 +117,15 @@ C 的答辩电脑使用 CPU 推理：`torch==2.6.0+cpu` 即可（无需 CUDA，�
 .\.venv-c\Scripts\python.exe -m pytest tests -q
 ```
 
-当前 6 项单元测试全部通过（使用 TestClient + Mock 模型 + 假 Label Studio），覆盖：识别与上传回读、非图片拒绝、反馈幂等/合并/冲突、正确反馈不入队、Label Studio 失败重试与重复推送不建新任务、导出字段、管理员鉴权、切换失败保留旧部署、回滚、联调包未开开发模式被拒。
+当前 9 项测试全部通过（使用 TestClient + Mock 模型 + 假 Label Studio），覆盖：识别与上传回读、非图片拒绝、反馈幂等/合并/冲突、**合并请求重试幂等（key1/key2/key2 → 2 原始事件、1 队列行、report_count=2、1 次重试）**、**21 图/22 独立事件导出 22 行（重复候选可见）**、**导出过滤正确反馈/跨版本/无协议与冻结协议字段**、正确反馈不入队、Label Studio 失败重试与重复推送不建新任务、导出字段、管理员鉴权、切换失败保留旧部署、回滚、联调包未开开发模式被拒。
+
+合成导出样例（21 张合成候选图、22 个独立事件、1 次重试、1 条正确反馈；队列 21 行、导出 22 行，`cand_20` 占 2 行）：
+
+```powershell
+.\.venv-c\Scripts\python.exe scripts\make_feedback_export_sample.py docs\evidence\feedback_export_21cand_22events_v1.jsonl
+```
+
+输出位于 `docs/evidence/feedback_export_21cand_22events_v1.jsonl` 与同名 `.summary.json`（使用 Mock 模型，`protocol_sha256=null`，仅作契约样例，不是正式反馈）。
 
 2026-12-25 在本机（Windows，CPU，4 线程）对真实联调包 `C-INTEGRATION-v000-e1` 的实测：
 
@@ -128,8 +151,10 @@ service/
   config.py          环境变量配置
   model_adapter.py   Mock 模型、receipt_b 适配器、ModelManager（加载/预热/原子切换/串行推理）
   admission.py       对 receipt_b.evaluation.admission_check 的封装与路径校验
-  storage.py         SQLite：predictions / feedback / feedback_conflicts / deployments / deployment_events
+  storage.py         SQLite：predictions / feedback / feedback_events / feedback_conflicts / deployments / deployment_events
   label_studio.py    Label Studio 公开 API 客户端（建任务、附预测）
   static/index.html  单页前端（无外部依赖，可离线使用）
+scripts/make_feedback_export_sample.py  生成 21 图/22 事件合成导出样例
+docs/evidence/       合成导出样例与摘要（契约证据）
 tests/test_service.py  服务接口与流程测试
 ```

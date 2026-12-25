@@ -18,6 +18,13 @@ def _png_bytes() -> bytes:
     return buffer.getvalue()
 
 
+def _unique_png(seed: int) -> bytes:
+    buffer = io.BytesIO()
+    image = Image.new("RGB", (60, 80), (seed % 256, (seed * 7) % 256, (seed * 13) % 256))
+    image.save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
 class FakeLabelStudio:
     configured = True
 
@@ -215,6 +222,121 @@ def test_switch_requires_admin_and_rolls_back(tmp_path: Path) -> None:
     assert len(active) == 1 and active[0]["model_version"] == "R0-mock"
     rejected = [e for e in history["events"] if e["status"] in {"rejected", "failed"}]
     assert rejected  # failed/rejected attempts are audited
+
+
+def test_merged_request_retry_keeps_idempotency_and_raw_events(tmp_path: Path) -> None:
+    """B reproduction: key1, key2, key2 -> 2 raw events, 1 queue row, report_count=2, 1 retry."""
+    client, _ = _new_app(tmp_path)
+    pred = _predict(client)
+
+    def submit(key: str):
+        return client.post("/feedback", json={
+            "prediction_id": pred["prediction_id"], "idempotency_key": key,
+            "correct": False, "error_type": "total_amount", "corrected_text": "16500",
+        }).json()
+
+    first, second, retry = submit("key1"), submit("key2"), submit("key2")
+    assert (first["merged"], first["duplicate"]) == (False, False)
+    assert (second["merged"], second["duplicate"]) == (True, False)
+    # The retry of the merged request must be a duplicate, not a third report.
+    assert (retry["merged"], retry["duplicate"]) == (False, True)
+    assert retry["feedback"]["report_count"] == 2
+    assert retry["feedback"]["duplicate_count"] == 1
+    assert retry["event_id"] == second["event_id"]
+
+    queue = client.get("/queue").json()
+    assert len(queue["items"]) == 1
+    item = queue["items"][0]
+    assert item["report_count"] == 2 and item["duplicate_count"] == 1
+
+    exported = client.get("/feedback/export", params={"model_version": "R0-mock"}).json()
+    assert exported["count"] == 2
+    lines = [json.loads(line) for line in Path(exported["path"]).read_text(encoding="utf-8").splitlines()]
+    assert len({line["feedback_id"] for line in lines}) == 2
+    assert {line["idempotency_key"] for line in lines} == {"key1", "key2"}
+    assert len({line["queue_feedback_id"] for line in lines}) == 1
+    assert sorted(line["retry_count"] for line in lines) == [0, 1]
+    assert all(line["queue_report_count"] == 2 for line in lines)
+
+
+def test_raw_export_21_candidates_22_events_keeps_duplicate_candidate_visible(tmp_path: Path) -> None:
+    """B reproduction: 21 candidates, 22 independent events -> export has 22 raw events."""
+    client, _ = _new_app(tmp_path)
+    sample_events: dict[str, int] = {}
+    for i in range(21):
+        resp = client.post(f"/predict?sample_id=cand_{i:02d}",
+                           files={"file": (f"c{i}.png", _unique_png(i), "image/png")})
+        assert resp.status_code == 200, resp.text
+        pred = resp.json()
+        count = 2 if i == 20 else 1
+        for j in range(count):
+            fb = client.post("/feedback", json={
+                "prediction_id": pred["prediction_id"], "idempotency_key": f"cand-{i}-{j}",
+                "correct": False, "error_type": "total_amount",
+                "corrected_text": "25000",
+            }).json()
+            assert fb["queued"] is True
+            sample_events[pred["sample_id"]] = sample_events.get(pred["sample_id"], 0) + 1
+    assert sum(sample_events.values()) == 22
+
+    queue = client.get("/queue").json()
+    assert len(queue["items"]) == 21
+    doubled = [item for item in queue["items"] if item["sample_id"] == "cand_20"][0]
+    assert doubled["report_count"] == 2
+
+    exported = client.get("/feedback/export", params={"model_version": "R0-mock"}).json()
+    assert exported["count"] == 22
+    records = [json.loads(line) for line in Path(exported["path"]).read_text(encoding="utf-8").splitlines()]
+    by_sample: dict[str, int] = {}
+    for record in records:
+        by_sample[record["sample_id"]] = by_sample.get(record["sample_id"], 0) + 1
+    assert by_sample["cand_20"] == 2
+    assert len({r["feedback_id"] for r in records}) == 22
+    assert len({r["idempotency_key"] for r in records}) == 22
+    # B's ranking sees 2 independent events for cand_20; severity is equal for all here.
+    top = sorted(by_sample.items(), key=lambda kv: (-kv[1], kv[0]))[0]
+    assert top == ("cand_20", 2)
+
+
+def test_export_filters_correct_version_and_protocol(tmp_path: Path) -> None:
+    client, _ = _new_app(tmp_path)
+    pred = _predict(client)
+    client.post("/feedback", json={"prediction_id": pred["prediction_id"], "idempotency_key": "ok",
+                                   "correct": True})
+    # Correct-only submission produces no export row.
+    assert client.get("/feedback/export", params={"model_version": "R0-mock"}).json()["count"] == 0
+
+    client.post("/feedback", json={"prediction_id": pred["prediction_id"], "idempotency_key": "err1",
+                                   "correct": False, "error_type": "wrong_text", "corrected_text": "A"})
+    # Mock event has protocol_sha256=null, so formal-only export rejects it.
+    assert client.get("/feedback/export", params={
+        "model_version": "R0-mock", "official_only": True}).json()["count"] == 0
+
+    # Another model version does not leak into this round's export.
+    client.post("/models/switch", json={"model_version": "R1-mock", "threshold": 0.25},
+                headers={"X-Admin-Token": "secret-token"})
+    pred_r1 = _predict(client)
+    client.post("/feedback", json={"prediction_id": pred_r1["prediction_id"], "idempotency_key": "err2",
+                                   "correct": False, "error_type": "wrong_text", "corrected_text": "B"})
+    only_r0 = client.get("/feedback/export", params={"model_version": "R0-mock"}).json()
+    only_r1 = client.get("/feedback/export", params={"model_version": "R1-mock"}).json()
+    assert only_r0["count"] == 1 and only_r1["count"] == 1
+
+    # A frozen-protocol event passes official_only + protocol digest filter.
+    storage = client.app.state.storage
+    storage.insert_feedback({
+        "feedback_id": "feedback-official-1", "prediction_id": "pred-x", "idempotency_key": "official-1",
+        "sample_id": "cand_99", "model_version": "R0", "image_sha256": "f" * 64,
+        "protocol_sha256": "p" * 64, "deployment_id": "dep-x", "bundle_sha256": "b" * 64,
+        "backend": "torch", "threshold": 0.25, "error_type": "wrong_text", "corrected_text": "C",
+        "correct": False, "priority": 50, "created_at": "2026-12-25T00:00:00+00:00",
+    })
+    official = client.get("/feedback/export", params={
+        "model_version": "R0", "protocol_sha256": "p" * 64, "official_only": True}).json()
+    assert official["count"] == 1
+    line = json.loads(Path(official["path"]).read_text(encoding="utf-8").splitlines()[0])
+    assert line["bundle_sha256"] == "b" * 64 and line["backend"] == "torch"
+    assert line["confidence_threshold"] == 0.25 and line["protocol_sha256"] == "p" * 64
 
 
 def test_integration_only_bundle_requires_development_mode(tmp_path: Path) -> None:
