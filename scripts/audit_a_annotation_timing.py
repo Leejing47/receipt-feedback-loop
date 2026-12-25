@@ -48,6 +48,23 @@ def regions(results: list[dict]) -> list[dict]:
     return [item for item in found.values() if "bbox" in item]
 
 
+def match_counts(truth: list[dict], observed: list[dict], threshold: float) -> tuple[int, int, int]:
+    candidates = sorted(((iou(tuple(gt["bbox"]), tuple(pred["bbox"])), gi, pi)
+                         for gi, gt in enumerate(truth) for pi, pred in enumerate(observed)), reverse=True)
+    matched_gt, matched_pred = set(), set()
+    wrong_text = 0
+    for overlap, gi, pi in candidates:
+        if overlap < threshold:
+            break
+        if gi in matched_gt or pi in matched_pred:
+            continue
+        matched_gt.add(gi)
+        matched_pred.add(pi)
+        if truth[gi].get("legible", True) and norm(truth[gi].get("text", "")) != norm(observed[pi].get("text", "")):
+            wrong_text += 1
+    return len(truth) - len(matched_gt), len(observed) - len(matched_pred), wrong_text
+
+
 def main() -> None:
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     settings = local_env()
@@ -63,24 +80,16 @@ def main() -> None:
                 raise ValueError(f"Expected one submitted annotation: {task_id}")
             observed = regions(annotations[0]["result"])
             truth = reference["lines"]
-            candidates = sorted(((iou(tuple(gt["bbox"]), tuple(pred["bbox"])), gi, pi)
-                                 for gi, gt in enumerate(truth) for pi, pred in enumerate(observed)), reverse=True)
-            matched_gt, matched_pred = set(), set()
-            wrong_text = 0
-            for overlap, gi, pi in candidates:
-                if overlap < 0.5:
-                    break
-                if gi in matched_gt or pi in matched_pred:
-                    continue
-                matched_gt.add(gi)
-                matched_pred.add(pi)
-                if truth[gi].get("legible", True) and norm(truth[gi].get("text", "")) != norm(observed[pi].get("text", "")):
-                    wrong_text += 1
+            missed_50, extra_50, wrong_text = match_counts(truth, observed, 0.5)
+            missed_30, _, _ = match_counts(truth, observed, 0.3)
+            missed_10, _, _ = match_counts(truth, observed, 0.1)
             output["rows"].append({"sample_id": sample_id, "mode": mode, "task_id": task_id,
                                    "reference_boxes": len(truth), "submitted_boxes": len(observed),
-                                   "matched_boxes_iou50": len(matched_gt),
-                                   "reference_unmatched": len(truth) - len(matched_gt),
-                                   "submitted_unmatched": len(observed) - len(matched_pred),
+                                   "matched_boxes_iou50": len(truth) - missed_50,
+                                   "reference_unmatched": missed_50,
+                                   "reference_unmatched_iou30": missed_30,
+                                   "reference_unmatched_iou10": missed_10,
+                                   "submitted_unmatched": extra_50,
                                    "wrong_text_among_matched": wrong_text})
     OUT.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for mode in plan["arms"]:

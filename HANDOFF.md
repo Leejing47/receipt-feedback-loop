@@ -66,10 +66,10 @@ B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A �
 - C 回传其访问 A `172.29.43.87:8080` 超时；A 重启 Label Studio 后本机经该 IP 得 HTTP 302，项目 4 公开 API 正常，但 A 访问 C `10.57.145.187:8000/health` 与图片 URL 均超时。两台电脑当前不互通；详见 `../给C_A地址实测回传_v1.md`。目前不向 C 电脑交令牌、不做跨机推送。
 - A 电脑的本机 C 服务已向项目 4 推送联调任务 161（旧预测 1，已提交人工标注 1），导出后将本机 C 队列置为 reviewed；和“C 电脑跨机不可达”并存。该服务的 Mock 预测 0 行，不能用于预标注效率或模型性能报告。C 的依赖清单缺 Pillow，本机已临时补装；A 未改 C 业务代码。详见 [本机联调记录](docs/A_C本机联调回流_v1.md)。
 - C 图片服务 GET 200 但无跨域响应头，Label Studio 初次打开任务 161 显示图片错误。A 的 `scripts/repair_a_feedback_task_image.py 161` 已验证 A 本地图与 C 上传图 SHA256 一致，通过公开 API 注册项目 4 本地候选图 storage、把任务图片改为同源 URL，并保留原 C URL。浏览器刷新后原图可见；此操作不等于 C 端通用 CORS 修复。C 后续异机图片服务仍须处理跨域或受控转存。
-- 预标注纠错与纯人工计时原始表已有 12 条 Label Studio 页面用时；操作者说明首张 162/168 很可能同时打开，168 的 2660 秒包含后台等待。原值保留，事后对称排除两组首张后的 5+5 描述统计见 `docs/evidence/A_annotation_timing_summary_v1.json`；旧参考自动差异未人工核对，暂无严格因果或最终漏标率结论。数据版本/交接/AI 协作表仍需填写。未见正式 R0、三轮 FB/RD、七模型账本、最终测试指标和正式轻量化对照成果。
+- 预标注纠错与纯人工计时原始表已有 12 条 Label Studio 页面用时；操作者说明首张 162/168 很可能同时打开，168 的 2660 秒包含后台等待。原值保留，事后对称排除两组首张后的 5+5 描述统计见 `docs/evidence/A_annotation_timing_summary_v1.json`。旧参考框自动匹配在不同 IoU 门槛下差异很大，A 已检查 `cord_train_0426` 小数字框和 `cord_train_0486` 的模糊旧参考；详见 `docs/evidence/A_annotation_timing_quality_check_v1.md`。尚无严格因果或经真实复核者逐行确认的最终漏标率结论。数据版本/交接/AI 协作表仍需填写。未见正式 R0、三轮 FB/RD、七模型账本、最终测试指标和正式轻量化对照成果。
 
 ## 下一位 Codex 直接执行的第一条任务
 
-**A 侧下一条任务是复核自动标注差异。** [A_annotation_timing_review_v1.md](docs/evidence/A_annotation_timing_review_v1.md)记录项目 5/6 各 6/6 提交、两份私有 API 导出及全部 `lead_time`；操作者已解释首张任务并行打开，168 后台等待，原始 CSV 保留原值。`docs/evidence/A_annotation_timing_summary_v1.json` 给出透明的原始与事后 5+5 描述统计。下一步逐图核查旧参考框 IoU 未匹配和文字差异，特别是 `cord_train_0426`；自动结果不能直接称漏标/错字。跨组仍需取得 B 协议原件按回传 SHA256 复验；把已核验的完整 R0 快照通过组内私有渠道交 C 并收 C 的验收。C 另需回传首轮真实错误反馈计划、目标 CPU 4 线程环境确认，以及 Pillow/CORS 修复结果。不得将 Mock 任务当正式 FB。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
+**A 侧下一条任务是根据原图和标注逐行确定最终质量分母/分子。** [A_annotation_timing_review_v1.md](docs/evidence/A_annotation_timing_review_v1.md)记录项目 5/6 各 6/6 提交、两份私有 API 导出及全部 `lead_time`；`A_annotation_timing_summary_v1.json` 给出原始与事后 5+5 描述统计。[A_annotation_timing_quality_check_v1.md](docs/evidence/A_annotation_timing_quality_check_v1.md)解释了 IoU 0.5 的 18/96 与 1/89 不能直接当人工漏标：门槛降至 0.1 后为 1/96 与 0/89，唯一剩余旧参考在模糊商户名区域。下一步真实复核者逐图核对原图、框和转写，再填 `missed_boxes`、`wrong_text_lines`、复核身份和时间；未完成前只报告参考一致性。跨组仍需 B 协议原件、C 反馈计划及受控交付验证快照。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
 
 后续依次：与 C 确认项目 4 的跨机地址和可访问图片 URL → 一次真实反馈到 Label Studio 并复核导出 → 构建首轮增量快照；同时完成计时对照和表格；三人对实验协议、签名和准入阈值作真实确认。具体待办见 [PROGRESS.md](PROGRESS.md)。
