@@ -4,6 +4,13 @@
 
 ## 已定并已实施
 
+### D-最新 RD1 冻结清单独立导入
+
+- **决定：**以 B 远端提交 `c71a76d` 的 `artifacts/selections/RD1.json` 原始字节为第一轮随机对照组的唯一入选依据，清单 SHA256 为 `a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030`，协议逻辑摘要 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`。A 在独立 Label Studio 项目 7 导入这 20 张无真值 pool 原图。导入任务不代表完成标注。
+- **理由：**随机组与反馈组分支隔离、选样可独立重算，避免 pool 原始参考标签进入预标注或训练前筛选。20 ID 与 `Random(2027).sample(sorted(pool_ids),20)` 完全一致，图片 SHA256 与 R0 清单一致。
+- **替代：**直接搬用 CORD 原始标注或现有 pool 草稿作预测，容易造成真值泄漏；未实施。可在下一步用 B 正式 R0 模型生成预标注，再由人逐框纠错。
+- **证据：**`docs/data/RD1_selection.json`、`scripts/prepare_a_rd1_review.py`、私有 `data/handoffs/a_rd1_review_plan.json`；项目 7 页面 20/20、0 标注、0 预测，截图 `evidence/A/21_RD1冻结20图导入待标注.png`。
+
 ### D-01 固定 CORD v2 来源与样本身份
 
 - **决定：**公开数据使用 `naver-clova-ix/cord-v2` revision `7f0115a4b758a71d6473b8d085751692da2fef98`；冷启动 train 24、val 6，pool 120，官方 test 100 隔离。

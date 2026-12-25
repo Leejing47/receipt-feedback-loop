@@ -1,10 +1,16 @@
 # 项目交接与启动说明
 
-核查时间：2026-12-25 UTC。先读 [AGENTS.md](AGENTS.md)、[PROGRESS.md](PROGRESS.md)、[DECISIONS.md](DECISIONS.md)。本文件记录可从现有代码和本机文件核对的状态；B/C 分支中的运行结果有各自证据，但本次未在 A 的环境重跑 B/C 全套测试。
+核查时间：2026-12-25 UTC。先读 [AGENTS.md](AGENTS.md)、[PROGRESS.md](PROGRESS.md)、[DECISIONS.md](DECISIONS.md)。本文件记录可从现有代码和本机文件核对的状态；B/C 分支中的运行结果有各自证据，但本次未在 A 的环境重跑 B/C 全套测试。以下 RD1 更新覆盖旧 R0 等待状态，旧提交号仅为历史时点。
+
+## 最新交接：RD1 第一轮
+
+B 远端 `feat/b-training-experiments` 的提交 `c71a76d0f7ec8dc619f3791a7209d6152e15ff44` 已包含 `artifacts/protocol.json`（原始 SHA256 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`）、`artifacts/selection-policy-v1.json` 和 `artifacts/selections/RD1.json`（原始 SHA256 `a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030`）。协议逻辑摘要 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`。A 独立重算 `Random(2027)`，20 张与本机冻结 pool 完全一致。B 称 R0 双模型及其机器固定验证已完成；A 未重跑模型结果。
+
+A 已将 B 清单原始字节保存为 `docs/data/RD1_selection.json`，新增 `scripts/prepare_a_rd1_review.py`。脚本校验选样摘要、20 个 pool 身份和逐图 SHA256，通过 Label Studio 公开 API 幂等建项目 7 和任务 174–193；运行输出在私有 `data/handoffs/a_rd1_review_plan.json`。项目 URL：<http://127.0.0.1:8080/projects/7/data>。目前 20/20 导入、0 标注、0 预测，首图图片接口 200/image/png，截图 `evidence/A/21_RD1冻结20图导入待标注.png` 已保存。**RD1 人工标注、金额复核、44/6/100 快照和交 B 均未完成。**项目 7 目前没有预标注；不得用原始 pool 标签代替模型预测或复核。运行验证：`& .\.venv\Scripts\python.exe scripts\prepare_a_rd1_review.py`（需本机 Label Studio 在线；隔离命令行可能无法连接 8080）。
 
 ## 当前停留的环节
 
-**A 的冷启动数据、正式 `ds-r0-v1` 与锁定测试集已形成；B 已验收 R0 数据包；C 回传称已接收并核验 120 张候选池图。A 电脑运行 C 代码已完成一条本机 Mock 反馈联调。B 新回传称已生成 R0 技术冻结协议并启动正式 R0 训练，A 尚未取得/复验协议原件；回传时训练未完成，首轮正式 FB/RD 选样尚未开始。C 的正式反馈采集和目标设备确认仍待回复。** 本机集成不能写成 C 电脑跨机推送或正式 FB 事件；人工转写尚未独立质量复核。
+**A 的冷启动数据、正式 `ds-r0-v1` 与锁定测试集已形成；B 已验收 R0 数据包；RD1 已冻结并导入项目 7，停在 20 张人工复核前。** C 的正式反馈采集和目标设备确认仍待回复。本机集成不能写成 C 电脑跨机推送或正式 FB 事件；人工转写尚未独立质量复核。
 
 这是一个多分支项目，不能只看当前工作区来断言 B/C 没有实现：
 
@@ -70,6 +76,6 @@ B/C 必须在各自分支或独立工作树按其说明安装运行；本机 A �
 
 ## 下一位 Codex 直接执行的第一条任务
 
-**A 侧下一条任务是根据原图和标注逐行确定最终质量分母/分子。** [A_annotation_timing_review_v1.md](docs/evidence/A_annotation_timing_review_v1.md)记录项目 5/6 各 6/6 提交、两份私有 API 导出及全部 `lead_time`；`A_annotation_timing_summary_v1.json` 给出原始与事后 5+5 描述统计。[A_annotation_timing_quality_check_v1.md](docs/evidence/A_annotation_timing_quality_check_v1.md)解释了 IoU 0.5 的 18/96 与 1/89 不能直接当人工漏标：门槛降至 0.1 后为 1/96 与 0/89，唯一剩余旧参考在模糊商户名区域。下一步真实复核者逐图核对原图、框和转写，再填 `missed_boxes`、`wrong_text_lines`、复核身份和时间；未完成前只报告参考一致性。跨组仍需 B 协议原件、C 反馈计划及受控交付验证快照。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
+**A 侧下一条任务：为项目 7 的 20 张 RD1 图片获取 B 的 R0 模型预测作为预标注（如可用），然后由操作者逐张纠错、确认可读性和金额并提交。**不得读取原始 pool 真值来生成预标注。提交后通过 API 导出并生成 `ds-rd1-v1`（44 train/6 val/100 无真值 pool），以 B 冻结清单和协议摘要作验收；数据包仍走组内受控交付。之前的 12 图计时质量逐行复核仍为独立未完成事项。执行前读进度与决策文档、核对 `git status`，保护未提交图片挂载改动；完成后按 `AGENTS.md` 更新文档和证据。
 
 后续依次：与 C 确认项目 4 的跨机地址和可访问图片 URL → 一次真实反馈到 Label Studio 并复核导出 → 构建首轮增量快照；同时完成计时对照和表格；三人对实验协议、签名和准入阈值作真实确认。具体待办见 [PROGRESS.md](PROGRESS.md)。
