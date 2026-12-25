@@ -14,17 +14,18 @@
 | B 工程代码 | B 分支存在训练、选样、评估、协议、模型打包与 Label Studio 预测适配实现；正式 R0 数据包已由 B 结构验收 | `origin/feat/b-training-experiments` @ `e711694` 与 B 验收文件；本次未重跑 B 测试 |
 | B→C 联调 | Git 标签 `b-c-integration-v000-e1`、wheel/模型 ZIP 清单存在，模型用途 `integration_only`；C 文档记录本机真实加载、合成小票识别、反馈、回滚 | `artifacts/c-integration-v000-e1/manifest.json`（B 分支）、C 分支 `README_C.md`；不是正式 R0 或正式准入 |
 | C 工程代码 | C 分支有 FastAPI/网页/反馈事件与合并去重/队列/导出/准入切换回滚；原始事件幂等与导出修复已提交 | `origin/feat/c-feedback-api` @ `4d76466`、`service/`、`tests/test_service.py`；真实 A Label Studio 尚未联调 |
+| A 反馈项目准备 | 通过公开 API 建立独立 Label Studio 项目 4，沿用 `review_config.xml`；重复运行脚本未重复建项，当前 0 任务 | `scripts/prepare_a_feedback_project.py`、`docs/A_C反馈回流接口交接_v1.md`；尚无 C 的真实推送或复核标注 |
 | 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py` 的**未提交改动**；服务重启或当前在线状态未再次保证 |
 
 ## 当前正在进行的工作
 
-- 本轮已制作并核验 A→C 的纯图片候选池包，尚待用户经私有渠道交给 C。下一步正在准备真实回流 Label Studio 项目与 C 的接口契约；尚无真实 C 推送/复核/导出结果。
+- 本轮已制作并核验 A→C 的纯图片候选池包，尚待用户经私有渠道交给 C；已建立 A 侧独立反馈项目 4。C 的导入响应解析与跨机图片 URL 需要修复/确认，尚无真实 C 推送、复核或导出结果。
 - B 的协议冻结提案仍待三人确认。**当前开发停点是从已验收 R0 进入正式协议和真实反馈采集，而不是重复标注冷启动集。**
 
 ## 尚未完成的工作
 
 1. A 请用户将已核验的 120 张 pool 原图交接 ZIP 私下转给 C，并收回 C 的哈希验收结果；C 还需拿到与 B 验收一致的验证数据作固定 6 图本地评测。不得交测试内容或 pool 真值。
-2. A/C 确定独立反馈回流 Label Studio 项目、XML、服务 URL、图片可达方式和令牌环境变量；走通一次 C 推送 → A 复核 → API 导出 → 新版快照。当前 C 的假客户端测试不能代替此实测。
+2. A/C 在已建项目 4 上确认 C 服务能访问的 Label Studio 地址、A 能读取的 C 图片 URL 和令牌环境变量；C 修复真实导入响应解析后，走通一次 C 推送 → A 复核 → API 导出 → 新版快照。当前 C 的假客户端测试不能代替此实测。
 3. 三人确认 FB/UC 策略、设备、训练超参、五个准入阈值及本人姓名/日期；B 才能将提案写入正式配置并冻结协议。`configs/experiment.json` 目前签名为空、阈值为空；不能代签。
 4. B 正式 R0 双模型微调和验证、Torch/ONNX 同环境定量对照、C 目标机器准入/正式部署；两分支各三轮各 20 图同预算补样，A 审核每轮增量并保留版本，完成七模型账本与锁定测试统一评估。旧一轮兼容权重不计入正式实验。
 5. A 补做纯人工与预标注纠错的真实计时/漏标对照；`小票闭环_三人协作包/表格/预标注效率原始表.csv` 仍只有表头。数据版本、交接验收、AI 协作表同样只有表头，需按真实记录填写。报告与答辩证据需三人汇总，不得虚构结果。
@@ -33,8 +34,9 @@
 ## 已知 Bug 和风险
 
 - **已确认但代码未提交：**项目 3 在原代码未注册 local-files storage 时图片接口返回 404。已通过公开 API 给本机项目 3 挂载目录，运行时单图返回 200；若在新实例按旧提交初始化，问题可能重现。未提交改动见下节。
-- **待验证风险：**项目 2 的建项脚本没有单独注册本地图片 storage，但复用项目 1 的图片和账号，可能由项目 1 的挂载覆盖；迁移或变更项目 1 后需重验。本次核查时服务已停止，未确认项目 2 当前页面状态。
+- **待验证风险：**项目 2 的建项脚本没有单独注册本地图片 storage，但复用项目 1 的图片和账号，可能由项目 1 的挂载覆盖；迁移或变更项目 1 后需重验。项目 2 当前页面状态未核查。
 - **集成缺口：**C 的 `POST /api/projects/{id}/import` 与 `POST /api/predictions` 尚未对 A 的真实 Label Studio 实例实测；C 图片 URL 从 A 的服务环境能否读取未知。
+- **已定位的接口不兼容，待 C 修复/实测：**C 分支 `service/label_studio.py` 默认导入请求后读响应的 `id`/`task_id`，本机 Label Studio 1.22.0 的同步导入默认只返回统计；须请求 `return_task_ids=true` 并读唯一 `task_ids`，还要防“任务建成但响应丢失”时重试重复建项。证据见 `docs/A_C反馈回流接口交接_v1.md`；尚未执行真实 C→A 调用。
 - **性能/实验限制：**联调包默认阈值 0.25 的样例为 0 框；低阈值 0.001 可能出现 300 噪声框和约 90 秒 CPU HTTP 识别。该结果不能证明正式模型时延、精度或准入。
 - **文档漂移：**旧 `README.md` 和若干 A 文档仍称测试未冻结或正式包未交付，见 [HANDOFF.md](HANDOFF.md)。`main` 只有初始化，三角色代码未合并。
 - **实验真实性：**本项目目前仅有公开 CORD 数据和合成反馈验证；没有真实候选反馈达到首轮 FB 的至少 20 张不同图，也没有严格计时对照及正式测试指标。
@@ -42,13 +44,13 @@
 ## 本轮修改过的重要文件与工作区状态
 
 - 上一轮建立：`AGENTS.md`、`HANDOFF.md`、`PROGRESS.md`、`DECISIONS.md`。
-- 本轮新增：`scripts/package_a_c_pool_v1.py`、`docs/A_C候选池交接_v1.md`；更新本进度和交接/决策文档。私有输出为 `data/handoffs/a_to_c_pool_v1/`、同名 ZIP 与 `.audit.json`，均不入 Git。
+- 本轮新增：`scripts/package_a_c_pool_v1.py`、`docs/A_C候选池交接_v1.md`、`scripts/prepare_a_feedback_project.py`、`docs/A_C反馈回流接口交接_v1.md`；更新本进度和交接/决策文档。私有输出为 `data/handoffs/a_to_c_pool_v1/`、同名 ZIP、`.audit.json` 及 `a_feedback_project_v1.json`，均不入 Git。
 - 前一轮已存在且本轮未改：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**不要清理、覆盖或混入当前任务提交。**
 - 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
 
 ## 下一步具体做什么
 
-候选池包已做好，下一条可直接执行的任务见 [HANDOFF.md](HANDOFF.md) 末尾：核对 C 的任务字段、图片访问方式与 A 的标注配置，建立独立反馈回流项目并用公开 API 做一条受控联调。包仍需用户私下传给 C，正式协议签名与实验按三人确认推进。
+候选池包和 A 侧项目 4 已就绪；下一条任务见 [HANDOFF.md](HANDOFF.md) 末尾：请 C 修复导入响应解析，双方确认可达 URL 后执行一条真实推送/复核/导出联调。包仍需用户私下传给 C，正式协议签名与实验按三人确认推进。
 
 ## 如何验证当前成果
 
@@ -62,6 +64,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath 'data/handoffs/a_to_c_pool_v1.zip'
 
 # 若 Label Studio 正在本机 8080 运行，检查图片接口；正常为 200 image/png
 & .\.venv\Scripts\python.exe scripts\diagnose_local_image.py
+& .\.venv\Scripts\python.exe scripts\prepare_a_feedback_project.py  # 重复运行应报告项目 4、newly_created=false；需本机服务与私有 .env
 ```
 
 B 的结构验收命令为 `python -m receipt_b validate --snapshot data/snapshots/ds-r0-v1/snapshot.json`；本轮没有在 A 分支运行它，因为 A 分支不含 `receipt_b`。B 验收文件记录已实际运行且退出码 0。对 B/C 的最新代码，本轮只做只读分支和文件核查，没有宣称在本机重新通过全部测试。
