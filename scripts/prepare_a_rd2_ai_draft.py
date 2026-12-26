@@ -28,6 +28,7 @@ IMAGES = ROOT / "datasets/a_v0/candidate_images_v001/images"
 OUT_PLAN = ROOT / "data/handoffs/a_rd2_ai_draft_plan.json"
 OUT_SUMMARY = ROOT / "docs/evidence/A_rd2_ai_draft_summary_v1.json"
 CROPS = ROOT / "data/audits/a_rd2_line_crops"
+CONTEXT = ROOT / "data/audits/a_rd2_line_context"
 OVERLAYS = ROOT / "data/audits/a_rd2_overlays"
 TEXT_CSV = ROOT / "data/audits/a_rd2_text_confirm_v1.csv"
 TEXT_HTML = ROOT / "data/audits/a_rd2_text_confirm_v1.html"
@@ -122,6 +123,7 @@ def main() -> None:
     if len(tasks) != 20:
         raise ValueError("Expected 20 RD2 tasks")
     CROPS.mkdir(parents=True, exist_ok=True)
+    CONTEXT.mkdir(parents=True, exist_ok=True)
     OVERLAYS.mkdir(parents=True, exist_ok=True)
 
     draft = {"kind": "a_rd2_ai_draft_plan_v1", "score_threshold": SCORE_THRESHOLD,
@@ -176,6 +178,24 @@ def main() -> None:
                     crop = crop.resize((int(crop.width * scale), int(crop.height * scale)), Image.LANCZOS)
                 crop_name = f"{sid}_L{line_no:02d}.jpg"
                 crop.save(CROPS / crop_name, quality=92)
+                # Context crop: surrounding lines/receipt with red target box.
+                bw, bh = x2 - x1, y2 - y1
+                if width <= 1000:
+                    cx1, cx2 = 0, width
+                else:
+                    pad_cx = max(int(bw * 0.8), int(width * 0.26))
+                    cx1, cx2 = max(0, x1 - pad_cx), min(width, x2 + pad_cx)
+                pad_cy = min(max(int(bh * 1.6), int(height * 0.045), 55), int(height * 0.20))
+                cy1, cy2 = max(0, y1 - pad_cy), min(height, y2 + pad_cy)
+                context = img.crop((cx1, cy1, cx2, cy2)).copy()
+                cscale = max(0.25, min(2.5, 1100 / max(1, context.width), 1400 / max(1, context.height)))
+                line_w = max(4, int(round(4 / max(cscale, 0.3))))
+                ImageDraw.Draw(context).rectangle(
+                    [x1 - cx1, y1 - cy1, x2 - cx1, y2 - cy1], outline=(225, 25, 25), width=line_w)
+                if abs(cscale - 1.0) > 1e-6:
+                    context = context.resize(
+                        (int(context.width * cscale), int(context.height * cscale)), Image.LANCZOS)
+                context.save(CONTEXT / crop_name, quality=92)
                 queue.append({
                     "rank": rank, "sample_id": sid, "line_no": line_no,
                     "bbox_px": f"{x1},{y1},{x2},{y2}", "crop": f"a_rd2_line_crops/{crop_name}",
@@ -227,12 +247,17 @@ def main() -> None:
     buckets = []
     for row in queue:
         r = html.escape
+        ctx = f"a_rd2_line_context/{row['sample_id']}_L{row['line_no']:02d}.jpg"
+        ov = f"a_rd2_overlays/{row['sample_id']}.jpg"
+        zoom_attrs = (f'class="lineZoom" href="{r(row["crop"])}" data-tight="{r(row["crop"])}" '
+                      f'data-context="{r(ctx)}" data-overlay="{r(ov)}" '
+                      f'data-title="{r(row["sample_id"])} · L{row["line_no"]}"')
         buckets.append(f"""
 <tr data-rank="{row['rank']}" data-sample="{r(row['sample_id'])}" data-line="{row['line_no']}" data-bbox="{r(row['bbox_px'])}" data-ocr="{r(row['ocr_text'])}" data-score="{r(row['ocr_score'])}" data-flag="{r(row['flag_reason'])}">
   <td class="num">{row['rank']}</td>
   <td class="sid"><b>{r(row['sample_id'])}</b><br>L{row['line_no']} · 框 {r(row['bbox_px'])}</td>
-  <td><a href="{r(row['crop'])}" target="_blank"><img class="crop" src="{r(row['crop'])}" alt="{r(row['sample_id'])} L{row['line_no']}" loading="lazy"></a>
-      <div class="links"><a href="{r(row['crop'])}" target="_blank">看大图</a></div></td>
+  <td><a {zoom_attrs}><img class="crop" src="{r(ctx)}" alt="{r(row['sample_id'])} L{row['line_no']}" loading="lazy"></a>
+      <div class="links"><a {zoom_attrs}>看上下文大图</a></div></td>
   <td class="ocr"><div class="score">OCR 置信度 {r(row['ocr_score'])} · {r(row['flag_reason'])}</div>
       <div class="cand">OCR 建议：<b>{r(row['ocr_text'])}</b></div></td>
   <td class="fill">
@@ -271,7 +296,7 @@ tr.done{background:#f2fbf5}@media(max-width:1100px){table,thead,tbody,tr,td,th{d
 </style></head><body>
 <header>
   <h1>RD2 不确定文字确认（共 __N__ 条；低清晰图<0.90 或模糊/遮盖图<0.995、以及疑似异常，其余明确行已自动写好）</h1>
-  <div class="hint">每行看放大裁片后选择：<b>确认可读</b>（保留/修改右侧文字）、<b>标记不可读</b>（自然不可读文字行，保框清空文字）、<b>删除框</b>（噪声/分隔线/人工马赛克块，整个框删掉）。
+  <div class="hint">每行先看“上下文裁片（红框=本行）”判断它是什么、是否清楚；点图放大后可切换“单行放大/整图定位”。再选择：<b>确认可读</b>（保留/修改右侧文字）、<b>标记不可读</b>（自然不可读文字行，保框清空文字）、<b>删除框</b>（噪声/分隔线/人工马赛克块/扫描水印，整个框删掉）。
   文字尽量按原图实际写法（大小写/逗号/空格以原图为准）；若裁片是马赛克或非文字，请选“删除框”。全部选完后导出 CSV；复核成绩单一次导出即可。</div>
   <div class="meta">
     <label>复核人姓名 <input id="reviewer" placeholder="陈泳锟"></label>
@@ -283,7 +308,7 @@ tr.done{background:#f2fbf5}@media(max-width:1100px){table,thead,tbody,tr,td,th{d
     <span id="msg" style="color:#18864b"></span>
   </div>
 </header>
-<table><thead><tr><th>#</th><th>样本/行</th><th>放大裁片</th><th>OCR 建议与标记</th><th>你的复核</th></tr></thead>
+<table><thead><tr><th>#</th><th>样本/行</th><th>上下文裁片（红框=本行；点图可切单行/整图）</th><th>OCR 建议与标记</th><th>你的复核</th></tr></thead>
 <tbody id="tb">__ROWS__</tbody></table>
 <script>
 const KEY='rd2_text_confirm_v1';
@@ -419,6 +444,7 @@ $('#reviewedAt').value=nowLocal();restore();upd();
             "text_confirm_html": str(TEXT_HTML.relative_to(ROOT)),
             "image_check_html": str(IMG_HTML.relative_to(ROOT)),
             "line_crops_dir": str(CROPS.relative_to(ROOT)),
+            "line_context_dir": str(CONTEXT.relative_to(ROOT)),
             "overlays_dir": str(OVERLAYS.relative_to(ROOT)),
         },
         "note": "AI pre-draft only. Clear OCR lines are written as readable text_line; low-confidence/suspicious lines require A's explicit decisions; whole-image overlay check is required before any Label Studio write. Amounts are not decided here.",

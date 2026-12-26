@@ -636,7 +636,12 @@
     "text_confirm_html": "data\\audits\\a_rd2_text_confirm_v1.html",
     "image_check_html": "data\\audits\\a_rd2_image_check_v1.html",
     "line_crops_dir": "data\\audits\\a_rd2_line_crops",
-    "overlays_dir": "data\\audits\\a_rd2_overlays"
+    "overlays_dir": "data\\audits\\a_rd2_overlays",
+    "line_context_dir": "data/audits/a_rd2_line_context"
   },
-  "note": "AI pre-draft only. Clear OCR lines are written as readable text_line; low-confidence/suspicious lines require A's explicit decisions; whole-image overlay check is required before any Label Studio write. Amounts are not decided here."
+  "note": "AI pre-draft only. Clear OCR lines are written as readable text_line; low-confidence/suspicious lines require A's explicit decisions; whole-image overlay check is required before any Label Studio write. Amounts are not decided here.",
+  "context_crops": {
+    "count": 146,
+    "note": "每行上下文裁片，红框标出本行；弹窗可在上下文/单行放大/整图定位间切换。"
+  }
 }
