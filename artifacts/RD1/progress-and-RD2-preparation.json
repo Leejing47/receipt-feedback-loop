@@ -1,0 +1,86 @@
+{
+  "observed_at": "2026-12-26T05:21:47.511866+00:00",
+  "original_attempt": {
+    "status": "failed",
+    "stage": "ocr",
+    "last_ocr_step": 60,
+    "root_cause": "undetermined; original child exit code was not retained; log has no specific OCR exception"
+  },
+  "retry": {
+    "status": "training",
+    "stage": "ocr",
+    "detector_epochs_completed": 40,
+    "ocr_epoch": 2,
+    "ocr_global_step": 80,
+    "updated_at": "2026-12-26T05:21:40.239349+00:00",
+    "pid": 5584,
+    "has_progressed_beyond_prior_last_step": true,
+    "remaining_training_eta_seconds_estimate": 25965,
+    "root_cause_resolved_claimed": false,
+    "processes": [
+      {
+        "pid": 5584,
+        "status": "running",
+        "cpu_seconds_total": 390.25,
+        "rss_mib": 1366.9
+      },
+      {
+        "pid": 25328,
+        "status": "running",
+        "cpu_seconds_total": 0.0,
+        "rss_mib": 4.2
+      },
+      {
+        "pid": 12224,
+        "status": "running",
+        "cpu_seconds_total": 5353.25,
+        "rss_mib": 2232.8
+      }
+    ]
+  },
+  "memory_observation_only_not_failure_diagnosis": {
+    "available_gib": 16.14,
+    "used_percent": 48.4
+  },
+  "RD2": {
+    "selection_path": "artifacts/selections/RD2.json",
+    "selection_sha256": "82198e8614ffd13ce8be9a6dc136299d92963e608e0894f384235227c925cd3a",
+    "new_images": 20,
+    "eligible_before_selection": 100,
+    "seed": 2028,
+    "own_branch_overlap": 0,
+    "random_selection_uses_model_predictions": false,
+    "selected_before_new_truth_received": true,
+    "model_version_field": "RD1 is the logical predecessor; selection does not claim its completed weights exist",
+    "training_started": false,
+    "expected_snapshot_counts": {
+      "train": 64,
+      "val": 6,
+      "pool": 80
+    },
+    "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+    "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+    "selected_ids": [
+      "cord_train_0373",
+      "cord_train_0183",
+      "cord_train_0706",
+      "cord_train_0030",
+      "cord_train_0381",
+      "cord_train_0374",
+      "cord_train_0271",
+      "cord_train_0158",
+      "cord_train_0634",
+      "cord_train_0015",
+      "cord_train_0195",
+      "cord_train_0320",
+      "cord_train_0595",
+      "cord_train_0589",
+      "cord_train_0541",
+      "cord_train_0009",
+      "cord_train_0557",
+      "cord_train_0536",
+      "cord_train_0552",
+      "cord_train_0060"
+    ]
+  }
+}
