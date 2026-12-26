@@ -4,6 +4,20 @@
 
 ## 已定并已实施
 
+### D-最新 B 验收 dotfix1 与下一轮计时口径
+
+- **决定：**接受 B 对 `ds-rd1-v1` 的验收结论（原 v1 ZIP CRC/202 文件/冻结 ID/`receipt_b validate` 通过；44/6/100；新 20 张 384 框=374 可读+10 不可读）；同意 B 在训练副本对 `cord_train_0650` 行 `7af1e20597e3` 的单字符 `U+00B7`→ASCII `.` 建立 `ds-rd1-v1-dotfix1`（仅 3 文件变化、原 v1 字节与 ZIP 保留、A 不重出包不重传图片）；接受不追加“326 条高置信行逐字复读”前置，保留 `visual_text_accuracy_certified=false` 并已直接补进 A 的交付摘要与构建脚本（ZIP SHA 不变）；本轮真实人工耗时留 `null`、不换算 LS `lead_time`；下一轮前瞻记录每图 `sample_id`/`task_id`、分支/轮次、操作者代号、起止/暂停/恢复、实际有效人工秒数及模型等待/加载闲置单列（模板 `data/handoffs/a_timing_log_template_v2.csv`）。RD1 于 2026-12-26 01:55:24 在 B 机开训（PID 5428），训练中不写成已完成或通过准入。
+- **理由：**唯一字典问题是单字符转写口径，A 已按原图确认；重出全包会破坏已验收 v1 字节且无必要。B 的材料来源与 A 的复核局限需保留；真实耗时未记录就不编造。
+- **替代：**拒绝验收要求 A 重建整包（未采用）；由 A 补填估算耗时或把 `lead_time` 换算为人工效率（未采用）；B 追加全量逐字复读门槛（B 已明确不追加，未触发）。
+- **证据：**`data/handoffs/received_from_B/给成员A_ds-rd1-v1_验收结果与修正需求_2026-12-26.md`、`docs/A_BC回执核对与C反馈样例确认_v1.md`、`docs/evidence/A_rd1_delivery_summary_v1.json`；B 分支远端仍 `5040571`，dotfix1/验收工件未 push（已记录待 B 推送或发文件）。
+
+### D-最新 C 固定验证回执与真实反馈样例/跨机文件回流
+
+- **决定：**确认 C 收到的 `ds-r0-v1.zip` 回执与 A 交付一致（320,685,635 字节、SHA256 `541ff8b1…5d36`、`receipt_b validate` 通过、`validation_sha256=af77d14f…`、`locked_test_sha256=b76ccb8c…`），固定验证包交接完成；确认 C 的 R0 状态（`protocol.json` SHA `90950bd6…` 与 B 分支原件一致、bundle `505529bf…` 一致；C 机重放 `eligible=false`，仅受控实验，不宣称准入）。确认 C 的 1 条真实反馈样例（`cord_train_0012`，`error_type=total_amount`，`corrected_text="96000"`，`created_at` 带时区，UTF-8 JSONL/LF，SHA `dcae4307…`，`image_sha256=79d2…` 与 pool 清单一致，协议摘要 `27f03d85…` 一致）字段/格式/哈希符合 A 侧项目 4 导入契约，无需改字段；样例 `pending` 且不计入 FB1。跨机 Label Studio 决定不走 C→A 直推、不向 C 提供 A 的 LS Token，改由 C 通过 `/feedback/export` 导出正式批原始事件 JSONL（附 size/SHA256/行数/不同候选数/时间范围）经组内私有渠道交 A，A 在本机按 `sample_id` 映射 pool 原图导入项目 4 复核；请 C 同批另导预测快照 JSONL 供附旧预测；原始用户反馈 JSONL 不进 Git。正式 FB1 门槛按 B 协议：≥20 张不同候选图真实有误反馈（样例不计入；当前 1/20），之后 B 冻结 FB1、A 复核后再进快照。
+- **理由：**A/C 局域网不可达、A 的 LS 仅本机，文件式交接避免暴露 Token 和伪造“已跨机推送”；事件字段本身已满足导入；`cord_train_0012` 同时在 RD1 与候选池，B 的选择策略允许跨分支重叠（`exclude_other_branch_selections=false`），不因此剔除，但 FB 复核需独立完成，不复用 RD1 标注。
+- **替代：**把 A 的 LS 地址/Token 发给 C 直推（A 侧不可达且泄露凭据，未采用）；由 A 编造正式 FB 批次或将样例计为 FB1（未采用）；将原始反馈 JSONL 提交 Git（按 B 要求不用）。
+- **证据：**`data/handoffs/received_from_C/给A_固定验证回执_R0状态与真实反馈样例_v1_2026-12-26.md`、`data/handoffs/received_from_C/R0_sample_feedback_cord_train_0012_v1.jsonl`（本地忽略、不进 Git）、`docs/A_BC回执核对与C反馈样例确认_v1.md`、`data/handoffs/outbox/给C_固定验证回执与反馈样例字段核对回复_2026-12-26.md`；C 分支远端仍 `e86474e`（未见其声称的 Pillow/CORS 修复），待其推送复验。
+
 ### D-最新 计时对照逐行复核与最终漏标/错字口径
 
 - **决定：**计时对照 12 张（项目 5 纯人工 6、项目 6 PaddleOCR 预标注 6）的 63 条差异/整图检查行由操作者陈泳锟 2026-12-26 在本机确认页对照原图逐行确认；`ground_truth_lines` 按经复核的原图有效文字行计（参考框 96→95、89→89，扣除 `cord_train_0486` 顶部模糊区旧参考误框 1），漏标按文字行计（含逐张整图检查），错字行=提交文字与印刷原图不一致（含标点字符错误），纯空格差异与拆框差异归口径差异不计错，提交把噪声框成文字计多余/误框，旧参考错而提交对归旧参考有误不计提交错。最终纯人工漏标 0、错字 8/101 提交框（8/95 原图行）、多余/误框 0、口径差异 14、旧参考有误 9；预标注漏标 0、错字 2/91（2/89）、多余/误框 1、口径差异 2；12/12 整图检查未见漏行。复核后确认更正 3 条归类：0255 `PAKET HAPPY HOOR`/原图 `HOUR` 改为提交错字；0426 `SUB.TOTAL`、`~ BCA EDC` 纯空格差异统一为口径差异。

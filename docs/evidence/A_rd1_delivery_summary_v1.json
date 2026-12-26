@@ -10,6 +10,8 @@
     "pool": 100
   },
   "original_30_unchanged": true,
+  "visual_text_accuracy_certified": false,
+  "visual_text_accuracy_note": "仅 48 条标记行经 A 对照原图逐条确认修正，其余 326 条高置信可读行未逐字人工复读；不宣称全量视觉文字准确率已认证。",
   "rd1_new_20": {
     "sample_ids": [
       "cord_train_0080",

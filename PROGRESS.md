@@ -25,28 +25,28 @@
 | A 计时任务提交与原始证据 | 项目 5/6 各 6/6 提交；公开 API 两组各导出 6 张；12 行 `lead_time` 已同步，重跑不重复改写；自动参考差异已计算。操作者说明首张两任务很可能同时打开，168 含后台等待；已生成原始与对称排除首张的描述性统计 | `docs/evidence/A_annotation_timing_review_v1.md`、`docs/evidence/A_annotation_timing_summary_v1.json`、私有导出和审计、`evidence/A/19_`、`20_`；统计存在事后排除、先后顺序和记忆效应，不作因果结论 |
 | A 计时标注差异诊断 | 自动匹配在 IoU 0.5/0.3/0.1 下，纯人工参考未匹配为 18/3/1（96 框），预标注为 1/1/0（89 框）。已核查 `cord_train_0426` 的窄小数字框边界与 `cord_train_0486` 的模糊商户名旧参考，确认严格 IoU 未匹配不能直接称人工漏标 | `docs/evidence/A_annotation_timing_quality_check_v1.md`、更新后的私有审计；自动差异不等于最终漏标/错字率 |
 | A 计时对照最终逐行复核 | 操作者陈泳锟按确认页（12 张整图预览 + 51 张单行裁片）逐行确认 63 条差异/整图检查行。纯人工（6 图 / 95 原图行 / 101 提交框）：漏标 0、错字 8（7.92% 提交框，8.42% 原图行）、多余/误框 0、口径差异 14、旧参考有误 9；PaddleOCR 预标注（6 图 / 89 原图行 / 91 提交框）：漏标 0、错字 2（2.20%）、多余/误框 1、口径差异 2；12/12 整图检查未见漏行。确认更正 3 条归类：0255 `HOOR`/原图 `HOUR` 改提交错字；0426 `SUB.TOTAL`、`~ BCA EDC` 纯空格差异统一为口径差异 | `docs/evidence/A_annotation_timing_review_summary_v1.json`、`docs/evidence/A_annotation_timing_quality_check_v1.md`、`scripts/apply_a_timing12_review.py`、原始表已填 `ground_truth_boxes`/`missed_boxes`/`wrong_text_lines`/`reviewer`；**复核者为操作者本人，非独立第二复核者**；用时原值不变 |
-| 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py` 的**未提交改动**；服务重启或当前在线状态未再次保证 |
+| A→B RD1 验收回执 | B 报告：原 v1 ZIP 完整性/validate 通过（202 文件匹配、44/6/100、新 20 张 384 框=374 可读+10 不可读、训练集 814 框/804 可读行、验证 157 可读行）；唯一预检问题 `cord_train_0650` 行 `7af1e20597e3` 的 U+00B7 中点按 A 确认改 ASCII `.`，B 建 `ds-rd1-v1-dotfix1`（3 文件变化、原 v1 保留）并于 2026-12-26 01:55:24 开训（PID 5428）；不追加全量复读门槛 | 归档 `data/handoffs/received_from_B/…`；`docs/A_BC回执核对与C反馈样例确认_v1.md`；`A_rd1_delivery_summary_v1.json` 补 `visual_text_accuracy_certified=false`（ZIP SHA 不变）；B 远端分支仍 `5040571`，验收/开训工件未在远端 |
+| A→C 固定验证回执与反馈样例核对 | C 收到 `ds-r0-v1.zip` 并核验大小/SHA/validate/指纹一致；C 机重放 R0 `eligible=false`；C 给 1 条真实 R0 反馈样例（`cord_train_0012`，`total_amount`，`96000`，`pending`），A 核对字段/格式/哈希与契约一致；跨机 LS 决定文件式回流（C 导 JSONL → A 本机导入项目 4，不出 Token） | `docs/A_BC回执核对与C反馈样例确认_v1.md`、归档 `data/handoffs/received_from_C/`、回复 `data/handoffs/outbox/给C_…`；C 远端仍 `e86474e`，其声称的 Pillow/CORS 修复未见，待推送复验；FB1 真实反馈尚未采集（1/20 张不同候选） |
+| 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py`（已随 `3d35bc6` 提交）；服务重启或当前在线状态未再次保证 |
 
 ## 当前正在进行的工作
 
-- **最新停点（RD1）：**已读取 B 远端提交 `c71a76d` 中的协议、选样策略和 RD1 清单。协议文件 SHA256 `90950bd6...6999`，协议逻辑摘要 `27f03d85...5b4a2`；RD1 清单 SHA256 `a61c288f...4030`。20 个 ID 与本机 R0 的 120 张无真值 pool 用 `Random(2027).sample(sorted(ids),20)` 重算完全一致。通过公开 API 建立 Label Studio 项目 7，导入恰好 20 张，任务 174–193；首图 API 图片返回 200/image/png。使用本机缓存的预训练 PaddleOCR 对原图生成预标注并导入 20 条预测，共 428 个预测行（含错误），项目目前 20/20 任务、0 标注、20 预测。首张 `cord_train_0080` 预测 0 行，需重点补漏。截图 `evidence/A/21_`、`22_` 分别记录导入前后。**正在等逐张人工复核；预测不是真值。**
-- C 已回传候选池接收/核验结果，A 已只读核对其接口修复提交；A 的独立反馈项目 4 已完成一条本机 Mock 联调任务（161）的提交、API 导出和队列状态回写，截图 `14_` 至 `16_` 已保存。当前需把联调结论交给 C，并推进正式协议与模型。C 电脑跨机互通仍未解决。
-- B 的旧协议提案和签名讨论见历史记录；最新协议原件和 RD1 清单已经取得并核对。FB 真实反馈路径仍待推进。
-- A 已完成技术核对并写好给 B/C 的确认请求；目前没有可证明首轮 20 张不同候选图真实错误反馈的材料，也没有三方签名。
-- B 在 `../给成员A和C_A提案核对回复与选样口径_v1.md` 回传：其分支已按提案数值生成 R0 技术冻结协议，取消额外的强制实名签名门槛；两组同池独立选样，跨组允许重叠、同分支跨轮不重复；R0 在回传时仍处于训练中。上述为 B 回传，A 尚未取得并逐字节复验最新 B 协议/模型；C 的真实反馈计划、目标设备回放确认仍待其回复。
-- A 本机固定验证快照已重新核验，可经组内私有渠道交 C；但本轮未发送。B 远端最新提交 `c71a76d` 已有 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`、`artifacts/selections/RD1.json`；此前 `e711694` 的缺文件结论已过时。
-- A 已准备好两组标注耗时对照项目和空白原始记录表；下一步需要操作者逐张真实计时、提交，之后 A 再 API 导出和统计。当前尚无任何计时或效率结论。
+- **最新停点（2026-12-26）：**B 已验收 `ds-rd1-v1`（原 v1 完整性与 validate 通过），并按 A 在 `483d9b8` 对 `cord_train_0650` 行 `7af1e20597e3` 的单字符 ASCII `.` 确认建立 `ds-rd1-v1-dotfix1`（仅 3 个文件变化，原 v1 字节与 ZIP 保留）；RD1 已于 B 机 2026-12-26 01:55:24 启动训练（PID 5428，尚未有结果）。A 已把 `visual_text_accuracy_certified=false` 及说明补进 `docs/evidence/A_rd1_delivery_summary_v1.json` 与构建脚本（ZIP SHA 不变）。
+- 固定验证包已由 B 侧转发 C；C 回执收到并核验一致（320,685,635 字节、SHA256 `541ff8b1…5d36`、`receipt_b validate` 通过、`validation_sha256=af77d14f…`、`locked_test_sha256=b76ccb8c…` 一致）；C 机 R0 重放 `eligible=false`（AP50/e2e/总额/P95 未达门槛）；A 不再重打包。
+- 真实反馈：C 给出 1 条真实 R0 样例（`cord_train_0012`，`error_type=total_amount`，`corrected_text="96000"`，`review_status=pending`）；A 已核对字段/格式/哈希符合项目 4 导入契约，并回复 C 按批采集 ≥20 张不同候选图的真实有误反馈（样例不计入 FB1）。跨机 Label Studio 决定走受控文件导出 JSONL + A 本机导入项目 4，不向 C 出 Token、不直推。
+- 待核验：A 于 2026-12-26 fetch 后 `origin/feat/c-feedback-api` 仍为 `e86474e`、`origin/feat/b-training-experiments` 仍为 `5040571`；C 所称 Pillow/CORS/`C_EXPERIMENT_MODE` 修复与 B 的 dotfix1/验收工件均不在远端，已请 C 推送，B 可推送或发文件。
+- 历史记录：C 的项目 4 任务 161 为本机 Mock 联调，仅用于校验导入/导出/回写链路，不能并入快照或证明跨机推送；此前“协议原件未取得 / 固定验证包未发送 / 等待 B/C 回执”等旧状态均已被上述更新覆盖。
 - 操作者已完成项目 5/6 共 12 张提交，A 已同步界面用时和 API 导出；首张两任务同时打开导致预标注任务 168 的 `lead_time` 含后台等待，原值保留，事后对称排除两组首张作描述性敏感性检查。A 已定位严格 IoU 误判的主要原因；最终漏标/错字已于 2026-12-26 由操作者陈泳锟按原图逐行复核完成（见上表与 `docs/evidence/A_annotation_timing_review_summary_v1.json`；复核者为操作者本人）。两组实际是纯人工 6 张先做、预标注 6 张后做，须披露顺序效应。
 
 ## 尚未完成的工作
 
-0. RD1 项目 7 已完成首轮提交（20/20）、48 条标记行文字修正、20 张金额独立复核，并构建自检 `ds-rd1-v1`（44/6/100；ZIP SHA256 `a2bece7e14b89bcc67dfda081b256e579a3b5610a91ad5febdf54c6d78499151`）。**2026-12-26 已由 A 经组内渠道把 ZIP 与交付摘要发给 B 验收、把 ds-r0-v1.zip 与交接说明发给 C，并推送 git（3d35bc6、e60caac）；正在等 B/C 回执，尚未收到 receipt_b validate 结果或 C 的 SHA256/validate 回执。** 摘要中 `visual_text_accuracy_certified=false`（仅复核 48 条标记行，其余 326 条高置信可读行未逐字人工复读）；`amount_review_complete=true`。现有 PaddleOCR 预测不等于 B 正式 R0 预测；原始 pool 参考真值未用于预标注或复核。新增脚本/审计见 `HANDOFF.md` 最新段。
-1. A→C 候选池包已按 C 回传完成接收核验；C 还需拿到与 B 验收一致的验证数据作固定 6 图本地评测。不得交测试内容或 pool 真值。
+0. RD1 项目 7 首轮提交（20/20）、48 条标记行文字修正、20 张金额独立复核与 `ds-rd1-v1` 构建自检已完成并交 B 验收：**B 已通过原 v1 完整性与 validate（44/6/100，ZIP SHA `a2bece7e…499151`）；按 A 对 `cord_train_0650` 行 `7af1e20597e3` 的单字符 ASCII `.` 确认，B 已建 `ds-rd1-v1-dotfix1`（仅 3 文件变化，原 v1 字节/ZIP 保留）并于 B 机 2026-12-26 01:55:24 启动 RD1 训练（PID 5428，尚无结果）。** `visual_text_accuracy_certified=false` 已补入 A 交付摘要与构建脚本；`amount_review_complete=true`；真实人工耗时仍为 `null`。A 尚未收到 RD1 训练结果或准入结论。
+1. ~~C 还需拿到固定验证数据作本地评测~~ **已完成：C 已收到 B 侧转发的 `ds-r0-v1.zip`，回执 320,685,635 字节、SHA256 `541ff8b1…5d36` 与 A 交付一致、`receipt_b validate` 通过（24/6/120）；C 机固定验证重放已完成，R0 `eligible=false`（保持受控实验，不宣称准入）。**
 2. 任务 161 的人工提交与 API 导出已经完成，但转写准确性没有第二人独立复核；若要证明 C 电脑跨机推送，还需另解决双向地址可达。正式模型与真实 FB 事件需在协议冻结后重新采集，本机 Mock 联调任务不能并入训练快照。
-3. B 回传其已生成 R0 技术冻结协议，参数和五阈值已定，签名改为可选；A 仍需获取最新 B 协议文件、摘要和源码提交核对，不把旧工作树 `e711694` 的空阈值状态误写为 B 当前状态。C 需确认目标设备和真实 FB 采集计划；首轮 20 张不同候选图正式错误反馈尚未取得，FB1/RD1 尚未启动。
-4. B 正式 R0 双模型微调和验证、Torch/ONNX 同环境定量对照、C 目标机器准入/正式部署；两分支各三轮各 20 图同预算补样，A 审核每轮增量并保留版本，完成七模型账本与锁定测试统一评估。旧一轮兼容权重不计入正式实验。
+3. 协议与 R0：B 的 `protocol.json`（文件 SHA `90950bd6…86999`、逻辑摘要 `27f03d85…b4a2`）与 `selection-policy-v1.json` 已核对，R0 双模型/Torch+ONNX 评估与 C 机重放均完成（R0 `eligible=false`，未准入）；RD1 已开训。**但首轮正式 FB 真实反馈尚未取得：**C 目前仅 1 条真实 R0 样例（`cord_train_0012`），缺口至少 19 张不同候选图的真实有误反馈；需 C 采集导出正式批次 → B 冻结 FB1 → A 本机导入项目 4 复核 → 复核后才纳入快照。
+4. 后续多轮训练/部署与账本：RD1 训练中（尚无结果/准入）；FB1 需等 C 的 20 张不同候选真实反馈；RD2/RD3、FB2/FB3 及各轮模型账本、锁定测试统一评估均未完成；旧一轮兼容权重不计入正式实验。
 5. A 的纯人工与预标注纠错对照已完成 12 张提交、界面用时提取和 63 条差异的逐行人工复核：纯人工漏标 0、错字 8/101 提交框（8/95 原图行）、多余/误框 0；预标注漏标 0、错字 2/91（2/89）、多余/误框 1；12/12 整图未见漏行。仍有局限：复核者为操作者本人（非独立第二复核者）、首张并行打开导致 `lead_time` 污染、纯人工先做/预标注后做顺序效应、样本仅 6+6 且曾看过冷启动图；报告不得把描述统计写成严格因果效率收益。数据版本、交接验收、AI 协作表仍需按真实记录填写。
-6. 更新过时的 README 和 A 历史状态文档；审核本机未提交的图片挂载修复，并核对项目 2 对项目 1 图片 storage 的依赖在迁移/重启后是否可靠。不要覆盖已冻结测试或正式 R0 数据字节。
+6. 更新过时的 README 和 A 历史状态文档；图片挂载修复改动已随 `3d35bc6` 提交，仍需核对项目 2 对项目 1 图片 storage 的依赖在迁移/重启后是否可靠。不要覆盖已冻结测试或正式 R0/RD1 数据字节。
 
 ## 已知 Bug 和风险
 

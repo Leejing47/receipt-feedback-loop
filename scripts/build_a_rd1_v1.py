@@ -186,6 +186,8 @@ def main() -> None:
         "locked_test_sha256": snapshot["locked_test_sha256"],
         "counts": {"train": 44, "val": 6, "pool": 100},
         "original_30_unchanged": True,
+        "visual_text_accuracy_certified": False,
+        "visual_text_accuracy_note": "仅 48 条标记行经 A 对照原图逐条确认修正，其余 326 条高置信可读行未逐字人工复读；不宣称全量视觉文字准确率已认证。",
         "rd1_new_20": {"sample_ids": selected, **new_stats, "reliable_total_amounts": 20,
                        "amount_null": 0, "per_sample_lines": per_sample},
         "original_30_annotation_stats": dict(old_counts),
