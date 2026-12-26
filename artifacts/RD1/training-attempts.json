@@ -1,0 +1,40 @@
+{
+  "observed_at": "2026-12-26T04:57:30.442823+00:00",
+  "model_version": "RD1",
+  "active_attempt": 2,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "run_dir": "runs/RD1",
+      "status_file": "outputs/training/RD1/status.json",
+      "failed_at": "2026-12-25T18:15:37.169897+00:00",
+      "failed_stage": "ocr",
+      "last_logged_epoch": 2,
+      "last_logged_step": 60,
+      "detector_completed_epochs": 40,
+      "specific_exit_cause": "undetermined; OCR log ends without Python exception; no matching Application 1000/1001 event found in checked interval",
+      "ocr_log_sha256": "c620a5fc65d31aa8b658039314b22c00d1bd3dc69e47b8cfa4e2ff8ebde2d5f0"
+    },
+    {
+      "attempt": 2,
+      "status_at_observation": "training",
+      "stage_at_observation": "detector",
+      "worker_pid": 5584,
+      "started_at": "2026-12-26T04:55:18.587463+00:00",
+      "run_dir": "runs/RD1-retry1",
+      "status_file": "outputs/training/RD1-retry1/status.json",
+      "restart_from_common_initial_weights": true,
+      "checkpoint_resume": false,
+      "frozen_parameters_data_and_code_unchanged": true,
+      "added_diagnostics": [
+        "PYTHONFAULTHANDLER=1",
+        "read-only OS process exit-code monitor"
+      ],
+      "root_cause_resolved_claimed": false
+    }
+  ],
+  "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "dataset_version": "ds-rd1-v1-dotfix1"
+}

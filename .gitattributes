@@ -12,3 +12,5 @@
 evidence/**/output.log -text -diff
 evidence/**/record.html -text -diff
 evidence/**/rendered-page.html -text -diff
+# Retain the received timing template byte-for-byte for its recorded SHA256.
+docs/templates/a_timing_log_template_v2.csv -text

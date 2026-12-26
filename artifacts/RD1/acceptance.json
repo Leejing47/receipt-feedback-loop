@@ -1,7 +1,7 @@
 {
   "checked_at": "2026-12-25T17:41:21.535717+00:00",
   "dataset_version": "ds-rd1-v1-dotfix1",
-  "status": "accepted_training_started",
+  "status": "accepted_training_retry_started",
   "receipt_b_validate": {
     "exit_code": 0,
     "status": "validated",
@@ -39,8 +39,8 @@
   "lead_time_seconds_reported": 1468.599,
   "lead_time_treated_as_manual_seconds": false,
   "full_second_human_reread_added_as_new_gate": false,
-  "next_action": "Keep the actual training process running; export and preliminary fixed validation follow automatically.",
-  "updated_at": "2026-12-25T17:59:37.000347+00:00",
+  "next_action": "Observe fresh unchanged-configuration retry; no completion or root-cause-resolution claim.",
+  "updated_at": "2026-12-26T04:57:30.448878+00:00",
   "original_delivery_version": "ds-rd1-v1",
   "previous_failed_preflight_evidence": "47_RD1_training_preflight",
   "A_confirmation_commit": "483d9b8a6b62c750b78beb9164394f7fe6d1f4a1",
@@ -51,5 +51,10 @@
   "original_delivery_bytes_unchanged": true,
   "training_started_at": "2026-12-25T17:55:24.128382+00:00",
   "worker_pid": 5428,
-  "training_start_evidence": "50_RD1_live_training"
+  "training_start_evidence": "50_RD1_live_training",
+  "original_training_attempt_outcome": "failed",
+  "active_training_attempt": 2,
+  "active_worker_pid": 5584,
+  "active_training_started_at": "2026-12-26T04:55:18.587463+00:00",
+  "active_status_file": "outputs/training/RD1-retry1/status.json"
 }

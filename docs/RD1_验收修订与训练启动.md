@@ -1,5 +1,7 @@
 # RD1 验收、单字符修订与实际启动
 
+**当前状态更新：原尝试在 OCR 第 2 轮退出；本机 2026-12-26 12:55:18 已以原数据/配置/源码从共同初始权重启动独立重试。** 当前状态改看 [RD1-retry1/status.json](../outputs/training/RD1-retry1/status.json)，尝试历史见 [training-attempts.json](../artifacts/RD1/training-attempts.json)。下文原 PID 和启动快照保留为历史记录，底层退出根因尚未确定。
+
 RD1 已于本机 **2026-12-26 01:55:24**（UTC 2026-12-25 17:55:24）启动。实际工作进程 PID **5428**，启动器 PID 31208。源数据是 A 交付的 `ds-rd1-v1`，训练使用带 A 明确确认的修订副本 `ds-rd1-v1-dotfix1`。
 
 ## 验收与修订
