@@ -1,0 +1,25 @@
+{
+  "prepared_at": "2026-12-26T06:11:45.396239+00:00",
+  "archive": "D:\\receipt-feedback-loop-runtime\\cloudstudio-starter-v1.zip",
+  "bytes": 761375391,
+  "sha256": "6fda39ca3d7c5499e352778a697a2d1e5c94547065c4f22eb85b9f7545a978eb",
+  "manifest_file_count": 11,
+  "local_prepare_function_test_passed": true,
+  "local_test_host_platform": "Windows-10-10.0.26100-SP0",
+  "local_test_is_not_cloud_execution": true,
+  "two_snapshot_file_counts_verified": [
+    182,
+    202
+  ],
+  "cloud_dependencies_installed": false,
+  "cloud_GPU_training_test_passed": false,
+  "teacher_environment_from_user_screenshot": {
+    "gpu": "Tesla T4",
+    "gpu_memory_mib": 15360,
+    "python": "3.11.1",
+    "workspace": "/workspace",
+    "disk_available_display": "224G",
+    "shutdown_remaining_at_screenshot": "23h57m"
+  },
+  "limitations": "Cloud Studio terminal cannot be controlled by the current tool connection; user uploads and executes the preparation command, then returns environment report."
+}

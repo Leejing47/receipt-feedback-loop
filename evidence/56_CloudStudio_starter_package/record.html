@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>CloudStudio启动包与本机准备函数核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>CloudStudio启动包与本机准备函数核验</h1>
+<div class="meta">开始 UTC：2026-12-26T06:12:27.058993+00:00<br>结束 UTC：2026-12-26T06:12:28.494242+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对D盘启动ZIP、冻结代码与数据恢复；记录用户提供的T4环境信息，为上传准备提供可追溯摘要。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_cloudstudio_starter.py</code></div>
+<pre>{
+  &quot;starter_archive_bytes&quot;: 761375391,
+  &quot;starter_archive_sha256_verified&quot;: true,
+  &quot;source_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;local_prepare_function_passed&quot;: true,
+  &quot;local_test_is_not_cloud_execution&quot;: true,
+  &quot;two_snapshots_file_counts&quot;: [
+    182,
+    202
+  ],
+  &quot;GPU_information_is_from_user_screenshot&quot;: true,
+  &quot;cloud_environment_report_still_required&quot;: true,
+  &quot;cloud_training_started&quot;: false,
+  &quot;frozen_local_source_clean&quot;: true,
+  &quot;local_RD1_status&quot;: &quot;training&quot;,
+  &quot;local_RD1_ocr_epoch&quot;: 5,
+  &quot;local_RD1_ocr_step&quot;: 240
+}
+</pre><div class="note"><strong>适用范围：</strong>准备函数测试在本机Windows的D盘完成，不是云端执行；尚未在CloudStudio安装依赖、短训或正式训练。</div>
+<div class="meta">原始日志：output.log · SHA256：58d52ab26b0530360ebe20036bb25a467d54439d48b844c48ba6fbc90cb4b164</div></div></html>
