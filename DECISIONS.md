@@ -4,7 +4,21 @@
 
 ## 已定并已实施
 
-### D-最新 B 验收 dotfix1 与下一轮计时口径
+### D-最新 RD2 优先、父快照 dotfix1 与预标注来源（2026-12-26 晚）
+
+- **决定：**按 B 最新待办把 RD2 作为最短路径，目标 `ds-rd2-v1`：64 train / 6 val / 80 pool，父快照 `ds-rd1-v1-dotfix1`，保留 `cord_train_0650` 行 `7af1e20597e3` 的 ASCII `.` 修订、来源与测试锁；已有 44 张图像与固定验证集保持字节；新增 20 张继续 `text_line-v1`、金额由 A 独立盲表对照原图确认，未记录耗时留空，不追加全量逐字复读门槛。选样以 GPU 运行时 `artifacts/local-gpu-v1/selections/RD2.json`（2,438B，SHA `9ca5bc86…a242f`，protocol `35791aa0…`）为准；核对后与原 CPU 协议 RD2 `82198e86…cd3a` 的 20 个 selected_ids 及顺序完全一致，均属 `ds-rd1-v1` 的 100 张无真值 pool。实际标注在独立项目 8；使用本机 PaddleOCR 3.2.0 预训练 `PP-OCRv5_server_det`+`en_PP-OCRv5_mobile_rec` 预标注，不称为 R0/RD1 预标注。真实操作按 20 行前瞻计时表填写。
+- **理由：**B 的 GPU 版 R0/RD1 已完成并将 RD2 作为最短开训路径；原 CPU 与 GPU 运行时 RD2 选样 ID 相同，project 8 身份无需重建；旧包 RD1 本地为 `ds-rd1-v1`，构建 RD2 时须在训练副本应用已确认的 0650 ASCII `.` 以形成 dotfix1 父版本，不能把未修订字节冒称 dotfix1；A 无正式 R0 权重，PaddleOCR 预训练只作辅助且必须人工修正。
+- **替代：**等 B 正式 R0 权重再预标注（延后最短路径，未采用）；直接使用 pool 原始参考标签（会泄漏真值，未采用）；把本地 `ds-rd1-v1` ZIP/文件原样当 dotfix1（会漏 0650 修订，未采用）；以 `lead_time` 或估算倒填耗时（未采用）。
+- **证据：**`docs/data/RD2_selection.json`、`docs/data/RD2_selection_gpu_runtime.json`、`scripts/prepare_a_rd2_review.py`、`scripts/preannotate_a_rd2_paddleocr.py`、`scripts/make_a_rd2_amount_blind.py`、`docs/evidence/A_rd2_setup_summary_v1.json`、`data/handoffs/a_rd2_review_plan.json`、`data/handoffs/a_rd2_timing_log_v1.csv`、`data/audits/a_rd2_amount_review_blind_v1.csv`；标注/金额/构建尚未完成。
+
+### D-最新 FB1 旧 CPU 批次只作旧材料、新 FB1 走新运行时规则
+
+- **决定：**C 交付的旧 CPU 批次（ZIP 36,177B SHA `23df297e…f043`；events 20,158B SHA `cf73d81a…83cd4`，20 事件/20 图，total_amount 7、wrong_text 13；predictions 110,620B SHA `8614ea71…489c0`）经 `import_a_feedback_batch.py` dry-run 通过（errors=[]、warnings=[]、20/20 旧预测合法；其中 `cord_train_0012` 与既有样例同 `feedback_id`，仅 19 张新增），仅作旧 CPU 实验材料归档；`--apply` 导入本机项目 4 任务 194–213（20 条预测附上、0 标注）但不启动正式标注、不计入新 FB1。按 B 最新待办：新 FB1 只认新运行时 R0 bundle `ee521eae…fe49` / protocol `35791aa0…4cff` 产生的真实错误反馈；先由 C 采集新模型真实反馈，B 验原始批次、去重并冻结 20 个入选 ID，再通知 A 标注并交包；不改写旧协议/模型摘要。
+- **理由：**B 17:35 待办明确旧 CPU 批次的 20 张/20 事件/预测快照保留为旧实验材料，B 尚未收到/验收新运行时原始反馈批次；旧批已含早期样例且原样例不计入规则未变，追补旧批无意义；把旧批导入项目 4 只作本地归档和旧记录，不消耗 A 标注人力。
+- **替代：**把旧 CPU 批次直接作为正式 FB1 启动标注或改哈希过验收（违反 B 规则，未采用）；向 C 追补旧批第 21 张（B 新规则下不进入新 FB1，未采用）；删除旧批（保留为旧材料，未采用）。
+- **证据：**`docs/evidence/A_fb1_old_cpu_batch_receipt_v1.json`、私有审计 `data/audits/a_fb_import_FB1-candidate-v1_20261226T064028Z.json`、归档 `data/handoffs/received_from_C/FB1_C交付_A_20261226/` 与 `data/handoffs/received_from_B/给成员A和C_当前待交付清单_2026-12-26.md`、`docs/A_RD2准备与FB1旧CPU批次核对_v1.md`；新 FB1 待 C 新采集与 B 冻结。
+
+### D-旧 B 验收 dotfix1 与下一轮计时口径
 
 - **决定：**接受 B 对 `ds-rd1-v1` 的验收结论（原 v1 ZIP CRC/202 文件/冻结 ID/`receipt_b validate` 通过；44/6/100；新 20 张 384 框=374 可读+10 不可读）；同意 B 在训练副本对 `cord_train_0650` 行 `7af1e20597e3` 的单字符 `U+00B7`→ASCII `.` 建立 `ds-rd1-v1-dotfix1`（仅 3 文件变化、原 v1 字节与 ZIP 保留、A 不重出包不重传图片）；接受不追加“326 条高置信行逐字复读”前置，保留 `visual_text_accuracy_certified=false` 并已直接补进 A 的交付摘要与构建脚本（ZIP SHA 不变）；本轮真实人工耗时留 `null`、不换算 LS `lead_time`；下一轮前瞻记录每图 `sample_id`/`task_id`、分支/轮次、操作者代号、起止/暂停/恢复、实际有效人工秒数及模型等待/加载闲置单列（模板 `data/handoffs/a_timing_log_template_v2.csv`）。RD1 于 2026-12-26 01:55:24 在 B 机开训（PID 5428），训练中不写成已完成或通过准入。
 - **理由：**唯一字典问题是单字符转写口径，A 已按原图确认；重出全包会破坏已验收 v1 字节且无必要。B 的材料来源与 A 的复核局限需保留；真实耗时未记录就不编造。

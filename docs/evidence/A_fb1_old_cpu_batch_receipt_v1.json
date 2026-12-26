@@ -1,0 +1,158 @@
+{
+  "kind": "a_fb1_old_cpu_batch_receipt_v1",
+  "received_at": "2026-12-26",
+  "status": "archived_validated_imported_as_old_cpu_experimental_material",
+  "batch_source": "C old CPU R0 controlled experiment service 127.0.0.1:8001 (protocol 27f03d85..., bundle 505529bf...)",
+  "files": {
+    "events": {
+      "path": "data/handoffs/received_from_C/FB1_C交付_A_20261226/R0_official_events.jsonl",
+      "bytes": 20158,
+      "sha256": "cf73d81a22a8e6bc13f9b6edd1a0181d4d911256013114c69c97daa196183cd4"
+    },
+    "predictions": {
+      "path": "data/handoffs/received_from_C/FB1_C交付_A_20261226/R0_official_predictions.jsonl",
+      "bytes": 110620,
+      "sha256": "8614ea71d38fb24d2684b4a4df5f15d5494629af7208381a0e9cb456d63489c0"
+    },
+    "delivery_doc": {
+      "path": "data/handoffs/received_from_C/给A_FB1真实反馈批次交付_v1_2026-12-26.md",
+      "bytes": 4697,
+      "sha256": "c39061e34978c9316976a4eb29b9247927e50e4a9ecadffdb0f969042640f31e"
+    },
+    "delivery_zip": {
+      "bytes": 36177,
+      "sha256": "23df297e9ee1b94b074016751fcd32c78790b74255781074a82b47218f4cf043"
+    }
+  },
+  "validation": {
+    "framework": "scripts/import_a_feedback_batch.py",
+    "passed": true,
+    "errors": [],
+    "warnings": [],
+    "event_count": 20,
+    "distinct_sample_count": 20,
+    "error_type_counts": {
+      "total_amount": 7,
+      "wrong_text": 13
+    },
+    "old_prediction_rows": 20,
+    "all_events_old_prediction_attached": true,
+    "sample_relation": "cord_train_0012 equals earlier sample event; only 19 newly added distinct candidates; not counted for new-runtime FB1 per B"
+  },
+  "project4_import": {
+    "project_id": 4,
+    "newly_imported_count": 20,
+    "predictions_attached_count": 20,
+    "project_task_count_before": 1,
+    "project_task_count_after": 21,
+    "tasks": [
+      {
+        "sample_id": "cord_train_0012",
+        "task_id": 194,
+        "feedback_id": "feedback-af97105ddef94569bc4362d694973caf"
+      },
+      {
+        "sample_id": "cord_train_0009",
+        "task_id": 195,
+        "feedback_id": "feedback-bbe48c1775104f18841b10479340dd19"
+      },
+      {
+        "sample_id": "cord_train_0017",
+        "task_id": 196,
+        "feedback_id": "feedback-6d91b4e4d61048918102a17087423989"
+      },
+      {
+        "sample_id": "cord_train_0030",
+        "task_id": 197,
+        "feedback_id": "feedback-d67cbc28cc1c4287bbdd30189d238390"
+      },
+      {
+        "sample_id": "cord_train_0037",
+        "task_id": 198,
+        "feedback_id": "feedback-ee54cc64072a4a5ba49513b51a539503"
+      },
+      {
+        "sample_id": "cord_train_0058",
+        "task_id": 199,
+        "feedback_id": "feedback-1805a3f1b6f046c6a96a8822f6a6f1c0"
+      },
+      {
+        "sample_id": "cord_train_0059",
+        "task_id": 200,
+        "feedback_id": "feedback-af0413cd6277461c858e298070f7fa4e"
+      },
+      {
+        "sample_id": "cord_train_0060",
+        "task_id": 201,
+        "feedback_id": "feedback-d8a0e6187c3c4e2eb48e622a2d9568aa"
+      },
+      {
+        "sample_id": "cord_train_0069",
+        "task_id": 202,
+        "feedback_id": "feedback-c6fdb80844f2471aa59ba3da58312b6c"
+      },
+      {
+        "sample_id": "cord_train_0074",
+        "task_id": 203,
+        "feedback_id": "feedback-e5c1f06275ac4108b3e87d260bb79a54"
+      },
+      {
+        "sample_id": "cord_train_0076",
+        "task_id": 204,
+        "feedback_id": "feedback-29fa4b81d7514566b9949916e09986a9"
+      },
+      {
+        "sample_id": "cord_train_0087",
+        "task_id": 205,
+        "feedback_id": "feedback-0ec91adc8ecf44c6a7fceb0ec4ed0508"
+      },
+      {
+        "sample_id": "cord_train_0098",
+        "task_id": 206,
+        "feedback_id": "feedback-b392790189604fd6a0c84f075322c1bf"
+      },
+      {
+        "sample_id": "cord_train_0102",
+        "task_id": 207,
+        "feedback_id": "feedback-c3614edc656d41cd88cd2ab99d3e431d"
+      },
+      {
+        "sample_id": "cord_train_0114",
+        "task_id": 208,
+        "feedback_id": "feedback-e2b9aaaaecd046efb8308b2be9675a74"
+      },
+      {
+        "sample_id": "cord_train_0115",
+        "task_id": 209,
+        "feedback_id": "feedback-d73f9bd03d4a46e482a322679abfb06a"
+      },
+      {
+        "sample_id": "cord_train_0156",
+        "task_id": 210,
+        "feedback_id": "feedback-2cdbfd63710446b9821dc82ee2058b1a"
+      },
+      {
+        "sample_id": "cord_train_0157",
+        "task_id": 211,
+        "feedback_id": "feedback-017e840f20e945afa3a97ea3ca513f95"
+      },
+      {
+        "sample_id": "cord_train_0158",
+        "task_id": 212,
+        "feedback_id": "feedback-a613bffa540a462483b4e2d4cf11993f"
+      },
+      {
+        "sample_id": "cord_train_0182",
+        "task_id": 213,
+        "feedback_id": "feedback-bb4b426601e94070a3a415bb93e16c5a"
+      }
+    ],
+    "old_prediction_each": "attached",
+    "private_audit": {
+      "path": "data/audits/a_fb_import_FB1-candidate-v1_20261226T064028Z.json",
+      "sha256": "f9a4704fb421d6370a5183289fcfd240ae4fd10796188fe932a418b6de8958b9"
+    }
+  },
+  "fb1_ruling": "B 2026-12-26 17:35 todo: old CPU batch 20 retained as old experimental material; new runtime FB1 uses protocol 35791aa0... and R0 bundle ee521eae...; B verifies raw new events, dedups, freezes FB1 IDs first, then A reviews/delivers truth. Do not count old CPU batch toward new FB1; do not edit old protocol/model hashes to pass.",
+  "notes": "A has not annotated these old CPU feedback tasks; imported only for archive/possible private reference. Raw JSONL remains outside Git."
+}

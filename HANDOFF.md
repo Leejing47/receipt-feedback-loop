@@ -1,8 +1,22 @@
 # 项目交接与启动说明
 
-核查时间：2026-12-25 UTC。先读 [AGENTS.md](AGENTS.md)、[PROGRESS.md](PROGRESS.md)、[DECISIONS.md](DECISIONS.md)。本文件记录可从现有代码和本机文件核对的状态；B/C 分支中的运行结果有各自证据，但本次未在 A 的环境重跑 B/C 全套测试。以下 RD1 更新覆盖旧 R0 等待状态，旧提交号仅为历史时点。
+核查时间：2026-12-25 UTC。先读 [AGENTS.md](AGENTS.md)、[PROGRESS.md](PROGRESS.md)、[DECISIONS.md](DECISIONS.md)。本文件记录可从现有代码和本机文件核对的状态；B/C 分支中的运行结果有各自证据，但本次未在 A 的环境重跑 B/C 全套测试。以下 RD1 更新覆盖旧 R0 等待状态，旧提交号仅为历史时点；**最新状态以本顶部「RD2 与 FB1 规则更新」及 `docs/A_RD2准备与FB1旧CPU批次核对_v1.md` 为准**。
 
-## 最新交接：RD1 第一轮
+## 最新交接：RD2 准备与 FB1 规则更新（2026-12-26 晚）
+
+B 远端 `feat/b-training-experiments` 最新为 `8fd16a4e957e65be324fe0a7d3c8f6fc2353b94c`，B 称 `local-gpu-v1` 的 R0/RD1 训练、Torch/ONNX 导出、B 机固定验证与计时已完成（A 未重跑指标）；B 将 **RD2** 列为最短开训路径，包到并预检通过即可直接训练，不必等 C。B 要求 A 交 `ds-rd2-v1`：64 train / 6 val / 80 pool，父快照 `ds-rd1-v1-dotfix1`，保留 `cord_train_0650` 行 `7af1e20597e3` ASCII `.` 修订、同来源同测试锁；已有 44 张图像与固定验证集保持字节；新增 20 张 `text_line-v1`、金额独立复核、真实操作按确认模板记录耗时（未知留空，不追加全量复读门槛）；交付 ZIP/SHA256/交付摘要。
+
+A 已实施 RD2 准备：
+- 保存选样：原 CPU 协议 `docs/data/RD2_selection.json`（2,438B，SHA `82198e86…cd3a`，protocol `27f03d85…`）与 GPU 运行时 `docs/data/RD2_selection_gpu_runtime.json`（2,438B，SHA `9ca5bc86…a242f`，protocol `35791aa0…`，previous GPU RD1 `1878acdf…`）；两者 20 个 `selected_ids` 及顺序完全一致，均在 `ds-rd1-v1` 的 100 张无真值 pool，`Random(2028)` 复算一致。
+- 新增 `scripts/prepare_a_rd2_review.py`、`scripts/preannotate_a_rd2_paddleocr.py`、`scripts/make_a_rd2_amount_blind.py`；公开 API 建 Label Studio 项目 8「CORD v2 RD2 随机对照增量复核 v1」，导入 20 个冻结任务（计划 `data/handoffs/a_rd2_review_plan.json`；URL <http://127.0.0.1:8080/projects/8/data>）。本机 PaddleOCR 3.2.0 预训练（`PP-OCRv5_server_det`+`en_PP-OCRv5_mobile_rec`，CPU 英文）已为 20/20 任务附预测，共 370 行（8–32 行/图），0 人工标注；这是预训练预标注，不是 R0/RD1 推理，也不是真值，**不能称为 B 的 R0 或 RD1 预标注**。当前 LS 已启动。
+- 金额盲表 `data/audits/a_rd2_amount_review_blind_v1.csv` + 20 张原图预览 `data/handoffs/a_rd2_previews/`；20 行前瞻计时表 `data/handoffs/a_rd2_timing_log_v1.csv`（预填 sample/task/RD2/operator A，其余空白）。设置摘要 `docs/evidence/A_rd2_setup_summary_v1.json`。
+- **RD2 尚未完成：** A 需在项目 8 本人完成 20 图标注（补漏/改字/可读性）、对照原图填金额盲表与计时表；之后导出、构建 `ds-rd2-v1`（父 dotfix1，在训练副本应用 0650 ASCII `.` 修订）、写交付摘要交 B。尚未构建 `ds-rd2-v1.zip`，不得宣称已交付。
+
+FB1 规则更新：C 旧 CPU 交付 ZIP（36,177B，SHA `23df297e…f043`）已归档解包；events 20,158B SHA `cf73d81a…83cd4`（20 事件/20 图，total_amount 7、wrong_text 13）、predictions 110,620B SHA `8614ea71…489c0`（20 行）。A dry-run `validation.passed=true`、errors/warnings 均为空、20/20 旧预测合法；其中 `cord_train_0012` 与既有样例同 `feedback_id`，仅 19 新增。按 B 最新待办：**旧 CPU 批次仅保留为旧实验材料，不计入新 FB1**；A 只把它 `--apply` 归档导入项目 4（任务 194–213，20 条旧预测已附，0 标注；项目 4 由 1 变 21 项），未启动正式标注，也未向 C 追补旧批。新 FB1 只认新运行时 R0 bundle `ee521eae…fe49` / protocol `35791aa0…4cff` 的真实错误反馈；C 先采集新模型真实反馈，B 验原始批次、去重并冻结 20 个入选 ID，再通知 A 标注交包；不要改旧摘要冒充新运行时。受跟踪摘要 `docs/evidence/A_fb1_old_cpu_batch_receipt_v1.json`，详见 `docs/A_RD2准备与FB1旧CPU批次核对_v1.md`。
+
+C 远端 `feat/c-feedback-api` 最新 `36d00b6be1c5f02accbb580d115e8a5a36eceb08`；A 只读核对 `requirements-c.txt` 已含 `pillow>=10.4.0,<12`，`service/app.py` 有 `CORSMiddleware` 与 `/predictions/export`，`service/config.py` 有 `C_EXPERIMENT_MODE`；A 未在 C 机器重跑其 17 项测试。B 最新待办另请用户将 43MB 新运行包转交 C（非 A 文件交付任务）。
+
+## 旧交接：RD1 第一轮
 
 B 远端 `feat/b-training-experiments` 的提交 `c71a76d0f7ec8dc619f3791a7209d6152e15ff44` 已包含 `artifacts/protocol.json`（原始 SHA256 `90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999`）、`artifacts/selection-policy-v1.json` 和 `artifacts/selections/RD1.json`（原始 SHA256 `a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030`）。协议逻辑摘要 `27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2`。A 独立重算 `Random(2027)`，20 张与本机冻结 pool 完全一致。B 称 R0 双模型及其机器固定验证已完成；A 未重跑模型结果。
 
@@ -12,9 +26,9 @@ A 已将 B 清单原始字节保存为 `docs/data/RD1_selection.json`，新增 `
 
 **2026-12-26 B 验收与 C 回执（本地已实施）：** 收到 B 的 `ds-rd1-v1` 验收结果：原 v1 完整性/validate 通过；按 A 在 `483d9b8` 对 `cord_train_0650` 行 `7af1e20597e3` 的 ASCII `.` 确认，B 建 `ds-rd1-v1-dotfix1`（3 文件变化、原 v1 保留）并于 B 机 2026-12-26 01:55:24 启动 RD1 训练（PID 5428，尚无结果）；B 不追加全量逐字复读门槛，真实耗时留 `null`。A 已把 `visual_text_accuracy_certified=false` 补进 `A_rd1_delivery_summary_v1.json` 与 `build_a_rd1_v1.py`（ZIP SHA 仍 `a2bece7e…499151`），并建下一轮计时记录模板 `data/handoffs/a_timing_log_template_v2.csv`。C 已回执收到 `ds-r0-v1.zip`（320,685,635 字节、SHA256 一致、`receipt_b validate` 通过、`validation_sha256=af77d14f…`、`locked_test_sha256=b76ccb8c…` 一致）并完成 C 机 R0 重放（`eligible=false`；R0 仍仅受控实验 8001，生产 8000 仍 mock）。C 给出 1 条真实 R0 反馈样例 `cord_train_0012`（`total_amount`，`corrected_text="96000"`，`pending`），A 核对文件 SHA、字段、格式、`image_sha256=79d2…`（与 pool 清单一致）、协议/validation/bundle 摘要均符合 A 侧导入契约并已回复 C（`docs/A_BC回执核对与C反馈样例确认_v1.md`）；跨机 LS 决定走受控文件导出 JSONL + A 本机导入项目 4（不向 C 出 Token、不直推），样例不计入 FB1。**待核验：**A fetch 后 `origin/feat/c-feedback-api` 仍 `e86474e`（未见 C 所称 Pillow/CORS 修复）、`origin/feat/b-training-experiments` 仍 `5040571`（未见 dotfix1/验收工件）；已请 C 推送、B 可推送或发文件。给 B/C 的现成回复文件在 `data/handoffs/outbox/`。
 
-## 当前停留的环节
+## 当前停留的环节（2026-12-26 早间时点，已被顶部晚间接交覆盖）
 
-**A 侧数据主线已闭环到 RD1 验收并开训：B 已通过 `ds-rd1-v1` 验收（dotfix1 后预检通过，2026-12-26 01:55:24 开训，训练中）；C 已回执固定验证包核验一致并完成 C 机 R0 重放（`eligible=false`）；C 真实反馈样例 1 条已核对契约通过。** 已备好项目 4 正式批导入框架 `scripts/import_a_feedback_batch.py`：默认 dry-run 离线校验 C 导出的 `R0_official_events.jsonl`（字段/格式/R0+协议+bundle 摘要/金额格式/pool 与本地原图哈希/重复与 pending 状态）、可选预测快照（按 `prediction_id` 附旧预测）及 FB1 不同候选缺口；加 `--apply` 才连接本机项目 4，预检项目标题与 `review_config.xml`、按 `feedback_id` 幂等导入、直接映射同源 local-files 原图、回读核对预测并写 `data/audits/` 审计。已用 C 的样例事件和临时合成预测快照 dry-run 通过，未改动 Label Studio；C 真实预测快照字段若与其服务存量 payload 不同，仅需适配 `build_ls_prediction()`。当前等待 C 推送其 C 分支修复（remote 仍 `e86474e`）并批量采集 ≥20 张不同候选图的真实有误反馈导出正式批次（XML/JSONL 经受控文件，A 本机导入项目 4 复核）；之后 B 按协议冻结 FB1、A 逐条复核。高置信未改行未逐字复读；计时对照 12 张已由操作者逐行复核（纯人工漏标 0、错字行 8/101；预标注漏标 0、错字行 2/91、多余框 1；复核者为操作者本人，非独立第二复核者），详见 `docs/evidence/A_annotation_timing_quality_check_v1.md`。
+**（旧状态，仅追溯）A 侧数据主线已闭环到 RD1 验收并开训：B 已通过 `ds-rd1-v1` 验收（dotfix1 后预检通过，2026-12-26 01:55:24 开训，训练中）；C 已回执固定验证包核验一致并完成 C 机 R0 重放（`eligible=false`）；C 真实反馈样例 1 条已核对契约通过。** 已备好项目 4 正式批导入框架 `scripts/import_a_feedback_batch.py`：默认 dry-run 离线校验 C 导出的 `R0_official_events.jsonl`（字段/格式/R0+协议+bundle 摘要/金额格式/pool 与本地原图哈希/重复与 pending 状态）、可选预测快照（按 `prediction_id` 附旧预测）及 FB1 不同候选缺口；加 `--apply` 才连接本机项目 4，预检项目标题与 `review_config.xml`、按 `feedback_id` 幂等导入、直接映射同源 local-files 原图、回读核对预测并写 `data/audits/` 审计。已用 C 的样例事件和临时合成预测快照 dry-run 通过，未改动 Label Studio；C 真实预测快照字段若与其服务存量 payload 不同，仅需适配 `build_ls_prediction()`。当前等待 C 推送其 C 分支修复（remote 仍 `e86474e`）并批量采集 ≥20 张不同候选图的真实有误反馈导出正式批次（XML/JSONL 经受控文件，A 本机导入项目 4 复核）；之后 B 按协议冻结 FB1、A 逐条复核。高置信未改行未逐字复读；计时对照 12 张已由操作者逐行复核（纯人工漏标 0、错字行 8/101；预标注漏标 0、错字行 2/91、多余框 1；复核者为操作者本人，非独立第二复核者），详见 `docs/evidence/A_annotation_timing_quality_check_v1.md`。
 
 这是一个多分支项目，不能只看当前工作区来断言 B/C 没有实现：
 
