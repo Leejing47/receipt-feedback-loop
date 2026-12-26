@@ -43,8 +43,10 @@ LOCAL_IMAGE_DIR = "candidate_images_v001/images"
 AUDITS = ROOT / "data" / "audits"
 
 MODEL_VERSION = "R0"
-PROTOCOL_SHA256 = "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2"
-BUNDLE_SHA256 = "505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef"
+# 默认参数为 local-gpu-v1 运行时 R0（2026-12-26 B 验收的 GPU 批次）；
+# 旧 CPU 协议批次需显式传入 --protocol-sha256 / --bundle-sha256。
+PROTOCOL_SHA256 = "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff"
+BUNDLE_SHA256 = "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c"
 ERROR_TYPES = ("total_amount", "missing_box", "wrong_box", "wrong_text")
 FB1_MIN_DISTINCT_CANDIDATES = 20
 
@@ -451,13 +453,106 @@ def validate_predictions_for_events(
     return payloads
 
 
+def validate_selection(
+    selection_path: Path,
+    selection_sha256: str | None,
+    image_map_path: Path | None,
+    events: list[tuple[int, dict]],
+    image_cache: dict,
+    issues: Issues,
+) -> dict | None:
+    """核对 B 冻结清单和图片摘要映射与 events/predictions 的身份一致。"""
+    if not selection_path.is_file():
+        issues.error(f"selection: 文件不存在 {selection_path}")
+        return None
+    raw = selection_path.read_bytes()
+    actual_sha = sha256_bytes(raw)
+    if selection_sha256 and actual_sha != selection_sha256.lower():
+        issues.error(f"selection 文件 SHA256 {actual_sha} 与预期 {selection_sha256} 不一致")
+    try:
+        selection = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        issues.error(f"selection: 不是合法 UTF-8 JSON（{exc}）")
+        return None
+    selected = selection.get("selected_ids")
+    if not isinstance(selected, list) or not all(isinstance(s, str) and s for s in selected):
+        issues.error("selection: selected_ids 必须是字符串列表")
+        return None
+    if len(selected) != len(set(selected)):
+        issues.error("selection: selected_ids 有重复")
+    event_by_sid = {ev.get("sample_id"): ev for _, ev in events}
+    if set(selected) != set(event_by_sid) or len(selected) != len(events):
+        missing = sorted(set(selected) - set(event_by_sid))
+        extra = sorted(set(event_by_sid) - set(selected))
+        issues.error(f"selection 与 events 样本集合不一致：selection missing={missing} extra={extra}")
+    reasons = selection.get("reasons") or {}
+    for sid in selected:
+        ev = event_by_sid.get(sid)
+        reason = reasons.get(sid) or {}
+        if ev is None:
+            continue
+        if reason.get("feedback_ids") and ev.get("feedback_id") not in reason["feedback_ids"]:
+            issues.error(f"selection: {sid} 的 feedback_id 不在 FB1.json 冻结清单中")
+        if reason.get("error_types") and ev.get("error_type") not in reason["error_types"]:
+            issues.error(f"selection: {sid} 的 error_type 与 FB1.json 不一致")
+        if reason.get("independent_event_count") not in (None, 1):
+            issues.warn(f"selection: {sid} 独立事件数非 1：{reason.get('independent_event_count')}")
+
+    map_meta = None
+    if image_map_path is not None:
+        rows, meta = read_jsonl_strict(image_map_path, "image_map", issues)
+        map_meta = meta
+        by_sid = {}
+        for lineno, row in rows:
+            sid = row.get("sample_id")
+            if not isinstance(sid, str) or not sid:
+                issues.error(f"image_map 第 {lineno} 行缺少 sample_id")
+                continue
+            if sid in by_sid:
+                issues.error(f"image_map 第 {lineno} 行 sample_id 重复：{sid}")
+                continue
+            by_sid[sid] = row
+        if set(by_sid) != set(selected):
+            issues.error("image_map 样本集合与 selection 不一致")
+        for sid, row in by_sid.items():
+            ev = event_by_sid.get(sid)
+            if ev is None:
+                continue
+            for key in ("image_sha256", "prediction_id", "feedback_id", "error_type",
+                        "corrected_text", "protocol_sha256", "bundle_sha256", "model_version"):
+                if row.get(key) != ev.get(key):
+                    issues.error(f"image_map: {sid} 的 {key} 与事件不一致")
+            info = image_cache.get(sid)
+            if info and not info.get("error"):
+                if row.get("width") != info["width"] or row.get("height") != info["height"]:
+                    issues.error(f"image_map: {sid} 的尺寸与本机原图不一致")
+                if row.get("image_sha256") != info["sha256"]:
+                    issues.error(f"image_map: {sid} 的 image_sha256 与本机原图不一致")
+    return {
+        "selection_sha256": actual_sha,
+        "selection_schema_version": selection.get("schema_version"),
+        "branch": selection.get("branch"),
+        "round": selection.get("round"),
+        "model_version": selection.get("model_version"),
+        "protocol_sha256": selection.get("protocol_sha256"),
+        "selected_count": len(selected),
+        "selected_ids_order": selected,
+        "image_map": map_meta,
+    }
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="校验并导入 C 正式批 R0 反馈事件到 A 本机 Label Studio 项目 4")
     parser.add_argument("--events", required=True, type=Path, help="R0_official_events.jsonl 路径")
     parser.add_argument("--predictions", type=Path, default=None, help="可选：预测快照 JSONL 路径")
+    parser.add_argument("--selection", type=Path, default=None, help="可选：B 冻结清单 FB1.json 路径")
+    parser.add_argument("--selection-sha256", default=None, help="可选：B 回报的 FB1.json SHA256")
+    parser.add_argument("--image-map", type=Path, default=None, help="可选：R0_image_digest_map.jsonl 路径")
     parser.add_argument("--batch-id", default=None, help="批次代号（如 FB1）；默认取 events 文件名")
-    parser.add_argument("--expect-sha256", default=None, help="可选：C 回报的 events 文件 SHA256，用于核对文件一致")
-    parser.add_argument("--expect-count", type=int, default=None, help="可选：C 回报的事件行数")
+    parser.add_argument("--expect-sha256", default=None, help="可选：来源方回报的 events 文件 SHA256，用于核对文件一致")
+    parser.add_argument("--expect-count", type=int, default=None, help="可选：来源方回报的事件行数")
+    parser.add_argument("--protocol-sha256", default=PROTOCOL_SHA256, help="冻结协议摘要（默认 local-gpu-v1 R0）")
+    parser.add_argument("--bundle-sha256", default=BUNDLE_SHA256, help="前序模型 bundle 摘要（默认 local-gpu-v1 R0）")
     parser.add_argument("--min-distinct-samples", type=int, default=FB1_MIN_DISTINCT_CANDIDATES,
                         help="报告 FB1 门槛用的不同候选图下限（默认 20；仅提示，不阻止导入）")
     parser.add_argument("--apply", action="store_true", help="真正写入 Label Studio 项目 4；不加则只做 dry-run")
@@ -525,6 +620,12 @@ def build_report(args: argparse.Namespace, batch_id: str) -> dict:
 
     prediction_payloads = validate_predictions_for_events(prediction_rows, event_rows, image_cache, issues)
 
+    selection_meta = None
+    if args.selection is not None:
+        selection_meta = validate_selection(
+            args.selection, args.selection_sha256, args.image_map, event_rows, image_cache, issues
+        )
+
     distinct_samples = len(sample_counts)
     min_distinct = max(1, args.min_distinct_samples)
     report = {
@@ -545,6 +646,7 @@ def build_report(args: argparse.Namespace, batch_id: str) -> dict:
         "inputs": {
             "events": {**events_meta, "expect_sha256": args.expect_sha256, "expect_count": args.expect_count},
             "predictions": predictions_meta,
+            "selection": selection_meta,
         },
         "summary": {
             "event_count": len(event_rows),
@@ -748,7 +850,10 @@ def default_report_path(batch_id: str) -> Path:
 
 
 def main() -> None:
+    global PROTOCOL_SHA256, BUNDLE_SHA256
     args = parse_args()
+    PROTOCOL_SHA256 = args.protocol_sha256
+    BUNDLE_SHA256 = args.bundle_sha256
     batch_id = args.batch_id or args.events.stem
     result = build_report(args, batch_id)
     report = result["report"]

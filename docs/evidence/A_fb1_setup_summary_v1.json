@@ -1,0 +1,42 @@
+{
+  "kind": "a_fb1_setup_summary_v1",
+  "created_at": "2026-12-26T16:29:20.962666+00:00",
+  "project_id": 4,
+  "project_title": "CORD v2 反馈回流复核 v1",
+  "project_url": "http://127.0.0.1:8080/projects/4/data",
+  "runtime": "local-gpu-v1",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+  "selection_sha256": "5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05",
+  "task_count": 20,
+  "project4_total_tasks": 41,
+  "error_type_counts": {
+    "total_amount": 9,
+    "wrong_text": 11
+  },
+  "new_samples": [
+    "cord_train_0017",
+    "cord_train_0037",
+    "cord_train_0059",
+    "cord_train_0182",
+    "cord_train_0205",
+    "cord_train_0214",
+    "cord_train_0058",
+    "cord_train_0069",
+    "cord_train_0074",
+    "cord_train_0114",
+    "cord_train_0120",
+    "cord_train_0157"
+  ],
+  "reused_samples": {
+    "cord_train_0012": "ds-rd1-v1",
+    "cord_train_0030": "ds-rd2-v1",
+    "cord_train_0183": "ds-rd2-v1",
+    "cord_train_0070": "ds-rd1-v1",
+    "cord_train_0080": "ds-rd1-v1",
+    "cord_train_0195": "ds-rd2-v1",
+    "cord_train_0244": "ds-rd1-v1",
+    "cord_train_0015": "ds-rd2-v1"
+  },
+  "note": "B 冻结 FB1 20 图已以 20 条新任务(234-253)幂等导入项目 4 并附 R0 预测；8 张与 RD1/RD2 重叠可复用既有标注但必须复核反馈位置，12 张新图需完整 text_line-v1 复核；金额与人工确认尚未开始。"
+}
