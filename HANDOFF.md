@@ -1,8 +1,16 @@
 # 项目交接与启动说明
 
-核查时间：2026-12-25 UTC。先读 [AGENTS.md](AGENTS.md)、[PROGRESS.md](PROGRESS.md)、[DECISIONS.md](DECISIONS.md)。本文件记录可从现有代码和本机文件核对的状态；B/C 分支中的运行结果有各自证据，但本次未在 A 的环境重跑 B/C 全套测试。以下 RD1 更新覆盖旧 R0 等待状态，旧提交号仅为历史时点；**最新状态以本顶部「RD2 与 FB1 规则更新」及 `docs/A_RD2准备与FB1旧CPU批次核对_v1.md` 为准**。
+核查时间：2026-12-25 UTC。先读 [AGENTS.md](AGENTS.md)、[PROGRESS.md](PROGRESS.md)、[DECISIONS.md](DECISIONS.md)。本文件记录可从现有代码和本机文件核对的状态；B/C 分支中的运行结果有各自证据，但本次未在 A 的环境重跑 B/C 全套测试。以下 RD1 更新覆盖旧 R0 等待状态，旧提交号仅为历史时点；**最新状态以本顶部「RD2 完成与 ds-rd2-v1 交付」及 `docs/A_RD2完成与ds-rd2-v1交付_v1.md` 为准**。
 
-## 最新交接：RD2 准备与 FB1 规则更新（2026-12-26 晚）
+## 最新交接：RD2 完成与 ds-rd2-v1 交付（2026-12-27）
+
+用户已将 3 份 RD2 确认 CSV 放到工作区根目录，A 已原样归档（忽略目录 `data/handoffs/received_from_user/rd2_confirm_20261227/`）并完成应用、导出、构建与自检：
+- 文字确认 146 行全部有决定：`确认可读` 84（其中改字 20 行）、`删除框` 58、`标记不可读` 4；另按 A 2026-12-27 确认改正 3 行明显 OCR 笔误（0374 L15 `Total Item:`、0595 L32 `Kembalian`、0060 L6 `Pocky Chocolate`）。整图检查 20 张：通过 3（0373/0271/0595）/需修正 17，共删 68 个多余框；补 5 个可读框：0183 `15,000`（A 明确确认）、0541 `0`、0557 `1`、0536 两个 `1`；0706 L2 `JUICE` 按较晚整图检查删除。金额 20/20 确认（0183=15000、0030=9000），无 null。三份原始 CSV `reviewer` 列为空，按 A 本人操作在规范化审计中补记 `reviewer=陈泳锟`，源文件未修改。计时模板保持空白（逐图真实耗时未知，未估算）。
+- 新增 `scripts/apply_a_rd2_review.py`：公开 API 将最终标注写入本机 Label Studio 项目 8 的 20 个任务并回读/导出核对；最终 **20 图 / 306 框 = 306 可读 + 0 不可读**（4 个不可读框均在 0706 被整图判为多余而删除），全 ASCII；导出 SHA256 `5b8e38fa…2e83`。证据：`docs/evidence/A_rd2_review_export_summary_v1.json`、`docs/evidence/A_rd2_human_confirmation_v1.json`；私有导出/计划/审计在 `data/handoffs/`、`data/audits/`。
+- 新增 `scripts/build_a_rd2_v1.py` 并构建自检 `data/snapshots/ds-rd2-v1/` 与 `data/snapshots/ds-rd2-v1.zip`（**320,717,031 字节**，SHA256 `9d4b0f673970da1ec7dfb5cc19c714e89b792de78c6b7bc085e0b52b9bc5299e`），交付摘要 `docs/evidence/A_rd2_delivery_summary_v1.json`。父版本声明 `ds-rd1-v1-dotfix1`：在本地 `ds-rd1-v1` 训练副本做 0650 行 `7af1e20597e3` 单字节 `·`→`.` 修订，修订后标注 SHA `910bf2e2…28ce` 与 B 目标一致；规模 **64 train（44 旧 + 20 新）/ 6 val / 80 pool 无真值**，共 150 图 / 70 标注 / 222 ZIP 文件；旧 44 训练图像与固定验证/其余旧标注字节不变，保留 pool 图像字节不变；ZIP CRC 与目录逐项一致；新旧总计 1,277 框 = 1,267 可读 + 10 不可读。`visual_text_accuracy_certified=false`。
+- **下一步：**用户把 `data/snapshots/ds-rd2-v1.zip` 和交付摘要（或最新 A 分支）交给 B；B 预检通过即可直接开训 RD2。A 尚未收到 B 预检/训练结果，不写已验收。FB1 仍按新规则等 C 在新 GPU 运行时 R0（bundle `ee521eae…fe49`/protocol `35791aa0…4cff`）采集真实反馈、B 验批冻结 ID；旧 CPU 批次不标注不追补。详见 `docs/A_RD2完成与ds-rd2-v1交付_v1.md`。
+
+## 上一节点：RD2 准备与 FB1 规则更新（2026-12-26 晚，已被 12-27 完成覆盖）
 
 B 远端 `feat/b-training-experiments` 最新为 `8fd16a4e957e65be324fe0a7d3c8f6fc2353b94c`，B 称 `local-gpu-v1` 的 R0/RD1 训练、Torch/ONNX 导出、B 机固定验证与计时已完成（A 未重跑指标）；B 将 **RD2** 列为最短开训路径，包到并预检通过即可直接训练，不必等 C。B 要求 A 交 `ds-rd2-v1`：64 train / 6 val / 80 pool，父快照 `ds-rd1-v1-dotfix1`，保留 `cord_train_0650` 行 `7af1e20597e3` ASCII `.` 修订、同来源同测试锁；已有 44 张图像与固定验证集保持字节；新增 20 张 `text_line-v1`、金额独立复核、真实操作按确认模板记录耗时（未知留空，不追加全量复读门槛）；交付 ZIP/SHA256/交付摘要。
 
@@ -11,7 +19,7 @@ A 已实施 RD2 准备：
 - 新增 `scripts/prepare_a_rd2_review.py`、`scripts/preannotate_a_rd2_paddleocr.py`、`scripts/make_a_rd2_amount_blind.py`；公开 API 建 Label Studio 项目 8「CORD v2 RD2 随机对照增量复核 v1」，导入 20 个冻结任务（计划 `data/handoffs/a_rd2_review_plan.json`；URL <http://127.0.0.1:8080/projects/8/data>）。本机 PaddleOCR 3.2.0 预训练（`PP-OCRv5_server_det`+`en_PP-OCRv5_mobile_rec`，CPU 英文）已为 20/20 任务附预测，共 370 行（8–32 行/图），0 人工标注；这是预训练预标注，不是 R0/RD1 推理，也不是真值，**不能称为 B 的 R0 或 RD1 预标注**。当前 LS 已启动。
 - 金额盲表 `data/audits/a_rd2_amount_review_blind_v1.csv` + 20 张原图预览 `data/handoffs/a_rd2_previews/`；20 行前瞻计时表 `data/handoffs/a_rd2_timing_log_v1.csv`（预填 sample/task/RD2/operator A，其余空白）。设置摘要 `docs/evidence/A_rd2_setup_summary_v1.json`。
 - AI 草稿与待确认页：新增 `scripts/prepare_a_rd2_ai_draft.py`，370 行预标注中 224 行明确项自动写入草稿、146 行低置信/8 张模糊图严格门槛/疑似异常（含 0183/0557 马赛克噪声、0183 漏框 `15,000` 提示）全部列入待确认，输出 `data/handoffs/a_rd2_ai_draft_plan.json`、`docs/evidence/A_rd2_ai_draft_summary_v1.json`、`data/audits/a_rd2_text_confirm_v1.html`+CSV+146 张单行裁片、`data/audits/a_rd2_image_check_v1.html`（20 张整图叠加扫漏）。新增 `scripts/make_a_rd2_amount_confirm.py`：20 张总额裁图与 `data/audits/a_rd2_amount_confirm_v1.html`+CSV（18 张候选预填、0183/0030 需人判，原盲表未动）。**均未写回 LS、未伪造确认。**
-- **RD2 尚未完成：** 等用户打开 3 个确认页导出文字/整图/金额确认 CSV；脚本应用修正（含 0183 补框）、在项目 8 完成 20/20 最终标注并填金额/计时；之后导出、构建 `ds-rd2-v1`（父 dotfix1，在训练副本应用 0650 ASCII `.` 修订）、写交付摘要交 B。尚未构建 `ds-rd2-v1.zip`，不得宣称已交付。
+- **（12-26 当时状态，已由 12-27 完成覆盖）RD2 尚未完成：** 等用户打开 3 个确认页导出文字/整图/金额确认 CSV；脚本应用修正（含 0183 补框）、在项目 8 完成 20/20 最终标注并填金额/计时；之后导出、构建 `ds-rd2-v1`（父 dotfix1，在训练副本应用 0650 ASCII `.` 修订）、写交付摘要交 B。尚未构建 `ds-rd2-v1.zip`，不得宣称已交付。
 
 FB1 规则更新：C 旧 CPU 交付 ZIP（36,177B，SHA `23df297e…f043`）已归档解包；events 20,158B SHA `cf73d81a…83cd4`（20 事件/20 图，total_amount 7、wrong_text 13）、predictions 110,620B SHA `8614ea71…489c0`（20 行）。A dry-run `validation.passed=true`、errors/warnings 均为空、20/20 旧预测合法；其中 `cord_train_0012` 与既有样例同 `feedback_id`，仅 19 新增。按 B 最新待办：**旧 CPU 批次仅保留为旧实验材料，不计入新 FB1**；A 只把它 `--apply` 归档导入项目 4（任务 194–213，20 条旧预测已附，0 标注；项目 4 由 1 变 21 项），未启动正式标注，也未向 C 追补旧批。新 FB1 只认新运行时 R0 bundle `ee521eae…fe49` / protocol `35791aa0…4cff` 的真实错误反馈；C 先采集新模型真实反馈，B 验原始批次、去重并冻结 20 个入选 ID，再通知 A 标注交包；不要改旧摘要冒充新运行时。受跟踪摘要 `docs/evidence/A_fb1_old_cpu_batch_receipt_v1.json`，详见 `docs/A_RD2准备与FB1旧CPU批次核对_v1.md`。
 

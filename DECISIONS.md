@@ -4,7 +4,14 @@
 
 ## 已定并已实施
 
-### D-最新 RD2 优先、父快照 dotfix1 与预标注来源（2026-12-26 晚）
+### D-最新 RD2 人工确认应用与 `ds-rd2-v1` 构建（2026-12-27）
+
+- **决定：**将用户交回的 3 份 RD2 确认 CSV 原样归档并应用到项目 8 最终标注：文字 146 行全部有决定（确认可读 84 含改字 20、删除框 58、标记不可读 4），整图 20 张（通过 3/需修正 17，删 68 个多余框），按 A 确认补 5 个可读框（0183 `15,000`、0541 `0`、0557 `1`、0536 两个 `1`），并按 A 确认修正 3 行明显 OCR 笔误（0374 L15 `Total Item:`、0595 L32 `Kembalian`、0060 L6 `Pocky Chocolate`）；较晚整图检查删除 0706 L2 `JUICE` 等多余框。金额 20/20 确认非空（0183=15000、0030=9000）。原始 CSV `reviewer` 空白处按 A 本人操作在规范化审计中补记 `陈泳锟`，源文件不改；逐图真实耗时未知，计时模板保持空白并记 `actual_manual_seconds=null`，不用 `lead_time` 或估算倒填。项目 8 最终 20 图 / 306 框 = 306 可读 + 0 不可读（全 ASCII）。构建 `ds-rd2-v1`：父 `ds-rd1-v1-dotfix1`（本地 `ds-rd1-v1` 训练副本应用 0650 行 `7af1e20597e3` 单字节 `·`→`.`，标注 SHA `910bf2e2…28ce` 与 B 一致），64 train（44 旧 + 20 新）/ 6 val / 80 pool 无真值；`visual_text_accuracy_certified=false`。
+- **理由：**用户确认表是最终人工依据；整图检查晚于文字表，故 0706 L2 按整图删除；4 个不可读框均在 0706 被整图判多余的 1–8 内，删除后自然为 0 不可读，无须保留噪声框；0183 补框与 3 处笔误经用户 2026-12-27 明确确认；B 的 dotfix1 校验以修订后文件 SHA 为准，已逐字节匹配；不估算耗时、不伪造确认。
+- **替代：**直接把未修订本地 `ds-rd1-v1` 当 dotfix1（SHA 不符，未采用）；保留 0706 已判多余的不可读框（违反整图检查，未采用）；自动改写其余疑似行（未经用户确认，未采用）；用 `lead_time` 或估算填计时（违反约定，未采用）。
+- **证据：**`scripts/apply_a_rd2_review.py`、`scripts/build_a_rd2_v1.py`、`docs/A_RD2完成与ds-rd2-v1交付_v1.md`、`docs/evidence/A_rd2_review_export_summary_v1.json`、`docs/evidence/A_rd2_human_confirmation_v1.json`、`docs/evidence/A_rd2_delivery_summary_v1.json`；私有导出/计划/审计 `data/handoffs/a_rd2_review_export_final_v1.json`、`data/handoffs/a_rd2_final_plan.json`、`data/audits/a_rd2_*`；归档 CSV 在 `data/handoffs/received_from_user/rd2_confirm_20261227/`。ZIP 320,717,031B SHA `9d4b0f67…5299e`，尚待 B 预检/验收。
+
+### D-旧 RD2 优先、父快照 dotfix1 与预标注来源（2026-12-26 晚，12-27 已完成）
 
 - **决定：**按 B 最新待办把 RD2 作为最短路径，目标 `ds-rd2-v1`：64 train / 6 val / 80 pool，父快照 `ds-rd1-v1-dotfix1`，保留 `cord_train_0650` 行 `7af1e20597e3` 的 ASCII `.` 修订、来源与测试锁；已有 44 张图像与固定验证集保持字节；新增 20 张继续 `text_line-v1`、金额由 A 独立盲表对照原图确认，未记录耗时留空，不追加全量逐字复读门槛。选样以 GPU 运行时 `artifacts/local-gpu-v1/selections/RD2.json`（2,438B，SHA `9ca5bc86…a242f`，protocol `35791aa0…`）为准；核对后与原 CPU 协议 RD2 `82198e86…cd3a` 的 20 个 selected_ids 及顺序完全一致，均属 `ds-rd1-v1` 的 100 张无真值 pool。实际标注在独立项目 8；使用本机 PaddleOCR 3.2.0 预训练 `PP-OCRv5_server_det`+`en_PP-OCRv5_mobile_rec` 预标注，不称为 R0/RD1 预标注。真实操作按 20 行前瞻计时表填写。
 - **理由：**B 的 GPU 版 R0/RD1 已完成并将 RD2 作为最短开训路径；原 CPU 与 GPU 运行时 RD2 选样 ID 相同，project 8 身份无需重建；旧包 RD1 本地为 `ds-rd1-v1`，构建 RD2 时须在训练副本应用已确认的 0650 ASCII `.` 以形成 dotfix1 父版本，不能把未修订字节冒称 dotfix1；A 无正式 R0 权重，PaddleOCR 预训练只作辅助且必须人工修正。
