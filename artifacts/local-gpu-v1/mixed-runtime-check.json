@@ -1,0 +1,12 @@
+{
+  "finished_at": "2026-12-26T06:59:14.730203+00:00",
+  "torch_version": "2.6.0+cu118",
+  "torch_cuda": "11.8",
+  "torch_GPU_convolution_finite": true,
+  "old_R0_bundle_CPU_inference_in_GPU_environment_passed": true,
+  "old_bundle_protocol": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "new_GPU_protocol_verified": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "CPU_inference_seconds": 4.368,
+  "prediction_line_count": 13,
+  "meaning": "Dependency compatibility check using old R0; not a new-model quality evaluation or speed benchmark."
+}

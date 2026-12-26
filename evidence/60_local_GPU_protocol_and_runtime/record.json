@@ -1,0 +1,22 @@
+{
+  "title": "本机GPU协议与混合运行时兼容核对",
+  "meaning": "核对新GPU协议，并在D盘GPU环境实际运行Torch GPU卷积、旧R0完整CPU推理，确认训练和部署依赖可共存。",
+  "limitation": "旧R0推理仅兼容性检查，不是新GPU版模型成绩或C机器准入；旧协议、模型和训练数据保留。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\runtime-check\\run.py"
+  ],
+  "started_at": "2026-12-26T06:59:00.902383+00:00",
+  "finished_at": "2026-12-26T06:59:15.796494+00:00",
+  "exit_code": 0,
+  "log_sha256": "f84587dfdba5a6aa3053d87c289877ca879a154fc9a6bd41831ea2f7660fb766",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1792d9549b617da77bf67d80430537dff4b3952ee51913b28e5fa2d93082579e",
+  "captured_at": "2026-12-26T06:59:16.306558+00:00"
+}

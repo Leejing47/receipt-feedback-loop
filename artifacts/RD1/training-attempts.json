@@ -1,7 +1,7 @@
 {
   "observed_at": "2026-12-26T04:57:30.442823+00:00",
   "model_version": "RD1",
-  "active_attempt": 2,
+  "active_attempt": null,
   "attempts": [
     {
       "attempt": 1,
@@ -31,10 +31,17 @@
         "PYTHONFAULTHANDLER=1",
         "read-only OS process exit-code monitor"
       ],
-      "root_cause_resolved_claimed": false
+      "root_cause_resolved_claimed": false,
+      "final_status": "interrupted_for_gpu_migration",
+      "interrupted_at": "2026-12-26T07:04:13.093423+00:00",
+      "last_observed_ocr_epoch": 9,
+      "last_observed_ocr_step": 420
     }
   ],
   "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
   "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
-  "dataset_version": "ds-rd1-v1-dotfix1"
+  "dataset_version": "ds-rd1-v1-dotfix1",
+  "series_status": "superseded_by_explicit_GPU_runtime_revision",
+  "next_runtime_id": "local-gpu-v1",
+  "updated_at": "2026-12-26T07:04:13.093423+00:00"
 }

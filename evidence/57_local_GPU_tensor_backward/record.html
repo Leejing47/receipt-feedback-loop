@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机D盘GPU张量与卷积反向传播检查</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>本机D盘GPU张量与卷积反向传播检查</h1>
+<div class="meta">开始 UTC：2026-12-26T06:49:02.428439+00:00<br>结束 UTC：2026-12-26T06:49:06.037880+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>恢复本机加速验证，在D盘GPU环境加载CUDA和cuDNN，实际检查矩阵及卷积反向传播，当前CPU版RD1继续保留。</div><div><strong>执行命令：</strong><code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -File scripts/with_d_runtime.ps1 -Python D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Scripts\python.exe -PythonArguments D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\check_gpu.py</code></div>
+<pre>INFO: Could not find files for the given pattern(s).
+D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+WARNING: OMP_NUM_THREADS set to 4, not 1. The computation speed will not be optimized if you use data parallel. It will fail if this PaddlePaddle binary is compiled with OpenBlas since OpenBlas does not support multi-threads.
+PLEASE USE OMP_NUM_THREADS WISELY.
+{&quot;python&quot;: &quot;D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe&quot;, &quot;paddle_file&quot;: &quot;D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Lib\\site-packages\\paddle\\__init__.py&quot;, &quot;paddle_version&quot;: &quot;3.3.1&quot;, &quot;compiled_with_cuda&quot;: true, &quot;cuda_version&quot;: &quot;11.8&quot;, &quot;cudnn_version&quot;: &quot;8.9.6&quot;, &quot;gpu_count&quot;: 1, &quot;formal_training_modified&quot;: false}
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1226 14:49:04.568889 33264 gpu_resources.cc:116] Please NOTE: device: 0, GPU Compute Capability: 8.9, Driver API Version: 12.3, Runtime API Version: 11.8
+D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\check_gpu.py:17: VisibleDeprecationWarning: 
+Warning:
+API &quot;paddle.device.cuda.synchronize&quot; is deprecated since 2.5.0, and will be removed in future versions. Please use &quot;paddle.device.synchronize&quot; instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future 
+  paddle.device.cuda.synchronize()
+{
+  &quot;python&quot;: &quot;D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe&quot;,
+  &quot;paddle_file&quot;: &quot;D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Lib\\site-packages\\paddle\\__init__.py&quot;,
+  &quot;paddle_version&quot;: &quot;3.3.1&quot;,
+  &quot;compiled_with_cuda&quot;: true,
+  &quot;cuda_version&quot;: &quot;11.8&quot;,
+  &quot;cudnn_version&quot;: &quot;8.9.6&quot;,
+  &quot;gpu_count&quot;: 1,
+  &quot;formal_training_modified&quot;: false,
+  &quot;device&quot;: &quot;gpu:0&quot;,
+  &quot;finite_loss&quot;: true,
+  &quot;finite_gradient&quot;: true,
+  &quot;elapsed_seconds&quot;: 1.1079734999220818
+}
+</pre><div class="note"><strong>适用范围：</strong>这是独立运行时检查，不是完整OCR训练、稳定性认证或正式模型成绩；不会据此自动覆盖原实验。</div>
+<div class="meta">原始日志：output.log · SHA256：84e44043ecf48be6a14b92aae7bffe97f8983ee7145574baa7b95d45d0d347e3</div></div></html>

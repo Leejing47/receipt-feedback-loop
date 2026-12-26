@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-12-26T07:04:13.093423+00:00",
+  "old_CPU_worker_pid": 5584,
+  "old_CPU_process_tree_stopped": true,
+  "last_observed_CPU_epoch": 9,
+  "last_observed_CPU_step": 420,
+  "old_checkpoints_and_logs_retained": true,
+  "interruption_is_planned_not_new_native_failure": true,
+  "GPU_full_data_pilot_passed": true,
+  "GPU_mixed_runtime_check_passed": true,
+  "new_protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "queue_script": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\run_queue.py",
+  "queue_order": [
+    "R0",
+    "RD1"
+  ]
+}

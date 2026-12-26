@@ -1,0 +1,109 @@
+{
+  "finished_at": "2026-12-26T06:53:19.263480+00:00",
+  "status": "passed",
+  "phases": [
+    {
+      "stage": "training",
+      "exit_code": 0,
+      "seconds": 48.523
+    },
+    {
+      "stage": "export",
+      "exit_code": 0,
+      "seconds": 8.061
+    }
+  ],
+  "wall_seconds": 56.593,
+  "training_crops": 804,
+  "validation_crops": 157,
+  "epochs": 3,
+  "recorded_steps": [
+    {
+      "step": 10,
+      "loss": 2.50606,
+      "batch_seconds": 0.33376
+    },
+    {
+      "step": 20,
+      "loss": 3.009855,
+      "batch_seconds": 0.28352
+    },
+    {
+      "step": 30,
+      "loss": 3.440007,
+      "batch_seconds": 0.27043
+    },
+    {
+      "step": 40,
+      "loss": 2.306775,
+      "batch_seconds": 0.27679
+    },
+    {
+      "step": 50,
+      "loss": 1.957476,
+      "batch_seconds": 0.26209
+    },
+    {
+      "step": 60,
+      "loss": 2.022995,
+      "batch_seconds": 0.28372
+    },
+    {
+      "step": 70,
+      "loss": 2.030259,
+      "batch_seconds": 0.27269
+    },
+    {
+      "step": 80,
+      "loss": 1.997751,
+      "batch_seconds": 0.26863
+    },
+    {
+      "step": 90,
+      "loss": 1.770667,
+      "batch_seconds": 0.27414
+    },
+    {
+      "step": 100,
+      "loss": 1.410363,
+      "batch_seconds": 0.2628
+    },
+    {
+      "step": 110,
+      "loss": 1.422279,
+      "batch_seconds": 0.27622
+    },
+    {
+      "step": 120,
+      "loss": 1.42858,
+      "batch_seconds": 0.28367
+    },
+    {
+      "step": 130,
+      "loss": 1.422986,
+      "batch_seconds": 0.2661
+    },
+    {
+      "step": 140,
+      "loss": 1.437499,
+      "batch_seconds": 0.27854
+    },
+    {
+      "step": 150,
+      "loss": 1.633512,
+      "batch_seconds": 0.25542
+    }
+  ],
+  "training_internal_validation_count": 2,
+  "training_internal_validation_last_accuracy": 0.638888844521608,
+  "finite_losses": true,
+  "median_logged_batch_seconds": 0.27341499999999996,
+  "export_files": [
+    "inference.json",
+    "inference.pdiparams",
+    "inference.yml"
+  ],
+  "windows_upstream_skips_last_batch": true,
+  "formal_model_result": false,
+  "scope": "Full RD1 training data GPU runtime pilot with 3 epochs; exported real OCR graph; not formal 30-epoch RD1 or deployment assessment."
+}

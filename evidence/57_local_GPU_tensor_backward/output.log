@@ -1,0 +1,27 @@
+INFO: Could not find files for the given pattern(s).
+D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+WARNING: OMP_NUM_THREADS set to 4, not 1. The computation speed will not be optimized if you use data parallel. It will fail if this PaddlePaddle binary is compiled with OpenBlas since OpenBlas does not support multi-threads.
+PLEASE USE OMP_NUM_THREADS WISELY.
+{"python": "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe", "paddle_file": "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Lib\\site-packages\\paddle\\__init__.py", "paddle_version": "3.3.1", "compiled_with_cuda": true, "cuda_version": "11.8", "cudnn_version": "8.9.6", "gpu_count": 1, "formal_training_modified": false}
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+W1226 14:49:04.568889 33264 gpu_resources.cc:116] Please NOTE: device: 0, GPU Compute Capability: 8.9, Driver API Version: 12.3, Runtime API Version: 11.8
+D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\check_gpu.py:17: VisibleDeprecationWarning: 
+Warning:
+API "paddle.device.cuda.synchronize" is deprecated since 2.5.0, and will be removed in future versions. Please use "paddle.device.synchronize" instead.
+    Reason: synchronize in paddle.device.cuda will be removed in future 
+  paddle.device.cuda.synchronize()
+{
+  "python": "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+  "paddle_file": "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Lib\\site-packages\\paddle\\__init__.py",
+  "paddle_version": "3.3.1",
+  "compiled_with_cuda": true,
+  "cuda_version": "11.8",
+  "cudnn_version": "8.9.6",
+  "gpu_count": 1,
+  "formal_training_modified": false,
+  "device": "gpu:0",
+  "finite_loss": true,
+  "finite_gradient": true,
+  "elapsed_seconds": 1.1079734999220818
+}

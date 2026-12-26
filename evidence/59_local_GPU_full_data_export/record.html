@@ -1,0 +1,123 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机GPU完整RD1数据三轮训练与导出短试</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>本机GPU完整RD1数据三轮训练与导出短试</h1>
+<div class="meta">开始 UTC：2026-12-26T06:52:22.367566+00:00<br>结束 UTC：2026-12-26T06:53:19.289594+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>在独立D盘目录用804训练裁图和157验证裁图实际运行3轮GPU训练、训练内验证、保存与OCR导出，记录真实批次耗时。</div><div><strong>执行命令：</strong><code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -File scripts/with_d_runtime.ps1 -Python D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Scripts\python.exe -PythonArguments D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\full-pilot-v1\run.py</code></div>
+<pre>{&quot;stage&quot;: &quot;training&quot;, &quot;exit_code&quot;: 0, &quot;seconds&quot;: 48.523}
+{&quot;stage&quot;: &quot;export&quot;, &quot;exit_code&quot;: 0, &quot;seconds&quot;: 8.061}
+{
+  &quot;finished_at&quot;: &quot;2026-12-26T06:53:19.263480+00:00&quot;,
+  &quot;status&quot;: &quot;passed&quot;,
+  &quot;phases&quot;: [
+    {
+      &quot;stage&quot;: &quot;training&quot;,
+      &quot;exit_code&quot;: 0,
+      &quot;seconds&quot;: 48.523
+    },
+    {
+      &quot;stage&quot;: &quot;export&quot;,
+      &quot;exit_code&quot;: 0,
+      &quot;seconds&quot;: 8.061
+    }
+  ],
+  &quot;wall_seconds&quot;: 56.593,
+  &quot;training_crops&quot;: 804,
+  &quot;validation_crops&quot;: 157,
+  &quot;epochs&quot;: 3,
+  &quot;recorded_steps&quot;: [
+    {
+      &quot;step&quot;: 10,
+      &quot;loss&quot;: 2.50606,
+      &quot;batch_seconds&quot;: 0.33376
+    },
+    {
+      &quot;step&quot;: 20,
+      &quot;loss&quot;: 3.009855,
+      &quot;batch_seconds&quot;: 0.28352
+    },
+    {
+      &quot;step&quot;: 30,
+      &quot;loss&quot;: 3.440007,
+      &quot;batch_seconds&quot;: 0.27043
+    },
+    {
+      &quot;step&quot;: 40,
+      &quot;loss&quot;: 2.306775,
+      &quot;batch_seconds&quot;: 0.27679
+    },
+    {
+      &quot;step&quot;: 50,
+      &quot;loss&quot;: 1.957476,
+      &quot;batch_seconds&quot;: 0.26209
+    },
+    {
+      &quot;step&quot;: 60,
+      &quot;loss&quot;: 2.022995,
+      &quot;batch_seconds&quot;: 0.28372
+    },
+    {
+      &quot;step&quot;: 70,
+      &quot;loss&quot;: 2.030259,
+      &quot;batch_seconds&quot;: 0.27269
+    },
+    {
+      &quot;step&quot;: 80,
+      &quot;loss&quot;: 1.997751,
+      &quot;batch_seconds&quot;: 0.26863
+    },
+    {
+      &quot;step&quot;: 90,
+      &quot;loss&quot;: 1.770667,
+      &quot;batch_seconds&quot;: 0.27414
+    },
+    {
+      &quot;step&quot;: 100,
+      &quot;loss&quot;: 1.410363,
+      &quot;batch_seconds&quot;: 0.2628
+    },
+    {
+      &quot;step&quot;: 110,
+      &quot;loss&quot;: 1.422279,
+      &quot;batch_seconds&quot;: 0.27622
+    },
+    {
+      &quot;step&quot;: 120,
+      &quot;loss&quot;: 1.42858,
+      &quot;batch_seconds&quot;: 0.28367
+    },
+    {
+      &quot;step&quot;: 130,
+      &quot;loss&quot;: 1.422986,
+      &quot;batch_seconds&quot;: 0.2661
+    },
+    {
+      &quot;step&quot;: 140,
+      &quot;loss&quot;: 1.437499,
+      &quot;batch_seconds&quot;: 0.27854
+    },
+    {
+      &quot;step&quot;: 150,
+      &quot;loss&quot;: 1.633512,
+      &quot;batch_seconds&quot;: 0.25542
+    }
+  ],
+  &quot;training_internal_validation_count&quot;: 2,
+  &quot;training_internal_validation_last_accuracy&quot;: 0.638888844521608,
+  &quot;finite_losses&quot;: true,
+  &quot;median_logged_batch_seconds&quot;: 0.27341499999999996,
+  &quot;export_files&quot;: [
+    &quot;inference.json&quot;,
+    &quot;inference.pdiparams&quot;,
+    &quot;inference.yml&quot;
+  ],
+  &quot;windows_upstream_skips_last_batch&quot;: true,
+  &quot;formal_model_result&quot;: false,
+  &quot;scope&quot;: &quot;Full RD1 training data GPU runtime pilot with 3 epochs; exported real OCR graph; not formal 30-epoch RD1 or deployment assessment.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>仅GPU运行时短试，不是30轮正式RD1；上游Windows仍跳过末批验证，不能将内部指标当完整固定验证成绩。</div>
+<div class="meta">原始日志：output.log · SHA256：7aa2ee9dc81c2132ca3f36d3d4f037ecee6cb51ac38e9af02186cf893beee8c9</div></div></html>

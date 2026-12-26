@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机GPU统一运行时正式训练启动</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>本机GPU统一运行时正式训练启动</h1>
+<div class="meta">开始 UTC：2026-12-26T07:06:15.269832+00:00<br>结束 UTC：2026-12-26T07:06:15.442862+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>GPU短试和混合依赖核对通过后，保存旧CPU尝试，实际从共同初始权重启动新GPU协议下R0，队列随后执行RD1，核对D盘进程和原协议不变。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_local_gpu_start.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-26T07:06:15.433833+00:00&quot;,
+  &quot;runtime_id&quot;: &quot;local-gpu-v1&quot;,
+  &quot;GPU_protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;current_model&quot;: &quot;R0&quot;,
+  &quot;current_status&quot;: &quot;training&quot;,
+  &quot;stage&quot;: &quot;ocr&quot;,
+  &quot;worker_pid&quot;: 21652,
+  &quot;detector_epochs_completed&quot;: 40,
+  &quot;ocr_epoch&quot;: 4,
+  &quot;ocr_step&quot;: 90,
+  &quot;queue_order&quot;: [
+    &quot;R0&quot;,
+    &quot;RD1&quot;
+  ],
+  &quot;queue_status_path&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\queue-status.json&quot;,
+  &quot;training_and_bundle_and_validation_large_files_on_D&quot;: true,
+  &quot;original_CPU_protocol_unchanged&quot;: true,
+  &quot;both_frozen_sources_clean&quot;: true,
+  &quot;old_CPU_RD1_interruption&quot;: &quot;planned after GPU pilots passed; checkpoints/logs retained&quot;,
+  &quot;GPU_full_data_pilot_training_and_export_seconds&quot;: 56.593,
+  &quot;GPU_full_data_pilot_median_batch_seconds&quot;: 0.27341499999999996,
+  &quot;GPU_full_data_pilot_is_not_formal_model_accuracy&quot;: true,
+  &quot;estimated_full_model_turnaround_minutes&quot;: [
+    30,
+    60
+  ],
+  &quot;estimate_not_measured_full_formal_turnaround&quot;: true
+}
+</pre><div class="note"><strong>适用范围：</strong>GPU新协议与旧CPU协议分开记账；当前是启动记录，30至60分钟为估计，不代表两版均训练完成或已准入。</div>
+<div class="meta">原始日志：output.log · SHA256：fa09a49a34757cb85de3607e744c8c73402549e43685dd72d8fffbb32f98a544</div></div></html>

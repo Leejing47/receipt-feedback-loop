@@ -70,6 +70,11 @@
 - `54_RD1_stability_speed_audit`：实际核对防休眠、故障堆栈与退出码记录，确认当前 OCR 为 CPU 版 4 线程，记录显卡、内存和磁盘余量，并只读查到同版本 GPU 包；没有测得 GPU 提速，也不能用当前资源倒推旧退出根因。
 - `55_D_storage_and_cloud_preparation`：实际核验 D 盘 8 个迁移内容文件的字节数和摘要、缓存启动器及只读环境探测脚本；用户截图为总量 100、剩余 90.90 机时。只在本机核验，不表示已登录或启动 Cloud Studio；本机 GPU 试验暂停，正式 RD1 继续运行。
 - `56_CloudStudio_starter_package`：D 盘单文件启动 ZIP 实际核验通过，准备函数在本机 D 盘恢复冻结代码和 R0/RD1 快照成功；T4、Python 3.11.1 与关机时间来自用户截图。不是云端安装、GPU 短训或正式训练，待用户上传后回传实际环境报告。
+- `57_local_GPU_tensor_backward`：用户选择本机加速后，D 盘 GPU Paddle 实际张量与卷积反向传播通过；不是完整训练或精度结果。
+- `58_local_GPU_OCR_short_training`：160 裁图短测进程退出 0、9 批损失有限，但检查脚本预期 10 批，故证据退出 1；保留检查失败，不改写为训练崩溃或通过。
+- `59_local_GPU_full_data_export`：完整 RD1 804 条训练裁图三轮、训练内验证和 OCR 导出实际通过，共 56.593 秒、中位批耗时 0.2734 秒；不是 30 轮正式模型或完整验证成绩。
+- `60_local_GPU_protocol_and_runtime`：新 GPU 协议核对、Torch GPU 卷积和旧 R0 完整 CPU 推理通过，确认依赖兼容；不代表新模型质量或 C 机器准入。
+- `61_local_GPU_formal_start`：显式保留旧 CPU 尝试后，从共同初始权重实际启动新 GPU 协议下的 R0 → RD1 队列，全部大输出在 D 盘；是启动快照，预计时间不是完成承诺。
 
 在仓库根目录使用独立环境运行，例如：
 

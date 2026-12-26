@@ -1,0 +1,22 @@
+{
+  "title": "本机D盘GPU张量与卷积反向传播检查",
+  "meaning": "恢复本机加速验证，在D盘GPU环境加载CUDA和cuDNN，实际检查矩阵及卷积反向传播，当前CPU版RD1继续保留。",
+  "limitation": "这是独立运行时检查，不是完整OCR训练、稳定性认证或正式模型成绩；不会据此自动覆盖原实验。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\check_gpu.py"
+  ],
+  "started_at": "2026-12-26T06:49:02.428439+00:00",
+  "finished_at": "2026-12-26T06:49:06.037880+00:00",
+  "exit_code": 0,
+  "log_sha256": "84e44043ecf48be6a14b92aae7bffe97f8983ee7145574baa7b95d45d0d347e3",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "0cd122f277e5d8592bb790a12e5860c863b03e010c4c0a7a76705f172a0f53b4",
+  "captured_at": "2026-12-26T06:49:06.590061+00:00"
+}

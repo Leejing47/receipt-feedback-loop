@@ -1,0 +1,22 @@
+{
+  "title": "本机GPU完整RD1数据三轮训练与导出短试",
+  "meaning": "在独立D盘目录用804训练裁图和157验证裁图实际运行3轮GPU训练、训练内验证、保存与OCR导出，记录真实批次耗时。",
+  "limitation": "仅GPU运行时短试，不是30轮正式RD1；上游Windows仍跳过末批验证，不能将内部指标当完整固定验证成绩。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\full-pilot-v1\\run.py"
+  ],
+  "started_at": "2026-12-26T06:52:22.367566+00:00",
+  "finished_at": "2026-12-26T06:53:19.289594+00:00",
+  "exit_code": 0,
+  "log_sha256": "7aa2ee9dc81c2132ca3f36d3d4f037ecee6cb51ac38e9af02186cf893beee8c9",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "7e2ee2aca6f377c7c518734bd446e26018d6e1934a9e6614a22cd46ee58fd352",
+  "captured_at": "2026-12-26T06:53:19.855701+00:00"
+}
