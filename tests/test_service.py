@@ -79,6 +79,8 @@ def test_health_predict_and_upload_roundtrip(tmp_path: Path) -> None:
     client, _ = _new_app(tmp_path)
     health = client.get("/health").json()
     assert health["service"] == "ok"
+    assert health["experiment_mode"] is False
+    assert client.get("/api/config").json()["experiment_mode"] is False
     assert health["model"]["ready"] is True
     assert health["deployment"]["model_version"] == "R0-mock"
 

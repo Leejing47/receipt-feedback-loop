@@ -45,6 +45,7 @@ C 的答辩电脑使用 CPU 推理：`torch==2.6.0+cpu` 即可（无需 CUDA，�
 | `MODEL_ROOT` | `models` | 模型包根目录，每个子目录一个版本（含 `bundle.json`） |
 | `C_ARTIFACTS_ROOT` | `artifacts` | 正式准入门槛产物目录（`<version>/validation/metrics.json`、`benchmark.json`、`protocol.json`） |
 | `C_ALLOW_INTEGRATION_ONLY` | 空 | 设为 `1` 才允许以开发模式加载 `integration_only` 联调包 |
+| `C_EXPERIMENT_MODE` | 空 | 设为 `1` 时页面与 `/health` 明确标注“受控实验入口（未准入）”；必须配合独立端口与独立 `C_SERVICE_DATA`，不得用于生产 |
 | `INITIAL_MODEL_VERSION` | `R0-mock` | 启动时加载的模型版本；失败会回退 Mock 并记录审计事件 |
 | `INITIAL_MODEL_BACKEND` / `INITIAL_MODEL_THRESHOLD` | `torch` / `0.25` | 启动模型的推理后端与阈值 |
 | `C_ADMIN_TOKEN` | 空 | 设置后 `/models/switch`、`/models/rollback` 必须带 `X-Admin-Token` |

@@ -118,6 +118,9 @@
   </div>
   <div class="health" id="healthBar"><span class="pill">加载中…</span></div>
 </header>
+<div id="experimentBanner" style="display:none;background:#b45309;color:#fff;padding:9px 28px;font-size:13px;font-weight:600;">
+  受控实验入口（未准入）：当前模型未通过生产准入，仅用于真实预测与人工错误反馈采集，不得作为正式上线结果。
+</div>
 
 <nav>
   <button data-tab="recognize" class="active">识别与反馈</button>
@@ -390,6 +393,8 @@ async function refreshHealth() {
       `<span class="pill">阈值 ${dep.threshold ?? "—"}</span>`,
     ];
     if (m.artifact_purpose === "integration_only") parts.push(`<span class="pill">联调包 · 非正式准入</span>`);
+    if (data.experiment_mode) parts.push(`<span class="pill">受控实验 · 未准入</span>`);
+    $("experimentBanner").style.display = data.experiment_mode ? "" : "none";
     $("healthBar").innerHTML = parts.join("");
   } catch (e) {
     $("healthBar").innerHTML = `<span class="pill">服务未连接</span>`;

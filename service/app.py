@@ -127,6 +127,11 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
     def health() -> dict[str, Any]:
         return {
             "service": "ok",
+            "experiment_mode": settings.experiment_mode,
+            "experiment_notice": (
+                "controlled experiment only: model is NOT admitted for production deployment"
+                if settings.experiment_mode else ""
+            ),
             "model": manager.health(),
             "deployment": storage.active_deployment(),
             "label_studio": {"configured": ls_client.configured},
@@ -137,6 +142,7 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
     def api_config() -> dict[str, Any]:
         return {
             "allow_integration_only": settings.allow_integration_only,
+            "experiment_mode": settings.experiment_mode,
             "admin_required": bool(settings.admin_token),
             "label_studio_configured": ls_client.configured,
         }

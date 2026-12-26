@@ -25,6 +25,7 @@ class Settings:
     static_dir: Path = Path(__file__).resolve().parent / "static"
     admin_token: str | None = None
     allow_integration_only: bool = False
+    experiment_mode: bool = False
     public_base_url: str = ""
     initial_model_version: str = "R0-mock"
     initial_backend: str = "torch"
@@ -45,6 +46,7 @@ class Settings:
             artifacts_root=Path(os.getenv("C_ARTIFACTS_ROOT", "artifacts")),
             admin_token=os.getenv("C_ADMIN_TOKEN") or None,
             allow_integration_only=_flag("C_ALLOW_INTEGRATION_ONLY"),
+            experiment_mode=_flag("C_EXPERIMENT_MODE"),
             public_base_url=os.getenv("C_PUBLIC_BASE_URL", "").rstrip("/"),
             initial_model_version=os.getenv("INITIAL_MODEL_VERSION", "R0-mock"),
             initial_backend=os.getenv("INITIAL_MODEL_BACKEND", "torch"),
