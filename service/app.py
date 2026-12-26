@@ -360,6 +360,43 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
             "include_correct": include_correct,
         }
 
+    @app.get("/predictions/export")
+    def export_predictions(model_version: str | None = None,
+                           protocol_sha256: str | None = None,
+                           official_only: bool = Query(default=False),
+                           only_feedback: bool = Query(default=False)) -> dict[str, Any]:
+        """Export raw stored prediction payloads as JSONL, one prediction per line.
+
+        ``only_feedback=true`` restricts the export to predictions referenced by an
+        incorrect raw feedback event (same model/protocol filters as /feedback/export),
+        so A can attach old predictions to the corresponding Label Studio tasks.
+        """
+        rows = storage.list_predictions_for_export(
+            model_version=model_version, protocol_sha256=protocol_sha256,
+            official_only=official_only, only_feedback=only_feedback,
+        )
+        export_dir = base_dir / "feedback"
+        export_dir.mkdir(parents=True, exist_ok=True)
+        suffix = "_official" if official_only else ""
+        name = f"{model_version or 'all'}{suffix}_predictions.jsonl"
+        path = export_dir / name
+        lines: list[str] = []
+        for row in rows:
+            payload = json.loads(row["payload_json"])
+            lines.append(json.dumps(payload, ensure_ascii=False))
+        content = "\n".join(lines) + ("\n" if lines else "")
+        path.write_text(content, encoding="utf-8", newline="\n")
+        return {
+            "path": str(path),
+            "count": len(rows),
+            "sha256": hashlib.sha256(content.encode("utf-8")).hexdigest(),
+            "bytes": len(content.encode("utf-8")),
+            "model_version": model_version,
+            "protocol_sha256": protocol_sha256,
+            "official_only": official_only,
+            "only_feedback": only_feedback,
+        }
+
     # ----- models and deployments -----
     @app.get("/models")
     def list_models() -> dict[str, Any]:

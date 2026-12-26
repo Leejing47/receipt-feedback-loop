@@ -147,6 +147,33 @@ class Storage:
         with self.connect() as db:
             return db.execute("SELECT * FROM predictions WHERE prediction_id = ?", (prediction_id,)).fetchone()
 
+    def list_predictions_for_export(self, *, model_version: str | None = None,
+                                    protocol_sha256: str | None = None,
+                                    official_only: bool = False,
+                                    only_feedback: bool = False) -> list[sqlite3.Row]:
+        if only_feedback:
+            sql = ("SELECT DISTINCT p.* FROM predictions p "
+                   "JOIN feedback_events e ON e.prediction_id = p.prediction_id "
+                   "WHERE e.correct = 0")
+            params: list[Any] = []
+            if model_version:
+                sql += " AND e.model_version = ?"
+                params.append(model_version)
+            if protocol_sha256:
+                sql += " AND e.protocol_sha256 = ?"
+                params.append(protocol_sha256)
+            if official_only:
+                sql += " AND e.protocol_sha256 IS NOT NULL AND e.protocol_sha256 != ''"
+        else:
+            sql = "SELECT p.* FROM predictions p WHERE 1 = 1"
+            params = []
+            if model_version:
+                sql += " AND p.model_version = ?"
+                params.append(model_version)
+        sql += " ORDER BY p.created_at, p.prediction_id"
+        with self.connect() as db:
+            return db.execute(sql, params).fetchall()
+
     # ----- feedback -----
     def _feedback_row(self, db: sqlite3.Connection, feedback_id: str) -> sqlite3.Row | None:
         return db.execute("SELECT * FROM feedback WHERE feedback_id = ?", (feedback_id,)).fetchone()

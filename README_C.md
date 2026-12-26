@@ -67,6 +67,7 @@ C 的答辩电脑使用 CPU 推理：`torch==2.6.0+cpu` 即可（无需 CUDA，�
 | POST | `/queue/{id}/push` | 调 Label Studio 公开导入 API 建任务并附旧预测；已推送不重复建，同一 `feedback_id` 先查已有任务再建（幂等）；导入用 `?return_task_ids=true` 并用 `task_count`/`task_ids` 校验；预标注成功/失败状态与错误保存到队列记录，失败不改变 `review_status=pushed`（不自动标记已复核） |
 | POST | `/queue/{id}/review` | 标记已复核（后续由 A 导出并生成新数据快照） |
 | GET | `/feedback/export` | 从**原始事件日志**导出行级 JSONL（每个独立反馈事件一行）；可选 `model_version`、`protocol_sha256`、`official_only`、`include_correct`；默认只导有误反馈 |
+| GET | `/predictions/export` | 导出原始预测 payload JSONL（每行一个 `prediction_id`，含框、文字、置信度、金额与版本字段）；`only_feedback=true` 只导有误反馈引用的预测，可配 `model_version`、`protocol_sha256`、`official_only` |
 | GET | `/models` | 列出 `models/` 下的模型包及其用途/准入标记 |
 | POST | `/models/switch` | 校验包摘要与准入 → 新建实例加载 → 预热 → 健康检查 → 原子切换 |
 | POST | `/models/rollback` | 用上一个部署记录重新加载旧包/旧后端/旧阈值并切换 |

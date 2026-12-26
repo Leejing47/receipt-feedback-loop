@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -392,3 +393,28 @@ def test_integration_only_bundle_requires_development_mode(tmp_path: Path) -> No
     assert rejected.json()["detail"]["error"] == "integration_only_not_deployable"
     # the old deployment is untouched
     assert client.get("/health").json()["model"]["model_version"] == "R0-mock"
+
+
+def test_predictions_export_for_feedback_events(tmp_path: Path) -> None:
+    client, _ = _new_app(tmp_path)
+    pred = _predict(client)
+    client.post("/feedback", json={"prediction_id": pred["prediction_id"], "idempotency_key": "pred-export-1",
+                                   "correct": False, "error_type": "wrong_text", "corrected_text": "A"})
+    exported = client.get("/predictions/export", params={
+        "model_version": "R0-mock", "only_feedback": True}).json()
+    assert exported["count"] == 1
+    path = Path(exported["path"])
+    assert exported["sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
+    payload = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
+    assert payload["prediction_id"] == pred["prediction_id"]
+    assert payload["sample_id"] == pred["sample_id"]
+    assert payload["model_version"] == "R0-mock"
+    assert "lines" in payload and "total_amount" in payload
+    # a prediction without any feedback event is excluded when only_feedback=true
+    pred2 = _predict(client)
+    exported2 = client.get("/predictions/export", params={
+        "model_version": "R0-mock", "only_feedback": True}).json()
+    assert exported2["count"] == 1
+    all_predictions = client.get("/predictions/export", params={"model_version": "R0-mock"}).json()
+    assert all_predictions["count"] == 2
+    assert pred2["prediction_id"] != pred["prediction_id"]
