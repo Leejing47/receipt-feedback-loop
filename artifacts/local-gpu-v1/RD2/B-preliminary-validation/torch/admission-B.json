@@ -1,0 +1,12 @@
+{
+  "eligible": false,
+  "failed_checks": [
+    "yolo_map50"
+  ],
+  "model_version": "RD2",
+  "bundle_sha256": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655",
+  "backend": "torch",
+  "checked_at": "2026-12-26T17:21:27.606779+00:00",
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false
+}

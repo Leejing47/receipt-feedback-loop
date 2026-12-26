@@ -1,0 +1,100 @@
+{
+  "status": "completed",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "model_version": "RD2",
+  "bundle_sha256": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655",
+  "started_at": "2026-12-26T16:42:23.552252+00:00",
+  "training_finished_at": "2026-12-26T16:55:23.889420+00:00",
+  "finished_at": "2026-12-26T17:06:28.486272+00:00",
+  "training_and_OCR_export_seconds": 780.337168,
+  "whole_job_seconds": 1444.93402,
+  "results": {
+    "torch": {
+      "metrics": {
+        "yolo_map50": 0.6701700530753363,
+        "ocr_line_accuracy": 0.9426751592356688,
+        "end_to_end_accuracy": 0.6305732484076433,
+        "total_amount_accuracy": 0.8333333333333334,
+        "counts": {
+          "images": 6,
+          "ground_truth_boxes": 157,
+          "legible_gt_lines": 157,
+          "predicted_boxes": 167,
+          "matched_legible_lines": 111,
+          "gt_characters": 892,
+          "character_edits": 9,
+          "receipts_with_total_truth": 6
+        },
+        "error_counts": {
+          "missing_box": 46,
+          "wrong_box": 56,
+          "wrong_text": 12,
+          "total_amount": 1
+        }
+      },
+      "latency_p95_ms": 13804.69193001045,
+      "admission": {
+        "eligible": false,
+        "failed_checks": [
+          "yolo_map50"
+        ],
+        "model_version": "RD2",
+        "bundle_sha256": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655",
+        "backend": "torch",
+        "checked_at": "2026-12-26T17:21:27.606779+00:00",
+        "measurement_owner": "B",
+        "deployment_target_authoritative": false
+      }
+    },
+    "onnx": {
+      "metrics": {
+        "yolo_map50": 0.6701700530753363,
+        "ocr_line_accuracy": 0.9426751592356688,
+        "end_to_end_accuracy": 0.6305732484076433,
+        "total_amount_accuracy": 0.8333333333333334,
+        "counts": {
+          "images": 6,
+          "ground_truth_boxes": 157,
+          "legible_gt_lines": 157,
+          "predicted_boxes": 167,
+          "matched_legible_lines": 111,
+          "gt_characters": 892,
+          "character_edits": 9,
+          "receipts_with_total_truth": 6
+        },
+        "error_counts": {
+          "missing_box": 46,
+          "wrong_box": 56,
+          "wrong_text": 12,
+          "total_amount": 1
+        }
+      },
+      "latency_p95_ms": 13793.017189967213,
+      "admission": {
+        "eligible": false,
+        "failed_checks": [
+          "yolo_map50"
+        ],
+        "model_version": "RD2",
+        "bundle_sha256": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655",
+        "backend": "onnx",
+        "checked_at": "2026-12-26T17:21:27.617286+00:00",
+        "measurement_owner": "B",
+        "deployment_target_authoritative": false
+      }
+    }
+  },
+  "C_target_evaluation_completed": false,
+  "test_content_opened": false,
+  "actual_trained_models_under_protocol": [
+    "R0",
+    "RD1",
+    "RD2"
+  ],
+  "remaining_models": [
+    "FB1",
+    "FB2",
+    "FB3",
+    "RD3"
+  ]
+}

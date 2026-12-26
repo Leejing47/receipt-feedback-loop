@@ -1,0 +1,16 @@
+{
+  "title": "RD2训练导出评估完成与质量核对",
+  "meaning": "实际核对RD2双后端完整评估、99条端到端正确行和5张正确总额，记录AP50回落和仅AP50仍未过线，账本现为3模型6行。",
+  "limitation": "B机结果不是C目标机准入；只有6张固定验证，尚无七模型对照或最终锁定测试结果。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_rd2_completed.py"
+  ],
+  "started_at": "2026-12-26T17:23:19.016991+00:00",
+  "finished_at": "2026-12-26T17:23:19.096181+00:00",
+  "exit_code": 0,
+  "log_sha256": "50b0c6b5f8af9e62a256780aa53d797ff59187f21ab40caab778096d2eae7a5d",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "c0c17df0804c0c7b09ca2aa3573aa2ac5f1142aaf35e22678e196fd5bc126ef0",
+  "captured_at": "2026-12-26T17:23:19.632977+00:00"
+}
