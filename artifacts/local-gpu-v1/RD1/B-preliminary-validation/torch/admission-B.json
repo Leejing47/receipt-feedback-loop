@@ -1,0 +1,15 @@
+{
+  "eligible": false,
+  "failed_checks": [
+    "yolo_map50",
+    "end_to_end_accuracy",
+    "total_amount_accuracy"
+  ],
+  "model_version": "RD1",
+  "bundle_sha256": "a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f",
+  "backend": "torch",
+  "checked_at": "2026-12-26T07:49:06.901860+00:00",
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false,
+  "note": "B-machine precheck; C target hardware must replay; no production admission claimed."
+}

@@ -1,0 +1,205 @@
+{
+  "recorded_at": "2026-12-26T07:49:06.930443+00:00",
+  "runtime_id": "local-gpu-v1",
+  "queue_status": "completed",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "actual_distinct_trained_models": 2,
+  "ledger_rows": 4,
+  "complete_seven_model_experiment": false,
+  "validation_images": 6,
+  "validation_legible_lines": 157,
+  "new_locked_test_content_opened": false,
+  "C_target_admission_completed": false,
+  "results": {
+    "R0": {
+      "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+      "started_at": "2026-12-26T07:04:13.730042+00:00",
+      "training_finished_at": "2026-12-26T07:09:40.572264+00:00",
+      "finished_at": "2026-12-26T07:24:09.735151+00:00",
+      "training_and_export_seconds": 326.842,
+      "whole_job_seconds": 1196.005,
+      "backends": {
+        "torch": {
+          "yolo_map50": 0.6019907046342506,
+          "ocr_line_accuracy": 0.9426751592356688,
+          "end_to_end_accuracy": 0.5222929936305732,
+          "total_amount_accuracy": 0.5,
+          "counts": {
+            "images": 6,
+            "ground_truth_boxes": 157,
+            "legible_gt_lines": 157,
+            "predicted_boxes": 216,
+            "matched_legible_lines": 103,
+            "gt_characters": 892,
+            "character_edits": 9,
+            "receipts_with_total_truth": 6
+          },
+          "error_counts": {
+            "missing_box": 54,
+            "wrong_box": 113,
+            "wrong_text": 21,
+            "total_amount": 3
+          },
+          "latency_p95_ms": 19495.210114994552,
+          "admission": {
+            "eligible": false,
+            "failed_checks": [
+              "yolo_map50",
+              "end_to_end_accuracy",
+              "total_amount_accuracy"
+            ],
+            "model_version": "R0",
+            "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+            "backend": "torch",
+            "checked_at": "2026-12-26T07:49:06.855812+00:00",
+            "measurement_owner": "B",
+            "deployment_target_authoritative": false,
+            "note": "B-machine precheck; C target hardware must replay; no production admission claimed."
+          }
+        },
+        "onnx": {
+          "yolo_map50": 0.6019907046342506,
+          "ocr_line_accuracy": 0.9426751592356688,
+          "end_to_end_accuracy": 0.5222929936305732,
+          "total_amount_accuracy": 0.5,
+          "counts": {
+            "images": 6,
+            "ground_truth_boxes": 157,
+            "legible_gt_lines": 157,
+            "predicted_boxes": 216,
+            "matched_legible_lines": 103,
+            "gt_characters": 892,
+            "character_edits": 9,
+            "receipts_with_total_truth": 6
+          },
+          "error_counts": {
+            "missing_box": 54,
+            "wrong_box": 113,
+            "wrong_text": 21,
+            "total_amount": 3
+          },
+          "latency_p95_ms": 19435.02494993154,
+          "admission": {
+            "eligible": false,
+            "failed_checks": [
+              "yolo_map50",
+              "end_to_end_accuracy",
+              "total_amount_accuracy"
+            ],
+            "model_version": "R0",
+            "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+            "backend": "onnx",
+            "checked_at": "2026-12-26T07:49:06.860813+00:00",
+            "measurement_owner": "B",
+            "deployment_target_authoritative": false,
+            "note": "B-machine precheck; C target hardware must replay; no production admission claimed."
+          }
+        }
+      }
+    },
+    "RD1": {
+      "bundle_sha256": "a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f",
+      "started_at": "2026-12-26T07:24:11.636036+00:00",
+      "training_finished_at": "2026-12-26T07:33:27.560057+00:00",
+      "finished_at": "2026-12-26T07:46:49.933699+00:00",
+      "training_and_export_seconds": 555.924,
+      "whole_job_seconds": 1358.298,
+      "backends": {
+        "torch": {
+          "yolo_map50": 0.6845068650437216,
+          "ocr_line_accuracy": 0.9554140127388535,
+          "end_to_end_accuracy": 0.5796178343949044,
+          "total_amount_accuracy": 0.5,
+          "counts": {
+            "images": 6,
+            "ground_truth_boxes": 157,
+            "legible_gt_lines": 157,
+            "predicted_boxes": 179,
+            "matched_legible_lines": 112,
+            "gt_characters": 892,
+            "character_edits": 7,
+            "receipts_with_total_truth": 6
+          },
+          "error_counts": {
+            "missing_box": 45,
+            "wrong_box": 67,
+            "wrong_text": 21,
+            "total_amount": 3
+          },
+          "latency_p95_ms": 15579.394155036425,
+          "admission": {
+            "eligible": false,
+            "failed_checks": [
+              "yolo_map50",
+              "end_to_end_accuracy",
+              "total_amount_accuracy"
+            ],
+            "model_version": "RD1",
+            "bundle_sha256": "a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f",
+            "backend": "torch",
+            "checked_at": "2026-12-26T07:49:06.901860+00:00",
+            "measurement_owner": "B",
+            "deployment_target_authoritative": false,
+            "note": "B-machine precheck; C target hardware must replay; no production admission claimed."
+          }
+        },
+        "onnx": {
+          "yolo_map50": 0.6845068650437216,
+          "ocr_line_accuracy": 0.9554140127388535,
+          "end_to_end_accuracy": 0.5796178343949044,
+          "total_amount_accuracy": 0.5,
+          "counts": {
+            "images": 6,
+            "ground_truth_boxes": 157,
+            "legible_gt_lines": 157,
+            "predicted_boxes": 179,
+            "matched_legible_lines": 112,
+            "gt_characters": 892,
+            "character_edits": 7,
+            "receipts_with_total_truth": 6
+          },
+          "error_counts": {
+            "missing_box": 45,
+            "wrong_box": 67,
+            "wrong_text": 21,
+            "total_amount": 3
+          },
+          "latency_p95_ms": 15842.528994922759,
+          "admission": {
+            "eligible": false,
+            "failed_checks": [
+              "yolo_map50",
+              "end_to_end_accuracy",
+              "total_amount_accuracy"
+            ],
+            "model_version": "RD1",
+            "bundle_sha256": "a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f",
+            "backend": "onnx",
+            "checked_at": "2026-12-26T07:49:06.919928+00:00",
+            "measurement_owner": "B",
+            "deployment_target_authoritative": false,
+            "note": "B-machine precheck; C target hardware must replay; no production admission claimed."
+          }
+        }
+      }
+    }
+  },
+  "RD1_minus_R0_percentage_points": {
+    "yolo_map50": 8.251616040947097,
+    "ocr_line_accuracy": 1.273885350318471,
+    "end_to_end_accuracy": 5.73248407643312,
+    "total_amount_accuracy": 0.0
+  },
+  "annotation_manual_time_minutes": null,
+  "remaining_models": [
+    "FB1",
+    "RD2",
+    "FB2",
+    "RD3",
+    "FB3"
+  ],
+  "remaining_input_dependencies": [
+    "A RD2 reviewed snapshot for frozen unchanged 20 IDs",
+    "C real feedback bound to actual GPU R0 and new protocol, then B selection and A review for FB1"
+  ]
+}

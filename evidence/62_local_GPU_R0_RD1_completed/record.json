@@ -1,0 +1,16 @@
+{
+  "title": "本机GPU两模型完成、指标与交付核验",
+  "meaning": "核对R0/RD1双模型、双后端、6图157行完整验证和30次计时，核对4行账本与D盘交付ZIP，记录真实提升及三项门槛未通过。",
+  "limitation": "只有两个真实训练模型，不是七模型已齐；B机器预评估不代表C设备准入，未打开锁定测试，交付包尚未自动发送。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_gpu_completion.py"
+  ],
+  "started_at": "2026-12-26T07:51:34.231389+00:00",
+  "finished_at": "2026-12-26T07:51:34.535960+00:00",
+  "exit_code": 0,
+  "log_sha256": "46cec69cca0f031516dc6f2ebb8f1af2b20873e4ee3a4c851cff49bf384c9144",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "5dbe1bf8eb40908e7b5e48174b8319c06cca60dee5706bb16afcc8b8359e60fa",
+  "captured_at": "2026-12-26T07:51:34.994804+00:00"
+}
