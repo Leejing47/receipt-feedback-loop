@@ -14,6 +14,7 @@ import json
 from PIL import Image, ImageOps
 
 from local_label_studio import ROOT
+from rd2_lightbox import inject_lightbox
 
 PLAN = ROOT / "data/handoffs/a_rd2_review_plan.json"
 IMAGES = ROOT / "datasets/a_v0/candidate_images_v001/images"
@@ -179,7 +180,7 @@ rows().forEach(tr=>{tr.querySelector('.decision').value='';});
 $('#reviewedAt').value=nowLocal();restore();rows().forEach(tr=>{if(tr.querySelector('.decision').value==='不可靠(null)')tr.querySelector('.amount').disabled=true;});updateProgress();
 </script></body></html>"""
     page = page.replace("__ROWS__", "\n".join(templates))
-    HTML_OUT.write_text(page, encoding="utf-8")
+    HTML_OUT.write_text(inject_lightbox(page), encoding="utf-8")
     print(json.dumps({"rows": len(rows), "csv": str(CSV_OUT), "html": str(HTML_OUT),
                       "crops": len(list(CROPS.glob("*.jpg"))),
                       "ai_high": sum(r["ai_confidence"] == "高" for r in rows),

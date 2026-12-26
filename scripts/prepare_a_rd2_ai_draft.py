@@ -20,6 +20,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from local_label_studio import ROOT
+from rd2_lightbox import inject_lightbox
 
 PLAN = ROOT / "data/handoffs/a_rd2_review_plan.json"
 PRED_DIR = ROOT / "data/handoffs/a_rd2_paddleocr_predictions"
@@ -170,8 +171,9 @@ def main() -> None:
                 pad_y = max(7, int((y2 - y1) * 0.35))
                 crop = img.crop((max(0, x1 - pad_x), max(0, y1 - pad_y),
                                  min(width, x2 + pad_x), min(height, y2 + pad_y)))
-                scale = max(1.0, min(4.0, 520 / max(1, crop.width)))
-                crop = crop.resize((int(crop.width * scale), int(crop.height * scale)), Image.LANCZOS)
+                scale = max(1.0, min(6.0, 1100 / max(1, crop.width), 1400 / max(1, crop.height)))
+                if scale > 1.0:
+                    crop = crop.resize((int(crop.width * scale), int(crop.height * scale)), Image.LANCZOS)
                 crop_name = f"{sid}_L{line_no:02d}.jpg"
                 crop.save(CROPS / crop_name, quality=92)
                 queue.append({
@@ -308,7 +310,7 @@ rows().forEach(tr=>{tr.querySelector('.decision').value='';});$('#reviewedAt').v
     text_page = text_page.replace("__ROWS__", "\n".join(buckets)).replace("__N__", str(len(queue)))
     text_page = text_page.replace("tr.querySelector('.finalText').value=r.final_text||'';tr.querySelector('.note').value=r.note||'';",
                                   "tr.querySelector('.finalText').value=r.final_text||'';tr.querySelector('.note').value=r.note||'';const d=tr.querySelector('.decision').value;tr.querySelector('.finalText').disabled=(d==='标记不可读'||d==='删除框');")
-    TEXT_HTML.write_text(text_page, encoding="utf-8")
+    TEXT_HTML.write_text(inject_lightbox(text_page), encoding="utf-8")
 
     # Whole-image check page.
     image_rows = []
@@ -386,7 +388,7 @@ const blob=new Blob(['\\ufeff'+lines.join('\\r\\n')+'\\r\\n'],{type:'text/csv;ch
 $('#reviewedAt').value=nowLocal();restore();upd();
 </script></body></html>"""
     img_page = img_page.replace("__ROWS__", "\n".join(image_rows))
-    IMG_HTML.write_text(img_page, encoding="utf-8")
+    IMG_HTML.write_text(inject_lightbox(img_page), encoding="utf-8")
 
     total_lines = sum(len(s["lines"]) for s in draft["samples"])
     uncertain_lines = len(queue)
