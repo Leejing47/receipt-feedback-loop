@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-12-26T15:21:54.531441+00:00",
+  "status": "validated_feedback_candidate_batch",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+  "manifest_files_verified": 12,
+  "event_count": 20,
+  "distinct_feedback_ids": 20,
+  "distinct_prediction_ids": 20,
+  "distinct_idempotency_keys": 20,
+  "distinct_eligible_pool_samples": 20,
+  "pool_images_rehashed": 20,
+  "error_type_counts": {
+    "total_amount": 9,
+    "wrong_text": 11
+  },
+  "events_sha256": "a571b8bd373aa86a4e6d21e35bf6213bbf5aee546b8e579b5557fd26a81fae6e",
+  "predictions_sha256": "d38bf7033617d035a484d85f51ef76e92a96ec27237566ec3b75a8501317eacf",
+  "image_map_sha256": "5471fa3afd15639532e3ad730d9d705830be1bbe43a661dd1d554c522ea90456",
+  "event_timestamp_min": "2026-12-26T15:01:31.291948+00:00",
+  "event_timestamp_max": "2026-12-26T15:01:31.923301+00:00",
+  "event_timestamp_span_seconds": 0.631353,
+  "timestamps_are_submission_records_not_manual_review_time": true,
+  "manual_review_is_reported_by_C_not_independently_certified": true,
+  "wrong_text_correction_already_in_saved_prediction": [],
+  "C_validation": {
+    "torch": {
+      "latency_p95_ms": 39190.202015000614,
+      "eligible": false,
+      "failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy",
+        "latency_p95_ms"
+      ]
+    },
+    "onnx": {
+      "latency_p95_ms": 40110.192465001084,
+      "eligible": false,
+      "failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy",
+        "latency_p95_ms"
+      ]
+    }
+  },
+  "B_called_C_live_service": false,
+  "annotation_truth_received": false,
+  "FB1_selection_created_by_this_command": false,
+  "new_training_started": false,
+  "scope": "Raw-file identity, schema, dedup, saved-prediction consistency and C result checks; A still reviews final labels."
+}

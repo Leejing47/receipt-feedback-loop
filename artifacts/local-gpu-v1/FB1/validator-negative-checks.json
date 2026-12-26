@@ -1,0 +1,15 @@
+{
+  "checks": [
+    {
+      "case": "duplicate_idempotency",
+      "internally_rehashed_corrupt_packet_rejected": true,
+      "original_C_files_untouched": true
+    },
+    {
+      "case": "old_protocol_event",
+      "internally_rehashed_corrupt_packet_rejected": true,
+      "original_C_files_untouched": true
+    }
+  ],
+  "private_test_copies_only": true
+}

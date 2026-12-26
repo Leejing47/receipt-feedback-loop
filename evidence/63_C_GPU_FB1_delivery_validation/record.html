@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>C新GPU运行时FB1原始交付验收</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>C新GPU运行时FB1原始交付验收</h1>
+<div class="meta">开始 UTC：2026-12-26T15:21:53.694147+00:00<br>结束 UTC：2026-12-26T15:21:54.553954+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>逐项核对包内摘要、新GPU R0身份、20事件及预测映射、候选原图摘要与尺寸，并复算C目标机准入与计时摘要。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/validate_c_feedback_delivery.py --delivery D:\receipt-feedback-loop-runtime\c-feedback\FB1_GPU_C_20261226_v1\unpacked --training-root D:\receipt-feedback-loop-runtime\formal-gpu-v1\source --protocol artifacts/local-gpu-v1/protocol.json --bundle D:\receipt-feedback-loop-runtime\formal-gpu-v1\source\models\R0 --snapshot D:\receipt-feedback-loop-runtime\formal-gpu-v1\source\data\snapshots\ds-r0-v1\snapshot.json --out D:\receipt-feedback-loop-runtime\c-feedback\FB1_GPU_C_20261226_v1\validation-report.json</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-26T15:21:54.531441+00:00&quot;,
+  &quot;status&quot;: &quot;validated_feedback_candidate_batch&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;bundle_sha256&quot;: &quot;ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c&quot;,
+  &quot;manifest_files_verified&quot;: 12,
+  &quot;event_count&quot;: 20,
+  &quot;distinct_feedback_ids&quot;: 20,
+  &quot;distinct_prediction_ids&quot;: 20,
+  &quot;distinct_idempotency_keys&quot;: 20,
+  &quot;distinct_eligible_pool_samples&quot;: 20,
+  &quot;pool_images_rehashed&quot;: 20,
+  &quot;error_type_counts&quot;: {
+    &quot;total_amount&quot;: 9,
+    &quot;wrong_text&quot;: 11
+  },
+  &quot;events_sha256&quot;: &quot;a571b8bd373aa86a4e6d21e35bf6213bbf5aee546b8e579b5557fd26a81fae6e&quot;,
+  &quot;predictions_sha256&quot;: &quot;d38bf7033617d035a484d85f51ef76e92a96ec27237566ec3b75a8501317eacf&quot;,
+  &quot;image_map_sha256&quot;: &quot;5471fa3afd15639532e3ad730d9d705830be1bbe43a661dd1d554c522ea90456&quot;,
+  &quot;event_timestamp_min&quot;: &quot;2026-12-26T15:01:31.291948+00:00&quot;,
+  &quot;event_timestamp_max&quot;: &quot;2026-12-26T15:01:31.923301+00:00&quot;,
+  &quot;event_timestamp_span_seconds&quot;: 0.631353,
+  &quot;timestamps_are_submission_records_not_manual_review_time&quot;: true,
+  &quot;manual_review_is_reported_by_C_not_independently_certified&quot;: true,
+  &quot;wrong_text_correction_already_in_saved_prediction&quot;: [],
+  &quot;C_validation&quot;: {
+    &quot;torch&quot;: {
+      &quot;latency_p95_ms&quot;: 39190.202015000614,
+      &quot;eligible&quot;: false,
+      &quot;failed_checks&quot;: [
+        &quot;yolo_map50&quot;,
+        &quot;end_to_end_accuracy&quot;,
+        &quot;total_amount_accuracy&quot;,
+        &quot;latency_p95_ms&quot;
+      ]
+    },
+    &quot;onnx&quot;: {
+      &quot;latency_p95_ms&quot;: 40110.192465001084,
+      &quot;eligible&quot;: false,
+      &quot;failed_checks&quot;: [
+        &quot;yolo_map50&quot;,
+        &quot;end_to_end_accuracy&quot;,
+        &quot;total_amount_accuracy&quot;,
+        &quot;latency_p95_ms&quot;
+      ]
+    }
+  },
+  &quot;B_called_C_live_service&quot;: false,
+  &quot;annotation_truth_received&quot;: false,
+  &quot;FB1_selection_created_by_this_command&quot;: false,
+  &quot;new_training_started&quot;: false,
+  &quot;scope&quot;: &quot;Raw-file identity, schema, dedup, saved-prediction consistency and C result checks; A still reviews final labels.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>仅验收候选反馈与C提交的实测记录，不替代A最终真值复核，不声称B远程测过C硬件；事件提交时间不是人工操作耗时。</div>
+<div class="meta">原始日志：output.log · SHA256：930611850c2a60fa3a58ac58d6418dec36fe2086f0c803ac5895eaab8e741719</div></div></html>

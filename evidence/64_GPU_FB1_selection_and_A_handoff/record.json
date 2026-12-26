@@ -1,0 +1,16 @@
+{
+  "title": "GPU版FB1正式选样冻结与A交付包核验",
+  "meaning": "用冻结源码完成20张FB1选样，核对选择历史、唯一性及A私有交付包摘要，确认进入A真值复核阶段。",
+  "limitation": "反馈不是最终标注，尚无ds-fb1-v1快照，FB1未开训；原始事件和预测留在D盘私有包，不上传Git；C目标机仍未准入。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_fb1_freeze.py"
+  ],
+  "started_at": "2026-12-26T15:28:11.549030+00:00",
+  "finished_at": "2026-12-26T15:28:11.804523+00:00",
+  "exit_code": 0,
+  "log_sha256": "bf565cd53ca24a769c87d531121ba6ca1a8dc070f74f09679d93191f45b8773c",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "493361b5c0c1f49fe196ead909029c8ecca4ac578d0008c0f548cb32254d1e9a",
+  "captured_at": "2026-12-26T15:28:12.314358+00:00"
+}
