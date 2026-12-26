@@ -14,7 +14,7 @@ A 已将 B 清单原始字节保存为 `docs/data/RD1_selection.json`，新增 `
 
 ## 当前停留的环节
 
-**A 侧数据主线已闭环到 RD1 验收并开训：B 已通过 `ds-rd1-v1` 验收（dotfix1 后预检通过，2026-12-26 01:55:24 开训，训练中）；C 已回执固定验证包核验一致并完成 C 机 R0 重放（`eligible=false`）；C 真实反馈样例 1 条已核对契约通过。** 当前等待 C 推送其 C 分支修复（remote 仍 `e86474e`）并批量采集 ≥20 张不同候选图的真实有误反馈导出正式批次（XML/JSONL 经受控文件，A 本机导入项目 4 复核）；之后 B 按协议冻结 FB1、A 逐条复核。高置信未改行未逐字复读；计时对照 12 张已由操作者逐行复核（纯人工漏标 0、错字行 8/101；预标注漏标 0、错字行 2/91、多余框 1；复核者为操作者本人，非独立第二复核者），详见 `docs/evidence/A_annotation_timing_quality_check_v1.md`。
+**A 侧数据主线已闭环到 RD1 验收并开训：B 已通过 `ds-rd1-v1` 验收（dotfix1 后预检通过，2026-12-26 01:55:24 开训，训练中）；C 已回执固定验证包核验一致并完成 C 机 R0 重放（`eligible=false`）；C 真实反馈样例 1 条已核对契约通过。** 已备好项目 4 正式批导入框架 `scripts/import_a_feedback_batch.py`：默认 dry-run 离线校验 C 导出的 `R0_official_events.jsonl`（字段/格式/R0+协议+bundle 摘要/金额格式/pool 与本地原图哈希/重复与 pending 状态）、可选预测快照（按 `prediction_id` 附旧预测）及 FB1 不同候选缺口；加 `--apply` 才连接本机项目 4，预检项目标题与 `review_config.xml`、按 `feedback_id` 幂等导入、直接映射同源 local-files 原图、回读核对预测并写 `data/audits/` 审计。已用 C 的样例事件和临时合成预测快照 dry-run 通过，未改动 Label Studio；C 真实预测快照字段若与其服务存量 payload 不同，仅需适配 `build_ls_prediction()`。当前等待 C 推送其 C 分支修复（remote 仍 `e86474e`）并批量采集 ≥20 张不同候选图的真实有误反馈导出正式批次（XML/JSONL 经受控文件，A 本机导入项目 4 复核）；之后 B 按协议冻结 FB1、A 逐条复核。高置信未改行未逐字复读；计时对照 12 张已由操作者逐行复核（纯人工漏标 0、错字行 8/101；预标注漏标 0、错字行 2/91、多余框 1；复核者为操作者本人，非独立第二复核者），详见 `docs/evidence/A_annotation_timing_quality_check_v1.md`。
 
 这是一个多分支项目，不能只看当前工作区来断言 B/C 没有实现：
 
