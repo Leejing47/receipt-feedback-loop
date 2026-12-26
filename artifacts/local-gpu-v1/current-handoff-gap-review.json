@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-26T09:35:43.886206+00:00",
+  "B_head_before_this_record": "de1a851b7f9443dbb9b9d70c1932489e0a461382",
+  "A_remote_head": "038b14fa5a8771a1143483e7fa001f24bde0f182",
+  "C_remote_head": "87b94329334d605bdfd57b767ad274abb489ac18",
+  "B_completed_models_under_current_GPU_protocol": [
+    "R0",
+    "RD1"
+  ],
+  "B_GPU_queue_completed": true,
+  "B_missing_formal_models": [
+    "FB1",
+    "RD2",
+    "FB2",
+    "RD3",
+    "FB3"
+  ],
+  "B_received_RD2_snapshot": false,
+  "A_timing_quality_review_status_reported": "operator_line_review_completed",
+  "A_timing_quality_rows_reviewed": 63,
+  "A_timing_is_independent_second_reviewer": false,
+  "A_report_draft_present": true,
+  "C_old_CPU_R0_real_feedback_candidates_reported": 20,
+  "C_old_CPU_R0_feedback_raw_files_received_by_B": false,
+  "C_old_CPU_target_P95_seconds_reported": {
+    "torch": 39.64,
+    "onnx": 39.17
+  },
+  "C_new_GPU_protocol_feedback_batch_received": false,
+  "old_CPU_events_may_be_rehashed_as_new_GPU_events": false,
+  "C_current_latest_changes_reviewed_functionally_by_B_this_check": false,
+  "evidence_scope": "Read remote handoff and review records; no C service call or raw private batch validation performed."
+}
