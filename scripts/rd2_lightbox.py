@@ -2,6 +2,7 @@
 
 Opening local file:// image links in a new browser tab can be blocked or fail
 depending on the browser; this renders clicks as an in-page zoom overlay.
+No new-window links are used (local file:// new tabs are unreliable).
 """
 
 from __future__ import annotations
@@ -15,24 +16,23 @@ LIGHTBOX_CSS = r"""
 #lbImage.zoomed{max-width:none;max-height:none;transform:scale(1.5);transform-origin:center center;cursor:zoom-out}
 #lbClose{position:fixed;top:12px;right:16px;z-index:10000;background:#fff;color:#172026;border:0;border-radius:8px;padding:3px 12px;font-size:22px;line-height:1.3;cursor:pointer}
 .lb-bar{margin-top:10px;display:flex;gap:14px;align-items:center;color:#e4edf5;font-size:13px;flex-wrap:wrap;justify-content:center}
-.lb-bar a{color:#8ecbff}
+.lb-bar button{background:#fff;color:#172026;border:0;border-radius:7px;padding:6px 12px;font-size:13px;cursor:pointer}
 """
 
 LIGHTBOX_HTML = r"""
 <div id="lightbox" class="lightbox" hidden>
   <button id="lbClose" type="button" title="关闭">×</button>
   <div class="lb-stage" id="lbStage"><img id="lbImage" alt="放大预览"></div>
-  <div class="lb-bar"><span>点击图片可再放大/还原；点空白处或按 Esc 关闭</span><a id="lbOpen" target="_blank" rel="noopener">在新窗口打开原图</a></div>
+  <div class="lb-bar"><span>点图片可再放大/还原；点空白处或按 Esc 关闭</span><button id="lbClose2" type="button">关闭</button></div>
 </div>
 <script>
 (function(){
   var lb=document.getElementById('lightbox');
   if(!lb) return;
-  var img=document.getElementById('lbImage'), stage=document.getElementById('lbStage'), openLink=document.getElementById('lbOpen');
+  var img=document.getElementById('lbImage'), stage=document.getElementById('lbStage');
   function show(href,title){
     img.classList.remove('zoomed');
     img.src=href; img.alt=title||'放大预览';
-    openLink.href=href;
     lb.hidden=false;
     document.body.style.overflow='hidden';
   }
@@ -51,10 +51,10 @@ LIGHTBOX_HTML = r"""
     show(href, a.getAttribute('title')||'');
   },true);
   document.getElementById('lbClose').addEventListener('click',hide);
+  document.getElementById('lbClose2').addEventListener('click',hide);
   lb.addEventListener('click',function(e){ if(e.target===lb) hide(); });
   stage.addEventListener('click',function(e){ if(e.target===stage) hide(); });
   img.addEventListener('click',function(e){ e.stopPropagation(); img.classList.toggle('zoomed'); });
-  openLink.addEventListener('click',function(e){ e.stopPropagation(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !lb.hidden) hide(); });
 })();
 </script>
