@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-12-26T16:37:43.015690+00:00",
+  "status": "integrity_and_frozen_ID_checks_passed",
+  "archive_path": "D:\\receipt-feedback-loop-runtime\\ds-rd2-v1.zip",
+  "archive_bytes": 320717031,
+  "archive_sha256": "9d4b0f673970da1ec7dfb5cc19c714e89b792de78c6b7bc085e0b52b9bc5299e",
+  "archive_CRC_passed": true,
+  "files_verified": 222,
+  "snapshot_sha256": "55f3ab96e9e90cfc5a3a2b923dd931f0316569106b567a239f1533c19483951e",
+  "manifest_sha256": "c066f4599f191e5d597e420c6345cfea7925794e1b0f343e67337aa9002ece7c",
+  "dataset_version": "ds-rd2-v1",
+  "parent_version": "ds-rd1-v1-dotfix1",
+  "counts": {
+    "train": 64,
+    "val": 6,
+    "pool": 80
+  },
+  "new_20_annotation_stats": {
+    "boxes": 306,
+    "legible": 306,
+    "unreadable": 0,
+    "reliable_amounts": 20
+  },
+  "all_150_original_images_unchanged": true,
+  "old_44_train_and_6_val_annotation_bytes_unchanged_against_dotfix1": true,
+  "new_20_ID_order_matches_frozen_selection": true,
+  "visual_text_accuracy_certified": false,
+  "actual_manual_seconds": null,
+  "A_summary_ref": "c0a22fef14013f4abe41cfb476743f6a410d99a4",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "training_started": false,
+  "test_content_opened": false
+}
