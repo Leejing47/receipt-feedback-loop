@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>D盘缓存重定向与云端迁移材料核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>D盘缓存重定向与云端迁移材料核验</h1>
+<div class="meta">开始 UTC：2026-12-26T05:52:21.333067+00:00<br>结束 UTC：2026-12-26T05:52:22.576504+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核验D盘8个迁移内容文件摘要、D盘缓存启动器，并在本机检查只读探测脚本可运行。记录用户100机时额度截图信息。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/verify_d_storage_cloud_preparation.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-26T05:52:22.525442+00:00&quot;,
+  &quot;D_handoff_files_verified&quot;: 8,
+  &quot;D_cache_redirect_actual_check_passed&quot;: true,
+  &quot;preflight_script_executed_on_local_host_only&quot;: true,
+  &quot;local_preflight_platform&quot;: &quot;Windows-10-10.0.26100-SP0&quot;,
+  &quot;cloud_runtime_inspected&quot;: false,
+  &quot;cloud_upload_performed&quot;: false,
+  &quot;cloud_training_started&quot;: false,
+  &quot;course_url&quot;: &quot;https://cloudstudio.net/courses/36835559150264320&quot;,
+  &quot;quota_from_user_screenshot&quot;: {
+    &quot;total_machine_time&quot;: 100,
+    &quot;used&quot;: 9.1,
+    &quot;remaining&quot;: 90.9,
+    &quot;GPU_hours_not_yet_known&quot;: true
+  },
+  &quot;local_GPU_pilot&quot;: &quot;paused before a successful GPU tensor/backward check or OCR pilot&quot;,
+  &quot;local_formal_RD1&quot;: {
+    &quot;status&quot;: &quot;training&quot;,
+    &quot;ocr_epoch&quot;: 4,
+    &quot;ocr_step&quot;: 180
+  },
+  &quot;frozen_source_clean&quot;: true
+}
+</pre><div class="note"><strong>适用范围：</strong>仅本机准备，不是已登录或已训练CloudStudio；90.90机时不能直接换成GPU小时。本机GPU试验已暂停，当前正式RD1继续运行。</div>
+<div class="meta">原始日志：output.log · SHA256：1007ac3b5fb07ec7269972689e669ccbc303cec0620f55fa65f499100a2f59af</div></div></html>

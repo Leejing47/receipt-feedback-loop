@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-26T05:52:22.525442+00:00",
+  "D_handoff_files_verified": 8,
+  "D_cache_redirect_actual_check_passed": true,
+  "preflight_script_executed_on_local_host_only": true,
+  "local_preflight_platform": "Windows-10-10.0.26100-SP0",
+  "cloud_runtime_inspected": false,
+  "cloud_upload_performed": false,
+  "cloud_training_started": false,
+  "course_url": "https://cloudstudio.net/courses/36835559150264320",
+  "quota_from_user_screenshot": {
+    "total_machine_time": 100,
+    "used": 9.1,
+    "remaining": 90.9,
+    "GPU_hours_not_yet_known": true
+  },
+  "local_GPU_pilot": "paused before a successful GPU tensor/backward check or OCR pilot",
+  "local_formal_RD1": {
+    "status": "training",
+    "ocr_epoch": 4,
+    "ocr_step": 180
+  },
+  "frozen_source_clean": true
+}
