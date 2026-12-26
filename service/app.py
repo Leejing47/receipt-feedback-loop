@@ -349,7 +349,7 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
             }
             lines.append(json.dumps(record, ensure_ascii=False))
         content = "\n".join(lines) + ("\n" if lines else "")
-        path.write_text(content, encoding="utf-8")
+        path.write_text(content, encoding="utf-8", newline="\n")
         return {
             "path": str(path),
             "count": len(events),

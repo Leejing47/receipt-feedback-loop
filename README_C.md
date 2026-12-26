@@ -143,8 +143,22 @@ Label Studio 客户端专项测试覆盖：`?return_task_ids=true` 请求与 `ta
 | 回滚 | 从联调包回滚到 Mock 成功，旧部署记录保留 |
 | 未勾选开发模式切换联调包 | 403 `integration_only_not_deployable`，当前部署不变 |
 
-**仍待正式阶段完成**：正式 R0 模型与 `outputs/protocol.json`、五个准入阈值与三人签名、两版正式模型的上线/回滚演示、
-真实 Label Studio 实例的推送截图（当前只在单测中用假客户端验证过流程）。
+2026-12-26 在 C 本机（Windows 11，AMD Ryzen 7 H 255，CPU 4 线程，`receipt_b 0.1.2`）对正式实验模型 `R0` 的独立固定验证重放结果：
+
+| 指标 | C 实测 Torch | C 实测 ONNX | 门槛 | 结果 |
+|---|---:|---:|---:|---|
+| 检测 AP50 | 60.20% | 60.20% | ≥70% | 不通过 |
+| GT 行文字准确率 | 93.63% (147/157) | 93.63% (147/157) | ≥80% | 通过 |
+| 端到端行准确率 | 51.59% (81/157) | 51.59% (81/157) | ≥60% | 不通过 |
+| 总额准确率 | 66.67% (4/6) | 66.67% (4/6) | ≥80% | 不通过 |
+| P95 延迟（6 图×5 次） | 39.64 s | 39.17 s | ≤20 s | 不通过 |
+| 准入结论 | `eligible=false` | `eligible=false` | — | 保持生产拒绝 |
+
+C 侧产物在本地忽略目录 `artifacts/R0/C-validation/{torch,onnx}/`（`metrics.json`、`benchmark.json`、`admission.json`），不提交 Git。R0 仅通过独立数据目录、端口 8001 的受控实验入口（`C_EXPERIMENT_MODE=1`）加载，不进入生产切换；生产 8000 仍为 `R0-mock`。`/feedback/export` 统一写 LF 换行，返回的 `sha256` 与落盘文件字节一致。
+
+真实反馈样例（C 对照原图确认 `cord_train_0012.png` 的 Total 为 96,000，R0 返回 `total_amount=null`，提交 `total_amount` 反馈，修正值 `96000`）位于 `docs/evidence/R0_sample_feedback_cord_train_0012_v1.jsonl`，单条事件，SHA256 `dcae43075f7676d4ab166e9fe3409fc961af11bcbe8485deb94852a64998bdce`。
+
+**仍待完成**：首轮至少 20 张不同候选图的真实有误反馈（当前 1 张样例，待 A 核对契约后批量采集）；真实 Label Studio 跨机推送截图；FB1–3、RD1–3 与最终报告。
 
 ## 5. 目录结构
 
