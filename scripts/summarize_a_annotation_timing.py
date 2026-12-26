@@ -32,7 +32,7 @@ def main() -> None:
                               row["sample_id"] not in FIRST_PAIR])
              for mode in ("manual", "prelabel")}
     result = {
-        "status": "descriptive_only_quality_review_pending",
+        "status": "descriptive_only_operator_line_review_completed",
         "source": "Label Studio annotation lead_time, page-open-to-submit seconds",
         "user_explanation": "Tasks 162 and 168 were likely opened at the same time; only one could be worked on first.",
         "raw_all_submitted": raw,
@@ -47,7 +47,13 @@ def main() -> None:
                         "Manual six completed before prelabel six; order/learning effect",
                         "Different images and small samples",
                         "lead_time includes page idle/loading; first prelabel task is contaminated by parallel tab open",
-                        "Reference-box/text differences are automated flags, not independently reviewed errors"],
+                        "Operator line-by-line review completed 2026-12-26 by the same operator who annotated; not an independent second reviewer"],
+        "quality_review": {
+            "file": "docs/evidence/A_annotation_timing_review_summary_v1.json",
+            "reviewer": "陈泳锟",
+            "reviewed_at": "2026-12-26",
+            "independent_second_reviewer": False,
+        },
     }
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False))

@@ -23,7 +23,8 @@
 | A 预标注效率计时准备 | 通过公开 API 创建项目 5 纯人工 6 图/0 预测、项目 6 PaddleOCR 预标注 6 图/6 预测；两组图片互不重复；准备阶段均 0 条已提交标注，重跑脚本幂等 | `scripts/prepare_a_annotation_timing.py`、`docs/A_预标注效率计时操作_v1.md`；初始界面截图 `evidence/A/17_`、`18_`；操作者曾看过冷启动图片，报告须披露记忆效应 |
 | A 计时自动提取准备 | 已确认既有 Label Studio 标注导出含 `lead_time`；新增脚本可把已提交任务的界面用时填入原始表，保留已有人工填值。准备阶段运行返回 updated=0/pending=12 | `scripts/sync_a_annotation_timing.py`；后续已在全部提交后同步 12 行；`lead_time` 包含页面停留，操作者若中断须告知任务 ID |
 | A 计时任务提交与原始证据 | 项目 5/6 各 6/6 提交；公开 API 两组各导出 6 张；12 行 `lead_time` 已同步，重跑不重复改写；自动参考差异已计算。操作者说明首张两任务很可能同时打开，168 含后台等待；已生成原始与对称排除首张的描述性统计 | `docs/evidence/A_annotation_timing_review_v1.md`、`docs/evidence/A_annotation_timing_summary_v1.json`、私有导出和审计、`evidence/A/19_`、`20_`；统计存在事后排除、先后顺序和记忆效应，不作因果结论 |
-| A 计时标注差异诊断 | 自动匹配在 IoU 0.5/0.3/0.1 下，纯人工参考未匹配为 18/3/1（96 框），预标注为 1/1/0（89 框）。已核查 `cord_train_0426` 的窄小数字框边界与 `cord_train_0486` 的模糊商户名旧参考，确认严格 IoU 未匹配不能直接称人工漏标 | `docs/evidence/A_annotation_timing_quality_check_v1.md`、更新后的私有审计；逐行文字和剩余差异尚未由真实复核者独立验收，不填最终漏标/错字率 |
+| A 计时标注差异诊断 | 自动匹配在 IoU 0.5/0.3/0.1 下，纯人工参考未匹配为 18/3/1（96 框），预标注为 1/1/0（89 框）。已核查 `cord_train_0426` 的窄小数字框边界与 `cord_train_0486` 的模糊商户名旧参考，确认严格 IoU 未匹配不能直接称人工漏标 | `docs/evidence/A_annotation_timing_quality_check_v1.md`、更新后的私有审计；自动差异不等于最终漏标/错字率 |
+| A 计时对照最终逐行复核 | 操作者陈泳锟按确认页（12 张整图预览 + 51 张单行裁片）逐行确认 63 条差异/整图检查行。纯人工（6 图 / 95 原图行 / 101 提交框）：漏标 0、错字 8（7.92% 提交框，8.42% 原图行）、多余/误框 0、口径差异 14、旧参考有误 9；PaddleOCR 预标注（6 图 / 89 原图行 / 91 提交框）：漏标 0、错字 2（2.20%）、多余/误框 1、口径差异 2；12/12 整图检查未见漏行。确认更正 3 条归类：0255 `HOOR`/原图 `HOUR` 改提交错字；0426 `SUB.TOTAL`、`~ BCA EDC` 纯空格差异统一为口径差异 | `docs/evidence/A_annotation_timing_review_summary_v1.json`、`docs/evidence/A_annotation_timing_quality_check_v1.md`、`scripts/apply_a_timing12_review.py`、原始表已填 `ground_truth_boxes`/`missed_boxes`/`wrong_text_lines`/`reviewer`；**复核者为操作者本人，非独立第二复核者**；用时原值不变 |
 | 本机图片 404 定位 | 项目 3 缺少 local-files storage，图片文件本身存在；经公开 API 补挂载后单图 HTTP 从 404 变为 200 `image/png` | `scripts/prepare_a_locked_test_review.py` 与 `scripts/diagnose_local_image.py` 的**未提交改动**；服务重启或当前在线状态未再次保证 |
 
 ## 当前正在进行的工作
@@ -35,7 +36,7 @@
 - B 在 `../给成员A和C_A提案核对回复与选样口径_v1.md` 回传：其分支已按提案数值生成 R0 技术冻结协议，取消额外的强制实名签名门槛；两组同池独立选样，跨组允许重叠、同分支跨轮不重复；R0 在回传时仍处于训练中。上述为 B 回传，A 尚未取得并逐字节复验最新 B 协议/模型；C 的真实反馈计划、目标设备回放确认仍待其回复。
 - A 本机固定验证快照已重新核验，可经组内私有渠道交 C；但本轮未发送。B 远端最新提交 `c71a76d` 已有 `artifacts/protocol.json`、`artifacts/selection-policy-v1.json`、`artifacts/selections/RD1.json`；此前 `e711694` 的缺文件结论已过时。
 - A 已准备好两组标注耗时对照项目和空白原始记录表；下一步需要操作者逐张真实计时、提交，之后 A 再 API 导出和统计。当前尚无任何计时或效率结论。
-- 操作者已完成项目 5/6 共 12 张提交，A 已同步界面用时和 API 导出；首张两任务同时打开导致预标注任务 168 的 `lead_time` 含后台等待，原值保留，事后对称排除两组首张作描述性敏感性检查。A 已定位严格 IoU 误判的主要原因；最终人工漏标/错字判定仍需按原图逐行确认。两组实际是纯人工 6 张先做、预标注 6 张后做，须披露顺序效应。
+- 操作者已完成项目 5/6 共 12 张提交，A 已同步界面用时和 API 导出；首张两任务同时打开导致预标注任务 168 的 `lead_time` 含后台等待，原值保留，事后对称排除两组首张作描述性敏感性检查。A 已定位严格 IoU 误判的主要原因；最终漏标/错字已于 2026-12-26 由操作者陈泳锟按原图逐行复核完成（见上表与 `docs/evidence/A_annotation_timing_review_summary_v1.json`；复核者为操作者本人）。两组实际是纯人工 6 张先做、预标注 6 张后做，须披露顺序效应。
 
 ## 尚未完成的工作
 
@@ -44,7 +45,7 @@
 2. 任务 161 的人工提交与 API 导出已经完成，但转写准确性没有第二人独立复核；若要证明 C 电脑跨机推送，还需另解决双向地址可达。正式模型与真实 FB 事件需在协议冻结后重新采集，本机 Mock 联调任务不能并入训练快照。
 3. B 回传其已生成 R0 技术冻结协议，参数和五阈值已定，签名改为可选；A 仍需获取最新 B 协议文件、摘要和源码提交核对，不把旧工作树 `e711694` 的空阈值状态误写为 B 当前状态。C 需确认目标设备和真实 FB 采集计划；首轮 20 张不同候选图正式错误反馈尚未取得，FB1/RD1 尚未启动。
 4. B 正式 R0 双模型微调和验证、Torch/ONNX 同环境定量对照、C 目标机器准入/正式部署；两分支各三轮各 20 图同预算补样，A 审核每轮增量并保留版本，完成七模型账本与锁定测试统一评估。旧一轮兼容权重不计入正式实验。
-5. A 的纯人工与预标注纠错对照已完成 12 张提交和界面用时提取；首张并行打开问题已记录，已有透明的事后 5+5 描述性统计及框匹配门槛敏感性。仍需真实复核者按原图逐行确认最终漏标/错字；不能把自动差异直接写为最终漏标率，也不能把描述统计写成严格因果效率收益。数据版本、交接验收、AI 协作表仍需按真实记录填写。
+5. A 的纯人工与预标注纠错对照已完成 12 张提交、界面用时提取和 63 条差异的逐行人工复核：纯人工漏标 0、错字 8/101 提交框（8/95 原图行）、多余/误框 0；预标注漏标 0、错字 2/91（2/89）、多余/误框 1；12/12 整图未见漏行。仍有局限：复核者为操作者本人（非独立第二复核者）、首张并行打开导致 `lead_time` 污染、纯人工先做/预标注后做顺序效应、样本仅 6+6 且曾看过冷启动图；报告不得把描述统计写成严格因果效率收益。数据版本、交接验收、AI 协作表仍需按真实记录填写。
 6. 更新过时的 README 和 A 历史状态文档；审核本机未提交的图片挂载修复，并核对项目 2 对项目 1 图片 storage 的依赖在迁移/重启后是否可靠。不要覆盖已冻结测试或正式 R0 数据字节。
 
 ## 已知 Bug 和风险
@@ -82,12 +83,13 @@
 - 本次计时提交核查：原始 CSV 的 12 行用时由 Label Studio `lead_time` 填入；新增 `scripts/export_a_annotation_timing.py` 和 `scripts/audit_a_annotation_timing.py`、`docs/evidence/A_annotation_timing_review_v1.md`；私有两组导出与自动审计在 `data/handoffs/`。截图 `evidence/A/19_`、`20_` 保存时均已立即告知用户。任务 162/168 用时效度待确认，未形成最终效率结论。
 - 本次计时异常解释：操作者说明 162/168 很可能同时打开；提交时间验证 168 含后台等待，原始 CSV 不改写。新增 `scripts/summarize_a_annotation_timing.py`、`docs/evidence/A_annotation_timing_summary_v1.json`，更新核对记录；不新增截图、不修改模型业务代码。
 - 本次质量差异诊断：`scripts/audit_a_annotation_timing.py` 加入 IoU 0.3/0.1 敏感性；新增 `docs/evidence/A_annotation_timing_quality_check_v1.md`，检查 `cord_train_0426` 的小框和 `cord_train_0486` 原图顶部模糊区域，更新审计哈希。未更改任何提交标注、冻结快照或业务模型；无新截图。
-- 前一轮已存在且本轮未改：`scripts/prepare_a_locked_test_review.py` 的项目 3 图片 storage 挂载修改；未跟踪的 `scripts/diagnose_local_image.py`。**不要清理、覆盖或混入当前任务提交。**
+- 本次计时逐行复核：新增 `scripts/apply_a_timing12_review.py`；操作者填表 `../a_timing12_confirm_v1_filled.csv` 校验后复制到 `data/audits/a_timing12_confirm_v1_filled.csv`，经复核者确认更正 3 条归类（0255 `HOOR`/原图 `HOUR` 改为提交错字；0426 `SUB.TOTAL`、`~ BCA EDC` 纯空格差异改为口径差异），写 `data/audits/a_timing12_confirm_v1_applied.csv` 与 `docs/evidence/A_annotation_timing_review_summary_v1.json`；回填 `小票闭环_三人协作包/表格/预标注效率原始表.csv` 的 `ground_truth_boxes`/`missed_boxes`/`wrong_text_lines`/`reviewer`/复核备注；更新 `docs/evidence/A_annotation_timing_quality_check_v1.md`、`A_annotation_timing_review_v1.md` 与 `A_annotation_timing_summary_v1.json` 复核状态。不改用时原值、不改快照或业务代码，无新截图。
+- `scripts/prepare_a_locked_test_review.py`、`scripts/diagnose_local_image.py` 已随 `3d35bc6` 提交，当前工作区无遗留未提交业务改动。
 - 当前本机分支为 `feat/a-data-foundation`；本轮核查前的 A 业务代码基线是 `bc83af5`，本轮另提交交接文档。远端 B `e711694`、C `4d76466`、main `1b1f4d2`（时点信息）；最新文档提交以 `git log -1` 为准。
 
 ## 下一步具体做什么
 
-**最新下一步：**把 `ds-rd1-v1.zip`（SHA256 `a2bece7e…`）与 `docs/evidence/A_rd1_delivery_summary_v1.json` 经组内受控渠道交 B 验收并等其 `receipt_b validate`；同时把固定验证包 `ds-r0-v1.zip` 交 C 并拿回执。之后：B 验收反馈（若要求全量逐字复读 326 条高置信行需补做）、更新报告配图/证据与表格、审核并提交本机新增脚本与文档（勿覆盖 `scripts/prepare_a_locked_test_review.py`、`scripts/diagnose_local_image.py` 原有未提交改动）。构建命令：`& .\.venv\Scripts\python.exe scripts\build_a_rd1_v1.py`；文字/金额复核脚本 `apply_a_rd1_text_confirm.py`、`apply_a_rd1_amount_confirm.py`；需本机 Label Studio 与 `.env`。
+**最新下一步：**等 B 的 `receipt_b validate` 验收回执和 C 的 `ds-r0-v1.zip` 哈希/validate 回执与真实反馈事件样例；若 B 要求全量逐字复读 326 条高置信行再补做；A 侧已把计时对照 12 张最终逐行复核完成（结果见 `docs/evidence/A_annotation_timing_review_summary_v1.json` 与 `A_annotation_timing_quality_check_v1.md`），接下来用这些真实数字补写报告/证据表和 AI 协作说明。构建命令：`& .\.venv\Scripts\python.exe scripts\build_a_rd1_v1.py`、`scripts\apply_a_timing12_review.py`；文字/金额复核脚本 `apply_a_rd1_text_confirm.py`、`apply_a_rd1_amount_confirm.py`；需本机 Label Studio 与 `.env`。
 
 **本次修改的重要文件与验证：**新增 `docs/data/RD1_selection.json`（保留 B 原始字节）、`scripts/prepare_a_rd1_review.py`；更新 `PROGRESS.md`、`HANDOFF.md`、`DECISIONS.md`。首次导入 20、第二次重跑导入 0，项目保持 20 任务；首图授权图片接口返回 200/image/png，浏览器缩略图和 20/20 计数正常。未触碰原有未提交的 `scripts/prepare_a_locked_test_review.py` 和 `scripts/diagnose_local_image.py`。本次未运行 RD1 模型预测、标注、快照构建或 B 的训练与验证。
 
