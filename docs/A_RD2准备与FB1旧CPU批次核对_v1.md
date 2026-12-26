@@ -21,6 +21,9 @@
 - 新增 `scripts/make_a_rd2_amount_blind.py`：生成 20 张原图预览 `data/handoffs/a_rd2_previews/` 与金额盲表 `data/audits/a_rd2_amount_review_blind_v1.csv`（只含 sample_id/split/task_url/preview 空列，不含 OCR 文本或金额候选）；A 对照原图填 `visual_total_amount`、`reviewer`、`reviewed_at`、`review_note`，未知留空/注明。
 - 已建前瞻计时表 `data/handoffs/a_rd2_timing_log_v1.csv`（20 行预填 `sample_id/task_id/branch_round=RD2/operator_code=A`，其余空白）；A 在操作 Label Studio 时记录真实起止/暂停时间与有效人工秒数，未知/未记留空，不得以 `lead_time` 或估算倒填。
 - 设置摘要 `docs/evidence/A_rd2_setup_summary_v1.json`。当前 RD2 标注、金额复核、导出与 `ds-rd2-v1` 构建尚未完成；完成后再写交付摘要交 B。
+- 新增 `scripts/prepare_a_rd2_ai_draft.py`：从项目 8 的 370 条 PaddleOCR 预标注行生成“明确行自动写入草稿 + 不确定行送 A 确认”。规则：清晰图 `score>=0.90` 且通过明显异常检查的行自动写入（共 224 行）；8 张模糊/马赛克/淡字图（0183、0706、0030、0381、0320、0589、0557、0536）用更严门槛 `0.995`，另对低分/单字过短/标点异常/数字字母混淆及目视疑似 OCR 错读行共 146 行全部列入待确认，不自动当可读。生成 `data/handoffs/a_rd2_ai_draft_plan.json`（私有草稿计划）、受跟踪证据 `docs/evidence/A_rd2_ai_draft_summary_v1.json`、不确定文字确认页 `data/audits/a_rd2_text_confirm_v1.html` + CSV + 146 张单行放大裁片 `data/audits/a_rd2_line_crops/`，以及 20 张整图叠加检查页 `data/audits/a_rd2_image_check_v1.html`（蓝框自动行/橙框?待确认行；0183 另附 OCR 漏掉的 `15,000` 补框提示，0706 标注扫描水印）。**尚未写回 Label Studio、尚未伪造人工确认。**
+- 新增 `scripts/make_a_rd2_amount_confirm.py`：生成 20 张总额区放大裁图 `data/audits/a_rd2_amount_confirm_crops/`、金额候选确认 CSV `data/audits/a_rd2_amount_confirm_v1.csv` 与确认页 `data/audits/a_rd2_amount_confirm_v1.html`（仿 RD1，AI 只给候选，A 必须逐条对照原图确认/改数/不可靠 null；`0183`、`0030` 两张标“需你判”不预填，其余 18 张候选预填但每行仍需 A 选择）。原金额盲表 `data/audits/a_rd2_amount_review_blind_v1.csv` 保持空白未改动。
+- 待 A 本机打开上述 3 个确认页并导出 CSV（文字、整图、金额）后，再应用箱/文字修正、补 0183 `15,000` 行、写项目 8 最终 20 条标注/金额/计时、导出并构建 `ds-rd2-v1`。
 
 ## 4. C 旧 CPU FB1 批次（仅归档旧材料，不启动新 FB1）
 
@@ -31,6 +34,6 @@
 
 ## 5. 下一步（按 B 最新优先级）
 
-1. A 在项目 8 逐图完成 RD2 20 张标注（20/20 提交），同时填金额盲表与前瞻计时表；未知字段留空。
+1. A 先打开并填写 3 个确认页（`data/audits/a_rd2_text_confirm_v1.html`、`a_rd2_image_check_v1.html`、`a_rd2_amount_confirm_v1.html`）导出确认 CSV；把 CSV 交回后由脚本应用文字/框修正（含 0183 漏框 `15,000`）、在项目 8 写最终 20 条标注，并填金额确认记录与前瞻计时表；未知字段留空。
 2. A 导出项目 8 提交，核对 20 图框数/可读/不可读与金额，再按 `ds-rd1-v1-dotfix1` 父版本构建 `ds-rd2-v1`（64 train / 6 val / 80 pool），核对原 44 图字节、固定验证集与 `cord_train_0650` ASCII `.` 修订，生成 ZIP/SHA256/交付摘要交 B。
 3. FB1 暂缓；收到 B 冻结的新运行时 FB1 入选 ID 与 C 的新批次文件后，再按项目 4 导入校验→A 逐条复核→FB1 交付。

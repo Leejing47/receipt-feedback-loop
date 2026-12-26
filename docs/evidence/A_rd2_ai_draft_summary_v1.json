@@ -1,0 +1,642 @@
+{
+  "kind": "a_rd2_ai_draft_summary_v1",
+  "project_id": 8,
+  "score_threshold": 0.9,
+  "strict_score_threshold": 0.995,
+  "strict_threshold_samples": [
+    "cord_train_0030",
+    "cord_train_0183",
+    "cord_train_0320",
+    "cord_train_0381",
+    "cord_train_0536",
+    "cord_train_0557",
+    "cord_train_0589",
+    "cord_train_0706"
+  ],
+  "manual_watch": {
+    "cord_train_0374": [
+      "lotal"
+    ],
+    "cord_train_0541": [
+      "Tofal"
+    ],
+    "cord_train_0595": [
+      "Kesbalian"
+    ],
+    "cord_train_0158": [
+      "CHARGE TA"
+    ],
+    "cord_train_0060": [
+      "Chacolate"
+    ],
+    "cord_train_0552": [
+      "Hugarian"
+    ],
+    "cord_train_0015": [
+      "FORMANGGI"
+    ],
+    "cord_train_0634": [
+      "- Sedang"
+    ]
+  },
+  "missing_line_hints": {
+    "cord_train_0183": {
+      "bbox_px": [
+        1490,
+        2645,
+        1815,
+        2775
+      ],
+      "text": "15,000",
+      "crop_window": [
+        1150,
+        2480,
+        2050,
+        2880
+      ],
+      "crop": "a_rd2_missing_hint_0183.jpg",
+      "note": "OCR 漏框：Total: 右侧的 15,000。请核对建议补框 bbox=[1490,2645,1815,2775]；如同意，在整图检查选“需修正”并备注“同意补 15,000 行”。"
+    }
+  },
+  "attention_notes": {
+    "cord_train_0183": "桌面拍摄、上半和局部模糊/马赛克；OCR 未框出 Total: 右侧的 15,000（见下方补框提示），请确认是否补框；马赛克块内不标文字行。",
+    "cord_train_0557": "顶部、底部和中间多处人工马赛克；只标清晰可读行（如 STRAWBERRY / 190,000 / TOTAL / CARD），马赛克块内 OCR 行请选“删除框”。",
+    "cord_train_0030": "整张较淡；请重点核对 TOTAL 旁 9,000、CASH 旁 100,060、CHANGE 91,000；另有模糊底部噪声。",
+    "cord_train_0706": "顶部店名/地址区域模糊；底部 Scanned with CamScanner 是扫描水印，请删除框；只标能看清的小票行。",
+    "cord_train_0536": "顶部模糊；核对 -Sedang / BBQ Chicken / 41,000 等行，模糊噪声删除。",
+    "cord_train_0381": "上部较模糊；核对商品名 A1-A1 CHOCO / COKLAT COFFEE 及 16,000 各行。",
+    "cord_train_0320": "OCR 把 18,500 误读为 1E,500（已列待确认）；核对 TOTAL 18,500 / CASH 50,000 / CHANGE 31,500。",
+    "cord_train_0589": "左下有模糊边缘噪声；核对商品名、Sub Total 369,000、Service 18,450、VAT 38,745、TOTAL 426,195。"
+  },
+  "total_draft_lines": 370,
+  "auto_readable_lines": 224,
+  "uncertain_lines": 146,
+  "uncertain_ratio": 0.3946,
+  "per_sample": {
+    "cord_train_0373": {
+      "total": 17,
+      "auto": 17,
+      "uncertain": 0,
+      "auto_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "uncertain_lines": []
+    },
+    "cord_train_0183": {
+      "total": 17,
+      "auto": 4,
+      "uncertain": 13,
+      "auto_lines": [
+        4,
+        5,
+        10,
+        11
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    "cord_train_0706": {
+      "total": 22,
+      "auto": 5,
+      "uncertain": 17,
+      "auto_lines": [
+        10,
+        12,
+        14,
+        16,
+        17
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        15,
+        18,
+        19,
+        20,
+        21,
+        22
+      ]
+    },
+    "cord_train_0030": {
+      "total": 25,
+      "auto": 3,
+      "uncertain": 22,
+      "auto_lines": [
+        13,
+        14,
+        17
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    "cord_train_0381": {
+      "total": 20,
+      "auto": 9,
+      "uncertain": 11,
+      "auto_lines": [
+        8,
+        9,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        18
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        12,
+        14,
+        19,
+        20
+      ]
+    },
+    "cord_train_0374": {
+      "total": 23,
+      "auto": 17,
+      "uncertain": 6,
+      "auto_lines": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "cord_train_0271": {
+      "total": 16,
+      "auto": 16,
+      "uncertain": 0,
+      "auto_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "uncertain_lines": []
+    },
+    "cord_train_0158": {
+      "total": 15,
+      "auto": 10,
+      "uncertain": 5,
+      "auto_lines": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8,
+        9,
+        12,
+        14,
+        15
+      ],
+      "uncertain_lines": [
+        3,
+        5,
+        10,
+        11,
+        13
+      ]
+    },
+    "cord_train_0634": {
+      "total": 12,
+      "auto": 8,
+      "uncertain": 4,
+      "auto_lines": [
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "uncertain_lines": [
+        1,
+        4,
+        5,
+        12
+      ]
+    },
+    "cord_train_0015": {
+      "total": 19,
+      "auto": 15,
+      "uncertain": 4,
+      "auto_lines": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "uncertain_lines": [
+        1,
+        4,
+        6,
+        9
+      ]
+    },
+    "cord_train_0195": {
+      "total": 19,
+      "auto": 16,
+      "uncertain": 3,
+      "auto_lines": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        5
+      ]
+    },
+    "cord_train_0320": {
+      "total": 9,
+      "auto": 7,
+      "uncertain": 2,
+      "auto_lines": [
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "uncertain_lines": [
+        1,
+        4
+      ]
+    },
+    "cord_train_0595": {
+      "total": 32,
+      "auto": 25,
+      "uncertain": 7,
+      "auto_lines": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "uncertain_lines": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        32
+      ]
+    },
+    "cord_train_0589": {
+      "total": 21,
+      "auto": 11,
+      "uncertain": 10,
+      "auto_lines": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        15,
+        17,
+        19
+      ],
+      "uncertain_lines": [
+        3,
+        6,
+        8,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        21
+      ]
+    },
+    "cord_train_0541": {
+      "total": 8,
+      "auto": 7,
+      "uncertain": 1,
+      "auto_lines": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8
+      ],
+      "uncertain_lines": [
+        4
+      ]
+    },
+    "cord_train_0009": {
+      "total": 14,
+      "auto": 11,
+      "uncertain": 3,
+      "auto_lines": [
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        5
+      ]
+    },
+    "cord_train_0557": {
+      "total": 16,
+      "auto": 7,
+      "uncertain": 9,
+      "auto_lines": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "cord_train_0536": {
+      "total": 15,
+      "auto": 2,
+      "uncertain": 13,
+      "auto_lines": [
+        10,
+        12
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ]
+    },
+    "cord_train_0552": {
+      "total": 28,
+      "auto": 20,
+      "uncertain": 8,
+      "auto_lines": [
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "uncertain_lines": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        13,
+        18,
+        20
+      ]
+    },
+    "cord_train_0060": {
+      "total": 22,
+      "auto": 14,
+      "uncertain": 8,
+      "auto_lines": [
+        2,
+        3,
+        4,
+        7,
+        9,
+        11,
+        12,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        22
+      ],
+      "uncertain_lines": [
+        1,
+        5,
+        6,
+        8,
+        10,
+        13,
+        16,
+        21
+      ]
+    }
+  },
+  "reason_counts": {
+    "strict_low_score": 96,
+    "short_text": 36,
+    "punct_heavy": 3,
+    "low_score": 26,
+    "manual_watch": 11,
+    "confusable_token": 2
+  },
+  "outputs": {
+    "draft_plan": "data\\handoffs\\a_rd2_ai_draft_plan.json",
+    "text_confirm_csv": "data\\audits\\a_rd2_text_confirm_v1.csv",
+    "text_confirm_html": "data\\audits\\a_rd2_text_confirm_v1.html",
+    "image_check_html": "data\\audits\\a_rd2_image_check_v1.html",
+    "line_crops_dir": "data\\audits\\a_rd2_line_crops",
+    "overlays_dir": "data\\audits\\a_rd2_overlays"
+  },
+  "note": "AI pre-draft only. Clear OCR lines are written as readable text_line; low-confidence/suspicious lines require A's explicit decisions; whole-image overlay check is required before any Label Studio write. Amounts are not decided here."
+}
