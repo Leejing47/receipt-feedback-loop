@@ -35,6 +35,7 @@ htmlcov/
 /label-studio-data/
 /label_studio_data/
 /service/data/
+/artifacts/
 /service-test-data-*/
 *.pt
 *.pth

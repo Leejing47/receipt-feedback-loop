@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from PIL import Image
 from pydantic import BaseModel, Field
@@ -57,6 +58,14 @@ def create_app(settings: Settings | None = None, model_manager: ModelManager | N
     )
 
     app = FastAPI(title="Receipt Feedback Loop C Service", version="0.2.0")
+    # Label Studio runs on another origin and loads /uploads/<sha>.png directly in the
+    # annotator; allow cross-origin reads of uploaded images (read-only methods only).
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["GET", "HEAD", "OPTIONS"],
+        allow_headers=["*"],
+    )
 
     # ----- startup: load the initial model (mock by default, real bundle when configured) -----
     startup_error: str | None = None

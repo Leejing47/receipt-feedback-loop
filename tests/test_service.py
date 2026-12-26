@@ -91,6 +91,10 @@ def test_health_predict_and_upload_roundtrip(tmp_path: Path) -> None:
     image = client.get(payload["image_url"])
     assert image.status_code == 200
     assert image.content == _png_bytes()
+    # Label Studio (another origin) must be able to fetch uploaded images.
+    cross_origin = client.get(payload["image_url"], headers={"Origin": "http://localhost:8080"})
+    assert cross_origin.status_code == 200
+    assert cross_origin.headers.get("access-control-allow-origin") in {"*", "http://localhost:8080"}
 
     assert client.get("/").status_code == 200
     assert "识别与反馈" in client.get("/").text
