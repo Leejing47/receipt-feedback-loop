@@ -102,10 +102,11 @@
 - 2026-12-27 报告初稿 v2：新增 `docs/report/A_报告初稿_v2.md`（v1 保留；补 RD2/RD3/FB1 规模与复核、交付/验收/开训状态、边界与待回填），同字节副本放 `data/handoffs/outbox/A_报告初稿_v2.md`，并在给 B 的 RD3 说明中顺路附上；未写入任何 B/C 未回传的模型指标或收益数字。
 - 2026-12-27 报告初稿 v3 与 B 最新结果：新增 `docs/report/A_报告初稿_v3.md`（v2 保留；补 B 的 RD3 验收开训回执与 R0/RD1/RD2/FB1 四个已完成模型 B 机固定验证初步结果表、首次同 44 图 FB/RD 对照与限制、FB2 后续计划；最终锁定测试/C 目标机/正式准入仍留待回填），同字节副本 `data/handoffs/outbox/A_报告初稿_v3.md`（39,215B SHA `12b4de58…24a8`）；新建回复 `data/handoffs/outbox/给B_确认RD3验收开训与FB1完成结果及FB2待办_20261227.md`。
 - 2026-12-27 A 答题纸并入版 v1：新增 `docs/report/A_答题纸并入版_v1.md` 与 `.docx`（按答题纸模板章节摘要/正文·简介/相关工作/系统设计/性能分析定量+定性/讨论/小组分工/参考文献压缩，约 3,200 汉字 + 3 张表；保留学号、贡献比例待填；全部 A 侧数据与 B 机初步结果注明来源、未正式准入与 C 目标机待复评）。
+- 2026-12-27 FB2 复核准备：从 B 的 GitHub 提交 `3554169` 拉取并核验 `handoffs/A/FB2-local-gpu-v1-for-A.zip`（400,765B SHA `35512ceb…0cff`，内部 14 项全匹配）与冻结 `FB2.json`（SHA `7fc6c0b7…beeb`，FB2 20 张、9 张与 ds-rd3-v1 重叠可复用、11 张新图）；建 Label Studio 项目 10（20 任务、0 人工标注），11 新图 PaddleOCR 161 行 + 9 重叠图复用 ds-rd3-v1 137 行；草稿 298 行 = 229 自动 + 69 待 A 确认；生成 3 个确认页（文字 69 行、整图 20、金额 20 其中 0102/0338/0541 标“需你判”且不预填），详见 `docs/A_FB2准备与人工确认待办_v1.md`。
 
 ## 下一步具体做什么
 
-**最新下一步（2026-12-27）：** RD3 已由 B 验收并于 14:28:09 启动 GPU 训练（PID 20100，预检 1456/157），A 暂无需再发 RD3 文件、不重交原始 CSV、不重做 RD3、不提前交锁定测试；等 B 的 RD3 最终结果。FB1/RD2 已完成并由 B 回执，相关指标已记入报告 v3；C 目标机 RD2/FB1 复评待回执。下一轮 A 侧动作：等 B 验收 C 用 FB1 模型采集的 FB2 真实反馈并冻结 FB2 ID 后，按既有复核流程生成 `ds-fb2-v1`（64 train / 6 val / 80 无真值 pool，父 `ds-fb1-v1`，保留初始 44+6 字节、继续未知工时留空、原始反馈不入 Git、不共享 Token）；当前不提前做、不接收未冻结真值。发件箱回复与报告 v3 路径见上一节。历史 RD3 本地复核命令：`scripts\apply_a_rd3_review.py`、`scripts\build_a_rd3_v1.py`；需本机 Label Studio 与 `.env`（本次 8080 在线）。
+**最新下一步（2026-12-27）：** B 已冻结 FB2 20 张并经 GitHub `handoffs/A/` 交付；A 侧准备已完成（项目 10、草稿与 3 个确认页，详见 `docs/A_FB2准备与人工确认待办_v1.md`），现在只等 A 填写 3 个本机 HTML 页面并导回 `a_fb2_*_filled.csv`，再应用项目 10、构建 `ds-fb2-v1`（64 train / 6 val / 80 无真值 pool，父 `ds-fb1-v1`）。RD3 已由 B 验收并于 14:28:09 开训（PID 20100），不重交 RD3、不提前交锁定测试；FB1/RD2 结果已入报告 v3；C 目标机 RD2/FB1 复评待回执。历史 RD3 本地命令：`scripts\apply_a_rd3_review.py`、`scripts\build_a_rd3_v1.py`；需本机 Label Studio 与 `.env`（本次 8080 在线）。
 
 **本次修改的重要文件与验证：**新增 `docs/data/RD1_selection.json`（保留 B 原始字节）、`scripts/prepare_a_rd1_review.py`；更新 `PROGRESS.md`、`HANDOFF.md`、`DECISIONS.md`。首次导入 20、第二次重跑导入 0，项目保持 20 任务；首图授权图片接口返回 200/image/png，浏览器缩略图和 20/20 计数正常。未触碰原有未提交的 `scripts/prepare_a_locked_test_review.py` 和 `scripts/diagnose_local_image.py`。本次未运行 RD1 模型预测、标注、快照构建或 B 的训练与验证。
 
