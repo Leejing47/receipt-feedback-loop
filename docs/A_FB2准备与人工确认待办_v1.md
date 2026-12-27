@@ -1,5 +1,7 @@
 # A：FB2 复核准备完成与待 A 人工确认（2026-12-27）
 
+> 状态更新（2026-12-28）：本文件为准备阶段记录（项目 10 已建、草稿与 3 个确认页待 A 填写）。A 已交回三份 `*_filled.csv`，复核已应用项目 10 并构建交付 `ds-fb2-v1`；执行结果与证据见 `docs/A_FB2复核完成与ds-fb2-v1交付_v1.md`，交付摘要见 `docs/evidence/A_fb2_delivery_summary_v1.json`。
+
 ## 1. B 的 FB2 冻结与交付包已核验归档
 
 - 来源：B 的 `feat/b-training-experiments` 分支提交 `355416952308056f0b61a0a75935a5a971b524ec`，`handoffs/A/FB2-local-gpu-v1-for-A.zip` 与 `handoffs/A/README.md`；包内原字节已归档到 `data/handoffs/received_from_B/FB2_local_gpu_v1_20261227/`（不入 Git）。
