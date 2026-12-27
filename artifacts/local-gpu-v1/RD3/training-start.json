@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-27T06:32:52.136955+00:00",
+  "model_version": "RD3",
+  "status": "training",
+  "stage": "ocr",
+  "started_at": "2026-12-27T06:28:09.483684+00:00",
+  "worker_pid": 20100,
+  "detector_epochs_completed": 40,
+  "ocr_epoch_current": null,
+  "train_images": 84,
+  "train_crops": 1456,
+  "validation_crops": 157,
+  "source_clean": true,
+  "large_outputs_on_D": true,
+  "system_idle_sleep_prevention": true,
+  "complete_result_claimed": false,
+  "reply_to_A_path": "docs/\u7ed9\u6210\u5458A_RD3\u9a8c\u6536\u901a\u8fc7\u4e0eGPU\u5f00\u8bad\u56de\u6267_20261227.md"
+}

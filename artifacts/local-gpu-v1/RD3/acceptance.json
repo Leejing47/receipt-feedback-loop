@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-27T06:28:08.863516+00:00",
+  "dataset_version": "ds-rd3-v1",
+  "status": "accepted_GPU_training_started",
+  "receipt_b_validate_exit_code": 0,
+  "frozen_GPU_preflight": "prepared_only",
+  "train_images": 84,
+  "train_ocr_crops": 1456,
+  "validation_crops": 157,
+  "new_20_detection_boxes": 353,
+  "new_20_legible": 346,
+  "new_20_unreadable": 7,
+  "visual_text_accuracy_certified": false,
+  "actual_manual_seconds": null,
+  "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "large_files_on_D": true,
+  "parent_version": "ds-rd2-v1",
+  "existing_four_models_completed": true,
+  "started_at": "2026-12-27T06:28:09.483684+00:00",
+  "worker_pid": 20100
+}

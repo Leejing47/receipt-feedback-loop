@@ -1,0 +1,344 @@
+{
+  "kind": "A_rd3_review_export_summary_v1",
+  "dataset_branch": "RD",
+  "round": 3,
+  "project_id": 9,
+  "selection_sha256": "17a64ef3625d22fcceff64e4dfa09c93c294cbfc2f39c428bb2dcee2004ee375",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "export_sha256": "eb761df71779dd1b48aa65b57a5ef2df794b499db9c527fdb2e4c55c1d1f86d7",
+  "counts": {
+    "images": 20,
+    "boxes": 353,
+    "legible": 346,
+    "unreadable": 7
+  },
+  "visual_text_accuracy_certified": false,
+  "visual_text_accuracy_note": "19 张新图为 PaddleOCR 3.2.0 预训练模型草稿，cord_train_0037 复用 ds-fb1-v1 已复核 12 行作草稿后由 A 逐行复查；A 填写确认表复核 191 条不确定行（确认可读 127 含改字 34、删除框 57、标记不可读 7），20 张整图检查（通过 3/需修正 17，另删 10 条自动行、补 7 框、扩展修正 0574 L10 1 框）；高置信自动行未逐字人工复读，不宣称全量视觉文字准确率已认证。",
+  "amount_review_complete": true,
+  "amount_review": {
+    "rows": 20,
+    "reliable_non_null": 20,
+    "null_rows": 0,
+    "reviewer": "陈泳锟",
+    "reviewed_at": "2026-12-27 13:32",
+    "audit_csv_sha256": "082269253de9e89f87a63249efc7a771640baab9b7d72618892d0c38786ef1d6",
+    "candidate_rows_requiring_human_judgement": [
+      "cord_train_0579",
+      "cord_train_0509",
+      "cord_train_0671",
+      "cord_train_0506",
+      "cord_train_0503",
+      "cord_train_0037"
+    ],
+    "changed_vs_shown_candidate": 0,
+    "note": "20/20 由 A 在金额确认页对照放大裁图确认（其中 6 张为需你判候选，A 均确认）；原始 CSV reviewer 列空白，按 A 本人提交补记。"
+  },
+  "human_confirmation": {
+    "source_csvs": {
+      "text": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_rd3_text_confirm_v1_filled.csv",
+        "sha256": "baf780c8f5d423e9eaa65ac85b257710a908f71c215e74fd827cbb3fe37a05a2",
+        "bytes": 21530,
+        "rows": 191,
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\rd3_confirm_20261227\\a_rd3_text_confirm_v1_filled.csv"
+      },
+      "image": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_rd3_image_check_v1_filled.csv",
+        "sha256": "0e2ae681afc0174f6b5af2aa4335e08cc50ef4e1141fedc189c71f49cf88c632",
+        "bytes": 1439,
+        "rows": 20,
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\rd3_confirm_20261227\\a_rd3_image_check_v1_filled.csv"
+      },
+      "amount": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_rd3_amount_confirm_v1_filled.csv",
+        "sha256": "e9f9ee2652b654627c92d5151b9348131a865d4fb5ba30ada7154f779d39fcc4",
+        "bytes": 1381,
+        "rows": 20,
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\rd3_confirm_20261227\\a_rd3_amount_confirm_v1_filled.csv"
+      }
+    },
+    "text_rows": 191,
+    "text_decisions": {
+      "删除框": 57,
+      "确认可读": 127,
+      "标记不可读": 7
+    },
+    "text_edited_rows": 34,
+    "image_check_rows": 20,
+    "additions": [
+      {
+        "sample_id": "cord_train_0579",
+        "line_id": "1250e73a2434",
+        "text": "1",
+        "bbox_px": [
+          90,
+          404,
+          100,
+          422
+        ],
+        "anchor_line_no": 4,
+        "where": "before",
+        "source": "整图检查备注：4 的左边有一个 1 没有框；放大裁图 OCR 与像素连通域 [93,406,97,421] 定位 bbox"
+      },
+      {
+        "sample_id": "cord_train_0241",
+        "line_id": "16541d181ce2",
+        "text": "1",
+        "bbox_px": [
+          68,
+          352,
+          80,
+          370
+        ],
+        "anchor_line_no": 8,
+        "where": "before",
+        "source": "整图检查备注：8 的左边有一个 1 没有框；放大裁图 OCR 检出 [68,352,79,370] 与像素连通域定位 bbox"
+      },
+      {
+        "sample_id": "cord_train_0241",
+        "line_id": "40352dd3a05e",
+        "text": "1",
+        "bbox_px": [
+          68,
+          377,
+          80,
+          395
+        ],
+        "anchor_line_no": 11,
+        "where": "before",
+        "source": "整图检查备注：11 的左边有一个 1 没有框；放大裁图与像素连通域 [72,378,76,395] 定位 bbox"
+      },
+      {
+        "sample_id": "cord_train_0241",
+        "line_id": "5479731cdd5d",
+        "text": "1",
+        "bbox_px": [
+          452,
+          497,
+          462,
+          515
+        ],
+        "anchor_line_no": 14,
+        "where": "after",
+        "source": "整图检查备注：14 的右边有一个 1 没有框；放大裁图与像素连通域 [455,499,459,514] 定位 bbox"
+      },
+      {
+        "sample_id": "cord_train_0450",
+        "line_id": "efff51b58fc0",
+        "text": "0",
+        "bbox_px": [
+          1580,
+          2040,
+          1637,
+          2137
+        ],
+        "anchor_line_no": 12,
+        "where": "after",
+        "source": "整图检查备注：12 右边有一个 0 没有框；放大 OCR 与像素连通域 [1586,2043,1631,2133] 定位 bbox"
+      },
+      {
+        "sample_id": "cord_train_0795",
+        "line_id": "814d353b319b",
+        "text": "Z",
+        "bbox_px": [
+          795,
+          2678,
+          848,
+          2758
+        ],
+        "anchor_line_no": 16,
+        "where": "after",
+        "source": "整图检查备注：16 那个的右边有一个 Z 没有框；放大裁图 OCR 读整行为 TAX 10.00 Z（框至 x=888），像素定位右侧 Z 位于 x≈800-840,y≈2685-2750，补框"
+      },
+      {
+        "sample_id": "cord_train_0630",
+        "line_id": "76de7974940d",
+        "text": "574,255",
+        "bbox_px": [
+          534,
+          786,
+          700,
+          826
+        ],
+        "anchor_line_no": 22,
+        "where": "after",
+        "source": "整图检查备注：TOTAL 的右边的 574,255 没有框；像素与放大 OCR 确认 TOTAL 行在 y790-821 另有独立金额 574,255（下方 y836-888 的 L23 为 Master 行已有金额），定位 bbox"
+      }
+    ],
+    "auto_box_edits": [
+      {
+        "sample_id": "cord_train_0574",
+        "line_no": 10,
+        "old_bbox_px": [
+          892,
+          1623,
+          959,
+          1672
+        ],
+        "new_bbox_px": [
+          890,
+          1620,
+          1066,
+          1680
+        ],
+        "old_text": "43",
+        "new_text": "43.636",
+        "source": "整图检查备注：43.636 的左边同一行还有一个 43.636，图中只框了 43；放大 OCR 与像素核对该左侧实例完整为 43.636，扩展原框并更新文本"
+      }
+    ],
+    "image_deleted_boxes_total": 64,
+    "draft_deleted_rows_total": 67,
+    "overlap_text_confirm_vs_image_delete": 54,
+    "image_only_deleted_boxes": 10,
+    "text_only_deleted_boxes": 3,
+    "superseded_readable_by_image_check": [],
+    "fb1_reuse": {
+      "sample_id": "cord_train_0037",
+      "prior_snapshot": "ds-fb1-v1",
+      "prior_annotation": "data/snapshots/ds-fb1-v1/annotations/cord_train_0037.json",
+      "prior_annotation_sha256": "1a05c752bd548c247f2c6ad4871175c79a2e71ccdefd9f73b15efc3787f3f726",
+      "prior_total_amount": "13500",
+      "prior_line_count": 12,
+      "prior_line_ids_reused": true,
+      "rd3_total_amount": "13500",
+      "amount_reconfirmed_equal": true,
+      "text_changes_vs_prior": [
+        {
+          "line_no": 1,
+          "prior_text": "13,500",
+          "final_text": ".13,500"
+        },
+        {
+          "line_no": 4,
+          "prior_text": "12,273",
+          "final_text": ".12,273"
+        },
+        {
+          "line_no": 6,
+          "prior_text": "1,227",
+          "final_text": ".1,227"
+        },
+        {
+          "line_no": 9,
+          "prior_text": "14,000",
+          "final_text": ".14,000"
+        },
+        {
+          "line_no": 11,
+          "prior_text": "500",
+          "final_text": ".500"
+        }
+      ],
+      "note": "0037 在 ds-rd2-v1 为无真值 pool；RD3 复用 ds-fb1-v1 已复核 12 行作草稿并经 A 逐行复查确认，line_id 沿用 FB1，其中 5 行由 A 在 RD3 确认表订正前导点；金额 13500 由 A 再次独立确认；未修改 ds-fb1-v1 任何字节。"
+    },
+    "reviewer_source": "三份原始 CSV 的 reviewer 列均为空；提交者/操作者为 A 本人陈泳锟，故在规范化审计记录中补记 reviewer=陈泳锟，原始 CSV 未修改。"
+  },
+  "timing": {
+    "actual_manual_seconds": null,
+    "timing_log_sha256": "8b1e5adf87e78ff3b59d080f3a2100a0873bc52871851ece3827235100104e42",
+    "note": "A 使用本地确认页批量填写 3 份表；未知逐图耗时，前瞻计时模板保持空白，未估算或倒填。"
+  },
+  "per_sample_counts": {
+    "cord_train_0603": {
+      "boxes": 24,
+      "legible": 24,
+      "unreadable": 0
+    },
+    "cord_train_0579": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0241": {
+      "boxes": 26,
+      "legible": 26,
+      "unreadable": 0
+    },
+    "cord_train_0783": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0509": {
+      "boxes": 10,
+      "legible": 10,
+      "unreadable": 0
+    },
+    "cord_train_0660": {
+      "boxes": 30,
+      "legible": 30,
+      "unreadable": 0
+    },
+    "cord_train_0671": {
+      "boxes": 12,
+      "legible": 10,
+      "unreadable": 2
+    },
+    "cord_train_0191": {
+      "boxes": 34,
+      "legible": 34,
+      "unreadable": 0
+    },
+    "cord_train_0400": {
+      "boxes": 24,
+      "legible": 24,
+      "unreadable": 0
+    },
+    "cord_train_0450": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0725": {
+      "boxes": 14,
+      "legible": 14,
+      "unreadable": 0
+    },
+    "cord_train_0506": {
+      "boxes": 8,
+      "legible": 8,
+      "unreadable": 0
+    },
+    "cord_train_0574": {
+      "boxes": 26,
+      "legible": 26,
+      "unreadable": 0
+    },
+    "cord_train_0503": {
+      "boxes": 17,
+      "legible": 17,
+      "unreadable": 0
+    },
+    "cord_train_0795": {
+      "boxes": 14,
+      "legible": 12,
+      "unreadable": 2
+    },
+    "cord_train_0304": {
+      "boxes": 28,
+      "legible": 28,
+      "unreadable": 0
+    },
+    "cord_train_0324": {
+      "boxes": 8,
+      "legible": 8,
+      "unreadable": 0
+    },
+    "cord_train_0454": {
+      "boxes": 12,
+      "legible": 9,
+      "unreadable": 3
+    },
+    "cord_train_0037": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0630": {
+      "boxes": 24,
+      "legible": 24,
+      "unreadable": 0
+    }
+  },
+  "note": "项目 9 最终 20/20 人工标注经公开 API 写入并导出回读核对；19 张预标注来源为 PaddleOCR 预训练模型，0037 复用 ds-fb1-v1 草稿由 A 复查，均不是 R0/RD1/RD2 模型推理。"
+}
