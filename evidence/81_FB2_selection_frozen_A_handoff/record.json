@@ -1,0 +1,16 @@
+{
+  "title": "FB2名单冻结与给A的复核包",
+  "meaning": "按冻结源码从未改写的C原始反馈选20张，绑定FB1历史与events摘要；记录20图金额核对结果并生成私有A交付包。",
+  "limitation": "17条与明确金额一致、1条修正差异、2条总额语义待A核对；反馈与AI辅助核对意见不是最终真值，FB2尚未训练。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/freeze_FB2_and_A_handoff.py"
+  ],
+  "started_at": "2026-12-27T12:05:08.712209+00:00",
+  "finished_at": "2026-12-27T12:05:09.126076+00:00",
+  "exit_code": 0,
+  "log_sha256": "f5efd302fb3e8af530f69cbe64ee2f822c83b50036d4dee8ff7c3dd9f0274c04",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "8cec0417277ec986908f1eb47acc4fd3f4f2a2ef695f71e12c450028e297ee11",
+  "captured_at": "2026-12-27T12:05:09.645581+00:00"
+}

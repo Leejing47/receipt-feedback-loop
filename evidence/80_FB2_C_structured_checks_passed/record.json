@@ -1,0 +1,17 @@
+{
+  "title": "FB2批次100图与20事件结构核验",
+  "meaning": "逐图摘要、100条预测几何及金额复算、20条原始事件去重与身份检查；保留C的manual_confirmed状态，明确不代表A审核。",
+  "limitation": "保留78路径失败和79状态差异记录；本次尚未完成20张原图金额核对或冻结。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/validate_FB2_delivery.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\FB2_C_delivery_20261227.zip"
+  ],
+  "started_at": "2026-12-27T11:57:26.273263+00:00",
+  "finished_at": "2026-12-27T11:57:26.942251+00:00",
+  "exit_code": 0,
+  "log_sha256": "a5d3015cb76feb92a5c0e6a6c49a91a1b0d48bb737c799fb4beb9f8604b12d22",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "becab5c9995a051fa6ca2d88fc6ec6deb6b4944213f462760df205927cfe1b0c",
+  "captured_at": "2026-12-27T11:57:27.542057+00:00"
+}

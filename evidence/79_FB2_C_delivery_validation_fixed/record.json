@@ -1,0 +1,17 @@
+{
+  "title": "FB2反馈批次核验：修正本机协议路径后重试",
+  "meaning": "保留第78组路径错误记录；使用实际冻结协议位置核对100图与预测、20条事件及金额规则。",
+  "limitation": "仅结构与身份校验，20张金额还需原图核对；未收到A训练标注、未冻结或开训。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/validate_FB2_delivery.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\FB2_C_delivery_20261227.zip"
+  ],
+  "started_at": "2026-12-27T11:54:09.067302+00:00",
+  "finished_at": "2026-12-27T11:54:09.748549+00:00",
+  "exit_code": 1,
+  "log_sha256": "e053d1bf40ffe35ada5205aba179765c1abb492be5229cd86172d39c62f851b4",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1056fd31794635bb61dc9852cee6867218ca879c76e130bc2090e25f8c1c64e0",
+  "captured_at": "2026-12-27T11:54:10.259062+00:00"
+}

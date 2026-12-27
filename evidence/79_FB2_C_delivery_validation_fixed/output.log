@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\validate_FB2_delivery.py", line 160, in <module>
+    assert e['correct'] is False and e['review_status'] == 'pending'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

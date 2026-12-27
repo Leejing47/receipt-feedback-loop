@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB2批次100图与20事件结构核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB2批次100图与20事件结构核验</h1>
+<div class="meta">开始 UTC：2026-12-27T11:57:26.273263+00:00<br>结束 UTC：2026-12-27T11:57:26.942251+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>逐图摘要、100条预测几何及金额复算、20条原始事件去重与身份检查；保留C的manual_confirmed状态，明确不代表A审核。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/validate_FB2_delivery.py D:\李唐熹\xwechat_files\wxid_09bfj01azo5w22_e2ba\msg\file\2026-12\FB2_C_delivery_20261227.zip</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-27T11:57:26.904333+00:00&quot;,
+  &quot;status&quot;: &quot;structured_checks_passed_awaiting_original_image_amount_review&quot;,
+  &quot;received_archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB2\\FB2_C_delivery_20261227.zip&quot;,
+  &quot;delivery_directory&quot;: &quot;D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB2\\received-4e521f965707&quot;,
+  &quot;archive_bytes&quot;: 139299,
+  &quot;archive_sha256_computed&quot;: &quot;4e521f965707b2fd86956aeb5f57386b6121096e061c9afb3f70859130d17d1c&quot;,
+  &quot;sender_independent_expected_outer_sha256_supplied&quot;: false,
+  &quot;zip_crc_verified&quot;: true,
+  &quot;manifest_files_verified&quot;: 5,
+  &quot;file_sha256&quot;: {
+    &quot;FB1_official_events.jsonl&quot;: &quot;cf35820a5549eba6dcd2918f23ec98d2e72e55441ca89e34c2349d8d834245a6&quot;,
+    &quot;FB1_official_predictions.jsonl&quot;: &quot;a3f13fca195c9b2bb78985f5e27f3b567c9fde81cb433ed81f58d6c1a43e3704&quot;,
+    &quot;FB1_image_digest_map.jsonl&quot;: &quot;f036e6bfb7453801c639c4ef861c86225bdaeee381aa802f43c82d53ca5c8042&quot;,
+    &quot;FB1_runtime_identity.json&quot;: &quot;d9ba4f60308df5593b6a585bc297a3050cd9dfdb7f40de45e39c04bbeae88cad&quot;,
+    &quot;batch_summary.json&quot;: &quot;8833a79c04c9b9ba584e3a1a8e40da5fc97cfef603958bcb61cdab9f8e941acc&quot;
+  },
+  &quot;model_version&quot;: &quot;FB1&quot;,
+  &quot;bundle_sha256&quot;: &quot;4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;distinct_pool_images_rehashed&quot;: 100,
+  &quot;prediction_count&quot;: 100,
+  &quot;saved_prediction_lines_checked&quot;: 1962,
+  &quot;image_map_rows&quot;: 100,
+  &quot;independent_event_count&quot;: 20,
+  &quot;distinct_error_images&quot;: 20,
+  &quot;feedback_ids_unique&quot;: true,
+  &quot;idempotency_keys_unique&quot;: true,
+  &quot;all_saved_totals_reproduced_from_saved_lines&quot;: true,
+  &quot;error_type_counts&quot;: {
+    &quot;total_amount&quot;: 20
+  },
+  &quot;event_timestamp_min&quot;: &quot;2026-12-27T10:54:07.276219+00:00&quot;,
+  &quot;event_timestamp_max&quot;: &quot;2026-12-27T10:54:07.276219+00:00&quot;,
+  &quot;timestamp_span_seconds&quot;: 0.0,
+  &quot;timestamps_are_submission_records_not_manual_review_seconds&quot;: true,
+  &quot;C_reported_manual_confirmation_not_independently_certified&quot;: true,
+  &quot;received_review_status_values&quot;: [
+    &quot;manual_confirmed&quot;
+  ],
+  &quot;review_status_interpretation&quot;: &quot;C confirmation only; not A final annotation review; raw events unchanged&quot;,
+  &quot;C_reported_model_runtime_not_remote_attested&quot;: true,
+  &quot;C_health_load_log_and_code_commit_not_in_supplied_packet&quot;: true,
+  &quot;C_FB1_full_validation_not_in_supplied_packet&quot;: true,
+  &quot;A_annotation_truth_received&quot;: false,
+  &quot;selection_frozen&quot;: false,
+  &quot;new_training_started&quot;: false,
+  &quot;locked_test_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>保留78路径失败和79状态差异记录；本次尚未完成20张原图金额核对或冻结。</div>
+<div class="meta">原始日志：output.log · SHA256：a5d3015cb76feb92a5c0e6a6c49a91a1b0d48bb737c799fb4beb9f8604b12d22</div></div></html>

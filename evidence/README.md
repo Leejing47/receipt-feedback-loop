@@ -91,6 +91,10 @@
 - `75_RD3_GPU_training_started`：RD3正式GPU工作进程和启动时间核对，84图/1456训练裁图与冻结源码相符；给A的验收开训回执随B分支推送，未提前声称训练完成。
 - `76_RD3_GPU_completed`：实际核对RD3全流程完成、Torch/ONNX质量一致及5模型10行账本；AP50升至69.12%仍未过线，端到端98/157、总额4/6较RD2回落，保留失败门槛。三轮RD已完成，FB2/FB3、C目标机RD3准入及锁定测试尚未完成。
 - `77_FB2_candidate_images_and_handoff`：实际从已验收FB1快照核对100张允许候选原图摘要，生成D盘仅含原图与清单的交付ZIP，103个文件摘要及CRC通过；不代表已发送给C、已收到FB2反馈或启动训练，C收FB1情况仅按用户转述记录。
+- `78_FB2_C_delivery_validation`：首次核验ZIP/包内摘要后，在读取本机协议时路径错误退出1；不冒充100图完整核验通过，原失败日志保留。
+- `79_FB2_C_delivery_validation_fixed`：修正实际协议位置，核验到事件状态时因C使用manual_confirmed而退出1；保留差异，未静默修改事件。
+- `80_FB2_C_structured_checks_passed`：明确manual_confirmed仅为C确认、尚待A审核后，100图摘要/预测/映射、1962条保存预测行和20条事件检查通过；不是C远程实测或金额真值认证。
+- `81_FB2_selection_frozen_A_handoff`：冻结源码按未改写事件与FB1历史生成20张FB2清单，核对D盘私有A包；20图金额核对为17明确一致、1修正差异、2待A判断。尚未收到A真值或训练FB2，原图/逐图金额核对文件不进Git。
 
 在仓库根目录使用独立环境运行，例如：
 

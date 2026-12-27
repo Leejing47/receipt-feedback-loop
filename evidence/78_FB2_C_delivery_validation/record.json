@@ -1,0 +1,17 @@
+{
+  "title": "FB2反馈批次结构与100图身份核验",
+  "meaning": "实际核对收到ZIP、包内摘要、100张原图身份与预测、20条事件去重及固定金额规则；金额仍待逐图目视核对。",
+  "limitation": "尚未冻结FB2或接收A训练标注；C的人工及运行时声明未远程认证，外层ZIP未提供独立预期摘要。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/validate_FB2_delivery.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\FB2_C_delivery_20261227.zip"
+  ],
+  "started_at": "2026-12-27T11:53:37.522845+00:00",
+  "finished_at": "2026-12-27T11:53:37.874833+00:00",
+  "exit_code": 1,
+  "log_sha256": "eeabf2d79370a096dc84183b397ecb01986c584af82a1189bee77c2ff3266d64",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "19b9da99c4ff05d4089d5d0f26362b65c297631328b5de2826ebc2d7f2871177",
+  "captured_at": "2026-12-27T11:53:39.149776+00:00"
+}
