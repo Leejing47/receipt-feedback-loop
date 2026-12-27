@@ -1,0 +1,12 @@
+{
+  "eligible": false,
+  "failed_checks": [
+    "yolo_map50"
+  ],
+  "model_version": "FB1",
+  "bundle_sha256": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+  "backend": "onnx",
+  "checked_at": "2026-12-27T05:16:50.817117+00:00",
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false
+}

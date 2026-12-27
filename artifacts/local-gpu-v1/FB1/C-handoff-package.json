@@ -1,0 +1,11 @@
+{
+  "prepared_at": "2026-12-27T05:16:51.831684+00:00",
+  "archive": "D:\\receipt-feedback-loop-runtime\\FB1-local-gpu-v1-handoff.zip",
+  "bytes": 21348036,
+  "sha256": "8af2db0d1d8057ccedb6ddd7ddac917ecacec84a9be158348ee2341b11907ec6",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "FB1_bundle_sha256": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+  "eligible_FB2_pool_count": 100,
+  "contains_images_annotations_test_content": false,
+  "sent_to_C": false
+}

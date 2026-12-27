@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB1完成与首次同预算FB-RD结果核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB1完成与首次同预算FB-RD结果核对</h1>
+<div class="meta">开始 UTC：2026-12-27T05:19:28.994304+00:00<br>结束 UTC：2026-12-27T05:19:29.202539+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对FB1双后端完整评估、100条端到端正确行、5张正确总额及同44图RD1对照，验证给C模型包与100张FB2候选身份。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_FB1_completed.py</code></div>
+<pre>{
+  &quot;FB1_full_pipeline&quot;: &quot;completed&quot;,
+  &quot;training_and_OCR_export_seconds&quot;: 509.324312,
+  &quot;whole_job_seconds&quot;: 1340.408966,
+  &quot;end_to_end_correct&quot;: &quot;100/157&quot;,
+  &quot;total_correct&quot;: &quot;5/6&quot;,
+  &quot;AP50&quot;: 0.6682498579114704,
+  &quot;same_44_image_budget_comparison_pp&quot;: {
+    &quot;yolo_map50&quot;: -1.62570071322512,
+    &quot;ocr_line_accuracy&quot;: 0.0,
+    &quot;end_to_end_accuracy&quot;: 5.73248407643312,
+    &quot;total_amount_accuracy&quot;: 33.333333333333336
+  },
+  &quot;distinct_trained_models&quot;: 4,
+  &quot;backend_ledger_rows&quot;: 8,
+  &quot;C_package_sha256_verified&quot;: true,
+  &quot;eligible_next_FB2_images&quot;: 100,
+  &quot;C_FB1_target_evaluation_completed&quot;: false,
+  &quot;test_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>AP50仍未过70%，仅6图验证，不能宣称反馈分支全面优胜；C目标机未复评FB1，最终测试尚未开放。</div>
+<div class="meta">原始日志：output.log · SHA256：574dbea1a851fb63cde6cd27bed6d600e906736cea01b74205e51d79a31c2ad1</div></div></html>

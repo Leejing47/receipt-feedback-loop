@@ -1,0 +1,16 @@
+{
+  "title": "FB1完成与首次同预算FB-RD结果核对",
+  "meaning": "实际核对FB1双后端完整评估、100条端到端正确行、5张正确总额及同44图RD1对照，验证给C模型包与100张FB2候选身份。",
+  "limitation": "AP50仍未过70%，仅6图验证，不能宣称反馈分支全面优胜；C目标机未复评FB1，最终测试尚未开放。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_FB1_completed.py"
+  ],
+  "started_at": "2026-12-27T05:19:28.994304+00:00",
+  "finished_at": "2026-12-27T05:19:29.202539+00:00",
+  "exit_code": 0,
+  "log_sha256": "574dbea1a851fb63cde6cd27bed6d600e906736cea01b74205e51d79a31c2ad1",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "23b551868dae947e704c7635c11df6e10e3c3e842243d014315a872c9ae1481e",
+  "captured_at": "2026-12-27T05:19:29.713054+00:00"
+}
