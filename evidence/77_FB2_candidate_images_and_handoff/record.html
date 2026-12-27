@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB2候选原图交付准备</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB2候选原图交付准备</h1>
+<div class="meta">开始 UTC：2026-12-27T09:37:04.228327+00:00<br>结束 UTC：2026-12-27T09:37:12.416732+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>从已验收FB1快照核对100张允许候选图，生成仅含原图和身份清单的D盘交付包，逐文件核验摘要及ZIP完整性。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/prepare_FB2_pool_handoff.py</code></div>
+<pre>{
+  &quot;prepared_at&quot;: &quot;2026-12-27T09:37:12.262699+00:00&quot;,
+  &quot;archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\FB2-pool100-local-gpu-v1.zip&quot;,
+  &quot;bytes&quot;: 194798218,
+  &quot;sha256&quot;: &quot;b36b04d8fe702525c5c8468e19cfa40da524efd976fc110af49dccdedabf7be5&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;model_version_for_collection&quot;: &quot;FB1&quot;,
+  &quot;bundle_sha256&quot;: &quot;4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313&quot;,
+  &quot;eligible_images&quot;: 100,
+  &quot;original_image_bytes&quot;: 222012325,
+  &quot;original_image_hashes_verified&quot;: true,
+  &quot;manifest_files_verified&quot;: 103,
+  &quot;zip_crc_verified&quot;: true,
+  &quot;contains_annotations_or_test_content&quot;: false,
+  &quot;source_snapshot&quot;: &quot;ds-fb1-v1&quot;,
+  &quot;B_incoming_directory&quot;: &quot;D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB2&quot;,
+  &quot;sent_to_C&quot;: false,
+  &quot;FB2_events_received&quot;: false,
+  &quot;FB2_selection_frozen&quot;: false,
+  &quot;FB2_training_started&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>这是候选图和交付准备；尚未收到FB2真实反馈、冻结FB2名单或启动训练。C收包情况来自用户转述，未远程调用C服务。</div>
+<div class="meta">原始日志：output.log · SHA256：580ff2778e18e83c1de79078025a8120970f18990be40e0dbd562174450ffaca</div></div></html>
