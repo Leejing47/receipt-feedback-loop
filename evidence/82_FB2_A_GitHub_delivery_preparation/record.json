@@ -1,0 +1,16 @@
+{
+  "title": "FB2复核包按用户要求准备GitHub交付",
+  "meaning": "实际核实仓库private，复制并核验原ZIP、冻结文件和包内摘要，准备给A的下载入口。",
+  "limitation": "本图为Git提交和推送前准备记录；未收到A下载或标注回执，FB2尚未训练。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/prepare_A_FB2_git_delivery.py"
+  ],
+  "started_at": "2026-12-27T12:33:38.340205+00:00",
+  "finished_at": "2026-12-27T12:33:39.591490+00:00",
+  "exit_code": 0,
+  "log_sha256": "d51d1bced0b5bcca3ce74a52df7fdfd98b8b18fe021e142e5a8e6408bffd24cb",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "2862b72b28210eb9f63227167bf4a61fd5591b291fcf378a532f2ce671182fd4",
+  "captured_at": "2026-12-27T12:33:40.156880+00:00"
+}

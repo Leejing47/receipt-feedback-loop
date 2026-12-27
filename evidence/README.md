@@ -95,6 +95,7 @@
 - `79_FB2_C_delivery_validation_fixed`：修正实际协议位置，核验到事件状态时因C使用manual_confirmed而退出1；保留差异，未静默修改事件。
 - `80_FB2_C_structured_checks_passed`：明确manual_confirmed仅为C确认、尚待A审核后，100图摘要/预测/映射、1962条保存预测行和20条事件检查通过；不是C远程实测或金额真值认证。
 - `81_FB2_selection_frozen_A_handoff`：冻结源码按未改写事件与FB1历史生成20张FB2清单，核对D盘私有A包；20图金额核对为17明确一致、1修正差异、2待A判断。尚未收到A真值或训练FB2，原图/逐图金额核对文件不进Git。
+- `82_FB2_A_GitHub_delivery_preparation`：用户随后指定GitHub交付；实际核实仓库为private，将原400765字节ZIP复制进handoffs/A并核对冻结文件、CRC和包内摘要。此图记录推送前准备，下载入口随提交发布；不声称A已下载或标注完成。
 
 在仓库根目录使用独立环境运行，例如：
 
