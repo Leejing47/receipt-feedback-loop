@@ -1,0 +1,263 @@
+{
+  "dataset_version": "ds-rd3-v1",
+  "parent_version": "ds-rd2-v1",
+  "created_at": "2026-12-27T06:05:31.969725+00:00",
+  "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "counts": {
+    "train": 84,
+    "val": 6,
+    "pool": 60
+  },
+  "existing_64_train_images_unchanged": true,
+  "fixed_val_unchanged": true,
+  "existing_70_annotations_unchanged": true,
+  "visual_text_accuracy_certified": false,
+  "visual_text_accuracy_note": "19 张新图为 PaddleOCR 3.2.0 预训练模型草稿，cord_train_0037 复用 ds-fb1-v1 已复核 12 行作草稿后由 A 逐行复查；A 在 3 份确认页复核：文字 191 条不确定行（确认可读 127 含改字 34、删除框 57、标记不可读 7）、20 张整图检查（通过 3/需修正 17，删 10 条自动行、补 7 框、扩展修正 0574 L10 1 框）、金额 20/20 独立确认；高置信自动行未逐字人工复读，不宣称全量视觉文字准确率已认证。",
+  "rd3_new_20": {
+    "sample_ids": [
+      "cord_train_0603",
+      "cord_train_0579",
+      "cord_train_0241",
+      "cord_train_0783",
+      "cord_train_0509",
+      "cord_train_0660",
+      "cord_train_0671",
+      "cord_train_0191",
+      "cord_train_0400",
+      "cord_train_0450",
+      "cord_train_0725",
+      "cord_train_0506",
+      "cord_train_0574",
+      "cord_train_0503",
+      "cord_train_0795",
+      "cord_train_0304",
+      "cord_train_0324",
+      "cord_train_0454",
+      "cord_train_0037",
+      "cord_train_0630"
+    ],
+    "boxes": 353,
+    "legible": 346,
+    "unreadable": 7,
+    "reliable_total_amounts": 20,
+    "amount_null": 0,
+    "per_sample_lines": {
+      "cord_train_0603": {
+        "boxes": 24,
+        "legible": 24,
+        "unreadable": 0
+      },
+      "cord_train_0579": {
+        "boxes": 9,
+        "legible": 9,
+        "unreadable": 0
+      },
+      "cord_train_0241": {
+        "boxes": 26,
+        "legible": 26,
+        "unreadable": 0
+      },
+      "cord_train_0783": {
+        "boxes": 9,
+        "legible": 9,
+        "unreadable": 0
+      },
+      "cord_train_0509": {
+        "boxes": 10,
+        "legible": 10,
+        "unreadable": 0
+      },
+      "cord_train_0660": {
+        "boxes": 30,
+        "legible": 30,
+        "unreadable": 0
+      },
+      "cord_train_0671": {
+        "boxes": 12,
+        "legible": 10,
+        "unreadable": 2
+      },
+      "cord_train_0191": {
+        "boxes": 34,
+        "legible": 34,
+        "unreadable": 0
+      },
+      "cord_train_0400": {
+        "boxes": 24,
+        "legible": 24,
+        "unreadable": 0
+      },
+      "cord_train_0450": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0725": {
+        "boxes": 14,
+        "legible": 14,
+        "unreadable": 0
+      },
+      "cord_train_0506": {
+        "boxes": 8,
+        "legible": 8,
+        "unreadable": 0
+      },
+      "cord_train_0574": {
+        "boxes": 26,
+        "legible": 26,
+        "unreadable": 0
+      },
+      "cord_train_0503": {
+        "boxes": 17,
+        "legible": 17,
+        "unreadable": 0
+      },
+      "cord_train_0795": {
+        "boxes": 14,
+        "legible": 12,
+        "unreadable": 2
+      },
+      "cord_train_0304": {
+        "boxes": 28,
+        "legible": 28,
+        "unreadable": 0
+      },
+      "cord_train_0324": {
+        "boxes": 8,
+        "legible": 8,
+        "unreadable": 0
+      },
+      "cord_train_0454": {
+        "boxes": 12,
+        "legible": 9,
+        "unreadable": 3
+      },
+      "cord_train_0037": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0630": {
+        "boxes": 24,
+        "legible": 24,
+        "unreadable": 0
+      }
+    },
+    "per_sample_amounts": {
+      "cord_train_0603": "81000",
+      "cord_train_0579": "20000",
+      "cord_train_0241": "49500",
+      "cord_train_0783": "50000",
+      "cord_train_0509": "53999",
+      "cord_train_0660": "115500",
+      "cord_train_0671": "20000",
+      "cord_train_0191": "33500",
+      "cord_train_0400": "110000",
+      "cord_train_0450": "21000",
+      "cord_train_0725": "72500",
+      "cord_train_0506": "20000",
+      "cord_train_0574": "57900",
+      "cord_train_0503": "40000",
+      "cord_train_0795": "48000",
+      "cord_train_0304": "35000",
+      "cord_train_0324": "39200",
+      "cord_train_0454": "45000",
+      "cord_train_0037": "13500",
+      "cord_train_0630": "574255"
+    },
+    "prelabel_model": "19 张新图：PaddleOCR 3.2.0 cached pretrained PP-OCRv5_server_det + en_PP-OCRv5_mobile_rec (CPU, English)；cord_train_0037：复用 ds-fb1-v1 已复核标注作复查草稿；均不是 R0/RD1/RD2 模型推理",
+    "human_review_summary": {
+      "draft_rows": 413,
+      "deleted_draft_rows": 67,
+      "kept_draft_rows": 346,
+      "additions": 7,
+      "auto_box_edits": 1,
+      "text_edited_rows": 34,
+      "image_deleted_boxes_total": 64,
+      "text_confirm_decisions": {
+        "确认可读": 127,
+        "删除框": 57,
+        "标记不可读": 7
+      }
+    },
+    "fb1_reuse": {
+      "sample_id": "cord_train_0037",
+      "prior_snapshot": "ds-fb1-v1",
+      "prior_annotation_sha256": "1a05c752bd548c247f2c6ad4871175c79a2e71ccdefd9f73b15efc3787f3f726",
+      "prior_total_amount": "13500",
+      "prior_line_count": 12,
+      "prior_line_ids_reused": true,
+      "rd3_total_amount": "13500",
+      "amount_reconfirmed_equal": true,
+      "text_changes_vs_prior": [
+        {
+          "line_no": 1,
+          "prior_text": "13,500",
+          "final_text": ".13,500"
+        },
+        {
+          "line_no": 4,
+          "prior_text": "12,273",
+          "final_text": ".12,273"
+        },
+        {
+          "line_no": 6,
+          "prior_text": "1,227",
+          "final_text": ".1,227"
+        },
+        {
+          "line_no": 9,
+          "prior_text": "14,000",
+          "final_text": ".14,000"
+        },
+        {
+          "line_no": 11,
+          "prior_text": "500",
+          "final_text": ".500"
+        }
+      ],
+      "note": "0037 在 ds-rd2-v1 为无真值 pool；RD3 复用 ds-fb1-v1 已复核 12 行作草稿并经 A 逐行复查确认，line_id 沿用 FB1，其中 5 行由 A 在 RD3 确认表订正前导点；金额 13500 由 A 再次独立确认；未修改 ds-fb1-v1 任何字节。"
+    }
+  },
+  "existing_70_annotation_stats": {
+    "boxes": 1277,
+    "legible": 1267,
+    "unreadable": 10
+  },
+  "total_annotation_stats": {
+    "boxes": 1630,
+    "legible": 1613,
+    "unreadable": 17
+  },
+  "timing": {
+    "actual_manual_seconds": null,
+    "timing_log_sha256": "8b1e5adf87e78ff3b59d080f3a2100a0873bc52871851ece3827235100104e42",
+    "note": "A 使用本地 HTML 确认页批量填写 3 份确认表；未逐图记录真实起止/暂停时间，前瞻计时模板 data/handoffs/a_rd3_timing_log_v1.csv 保持空白，不用 lead_time 或估算倒填。"
+  },
+  "provenance": {
+    "rd3_selection_json_sha256": "17a64ef3625d22fcceff64e4dfa09c93c294cbfc2f39c428bb2dcee2004ee375",
+    "rd3_selection_protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+    "rd3_selection_seed": 2029,
+    "review_export_sha256": "eb761df71779dd1b48aa65b57a5ef2df794b499db9c527fdb2e4c55c1d1f86d7",
+    "review_export_summary_sha256": "874ddcc8f7dfa7a0808f77c04c906767d8739a2b90931763e35f57cb8ac14bd3",
+    "human_confirmation_evidence_sha256": "74700bdec3b5a4e613d042053a3838c56ecd3059eedd3e1b5351f2b35e6f2b49",
+    "task_mapping_csv_sha256": "24848ed10e033397ea7779a29b4ae8e0671ad56a4159de716c7851dc48435f4a",
+    "text_confirm_filled_sha256": "baf780c8f5d423e9eaa65ac85b257710a908f71c215e74fd827cbb3fe37a05a2",
+    "image_check_filled_sha256": "0e2ae681afc0174f6b5af2aa4335e08cc50ef4e1141fedc189c71f49cf88c632",
+    "amount_confirm_filled_sha256": "e9f9ee2652b654627c92d5151b9348131a865d4fb5ba30ada7154f779d39fcc4",
+    "amount_audit_csv_sha256": "082269253de9e89f87a63249efc7a771640baab9b7d72618892d0c38786ef1d6",
+    "amount_apply_audit_sha256": "6fdcf8bd2f6b35c620ace46a9956069326c9dd8ef11d11182267d5548d0221e5",
+    "text_template_sha256": "e8cb8774e8c6f28ebde7df0679cad4b62b26648c68de816435c3696b1c0c0a73",
+    "fb1_prior_0037_annotation_sha256": "1a05c752bd548c247f2c6ad4871175c79a2e71ccdefd9f73b15efc3787f3f726",
+    "raw_filled_csvs_archived_local": "data/handoffs/received_from_user/rd3_confirm_20261227/ (not in git)"
+  },
+  "artifacts": {
+    "snapshot_json_sha256": "017695198cd2219a001597d55072fa80675de8a97082b804fd406b9c782aa520",
+    "samples_jsonl_sha256": "b8335a1c37d308b0cfff83daadc06dea4b6bac5140b28f5921f4a6bb3e5de789",
+    "zip_path": "data/snapshots/ds-rd3-v1.zip",
+    "zip_sha256": "3df32e58ed76c2edfe468c59ef8fbf14937c3930fb7cb624918ca2fe4388b062",
+    "zip_bytes": 320732872,
+    "file_count": 242
+  }
+}

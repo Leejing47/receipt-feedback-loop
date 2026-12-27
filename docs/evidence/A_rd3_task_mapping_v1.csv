@@ -1,0 +1,21 @@
+rank,sample_id,task_id,annotation_id,project_id,selection_branch,selection_round,draft_origin,boxes,legible,unreadable,total_amount,amount_reviewer,amount_reviewed_at
+1,cord_train_0603,254,234,9,RD,3,paddleocr_cpu_3.2.0,24,24,0,81000,陈泳锟,2026-12-27 13:32
+2,cord_train_0579,255,235,9,RD,3,paddleocr_cpu_3.2.0,9,9,0,20000,陈泳锟,2026-12-27 13:32
+3,cord_train_0241,256,236,9,RD,3,paddleocr_cpu_3.2.0,26,26,0,49500,陈泳锟,2026-12-27 13:32
+4,cord_train_0783,257,237,9,RD,3,paddleocr_cpu_3.2.0,9,9,0,50000,陈泳锟,2026-12-27 13:32
+5,cord_train_0509,258,238,9,RD,3,paddleocr_cpu_3.2.0,10,10,0,53999,陈泳锟,2026-12-27 13:32
+6,cord_train_0660,259,239,9,RD,3,paddleocr_cpu_3.2.0,30,30,0,115500,陈泳锟,2026-12-27 13:32
+7,cord_train_0671,260,240,9,RD,3,paddleocr_cpu_3.2.0,12,10,2,20000,陈泳锟,2026-12-27 13:32
+8,cord_train_0191,261,241,9,RD,3,paddleocr_cpu_3.2.0,34,34,0,33500,陈泳锟,2026-12-27 13:32
+9,cord_train_0400,262,242,9,RD,3,paddleocr_cpu_3.2.0,24,24,0,110000,陈泳锟,2026-12-27 13:32
+10,cord_train_0450,263,243,9,RD,3,paddleocr_cpu_3.2.0,12,12,0,21000,陈泳锟,2026-12-27 13:32
+11,cord_train_0725,264,244,9,RD,3,paddleocr_cpu_3.2.0,14,14,0,72500,陈泳锟,2026-12-27 13:32
+12,cord_train_0506,265,245,9,RD,3,paddleocr_cpu_3.2.0,8,8,0,20000,陈泳锟,2026-12-27 13:32
+13,cord_train_0574,266,246,9,RD,3,paddleocr_cpu_3.2.0,26,26,0,57900,陈泳锟,2026-12-27 13:32
+14,cord_train_0503,267,247,9,RD,3,paddleocr_cpu_3.2.0,17,17,0,40000,陈泳锟,2026-12-27 13:32
+15,cord_train_0795,268,248,9,RD,3,paddleocr_cpu_3.2.0,14,12,2,48000,陈泳锟,2026-12-27 13:32
+16,cord_train_0304,269,249,9,RD,3,paddleocr_cpu_3.2.0,28,28,0,35000,陈泳锟,2026-12-27 13:32
+17,cord_train_0324,270,250,9,RD,3,paddleocr_cpu_3.2.0,8,8,0,39200,陈泳锟,2026-12-27 13:32
+18,cord_train_0454,271,251,9,RD,3,paddleocr_cpu_3.2.0,12,9,3,45000,陈泳锟,2026-12-27 13:32
+19,cord_train_0037,272,252,9,RD,3,reused_ds-fb1-v1,12,12,0,13500,陈泳锟,2026-12-27 13:32
+20,cord_train_0630,273,253,9,RD,3,paddleocr_cpu_3.2.0,24,24,0,574255,陈泳锟,2026-12-27 13:32
