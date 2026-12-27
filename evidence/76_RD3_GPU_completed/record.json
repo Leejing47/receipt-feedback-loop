@@ -1,0 +1,16 @@
+{
+  "title": "RD3训练与双后端评估完成",
+  "meaning": "核对完成状态、实际指标和五模型十行账本；AP50与总额未通过预检查，三轮随机组训练完成。",
+  "limitation": "B机器固定验证结果；不是C目标机准入或最终测试成绩。剩余FB2、FB3。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_RD3_completed.py"
+  ],
+  "started_at": "2026-12-27T07:12:14.537149+00:00",
+  "finished_at": "2026-12-27T07:12:14.594151+00:00",
+  "exit_code": 0,
+  "log_sha256": "b320d13b6bc2621bc391c4911a622adeeec82da9818d6c4b2a3b7d9e2c2ab16a",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "ff7e277e321f4de712b6616cf216017f5c628b78de69e352a097708627fa13aa",
+  "captured_at": "2026-12-27T07:12:15.133510+00:00"
+}

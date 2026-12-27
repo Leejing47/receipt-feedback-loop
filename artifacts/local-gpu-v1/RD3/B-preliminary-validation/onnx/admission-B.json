@@ -1,0 +1,13 @@
+{
+  "eligible": false,
+  "failed_checks": [
+    "yolo_map50",
+    "total_amount_accuracy"
+  ],
+  "model_version": "RD3",
+  "bundle_sha256": "b520a2490aaf71b7efdf38b492d5044852b23402b667f0d9bb396e304ec2322a",
+  "backend": "onnx",
+  "checked_at": "2026-12-27T07:06:42.550271+00:00",
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false
+}
