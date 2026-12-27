@@ -1,0 +1,11 @@
+{
+  "dataset_version": "ds-fb1-v1",
+  "counts": {
+    "train": 44,
+    "val": 6,
+    "pool": 100
+  },
+  "validation_sha256": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "status": "validated"
+}

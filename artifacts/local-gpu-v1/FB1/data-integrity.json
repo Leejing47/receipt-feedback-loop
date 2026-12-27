@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-26T17:41:49.109075+00:00",
+  "status": "archive_parent_selection_and_task_mapping_passed",
+  "archive_path": "D:\\receipt-feedback-loop-runtime\\ds-fb1-v1.zip",
+  "archive_bytes": 320700481,
+  "archive_sha256": "da5fb20464e2870d7da8c9129639d593870005273603cb1ce47614ecbf0f5681",
+  "files_verified": 202,
+  "snapshot_sha256": "21f04f89195c01a383fff217cfd194975c4db9c594fbc954c85f32e8be88ea4c",
+  "samples_sha256": "522d2b0d27eaa0d8ef8467f483bd14b716655800955e3c4de6c247363052d4f3",
+  "parent_version": "ds-r0-v1",
+  "counts": {
+    "train": 44,
+    "val": 6,
+    "pool": 100
+  },
+  "all_150_images_unchanged": true,
+  "initial_24_train_and_6_val_annotations_byte_identical": true,
+  "FB1_frozen_order_unchanged": true,
+  "LS_tasks_mapped_one_to_one_to_20_C_events": true,
+  "FB1_new_annotation_stats": {
+    "boxes": 305,
+    "legible": 305,
+    "unreadable": 0,
+    "non_null_amounts": 20
+  },
+  "A_reviewed_0182_amount_used": "18000",
+  "C_0182_feedback_retained_unchanged_not_used_as_ground_truth": "22500",
+  "visual_text_accuracy_certified": false,
+  "actual_manual_seconds": null,
+  "test_content_opened": false,
+  "A_source_commit": "8fd8204b7b51b3ee077ae6b45509e7c3e40e8f30"
+}

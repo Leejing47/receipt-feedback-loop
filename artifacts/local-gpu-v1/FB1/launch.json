@@ -1,0 +1,30 @@
+{
+  "python": "D:/receipt-feedback-loop-runtime/gpu-ocr-pilot/venv/Scripts/python.exe",
+  "worker": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\scripts\\run_training_worker.py",
+  "arguments": [
+    "--project-root",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source",
+    "--snapshot",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\data\\snapshots\\ds-fb1-v1\\snapshot.json",
+    "--protocol",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\artifacts\\protocol.json",
+    "--out",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\runs\\FB1",
+    "--status-file",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\training\\FB1\\status.json",
+    "--branch",
+    "FB",
+    "--round",
+    "1",
+    "--selections",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\artifacts\\selections\\FB1.json",
+    "--bundle-out",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\models\\FB1",
+    "--validation-out",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\FB1\\preliminary-validation",
+    "--with-onnx"
+  ],
+  "cwd": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source",
+  "status_file": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\training\\FB1\\status.json",
+  "torch_DLL_dir": "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Lib\\site-packages\\torch\\lib"
+}
