@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB2全流程完成与FB3模型交付准备</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB2全流程完成与FB3模型交付准备</h1>
+<div class="meta">开始 UTC：2026-12-28T04:28:18.655037+00:00<br>结束 UTC：2026-12-28T04:28:20.204601+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对FB2完成退出0、双后端指标和30次计时，归档6模型12行账本，并校验给C的真实FB2模型与80张FB3候选身份包。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/finalize_FB2.py</code></div>
+<pre>{
+  &quot;completed_summary&quot;: {
+    &quot;status&quot;: &quot;completed&quot;,
+    &quot;model_version&quot;: &quot;FB2&quot;,
+    &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+    &quot;bundle_sha256&quot;: &quot;9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3&quot;,
+    &quot;started_at&quot;: &quot;2026-12-28T03:51:34.188524+00:00&quot;,
+    &quot;training_finished_at&quot;: &quot;2026-12-28T04:03:23.257865+00:00&quot;,
+    &quot;finished_at&quot;: &quot;2026-12-28T04:14:14.750296+00:00&quot;,
+    &quot;training_and_OCR_export_seconds&quot;: 709.069341,
+    &quot;whole_job_seconds&quot;: 1360.561772,
+    &quot;results&quot;: {
+      &quot;torch&quot;: {
+        &quot;metrics&quot;: {
+          &quot;yolo_map50&quot;: 0.7043005012085619,
+          &quot;ocr_line_accuracy&quot;: 0.9299363057324841,
+          &quot;end_to_end_accuracy&quot;: 0.6624203821656051,
+          &quot;total_amount_accuracy&quot;: 0.6666666666666666,
+          &quot;counts&quot;: {
+            &quot;images&quot;: 6,
+            &quot;ground_truth_boxes&quot;: 157,
+            &quot;legible_gt_lines&quot;: 157,
+            &quot;predicted_boxes&quot;: 163,
+            &quot;matched_legible_lines&quot;: 114,
+            &quot;gt_characters&quot;: 892,
+            &quot;character_edits&quot;: 11,
+            &quot;receipts_with_total_truth&quot;: 6
+          },
+          &quot;error_counts&quot;: {
+            &quot;missing_box&quot;: 43,
+            &quot;wrong_box&quot;: 49,
+            &quot;wrong_text&quot;: 10,
+            &quot;total_amount&quot;: 2
+          }
+        },
+        &quot;latency_p95_ms&quot;: 13125.770569953602,
+        &quot;admission&quot;: {
+          &quot;eligible&quot;: false,
+          &quot;failed_checks&quot;: [
+            &quot;total_amount_accuracy&quot;
+          ],
+          &quot;model_version&quot;: &quot;FB2&quot;,
+          &quot;bundle_sha256&quot;: &quot;9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3&quot;,
+          &quot;backend&quot;: &quot;torch&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-28T04:28:18.975357+00:00&quot;,
+          &quot;measurement_owner&quot;: &quot;B&quot;,
+          &quot;deployment_target_authoritative&quot;: false
+        }
+      },
+      &quot;onnx&quot;: {
+        &quot;metrics&quot;: {
+          &quot;yolo_map50&quot;: 0.7043005012085619,
+          &quot;ocr_line_accuracy&quot;: 0.9299363057324841,
+          &quot;end_to_end_accuracy&quot;: 0.6624203821656051,
+          &quot;total_amount_accuracy&quot;: 0.6666666666666666,
+          &quot;counts&quot;: {
+            &quot;images&quot;: 6,
+            &quot;ground_truth_boxes&quot;: 157,
+            &quot;legible_gt_lines&quot;: 157,
+            &quot;predicted_boxes&quot;: 163,
+            &quot;matched_legible_lines&quot;: 114,
+            &quot;gt_characters&quot;: 892,
+            &quot;character_edits&quot;: 11,
+            &quot;receipts_with_total_truth&quot;: 6
+          },
+          &quot;error_counts&quot;: {
+            &quot;missing_box&quot;: 43,
+            &quot;wrong_box&quot;: 49,
+            &quot;wrong_text&quot;: 10,
+            &quot;total_amount&quot;: 2
+          }
+        },
+        &quot;latency_p95_ms&quot;: 12727.370449970476,
+        &quot;admission&quot;: {
+          &quot;eligible&quot;: false,
+          &quot;failed_checks&quot;: [
+            &quot;total_amount_accuracy&quot;
+          ],
+          &quot;model_version&quot;: &quot;FB2&quot;,
+          &quot;bundle_sha256&quot;: &quot;9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3&quot;,
+          &quot;backend&quot;: &quot;onnx&quot;,
+          &quot;checked_at&quot;: &quot;2026-12-28T04:28:18.981361+00:00&quot;,
+          &quot;measurement_owner&quot;: &quot;B&quot;,
+          &quot;deployment_target_authoritative&quot;: false
+        }
+      }
+    },
+    &quot;same_64_image_budget_FB2_minus_RD2_percentage_points&quot;: {
+      &quot;yolo_map50&quot;: 3.4130448133225633,
+      &quot;ocr_line_accuracy&quot;: -1.273885350318471,
+      &quot;end_to_end_accuracy&quot;: 3.1847133757961776,
+      &quot;total_amount_accuracy&quot;: -16.666666666666675
+    },
+    &quot;FB2_minus_FB1_percentage_points&quot;: {
+      &quot;yolo_map50&quot;: 3.605064329709151,
+      &quot;ocr_line_accuracy&quot;: -2.547770700636942,
+      &quot;end_to_end_accuracy&quot;: 2.547770700636942,
+      &quot;total_amount_accuracy&quot;: -16.666666666666675
+    },
+    &quot;actual_completed_models&quot;: [
+      &quot;R0&quot;,
+      &quot;RD1&quot;,
+      &quot;RD2&quot;,
+      &quot;FB1&quot;,
+      &quot;RD3&quot;,
+      &quot;FB2&quot;
+    ],
+    &quot;remaining_models&quot;: [
+      &quot;FB3&quot;
+    ],
+    &quot;first_GPU_model_AP50_gate_passed&quot;: true,
+    &quot;C_target_FB2_evaluation_completed&quot;: false,
+    &quot;locked_test_opened&quot;: false
+  },
+  &quot;C_handoff&quot;: {
+    &quot;prepared_at&quot;: &quot;2026-12-28T04:28:20.145325+00:00&quot;,
+    &quot;archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\FB2-local-gpu-v1-handoff.zip&quot;,
+    &quot;bytes&quot;: 21364497,
+    &quot;sha256&quot;: &quot;112be35e30d45322428f806dd4d2396155313f2d80c79b681334b331e519645c&quot;,
+    &quot;model_version&quot;: &quot;FB2&quot;,
+    &quot;bundle_sha256&quot;: &quot;9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3&quot;,
+    &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+    &quot;eligible_FB3_pool_count&quot;: 80,
+    &quot;contains_images_annotations_test_content&quot;: false,
+    &quot;sent_to_C&quot;: false
+  },
+  &quot;ledger_distinct_models&quot;: 6,
+  &quot;ledger_backend_rows&quot;: 12
+}
+</pre><div class="note"><strong>适用范围：</strong>AP50首次过70%但总额4/6未过线；仅B机器验证，C目标机准入、FB3真实反馈及最终测试尚未完成。</div>
+<div class="meta">原始日志：output.log · SHA256：dc2ed17cf04444a41e63ceb2826153ec802b3344029e2f17e09eb998f0f47df5</div></div></html>

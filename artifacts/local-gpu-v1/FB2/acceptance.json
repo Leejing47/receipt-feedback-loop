@@ -1,5 +1,5 @@
 {
-  "status": "accepted_GPU_training_started",
+  "status": "completed",
   "checked_at": "2026-12-28T03:46:30.625362+00:00",
   "dataset_version": "ds-fb2-v1",
   "snapshot_path": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\data\\snapshots\\ds-fb2-v1\\snapshot.json",
@@ -8,5 +8,7 @@
   "A_visual_accuracy_disclosure_preserved": true,
   "new_training_started": true,
   "started_at": "2026-12-28T03:51:34.188524+00:00",
-  "worker_pid": 23276
+  "worker_pid": 23276,
+  "finished_at": "2026-12-28T04:14:14.750296+00:00",
+  "bundle_sha256": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3"
 }
