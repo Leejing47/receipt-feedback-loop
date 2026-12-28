@@ -1,0 +1,83 @@
+{
+  "frozen_at": "2026-12-28T10:04:22.639166+00:00",
+  "status": "FB3_selection_frozen_A_review_pending",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "source_model": "FB2",
+  "bundle_sha256": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3",
+  "selection_path": "artifacts/local-gpu-v1/selections/FB3.json",
+  "selection_file_sha256": "0d0f857359a8e7f85d6b006b56385cabf0c6fa89cce194c125cd7ced6ff4231f",
+  "feedback_file_sha256": "d927aab7381349cfd31a532172357e6064ce099affab4c601de1ec47bdb439c0",
+  "previous_selection_sha256": [
+    "5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05",
+    "7fc6c0b7c19f035cc4870a2a80429ae63c2e6f855ae72b93007537db8c61beeb"
+  ],
+  "selected_ids": [
+    "cord_train_0544",
+    "cord_train_0625",
+    "cord_train_0555",
+    "cord_train_0777",
+    "cord_train_0717",
+    "cord_train_0671",
+    "cord_train_0304",
+    "cord_train_0324",
+    "cord_train_0509",
+    "cord_train_0650",
+    "cord_train_0695",
+    "cord_train_0545",
+    "cord_train_0416",
+    "cord_train_0779",
+    "cord_train_0464",
+    "cord_train_0147",
+    "cord_train_0514",
+    "cord_train_0733",
+    "cord_train_0321",
+    "cord_train_0295"
+  ],
+  "eligible_pool_before": 80,
+  "selected_count": 20,
+  "remaining_pool": 60,
+  "within_FB_duplicates": 0,
+  "cross_branch_overlap_allowed": true,
+  "overlap_with_RD": {
+    "RD1": [
+      "cord_train_0147",
+      "cord_train_0295",
+      "cord_train_0416",
+      "cord_train_0514",
+      "cord_train_0544",
+      "cord_train_0555",
+      "cord_train_0650",
+      "cord_train_0779"
+    ],
+    "RD2": [],
+    "RD3": [
+      "cord_train_0304",
+      "cord_train_0324",
+      "cord_train_0509",
+      "cord_train_0671"
+    ]
+  },
+  "error_type_counts": {
+    "total_amount": 15,
+    "wrong_text": 5
+  },
+  "all_20_original_images_inspected": true,
+  "amount_semantics_requires_A": [
+    "cord_train_0544",
+    "cord_train_0695"
+  ],
+  "wrong_text_duplicate_case_verified": "cord_train_0295: pred-4 wrong alongside correct pred-2",
+  "raw_C_files_unchanged": true,
+  "private_review_sha256": "0b67145818f50d2e24c16dcb51038cd61bee617990b2e3ed81db79cd73951944",
+  "A_handoff_archive": "D:\\receipt-feedback-loop-runtime\\a-handoff\\FB3-local-gpu-v1-for-A.zip",
+  "A_handoff_repository_path": "handoffs/A/FB3-local-gpu-v1-for-A.zip",
+  "A_handoff_bytes": 73925,
+  "A_handoff_sha256": "75dae467ab105cd677edf0720c1547e81d2ed310724098d50bcdb49680dd3f5d",
+  "A_handoff_files_verified": 20,
+  "GitHub_repository_private_verified": true,
+  "A_download_acknowledgement_received": false,
+  "A_annotation_truth_received": false,
+  "FB3_training_started": false,
+  "locked_test_opened": false
+}

@@ -1,0 +1,11 @@
+{
+  "eligible": false,
+  "failed_checks": [
+    "total_amount_accuracy",
+    "latency_p95_ms"
+  ],
+  "model_version": "FB2",
+  "bundle_sha256": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3",
+  "backend": "torch",
+  "checked_at": "2026-12-28T06:48:22.190637+00:00"
+}

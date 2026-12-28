@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-28T10:08:14.456176+00:00",
+  "source": "A acknowledgement forwarded by user",
+  "A_reported_older_tip": "3554169",
+  "B_verified_remote_tip_before_FB3_commit": "4d326d08765da401eaf2f91a9b5e79ecc030b154",
+  "FB2_acceptance_and_start_commit": "3639862",
+  "FB2_completion_commit": "4d326d0",
+  "FB2_data_rework_required": false,
+  "fixed_links_in_A_reply": true,
+  "A_FB2_completion_acknowledgement_received": false
+}

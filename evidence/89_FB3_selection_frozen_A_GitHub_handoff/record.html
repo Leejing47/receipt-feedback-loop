@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB3最后20图冻结与A交付准备</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB3最后20图冻结与A交付准备</h1>
+<div class="meta">开始 UTC：2026-12-28T10:04:21.190778+00:00<br>结束 UTC：2026-12-28T10:04:22.844777+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>使用冻结源码和FB1/FB2历史，从未改写C事件生成20张FB3名单，核对私有GitHub中的A复核ZIP及全部摘要。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/freeze_FB3_and_A_handoff.py</code></div>
+<pre>{
+  &quot;frozen_at&quot;: &quot;2026-12-28T10:04:22.639166+00:00&quot;,
+  &quot;status&quot;: &quot;FB3_selection_frozen_A_review_pending&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;source_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;source_model&quot;: &quot;FB2&quot;,
+  &quot;bundle_sha256&quot;: &quot;9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3&quot;,
+  &quot;selection_path&quot;: &quot;artifacts/local-gpu-v1/selections/FB3.json&quot;,
+  &quot;selection_file_sha256&quot;: &quot;0d0f857359a8e7f85d6b006b56385cabf0c6fa89cce194c125cd7ced6ff4231f&quot;,
+  &quot;feedback_file_sha256&quot;: &quot;d927aab7381349cfd31a532172357e6064ce099affab4c601de1ec47bdb439c0&quot;,
+  &quot;previous_selection_sha256&quot;: [
+    &quot;5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05&quot;,
+    &quot;7fc6c0b7c19f035cc4870a2a80429ae63c2e6f855ae72b93007537db8c61beeb&quot;
+  ],
+  &quot;selected_ids&quot;: [
+    &quot;cord_train_0544&quot;,
+    &quot;cord_train_0625&quot;,
+    &quot;cord_train_0555&quot;,
+    &quot;cord_train_0777&quot;,
+    &quot;cord_train_0717&quot;,
+    &quot;cord_train_0671&quot;,
+    &quot;cord_train_0304&quot;,
+    &quot;cord_train_0324&quot;,
+    &quot;cord_train_0509&quot;,
+    &quot;cord_train_0650&quot;,
+    &quot;cord_train_0695&quot;,
+    &quot;cord_train_0545&quot;,
+    &quot;cord_train_0416&quot;,
+    &quot;cord_train_0779&quot;,
+    &quot;cord_train_0464&quot;,
+    &quot;cord_train_0147&quot;,
+    &quot;cord_train_0514&quot;,
+    &quot;cord_train_0733&quot;,
+    &quot;cord_train_0321&quot;,
+    &quot;cord_train_0295&quot;
+  ],
+  &quot;eligible_pool_before&quot;: 80,
+  &quot;selected_count&quot;: 20,
+  &quot;remaining_pool&quot;: 60,
+  &quot;within_FB_duplicates&quot;: 0,
+  &quot;cross_branch_overlap_allowed&quot;: true,
+  &quot;overlap_with_RD&quot;: {
+    &quot;RD1&quot;: [
+      &quot;cord_train_0147&quot;,
+      &quot;cord_train_0295&quot;,
+      &quot;cord_train_0416&quot;,
+      &quot;cord_train_0514&quot;,
+      &quot;cord_train_0544&quot;,
+      &quot;cord_train_0555&quot;,
+      &quot;cord_train_0650&quot;,
+      &quot;cord_train_0779&quot;
+    ],
+    &quot;RD2&quot;: [],
+    &quot;RD3&quot;: [
+      &quot;cord_train_0304&quot;,
+      &quot;cord_train_0324&quot;,
+      &quot;cord_train_0509&quot;,
+      &quot;cord_train_0671&quot;
+    ]
+  },
+  &quot;error_type_counts&quot;: {
+    &quot;total_amount&quot;: 15,
+    &quot;wrong_text&quot;: 5
+  },
+  &quot;all_20_original_images_inspected&quot;: true,
+  &quot;amount_semantics_requires_A&quot;: [
+    &quot;cord_train_0544&quot;,
+    &quot;cord_train_0695&quot;
+  ],
+  &quot;wrong_text_duplicate_case_verified&quot;: &quot;cord_train_0295: pred-4 wrong alongside correct pred-2&quot;,
+  &quot;raw_C_files_unchanged&quot;: true,
+  &quot;private_review_sha256&quot;: &quot;0b67145818f50d2e24c16dcb51038cd61bee617990b2e3ed81db79cd73951944&quot;,
+  &quot;A_handoff_archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\a-handoff\\FB3-local-gpu-v1-for-A.zip&quot;,
+  &quot;A_handoff_repository_path&quot;: &quot;handoffs/A/FB3-local-gpu-v1-for-A.zip&quot;,
+  &quot;A_handoff_bytes&quot;: 73925,
+  &quot;A_handoff_sha256&quot;: &quot;75dae467ab105cd677edf0720c1547e81d2ed310724098d50bcdb49680dd3f5d&quot;,
+  &quot;A_handoff_files_verified&quot;: 20,
+  &quot;GitHub_repository_private_verified&quot;: true,
+  &quot;A_download_acknowledgement_received&quot;: false,
+  &quot;A_annotation_truth_received&quot;: false,
+  &quot;FB3_training_started&quot;: false,
+  &quot;locked_test_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>0544舍入与0695总额语义待A判断，0295重叠错字框已核对；尚未收到ds-fb3-v1，FB3未训练，C目标机FB2仍未准入。</div>
+<div class="meta">原始日志：output.log · SHA256：9bf8fa22fd22e232174e42a94ad3fe61e559a901d3b9f66990e76d2aca145dd3</div></div></html>

@@ -1,0 +1,16 @@
+{
+  "title": "FB3最后20图冻结与A交付准备",
+  "meaning": "使用冻结源码和FB1/FB2历史，从未改写C事件生成20张FB3名单，核对私有GitHub中的A复核ZIP及全部摘要。",
+  "limitation": "0544舍入与0695总额语义待A判断，0295重叠错字框已核对；尚未收到ds-fb3-v1，FB3未训练，C目标机FB2仍未准入。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/freeze_FB3_and_A_handoff.py"
+  ],
+  "started_at": "2026-12-28T10:04:21.190778+00:00",
+  "finished_at": "2026-12-28T10:04:22.844777+00:00",
+  "exit_code": 0,
+  "log_sha256": "9bf8fa22fd22e232174e42a94ad3fe61e559a901d3b9f66990e76d2aca145dd3",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "64d60aff5798bacc6a73d0f0287844fcce8cdf6ce828365b1f83dce80b004535",
+  "captured_at": "2026-12-28T10:04:23.460076+00:00"
+}

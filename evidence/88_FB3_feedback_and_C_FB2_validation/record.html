@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB3反馈批次与C目标机FB2复评核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB3反馈批次与C目标机FB2复评核验</h1>
+<div class="meta">开始 UTC：2026-12-28T07:15:36.814954+00:00<br>结束 UTC：2026-12-28T07:15:38.215586+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对80张候选身份、20事件/预测/图片映射，复算C双后端6图质量、30次计时和失败准入项。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/validate_FB3_delivery.py D:\李唐熹\xwechat_files\wxid_09bfj01azo5w22_e2ba\msg\file\2026-12\FB3_C_delivery_20261228.zip</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-28T07:15:38.196542+00:00&quot;,
+  &quot;status&quot;: &quot;structured_checks_passed&quot;,
+  &quot;received_archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB3\\FB3_C_delivery_20261228.zip&quot;,
+  &quot;delivery_directory&quot;: &quot;D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB3\\received-b420e13989e5&quot;,
+  &quot;archive_bytes&quot;: 52136,
+  &quot;archive_sha256_computed&quot;: &quot;b420e13989e573d82ee8e7e5d2d71335f6b83fdb8e59acd5ca89c8ef551822c0&quot;,
+  &quot;sender_independent_expected_outer_sha256_supplied&quot;: false,
+  &quot;zip_crc_verified&quot;: true,
+  &quot;manifest_files_verified&quot;: 12,
+  &quot;file_sha256&quot;: {
+    &quot;batch_summary.json&quot;: &quot;ffcbf9888bf018407ed0993a2927720f681e4f29e83554c2ae789dc2f58f175b&quot;,
+    &quot;FB2_image_digest_map.jsonl&quot;: &quot;86774b0312524455150b3efc2d0804b875fb47d5bdf8ef8ba817324395aecba3&quot;,
+    &quot;FB2_official_events.jsonl&quot;: &quot;d927aab7381349cfd31a532172357e6064ce099affab4c601de1ec47bdb439c0&quot;,
+    &quot;FB2_official_predictions.jsonl&quot;: &quot;729f0526fbd042f6faf2bafa7aca284047dcfcd839cfb3e78d2e1ed13211184b&quot;,
+    &quot;FB2_runtime_identity.json&quot;: &quot;66978cdf4c218313533dc1f6b82bb8e4e3db5b162487d34e0a68db206f903560&quot;,
+    &quot;validation/onnx/admission.json&quot;: &quot;68f92b4ed39040d18099b6d66b809438ae898f6b566b1fa8f1cc226948714bd4&quot;,
+    &quot;validation/onnx/benchmark.json&quot;: &quot;9ce223430638d4ee4bad4b26baef53f20395f6c95ac178e268338f67e9ec583b&quot;,
+    &quot;validation/onnx/metrics.json&quot;: &quot;1bd1fb4027ddf36a284c304ce867c18be60c57dffacad0ba856557dc5bcbe559&quot;,
+    &quot;validation/torch/admission.json&quot;: &quot;facde0c36f95a475c955f314a63a7d2253a90c4bf527a43bb64f588c0325327c&quot;,
+    &quot;validation/torch/benchmark.json&quot;: &quot;86d86e2fafe3a0c950ce50f6aa13dcec69744cdc5c52a09de1b2978eee8006d5&quot;,
+    &quot;validation/torch/metrics.json&quot;: &quot;fef9b9a38e6ace7503ba2aea1b09620331413fd09958c26990c7979ef99cb4b9&quot;,
+    &quot;\u7ed9B_FB2\u76ee\u6807\u673a\u590d\u8bc4\u4e0eFB3\u771f\u5b9e\u53cd\u9988\u6279\u6b21\u4ea4\u4ed8_v1.md&quot;: &quot;e2a636b08382fd172a195e740127b1b6cf6fdeed4fc11bf4f1943d3ec3ec86dd&quot;
+  },
+  &quot;model_version&quot;: &quot;FB2&quot;,
+  &quot;bundle_sha256&quot;: &quot;9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;eligible_pool_images_rehashed&quot;: 80,
+  &quot;event_count&quot;: 20,
+  &quot;distinct_eligible_images&quot;: 20,
+  &quot;prediction_count&quot;: 20,
+  &quot;saved_prediction_lines_checked&quot;: 491,
+  &quot;feedback_ids_and_idempotency_keys_unique&quot;: true,
+  &quot;error_type_counts&quot;: {
+    &quot;total_amount&quot;: 15,
+    &quot;wrong_text&quot;: 5
+  },
+  &quot;all_saved_totals_reproduced&quot;: true,
+  &quot;wrong_text_correction_already_in_saved_prediction&quot;: [
+    &quot;cord_train_0295&quot;
+  ],
+  &quot;event_timestamp_min&quot;: &quot;2026-12-28T06:38:23.318278+00:00&quot;,
+  &quot;event_timestamp_max&quot;: &quot;2026-12-28T06:38:24.373727+00:00&quot;,
+  &quot;timestamp_span_seconds&quot;: 1.055449,
+  &quot;timestamps_are_submission_records_not_manual_review_seconds&quot;: true,
+  &quot;C_manual_review_not_independently_human_certified_by_B&quot;: true,
+  &quot;C_service_commit&quot;: &quot;36d00b6be1c5f02accbb580d115e8a5a36eceb08&quot;,
+  &quot;C_target_results&quot;: {
+    &quot;torch&quot;: {
+      &quot;latency_median_ms&quot;: 2797.927849998814,
+      &quot;latency_p95_ms&quot;: 26527.922600000056,
+      &quot;eligible&quot;: false,
+      &quot;failed_checks&quot;: [
+        &quot;total_amount_accuracy&quot;,
+        &quot;latency_p95_ms&quot;
+      ],
+      &quot;quality_matches_B&quot;: true
+    },
+    &quot;onnx&quot;: {
+      &quot;latency_median_ms&quot;: 2904.2697500008217,
+      &quot;latency_p95_ms&quot;: 30557.700934999048,
+      &quot;eligible&quot;: false,
+      &quot;failed_checks&quot;: [
+        &quot;total_amount_accuracy&quot;,
+        &quot;latency_p95_ms&quot;
+      ],
+      &quot;quality_matches_B&quot;: true
+    }
+  },
+  &quot;B_called_C_live_service&quot;: false,
+  &quot;A_truth_received&quot;: false,
+  &quot;selection_created_by_this_check&quot;: false,
+  &quot;FB3_training_started&quot;: false,
+  &quot;locked_test_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>C总额和P95未过线；原始提交时间不代表人工耗时，未远程调用C服务，也未收到FB3最终标注。</div>
+<div class="meta">原始日志：output.log · SHA256：c5e5d7d3fd29606c0a3ebfb948cb2d392c87faa819a807a8a5437907e85412d6</div></div></html>

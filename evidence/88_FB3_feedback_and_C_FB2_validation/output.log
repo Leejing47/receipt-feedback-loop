@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-28T07:15:38.196542+00:00",
+  "status": "structured_checks_passed",
+  "received_archive": "D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB3\\FB3_C_delivery_20261228.zip",
+  "delivery_directory": "D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB3\\received-b420e13989e5",
+  "archive_bytes": 52136,
+  "archive_sha256_computed": "b420e13989e573d82ee8e7e5d2d71335f6b83fdb8e59acd5ca89c8ef551822c0",
+  "sender_independent_expected_outer_sha256_supplied": false,
+  "zip_crc_verified": true,
+  "manifest_files_verified": 12,
+  "file_sha256": {
+    "batch_summary.json": "ffcbf9888bf018407ed0993a2927720f681e4f29e83554c2ae789dc2f58f175b",
+    "FB2_image_digest_map.jsonl": "86774b0312524455150b3efc2d0804b875fb47d5bdf8ef8ba817324395aecba3",
+    "FB2_official_events.jsonl": "d927aab7381349cfd31a532172357e6064ce099affab4c601de1ec47bdb439c0",
+    "FB2_official_predictions.jsonl": "729f0526fbd042f6faf2bafa7aca284047dcfcd839cfb3e78d2e1ed13211184b",
+    "FB2_runtime_identity.json": "66978cdf4c218313533dc1f6b82bb8e4e3db5b162487d34e0a68db206f903560",
+    "validation/onnx/admission.json": "68f92b4ed39040d18099b6d66b809438ae898f6b566b1fa8f1cc226948714bd4",
+    "validation/onnx/benchmark.json": "9ce223430638d4ee4bad4b26baef53f20395f6c95ac178e268338f67e9ec583b",
+    "validation/onnx/metrics.json": "1bd1fb4027ddf36a284c304ce867c18be60c57dffacad0ba856557dc5bcbe559",
+    "validation/torch/admission.json": "facde0c36f95a475c955f314a63a7d2253a90c4bf527a43bb64f588c0325327c",
+    "validation/torch/benchmark.json": "86d86e2fafe3a0c950ce50f6aa13dcec69744cdc5c52a09de1b2978eee8006d5",
+    "validation/torch/metrics.json": "fef9b9a38e6ace7503ba2aea1b09620331413fd09958c26990c7979ef99cb4b9",
+    "\u7ed9B_FB2\u76ee\u6807\u673a\u590d\u8bc4\u4e0eFB3\u771f\u5b9e\u53cd\u9988\u6279\u6b21\u4ea4\u4ed8_v1.md": "e2a636b08382fd172a195e740127b1b6cf6fdeed4fc11bf4f1943d3ec3ec86dd"
+  },
+  "model_version": "FB2",
+  "bundle_sha256": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "eligible_pool_images_rehashed": 80,
+  "event_count": 20,
+  "distinct_eligible_images": 20,
+  "prediction_count": 20,
+  "saved_prediction_lines_checked": 491,
+  "feedback_ids_and_idempotency_keys_unique": true,
+  "error_type_counts": {
+    "total_amount": 15,
+    "wrong_text": 5
+  },
+  "all_saved_totals_reproduced": true,
+  "wrong_text_correction_already_in_saved_prediction": [
+    "cord_train_0295"
+  ],
+  "event_timestamp_min": "2026-12-28T06:38:23.318278+00:00",
+  "event_timestamp_max": "2026-12-28T06:38:24.373727+00:00",
+  "timestamp_span_seconds": 1.055449,
+  "timestamps_are_submission_records_not_manual_review_seconds": true,
+  "C_manual_review_not_independently_human_certified_by_B": true,
+  "C_service_commit": "36d00b6be1c5f02accbb580d115e8a5a36eceb08",
+  "C_target_results": {
+    "torch": {
+      "latency_median_ms": 2797.927849998814,
+      "latency_p95_ms": 26527.922600000056,
+      "eligible": false,
+      "failed_checks": [
+        "total_amount_accuracy",
+        "latency_p95_ms"
+      ],
+      "quality_matches_B": true
+    },
+    "onnx": {
+      "latency_median_ms": 2904.2697500008217,
+      "latency_p95_ms": 30557.700934999048,
+      "eligible": false,
+      "failed_checks": [
+        "total_amount_accuracy",
+        "latency_p95_ms"
+      ],
+      "quality_matches_B": true
+    }
+  },
+  "B_called_C_live_service": false,
+  "A_truth_received": false,
+  "selection_created_by_this_check": false,
+  "FB3_training_started": false,
+  "locked_test_opened": false
+}
