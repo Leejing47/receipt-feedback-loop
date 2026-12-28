@@ -1,0 +1,16 @@
+{
+  "title": "FB3冻结源码receipt_b validate",
+  "meaning": "实际调用D盘冻结源码CLI验收84训练、6验证、60无真值候选及固定验证指纹。",
+  "limitation": "数据验收记录，不是FB3训练完成或最终测试结果。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/run_FB3_validate.py"
+  ],
+  "started_at": "2026-12-28T11:52:03.829941+00:00",
+  "finished_at": "2026-12-28T11:52:04.953145+00:00",
+  "exit_code": 0,
+  "log_sha256": "4feaa97c6b731955e2ab7ca75cff0ff265c87542e75e6c788a432159f8aa214f",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "ab6ea0ab748f790ac0a70b4c347c8439e53c99ae0c4a2856de1de785d75bfcc6",
+  "captured_at": "2026-12-28T11:52:05.397372+00:00"
+}

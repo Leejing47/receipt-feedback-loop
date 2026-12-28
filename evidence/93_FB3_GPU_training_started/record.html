@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>最后一轮FB3正式GPU训练已启动</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>最后一轮FB3正式GPU训练已启动</h1>
+<div class="meta">开始 UTC：2026-12-28T11:58:34.192346+00:00<br>结束 UTC：2026-12-28T11:58:34.350042+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对FB3工作进程、84图/1401训练裁图、冻结源码和D盘日志，记录真正启动时间与当时进度。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_FB3_start.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-28T11:58:34.331038+00:00&quot;,
+  &quot;model_version&quot;: &quot;FB3&quot;,
+  &quot;dataset_version&quot;: &quot;ds-fb3-v1&quot;,
+  &quot;status&quot;: &quot;training&quot;,
+  &quot;stage&quot;: &quot;detector&quot;,
+  &quot;started_at&quot;: &quot;2026-12-28T11:56:31.636044+00:00&quot;,
+  &quot;worker_pid&quot;: 15344,
+  &quot;detector_epochs_completed&quot;: 13,
+  &quot;ocr_epoch_current&quot;: null,
+  &quot;train_images&quot;: 84,
+  &quot;train_crops&quot;: 1401,
+  &quot;validation_crops&quot;: 157,
+  &quot;source_clean&quot;: true,
+  &quot;frozen_source_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;large_outputs_on_D&quot;: true,
+  &quot;system_idle_sleep_prevention&quot;: true,
+  &quot;status_file&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\training\\FB3\\status.json&quot;,
+  &quot;job_status_file&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\FB3\\job-status.json&quot;,
+  &quot;stdout_log&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\FB3\\worker.stdout.log&quot;,
+  &quot;stderr_log&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\FB3\\worker.stderr.log&quot;,
+  &quot;complete_result_claimed&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>六模型完成、FB3进行中；不称七模型完成或最终准入，原严格指标与20秒P95阈值不变。</div>
+<div class="meta">原始日志：output.log · SHA256：f7746a4ff073d564a838ef035f7d234e1fde0b39270de7a904d6422dd476346b</div></div></html>

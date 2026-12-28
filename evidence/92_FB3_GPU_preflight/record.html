@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB3最后一轮GPU训练预检</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB3最后一轮GPU训练预检</h1>
+<div class="meta">开始 UTC：2026-12-28T11:54:42.049362+00:00<br>结束 UTC：2026-12-28T11:55:22.023172+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>冻结worker核对共同初始权重、三轮FB历史、字符字典及完整训练输入，参数和轮数保持协议原值。</div><div><strong>执行命令：</strong><code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/with_d_runtime.ps1 -Python D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Scripts\python.exe -PythonArguments D:\receipt-feedback-loop-runtime\formal-gpu-v1\jobs\FB3\preflight.py</code></div>
+<pre>{&quot;event&quot;: &quot;prepared&quot;, &quot;model_version&quot;: &quot;FB3&quot;, &quot;train_images&quot;: 84, &quot;train_crops&quot;: 1401, &quot;validation_crops&quot;: 157, &quot;code_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;}
+</pre><div class="note"><strong>适用范围：</strong>本次只准备输入，尚无FB3训练或评估成绩；保留A标注复核范围披露。</div>
+<div class="meta">原始日志：output.log · SHA256：f2e9ebc81ace7cc94841d1cfaed026da9fde876026558fd884995b511de37ff6</div></div></html>

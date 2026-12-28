@@ -1,0 +1,319 @@
+{
+  "kind": "A_fb3_human_confirmation_v1",
+  "created_at": "2026-12-28T11:23:40.952707+00:00",
+  "project_id": 11,
+  "selection_sha256": "0d0f857359a8e7f85d6b006b56385cabf0c6fa89cce194c125cd7ced6ff4231f",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "source_csvs": {
+    "text": {
+      "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_fb3_text_confirm_v1_filled.csv",
+      "sha256": "df342e66e7cda66ebd7423f2819ef14515b9c5e80d2c585f379f78038cfed9fe",
+      "bytes": 10758,
+      "rows": 81,
+      "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\fb3_confirm_20261228\\a_fb3_text_confirm_v1_filled.csv"
+    },
+    "image": {
+      "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_fb3_image_check_v1_filled.csv",
+      "sha256": "4ced39fcc3b157e6cdca99cab5a35300575142f442f36c2f98b881f5ca8e2b5b",
+      "bytes": 1253,
+      "rows": 20,
+      "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\fb3_confirm_20261228\\a_fb3_image_check_v1_filled.csv"
+    },
+    "amount": {
+      "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_fb3_amount_confirm_v1_filled.csv",
+      "sha256": "108b4dc0b324273d737458e4a6bd3dc53422e018a1097c3b827514d5adca31de",
+      "bytes": 1389,
+      "rows": 20,
+      "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\fb3_confirm_20261228\\a_fb3_amount_confirm_v1_filled.csv"
+    }
+  },
+  "text_confirmation": {
+    "rows": 81,
+    "decisions": {
+      "删除框": 17,
+      "确认可读": 61,
+      "标记不可读": 3
+    },
+    "edited_rows": [
+      {
+        "sample_id": "cord_train_0717",
+        "line_no": 14,
+        "ocr_text": "O",
+        "final_text": "0"
+      },
+      {
+        "sample_id": "cord_train_0545",
+        "line_no": 5,
+        "ocr_text": "1 113.SIKANGOSONG",
+        "final_text": "1 I13.SIKANGOSONG"
+      },
+      {
+        "sample_id": "cord_train_0545",
+        "line_no": 9,
+        "ocr_text": "1 AI3.MIE ACP",
+        "final_text": "1 A13.MIE ACP"
+      },
+      {
+        "sample_id": "cord_train_0321",
+        "line_no": 10,
+        "ocr_text": "1 % Squeeze Orange",
+        "final_text": "1 F Squeeze Urange"
+      },
+      {
+        "sample_id": "cord_train_0321",
+        "line_no": 18,
+        "ocr_text": "Sasmlne Tea",
+        "final_text": "Iasmlne Tea"
+      },
+      {
+        "sample_id": "cord_train_0321",
+        "line_no": 19,
+        "ocr_text": "3",
+        "final_text": "2"
+      }
+    ],
+    "reviewed_at": [
+      "2026-12-28 18:57"
+    ]
+  },
+  "image_check": {
+    "rows": 20,
+    "passed": [
+      "cord_train_0147",
+      "cord_train_0295",
+      "cord_train_0304",
+      "cord_train_0321",
+      "cord_train_0324",
+      "cord_train_0416",
+      "cord_train_0509",
+      "cord_train_0514",
+      "cord_train_0650",
+      "cord_train_0671",
+      "cord_train_0779"
+    ],
+    "needs_fix": [
+      "cord_train_0544",
+      "cord_train_0625",
+      "cord_train_0555",
+      "cord_train_0777",
+      "cord_train_0717",
+      "cord_train_0695",
+      "cord_train_0545",
+      "cord_train_0464",
+      "cord_train_0733"
+    ],
+    "total_extra_boxes_deleted": 32,
+    "draft_deleted_rows_total": 32,
+    "image_only_deleted_boxes": 15,
+    "text_only_deleted_boxes": 0,
+    "added_boxes": [
+      {
+        "sample_id": "cord_train_0555",
+        "line_id": "ecca8a0e9f88",
+        "text": "0",
+        "bbox_px": [
+          606,
+          630,
+          628,
+          658
+        ],
+        "anchor_line_no": 2,
+        "where": "after",
+        "source": "A备注“第七个和第2个中间还有一个0没有框”；按C预测框[608,630,627,656]取整"
+      },
+      {
+        "sample_id": "cord_train_0777",
+        "line_id": "40a8457fb57b",
+        "text": "1",
+        "bbox_px": [
+          213,
+          447,
+          228,
+          476
+        ],
+        "anchor_line_no": 8,
+        "where": "before",
+        "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+      },
+      {
+        "sample_id": "cord_train_0777",
+        "line_id": "45f225f5da1a",
+        "text": "1",
+        "bbox_px": [
+          213,
+          499,
+          228,
+          530
+        ],
+        "anchor_line_no": 10,
+        "where": "before",
+        "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+      },
+      {
+        "sample_id": "cord_train_0777",
+        "line_id": "5c8cedf241ca",
+        "text": "1",
+        "bbox_px": [
+          202,
+          581,
+          216,
+          614
+        ],
+        "anchor_line_no": 13,
+        "where": "before",
+        "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+      },
+      {
+        "sample_id": "cord_train_0777",
+        "line_id": "02dd38a3adf5",
+        "text": "1",
+        "bbox_px": [
+          199,
+          673,
+          213,
+          703
+        ],
+        "anchor_line_no": 17,
+        "where": "before",
+        "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+      },
+      {
+        "sample_id": "cord_train_0777",
+        "line_id": "8392191282d4",
+        "text": "1",
+        "bbox_px": [
+          196,
+          891,
+          211,
+          921
+        ],
+        "anchor_line_no": 26,
+        "where": "before",
+        "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+      },
+      {
+        "sample_id": "cord_train_0717",
+        "line_id": "c392f6b04e5b",
+        "text": "1",
+        "bbox_px": [
+          167,
+          590,
+          185,
+          620
+        ],
+        "anchor_line_no": 4,
+        "where": "before",
+        "source": "A备注“4，6，8的左边都有一个1没有框”；按C预测框取整"
+      },
+      {
+        "sample_id": "cord_train_0717",
+        "line_id": "47ec87b297c3",
+        "text": "1",
+        "bbox_px": [
+          165,
+          624,
+          188,
+          657
+        ],
+        "anchor_line_no": 6,
+        "where": "before",
+        "source": "A备注“4，6，8的左边都有一个1没有框”；按C预测框取整"
+      },
+      {
+        "sample_id": "cord_train_0717",
+        "line_id": "077130172497",
+        "text": "1",
+        "bbox_px": [
+          167,
+          660,
+          185,
+          689
+        ],
+        "anchor_line_no": 8,
+        "where": "before",
+        "source": "A备注“4，6，8的左边都有一个1没有框”；按C预测框取整"
+      },
+      {
+        "sample_id": "cord_train_0545",
+        "line_id": "e56355e6723e",
+        "text": "7",
+        "bbox_px": [
+          403,
+          967,
+          428,
+          997
+        ],
+        "anchor_line_no": 25,
+        "where": "after",
+        "source": "A备注“25和26中间有一个7没有框到”；按原图放大裁片定位"
+      },
+      {
+        "sample_id": "cord_train_0733",
+        "line_id": "ca17da00b29a",
+        "text": "0",
+        "bbox_px": [
+          316,
+          402,
+          328,
+          420
+        ],
+        "anchor_line_no": 7,
+        "where": "after",
+        "source": "A备注“第七个的右边有一个0没有框”；按原图放大裁片定位"
+      }
+    ],
+    "notes": {
+      "cord_train_0544": "1到11多余，81也多余",
+      "cord_train_0625": "1和2多余",
+      "cord_train_0555": "第七个和第2个中间还有一个0没有框",
+      "cord_train_0777": "小票的最左边有很多的数字1这种没有标",
+      "cord_train_0717": "1和2多余，4，6，8的左边都有一个1没有框",
+      "cord_train_0695": "1到10都多余",
+      "cord_train_0545": "1，2，27多余，然后25和26中间有一个7没有框到",
+      "cord_train_0464": "1，2，3多余",
+      "cord_train_0733": "第七个的右边有一个0没有框"
+    },
+    "reviewed_at": [
+      "2026-12-28 18:57"
+    ]
+  },
+  "amount_confirmation": {
+    "rows": 20,
+    "reliable_non_null": 20,
+    "null_rows": 0,
+    "reviewer": "陈泳锟",
+    "reviewed_at": "2026-12-28 18:53",
+    "audit_csv": "data/audits/a_fb3_amount_review_v1.csv",
+    "audit_csv_sha256": "c5c022ccf90b716dd8b71e2b6f70cfd218de6aa42b1cebd26491686c316bbd63",
+    "candidate_rows_requiring_human_judgement": [
+      "cord_train_0544",
+      "cord_train_0695",
+      "cord_train_0147",
+      "cord_train_0733",
+      "cord_train_0321",
+      "cord_train_0295"
+    ],
+    "human_judged_values": {
+      "cord_train_0544": "196000",
+      "cord_train_0695": "20000",
+      "cord_train_0147": "17000",
+      "cord_train_0733": "29000",
+      "cord_train_0321": "1802900",
+      "cord_train_0295": "20000"
+    }
+  },
+  "auto_text_normalizations": [],
+  "reviewer_source": "三份原始 CSV 的 reviewer 列均为空；提交者/操作者为 A 本人陈泳锟，故在规范化审计记录中补记 reviewer=陈泳锟，原始 CSV 与归档副本均未修改。",
+  "timing": {
+    "actual_manual_seconds": null,
+    "timing_log_sha256": "7a06d7f916701165a26bca9e9c08af7016d6b6a094a5d159aecc2c4f0e9ae0cd",
+    "note": "A 使用本地确认页批量填写 3 份表；未知逐图耗时，前瞻计时模板保持空白，未估算或倒填。"
+  },
+  "final_counts": {
+    "images": 20,
+    "boxes": 417,
+    "legible": 407,
+    "unreadable": 10
+  },
+  "note": "所有最终文字/框/可读性以项目 11 最终导出与私有最终计划为准；原始用户 CSV 归档副本未修改。"
+}

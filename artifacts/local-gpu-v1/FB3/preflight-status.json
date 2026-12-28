@@ -1,0 +1,22 @@
+{
+  "pid": 21064,
+  "model_version": "FB3",
+  "status": "prepared_only",
+  "stage": "prepare",
+  "started_at": "2026-12-28T11:54:42.579463+00:00",
+  "frozen_code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "project_root": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source",
+  "run_dir": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\runs\\FB3-preflight",
+  "prepare_only": true,
+  "detector_epochs_planned": 40,
+  "ocr_epochs_planned": 30,
+  "training_cpu_threads": 4,
+  "system_idle_sleep_prevention": true,
+  "updated_at": "2026-12-28T11:55:21.982336+00:00",
+  "elapsed_seconds": 39.41,
+  "train_images": 84,
+  "train_crops": 1401,
+  "validation_crops": 157,
+  "finished_at": "2026-12-28T11:55:21.982336+00:00"
+}

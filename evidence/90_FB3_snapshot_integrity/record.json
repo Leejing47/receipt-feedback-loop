@@ -1,0 +1,17 @@
+{
+  "title": "最后一轮FB3快照完整性与父链验收",
+  "meaning": "实际核对预期ZIP摘要、242文件、旧70份标注字节、20张冻结名单和A最终复核证据。",
+  "limitation": "保留A的0321文字、0777模糊框及未全量逐字复读披露；不修改标签或放宽协议，尚未开训。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/accept_FB3_snapshot.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\ds-fb3-v1.zip"
+  ],
+  "started_at": "2026-12-28T11:51:00.240961+00:00",
+  "finished_at": "2026-12-28T11:51:08.841557+00:00",
+  "exit_code": 0,
+  "log_sha256": "4b430a61fb491f27b1b738ac4514092ee9e31b2dc1af1e4c74c07d190cdc5a94",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "0b72a1c6709a088791c9e2f47c46c26730a458a05fa7d48ee3dbdd9d468fea36",
+  "captured_at": "2026-12-28T11:51:09.496593+00:00"
+}
