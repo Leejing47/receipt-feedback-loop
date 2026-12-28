@@ -1,0 +1,111 @@
+{
+  "schema_version": "a-locked-test-delivery-v1",
+  "recorded_at": "2026-12-28T13:03:57.541104+00:00",
+  "b_receipt": {
+    "archived_copy": "data/handoffs/received_from_B/FB3_complete_20261228/给成员A_七模型完成与锁定测试集交付需求_20261228.md",
+    "bytes": 4251,
+    "sha256": "dbf2d781e15d85df0a6d8a856d19d729a89bf747e5c7c184be7c36c389ac4f51",
+    "matches_b_branch_docs_blob": true,
+    "b_commit": "289333a3f15e9f1254250975a0516777c7b0e4a2"
+  },
+  "seven_models_and_fb3": {
+    "status": "seven_models_trained_and_b_machine_fixed_validated",
+    "fb3_completed_local_time": "2026-12-28T20:23:15+08:00",
+    "fb3_whole_job_seconds": 1603.413299,
+    "fb3_training_and_ocr_export_seconds": 937.011903,
+    "fb3_bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+    "fb3_b_machine_torch_onnx_quality_identical": true,
+    "fb3_torch": {
+      "ap50": 0.6904815757756727,
+      "ocr_line_accuracy": 0.9554140127388535,
+      "end_to_end_accuracy": 0.6560509554140127,
+      "total_amount_accuracy": 0.6666666666666666,
+      "latency_p95_ms": 11062.927610008046
+    },
+    "fb3_onnx": {
+      "ap50": 0.6904815757756727,
+      "ocr_line_accuracy": 0.9554140127388535,
+      "end_to_end_accuracy": 0.6560509554140127,
+      "total_amount_accuracy": 0.6666666666666666,
+      "latency_p95_ms": 10828.648944909219
+    },
+    "fb3_b_machine_failed_checks": [
+      "yolo_map50",
+      "total_amount_accuracy"
+    ],
+    "b_machine_fixed_validation_not_c_target_admission": true
+  },
+  "final_lock_alignment": {
+    "b_final_test_lock_sha256": "13b2f838ff14e0870218c47c541bc00db78629fc91d8c56f4bd016c8f439f3a2",
+    "b_final_lock_logic_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d",
+    "b_final_lock_logic_recomputed_match": true,
+    "b_final_evaluation_plan_sha256": "33acae7c2b9c94071630b4a49a3d4e3c509721a30b403995e17bb072a848f660",
+    "protocol_logic_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+    "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+    "matches_a_original_lock": true,
+    "bundle_sha256_by_model": {
+      "R0": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+      "FB1": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+      "FB2": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3",
+      "FB3": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+      "RD1": "a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f",
+      "RD2": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655",
+      "RD3": "b520a2490aaf71b7efdf38b492d5044852b23402b667f0d9bb396e304ec2322a"
+    }
+  },
+  "test_snapshot": {
+    "dataset_version": "locked-test-v1",
+    "schema_version": "receipt-dataset-v1",
+    "parent_version": null,
+    "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+    "label_schema_version": "text_line-v1",
+    "samples_file": "samples.jsonl",
+    "snapshot_json_sha256": "5d1117b1f28e647640f94225f9ae63566c30abdf57dff9a4c5d5a003a3059101",
+    "samples_jsonl_bytes": 41900,
+    "samples_jsonl_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+    "image_count": 100,
+    "annotation_count": 100,
+    "detection_boxes": 1326,
+    "legible_lines": 1325,
+    "unreadable_lines": 1,
+    "amount_truth_available": 94,
+    "amount_truth_null": 6,
+    "usage_all_test": true,
+    "original_split_all_test": true,
+    "source_images_from_frozen_snapshot_unchanged": true,
+    "max_legible_text_length": 73,
+    "all_text_ascii": true,
+    "image_overlap_with_ds_fb3_v1": 0,
+    "null_amount_policy": "keep images; explicit total_amount=null; no zero fill; amount denominator is the 94 known-truth images"
+  },
+  "delivery_package": {
+    "archive_path": "data/snapshots/locked-test-v1.zip",
+    "bytes": 207565370,
+    "sha256": "175f1f3f8037c3c6265bd20e5845a512d0bc610449425ed750fb344def067ab8",
+    "members": 202,
+    "member_breakdown": {
+      "snapshot.json": 1,
+      "samples.jsonl": 1,
+      "images": 100,
+      "annotations": 100
+    },
+    "crc_ok": true,
+    "all_members_match_frozen_snapshot": true,
+    "excluded_private_audit_file": "A_PRIVATE_LOCK_AUDIT.json",
+    "excluded_private_audit_sha256": "cdaa20fd13c707bcffd9edcafd92586f8d5e085369ecb5a661c8b3d34e382926",
+    "controlled_transfer_required": true,
+    "not_in_git": true,
+    "not_for_C": true,
+    "transfer_state": "prepared_by_A_awaiting_user_controlled_transfer_to_B",
+    "b_receipt_b_validator_allow_test_passed": true,
+    "b_receipt_b_validator_check": "validate_snapshot(extracted_dir/snapshot.json, allow_test=True) passed: locked-test-v1, 100 rows, all usage=test"
+  },
+  "completion_status": {
+    "data_rework_needed": false,
+    "new_signature_or_approval_required": false,
+    "final_test_results": null,
+    "formal_admission_or_final_test_claim": false,
+    "lock_opened_by_B_before_receiving_test": true,
+    "test_based_tuning_or_model_changes_allowed": false
+  }
+}
