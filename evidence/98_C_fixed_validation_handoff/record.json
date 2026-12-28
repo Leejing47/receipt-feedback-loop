@@ -1,0 +1,16 @@
+{
+  "title": "C固定6图验证包补齐",
+  "meaning": "从原R0快照只提取6张验证原图及标注，逐字节核对157行/6金额和原验证指纹，验证冻结FB3可按split=val接收该子集。",
+  "limitation": "仅固定验证数据，不含独立100图测试内容；尚未收到C下载或独立FB3复评回执，不伪造准入通过。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/prepare_C_fixed_validation.py"
+  ],
+  "started_at": "2026-12-28T13:46:53.169265+00:00",
+  "finished_at": "2026-12-28T13:46:54.966697+00:00",
+  "exit_code": 0,
+  "log_sha256": "538e2820dab1fa0d356c292e49f5c68496061b54acab3d6e140c872acaba0850",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "c378c9b633e9602aca9a8101d35ecb7479523db9b3d05f27d2d549ba5e090cbf",
+  "captured_at": "2026-12-28T13:46:55.499500+00:00"
+}
