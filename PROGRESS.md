@@ -112,7 +112,9 @@
 
 ## 下一步具体做什么
 
-**最新下一步（2026-12-28）：** FB2 最终结果与 C 目标机六模型评测已归档，报告已更新至 v6、答题纸并入版 v4（FB2 四项指标过 B 机门槛、C 目标机质量/计时通过，但正式准入未发布）。FB3 20 图已冻结并导入项目 11，A 需对照原图完成三份确认页（`data/audits/a_fb3_text_confirm_v1.html`、`a_fb3_image_check_v1.html`、`a_fb3_amount_confirm_v1.html`）并交回导出 CSV；之后 A 应用确认、导出并构建 `ds-fb3-v1`。仍待回执：B/C 正式准入、统一锁定测试与 FB3 训练安排；不提前交锁定测试。细节见 `docs/A_FB3准备与人工确认待办_v1.md`。
+**最新下一步（2026-12-28，FB3 交付后）：** A 已完成用户三份 FB3 确认 CSV 的归档校验、项目 11 写入与回读导出（任务 294–313，最终人工标注 274–293；20 图 417 框 = 407 可读 + 10 不可读，金额 20/20 非空），并构建自检 `ds-fb3-v1`（父 `ds-fb2-v1`，84 train / 6 val / 60 无真值 pool，150 图 / 90 标注 / 242 文件；ZIP 320,731,555 B，SHA256 `ca238eb68f22106608a3d851ad9955661fa0be3c2b64c34786547ad33b094138`）；交付文档 `docs/A_FB3复核完成与ds-fb3-v1交付_v1.md`，报告更新至 v7、答题纸并入版 v5（md+docx）。下一步由用户把 `ds-fb3-v1.zip` 与发件箱说明交 B 验收/训练（C 暂无需交锁定测试）；仍待回执：B 对 FB3 验收/训练结果、B/C 正式准入、统一锁定测试；A 不宣称 FB3 已验收/已训练。细节见 `docs/A_FB3复核完成与ds-fb3-v1交付_v1.md`。
+
+**2026-12-28 FB3 人工确认与快照：** 用户交回三份 `a_fb3_*_filled.csv`，原件原样归档本地忽略目录 `data/handoffs/received_from_user/fb3_confirm_20261228/`（原件不改，reviewer 列空白按提交者补记在规范化审计）。新增 `scripts/apply_a_fb3_review.py`、`scripts/build_a_fb3_v1.py` 及 `docs/A_FB3复核完成与ds-fb3-v1交付_v1.md`，受跟踪证据 `docs/evidence/A_fb3_*.json/csv`；私人计划/导出/审计与快照/ZIP 不入 Git。20 张草稿 = 12 张复用 `ds-rd3-v1` 254 行 + 8 张 PaddleOCR 184 行，共 438 行；81 条不确定行 A 决定（确认可读 61 含改字 6、删除框 17、标记不可读 3）；整图检查通过 11/需修正 9，整图/文字共删 32 行、无合并、按备注补 11 框，最终 417 框 = 407 可读 + 10 不可读；`0777` 顶部 2 处模糊标记保留不可读并在交付披露，`0321` 三处文本按 A 回填原样写入。人工耗时保持 `null`，`visual_text_accuracy_certified=false`，未运行 B 的 `receipt_b validate`、未训练 FB3、未使用锁定测试。
 
 **本次修改的重要文件与验证：**新增 `docs/data/RD1_selection.json`（保留 B 原始字节）、`scripts/prepare_a_rd1_review.py`；更新 `PROGRESS.md`、`HANDOFF.md`、`DECISIONS.md`。首次导入 20、第二次重跑导入 0，项目保持 20 任务；首图授权图片接口返回 200/image/png，浏览器缩略图和 20/20 计数正常。未触碰原有未提交的 `scripts/prepare_a_locked_test_review.py` 和 `scripts/diagnose_local_image.py`。本次未运行 RD1 模型预测、标注、快照构建或 B 的训练与验证。
 
