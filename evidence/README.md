@@ -96,6 +96,10 @@
 - `80_FB2_C_structured_checks_passed`：明确manual_confirmed仅为C确认、尚待A审核后，100图摘要/预测/映射、1962条保存预测行和20条事件检查通过；不是C远程实测或金额真值认证。
 - `81_FB2_selection_frozen_A_handoff`：冻结源码按未改写事件与FB1历史生成20张FB2清单，核对D盘私有A包；20图金额核对为17明确一致、1修正差异、2待A判断。尚未收到A真值或训练FB2，原图/逐图金额核对文件不进Git。
 - `82_FB2_A_GitHub_delivery_preparation`：用户随后指定GitHub交付；实际核实仓库为private，将原400765字节ZIP复制进handoffs/A并核对冻结文件、CRC和包内摘要。此图记录推送前准备，下载入口随提交发布；不声称A已下载或标注完成。
+- `83_FB2_snapshot_integrity`：实际核对A正式FB2快照预期ZIP摘要、222文件、150图身份、父50标注字节、新20图及9张复用审计；A三张重点金额确认已回收，保留未全量逐字复读披露。
+- `84_FB2_receipt_b_validate`：D盘冻结源码CLI实际validate退出0，64/6/80及固定验证指纹相符；尚非训练精度。
+- `85_FB2_GPU_preflight`：实际冻结GPU worker预检通过，准备994训练OCR裁图/157验证裁图，未改字典或临时调整轮数。
+- `86_FB2_GPU_training_started`：核对正式FB2进程、实际启动时间和D盘日志位置；5模型完成、FB2进行中，尚无FB2完整指标或C目标机准入。
 
 在仓库根目录使用独立环境运行，例如：
 

@@ -1,0 +1,17 @@
+{
+  "title": "FB2快照摘要、父链与复核证据验收",
+  "meaning": "核对ZIP预期摘要、222文件、父44图与固定验证字节、20张冻结名单和9张跨分支复用审计。",
+  "limitation": "结构与来源验收；保留A未全量逐字复读及工时未知披露，尚未开训。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/accept_FB2_snapshot.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\A_fb2_delivery_summary_v1.json"
+  ],
+  "started_at": "2026-12-28T03:46:22.242898+00:00",
+  "finished_at": "2026-12-28T03:46:30.856804+00:00",
+  "exit_code": 0,
+  "log_sha256": "3cc3d08d812bb265788f79206485676910b173bced4d63784e057107a555dfc7",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1206ef0411e2641f93b719b50b4b2efc07cc619244396b2a512adbc8e2c5c2f8",
+  "captured_at": "2026-12-28T03:46:31.368600+00:00"
+}

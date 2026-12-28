@@ -1,0 +1,16 @@
+{
+  "title": "FB2正式GPU训练已启动",
+  "meaning": "实际核对FB2工作进程、干净冻结源码、64图/994训练裁图与D盘日志，回传给A的验收开训状态。",
+  "limitation": "启动时进度快照，不是完整训练成绩；RD3最终结果单独归档，FB3尚待真实反馈。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_FB2_start.py"
+  ],
+  "started_at": "2026-12-28T03:53:26.557051+00:00",
+  "finished_at": "2026-12-28T03:53:26.683171+00:00",
+  "exit_code": 0,
+  "log_sha256": "7275316eed066cccaddbea8d07f8a74afdff4d52247735949625135eba91ec35",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "4e988c4816237a612e7fc3dd38fa854f22377ed8aec2f0b9ec792dfe9f15b721",
+  "captured_at": "2026-12-28T03:53:27.218254+00:00"
+}

@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB2快照摘要、父链与复核证据验收</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB2快照摘要、父链与复核证据验收</h1>
+<div class="meta">开始 UTC：2026-12-28T03:46:22.242898+00:00<br>结束 UTC：2026-12-28T03:46:30.856804+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对ZIP预期摘要、222文件、父44图与固定验证字节、20张冻结名单和9张跨分支复用审计。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/accept_FB2_snapshot.py D:\李唐熹\xwechat_files\wxid_09bfj01azo5w22_e2ba\msg\file\2026-12\A_fb2_delivery_summary_v1.json</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-28T03:46:30.625362+00:00&quot;,
+  &quot;status&quot;: &quot;integrity_and_frozen_lineage_passed&quot;,
+  &quot;A_source_commit&quot;: &quot;5965e88f706fb1074990d5b81f8e0bc451eaa561&quot;,
+  &quot;dataset_version&quot;: &quot;ds-fb2-v1&quot;,
+  &quot;parent_version&quot;: &quot;ds-fb1-v1&quot;,
+  &quot;archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\ds-fb2-v1.zip&quot;,
+  &quot;archive_bytes&quot;: 320713849,
+  &quot;archive_sha256&quot;: &quot;086d2a73846481376789a38aafe5986006946fd785e0deaee310b934a263dbb8&quot;,
+  &quot;zip_crc_verified&quot;: true,
+  &quot;exact_manifest_file_count&quot;: 222,
+  &quot;snapshot_sha256&quot;: &quot;9907c4d4d198f2066073d7d8f7d129e95e01edfd8628f91e526c1176cbb60dc7&quot;,
+  &quot;samples_sha256&quot;: &quot;4486f462324d090c39e6f170c2e2033c5d8364087a2980c01f07f714ee843a20&quot;,
+  &quot;counts&quot;: {
+    &quot;train&quot;: 64,
+    &quot;val&quot;: 6,
+    &quot;pool&quot;: 80
+  },
+  &quot;all_150_image_identities_unchanged&quot;: true,
+  &quot;old_50_annotations_bytes_unchanged&quot;: true,
+  &quot;new_20_stats&quot;: {
+    &quot;boxes&quot;: 268,
+    &quot;legible&quot;: 259,
+    &quot;unreadable&quot;: 9
+  },
+  &quot;new_20_amounts_non_null&quot;: true,
+  &quot;A_confirmed_previously_flagged_amounts&quot;: {
+    &quot;cord_train_0102&quot;: &quot;29999&quot;,
+    &quot;cord_train_0338&quot;: &quot;22000&quot;,
+    &quot;cord_train_0541&quot;: &quot;30000&quot;
+  },
+  &quot;rd3_cross_branch_reuse&quot;: {
+    &quot;cord_train_0158&quot;: {
+      &quot;annotation_bytes_identical&quot;: false,
+      &quot;prior_sha256&quot;: &quot;6a0949281b9d1c4a3c2fddfba93bbad310bca9016a1fe93097ca611e21c29ba2&quot;,
+      &quot;new_sha256&quot;: &quot;87b69b18f7771788d9674aa048cd1641aad16880336f12ef996d42dd5788a1ea&quot;
+    },
+    &quot;cord_train_0373&quot;: {
+      &quot;annotation_bytes_identical&quot;: false,
+      &quot;prior_sha256&quot;: &quot;653b86e966482cc09d2fc55e5f0530d520768de9b70da961e26462d2a4b1b8e3&quot;,
+      &quot;new_sha256&quot;: &quot;859ff832d08324e78437a326056b0a2e29b7de14f3b6b5a2a997ff3552a5496e&quot;
+    },
+    &quot;cord_train_0381&quot;: {
+      &quot;annotation_bytes_identical&quot;: true,
+      &quot;prior_sha256&quot;: &quot;9bfa62ac04153788a69c1a0039d1c06c6936e688f7cabcf9ac035b0ce3f8a1a9&quot;,
+      &quot;new_sha256&quot;: &quot;9bfa62ac04153788a69c1a0039d1c06c6936e688f7cabcf9ac035b0ce3f8a1a9&quot;
+    },
+    &quot;cord_train_0400&quot;: {
+      &quot;annotation_bytes_identical&quot;: true,
+      &quot;prior_sha256&quot;: &quot;5458f4b395dc1cb0d8c5fb7bd59c54d83ed2cca1f13edcd11274ddcde61e4eed&quot;,
+      &quot;new_sha256&quot;: &quot;5458f4b395dc1cb0d8c5fb7bd59c54d83ed2cca1f13edcd11274ddcde61e4eed&quot;
+    },
+    &quot;cord_train_0506&quot;: {
+      &quot;annotation_bytes_identical&quot;: true,
+      &quot;prior_sha256&quot;: &quot;91e39f7f4146c8cdc4a572f110bace96955d722f5acd886a1381477f7b728471&quot;,
+      &quot;new_sha256&quot;: &quot;91e39f7f4146c8cdc4a572f110bace96955d722f5acd886a1381477f7b728471&quot;
+    },
+    &quot;cord_train_0536&quot;: {
+      &quot;annotation_bytes_identical&quot;: true,
+      &quot;prior_sha256&quot;: &quot;775c631820dfcf5c6d65cd4e9c9536e540dad7fb74c93a0ee5ab6ca07c88ae70&quot;,
+      &quot;new_sha256&quot;: &quot;775c631820dfcf5c6d65cd4e9c9536e540dad7fb74c93a0ee5ab6ca07c88ae70&quot;
+    },
+    &quot;cord_train_0541&quot;: {
+      &quot;annotation_bytes_identical&quot;: true,
+      &quot;prior_sha256&quot;: &quot;4c448460b0231fe85679485dac7d21352a6b12e26c3c67dad7f7646575730bcf&quot;,
+      &quot;new_sha256&quot;: &quot;4c448460b0231fe85679485dac7d21352a6b12e26c3c67dad7f7646575730bcf&quot;
+    },
+    &quot;cord_train_0579&quot;: {
+      &quot;annotation_bytes_identical&quot;: true,
+      &quot;prior_sha256&quot;: &quot;afe9fd3bb3381554c7ada0142ccf726ed05ac56dfbb518d3866fc9ce8c0d0705&quot;,
+      &quot;new_sha256&quot;: &quot;afe9fd3bb3381554c7ada0142ccf726ed05ac56dfbb518d3866fc9ce8c0d0705&quot;
+    },
+    &quot;cord_train_0595&quot;: {
+      &quot;annotation_bytes_identical&quot;: true,
+      &quot;prior_sha256&quot;: &quot;fa238075f15a3beaddb3f7abbd52916e4397199ba02b2efd13667a0ad682b9f8&quot;,
+      &quot;new_sha256&quot;: &quot;fa238075f15a3beaddb3f7abbd52916e4397199ba02b2efd13667a0ad682b9f8&quot;
+    }
+  },
+  &quot;A_task_mapping_count&quot;: 20,
+  &quot;visual_text_accuracy_certified&quot;: false,
+  &quot;manual_time_not_backfilled&quot;: true,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;locked_test_sha256&quot;: &quot;b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27&quot;,
+  &quot;test_content_opened&quot;: false,
+  &quot;training_started_by_this_check&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>结构与来源验收；保留A未全量逐字复读及工时未知披露，尚未开训。</div>
+<div class="meta">原始日志：output.log · SHA256：3cc3d08d812bb265788f79206485676910b173bced4d63784e057107a555dfc7</div></div></html>
