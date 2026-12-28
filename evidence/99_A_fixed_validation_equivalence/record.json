@@ -1,0 +1,17 @@
+{
+  "title": "A固定6图包与B验证版本一致性验收",
+  "meaning": "核对A ZIP预期摘要及19成员，逐字节比对6图/6标注，逐行核对157条JSONL和CSV真值，与原验证指纹保持一致。",
+  "limitation": "仅补充验证交付回执，不替换数据、不重启最终测试；C实际FB3复评和切换回滚记录仍待回传。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/accept_A_fixed_val_equivalence.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\A_to_B_C_FB3_fixed_val_6_v1.zip"
+  ],
+  "started_at": "2026-12-28T14:35:47.864555+00:00",
+  "finished_at": "2026-12-28T14:35:48.663794+00:00",
+  "exit_code": 0,
+  "log_sha256": "e99d35557b347f6280eaa0d55f202a32fa92ae4e182c5b025b8ac900ccccdcb8",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "ca4a55248359c4d8a5403be17d979700123b2af1d39c894e2658e1f12d38b1bf",
+  "captured_at": "2026-12-28T14:35:49.205460+00:00"
+}
