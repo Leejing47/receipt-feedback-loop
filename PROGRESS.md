@@ -112,7 +112,7 @@
 
 ## 下一步具体做什么
 
-**最新下一步（2026-12-28，FB3 交付后）：** A 已完成用户三份 FB3 确认 CSV 的归档校验、项目 11 写入与回读导出（任务 294–313，最终人工标注 274–293；20 图 417 框 = 407 可读 + 10 不可读，金额 20/20 非空），并构建自检 `ds-fb3-v1`（父 `ds-fb2-v1`，84 train / 6 val / 60 无真值 pool，150 图 / 90 标注 / 242 文件；ZIP 320,731,555 B，SHA256 `ca238eb68f22106608a3d851ad9955661fa0be3c2b64c34786547ad33b094138`）；交付文档 `docs/A_FB3复核完成与ds-fb3-v1交付_v1.md`，报告更新至 v7、答题纸并入版 v5（md+docx）。下一步由用户把 `ds-fb3-v1.zip` 与发件箱说明交 B 验收/训练（C 暂无需交锁定测试）；仍待回执：B 对 FB3 验收/训练结果、B/C 正式准入、统一锁定测试；A 不宣称 FB3 已验收/已训练。细节见 `docs/A_FB3复核完成与ds-fb3-v1交付_v1.md`。
+**最新下一步（2026-12-28，FB3 验收开训与 FB2 更正后）：** B 已回执 FB3 验收通过（A 提交 `8aab1b1`，ZIP/SHA/CRC/242 文件与 snapshot/samples 一致、`receipt_b validate` 退出 0、GPU 预检 1401 训练裁图/157 固定验证裁图）并启动正式 GPU 训练（尚未完成）；B 同时更正 A 回函误引的 FB2 数值：AP50 70.43%、GT 146/157（92.99%）、端到端 104/157（66.24%）、总额 4/6（66.67%，未达 80%）、全流程 22 分 41 秒；C 目标机 FB2 总额与 P95 未过（阈值 ≤20 秒，Torch 26.528/ONNX 30.558 秒均失败），C 实际准入失败项为总额和 P95；B 训练完成不等于 C 正式准入，不采用 `TOLERANCE_OK`/分分数/容差替代。A 已更新报告 v8、答题纸 v6（md+docx）并新增 `docs/evidence/A_fb3_acceptance_and_fb2_correction_v1.json`；发件箱更正回复 `data/handoffs/outbox/给B_FB3验收开训与FB2结果引用更正回复_20261228.md`（待用户发给 B）。A 不重做数据、不提前交锁定测试；下一步等 B 的 FB3 训练完成回执与 C 目标机复评，不宣称 FB3 已训练完成或获正式准入。
 
 **2026-12-28 FB3 人工确认与快照：** 用户交回三份 `a_fb3_*_filled.csv`，原件原样归档本地忽略目录 `data/handoffs/received_from_user/fb3_confirm_20261228/`（原件不改，reviewer 列空白按提交者补记在规范化审计）。新增 `scripts/apply_a_fb3_review.py`、`scripts/build_a_fb3_v1.py` 及 `docs/A_FB3复核完成与ds-fb3-v1交付_v1.md`，受跟踪证据 `docs/evidence/A_fb3_*.json/csv`；私人计划/导出/审计与快照/ZIP 不入 Git。20 张草稿 = 12 张复用 `ds-rd3-v1` 254 行 + 8 张 PaddleOCR 184 行，共 438 行；81 条不确定行 A 决定（确认可读 61 含改字 6、删除框 17、标记不可读 3）；整图检查通过 11/需修正 9，整图/文字共删 32 行、无合并、按备注补 11 框，最终 417 框 = 407 可读 + 10 不可读；`0777` 顶部 2 处模糊标记保留不可读并在交付披露，`0321` 三处文本按 A 回填原样写入。人工耗时保持 `null`，`visual_text_accuracy_certified=false`，未运行 B 的 `receipt_b validate`、未训练 FB3、未使用锁定测试。
 
@@ -138,3 +138,4 @@ Get-FileHash -Algorithm SHA256 -LiteralPath 'data/handoffs/a_to_c_pool_v1.zip'
 ```
 
 B 的结构验收命令为 `python -m receipt_b validate --snapshot data/snapshots/ds-r0-v1/snapshot.json`；本轮没有在 A 分支运行它，因为 A 分支不含 `receipt_b`。B 验收文件记录已实际运行且退出码 0。对 B/C 的最新代码，本轮只做只读分支和文件核查，没有宣称在本机重新通过全部测试。
+- 2026-12-28 FB3 验收开训与 FB2 引用更正：原样归档 B 的《给成员A_FB3验收开训与既有结果更正回执_20261228.md》到 `data/handoffs/received_from_B/FB3_accept_20261228/`（5,692B SHA256 `8b644b9d…355f`，本地忽略）；FB3 验收通过并已启动正式 GPU 训练（尚未完成，未给最终指标/bundle）。接受 B 对 FB2 数值与 C 目标机 P95 判读的更正，旧 A 回函《给B_FB3冻结名单与FB2证据链接回执确认_20261228.md》作废仅留历史；新增受跟踪证据 `docs/evidence/A_fb3_acceptance_and_fb2_correction_v1.json`；报告更新 `docs/report/A_报告初稿_v8.md`、答题纸 `docs/report/A_答题纸并入版_v6.md`/`.docx`（v7/v5 保留在 Git 历史），发件箱更正回复 `data/handoffs/outbox/给B_FB3验收开训与FB2结果引用更正回复_20261228.md`；不改数据、阈值、旧模型、已验收标签与锁测试。
