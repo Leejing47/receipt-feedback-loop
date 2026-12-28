@@ -1,0 +1,113 @@
+{
+  "status": "completed",
+  "model_version": "FB3",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+  "started_at": "2026-12-28T11:56:31.636044+00:00",
+  "training_finished_at": "2026-12-28T12:12:08.647947+00:00",
+  "finished_at": "2026-12-28T12:23:15.049343+00:00",
+  "training_and_OCR_export_seconds": 937.011903,
+  "whole_job_seconds": 1603.413299,
+  "results": {
+    "torch": {
+      "metrics": {
+        "yolo_map50": 0.6904815757756727,
+        "ocr_line_accuracy": 0.9554140127388535,
+        "end_to_end_accuracy": 0.6560509554140127,
+        "total_amount_accuracy": 0.6666666666666666,
+        "counts": {
+          "images": 6,
+          "ground_truth_boxes": 157,
+          "legible_gt_lines": 157,
+          "predicted_boxes": 148,
+          "matched_legible_lines": 111,
+          "gt_characters": 892,
+          "character_edits": 8,
+          "receipts_with_total_truth": 6
+        },
+        "error_counts": {
+          "missing_box": 46,
+          "wrong_box": 37,
+          "wrong_text": 8,
+          "total_amount": 2
+        }
+      },
+      "latency_p95_ms": 11062.927610008046,
+      "admission": {
+        "eligible": false,
+        "failed_checks": [
+          "yolo_map50",
+          "total_amount_accuracy"
+        ],
+        "model_version": "FB3",
+        "bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+        "backend": "torch",
+        "checked_at": "2026-12-28T12:41:52.990390+00:00",
+        "measurement_owner": "B",
+        "deployment_target_authoritative": false
+      }
+    },
+    "onnx": {
+      "metrics": {
+        "yolo_map50": 0.6904815757756727,
+        "ocr_line_accuracy": 0.9554140127388535,
+        "end_to_end_accuracy": 0.6560509554140127,
+        "total_amount_accuracy": 0.6666666666666666,
+        "counts": {
+          "images": 6,
+          "ground_truth_boxes": 157,
+          "legible_gt_lines": 157,
+          "predicted_boxes": 148,
+          "matched_legible_lines": 111,
+          "gt_characters": 892,
+          "character_edits": 8,
+          "receipts_with_total_truth": 6
+        },
+        "error_counts": {
+          "missing_box": 46,
+          "wrong_box": 37,
+          "wrong_text": 8,
+          "total_amount": 2
+        }
+      },
+      "latency_p95_ms": 10828.648944909219,
+      "admission": {
+        "eligible": false,
+        "failed_checks": [
+          "yolo_map50",
+          "total_amount_accuracy"
+        ],
+        "model_version": "FB3",
+        "bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+        "backend": "onnx",
+        "checked_at": "2026-12-28T12:41:52.995390+00:00",
+        "measurement_owner": "B",
+        "deployment_target_authoritative": false
+      }
+    }
+  },
+  "same_84_image_budget_FB3_minus_RD3_percentage_points": {
+    "yolo_map50": -0.07496815646382826,
+    "ocr_line_accuracy": 2.547770700636942,
+    "end_to_end_accuracy": 3.1847133757961776,
+    "total_amount_accuracy": 0.0
+  },
+  "FB3_minus_FB2_percentage_points": {
+    "yolo_map50": -1.3818925432889206,
+    "ocr_line_accuracy": 2.547770700636942,
+    "end_to_end_accuracy": -0.6369426751592355,
+    "total_amount_accuracy": 0.0
+  },
+  "actual_completed_models": [
+    "R0",
+    "RD1",
+    "RD2",
+    "RD3",
+    "FB1",
+    "FB2",
+    "FB3"
+  ],
+  "remaining_training_models": [],
+  "C_target_FB3_evaluation_completed": false,
+  "locked_test_opened": false
+}

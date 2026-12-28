@@ -107,6 +107,8 @@
 - `91_FB3_receipt_b_validate`：D盘冻结源码CLI实际validate退出0，84/6/60与固定验证指纹相符；不是训练结果。
 - `92_FB3_GPU_preflight`：冻结GPU worker预检通过，1401训练OCR裁图/157验证裁图，三轮FB历史、字典与初始权重检查通过。
 - `93_FB3_GPU_training_started`：核对正式最后一轮FB3工作进程、实际启动时点与D盘日志；当前6模型完成、FB3进行中，尚无七模型完成或最终测试结论。
+- `94_FB3_completed_seven_models_locked`：实际核对FB3完成退出0，归档7模型14行账本及同预算图，校验七个完整bundle并生成最终模型锁及C交付包；FB3检测/金额仍失败，未读取测试真值或声称C准入。
+- `95_seven_model_replay_and_final_test_plan`：从14组保留预测复算指标、84条逐图错误及双后端表，冻结接收test前的测试方案；核对A c653999更正证据。仅使用固定验证，最终100图测试与C最终验收尚未完成。
 
 在仓库根目录使用独立环境运行，例如：
 

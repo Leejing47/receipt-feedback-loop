@@ -1,0 +1,124 @@
+{
+  "schema_version": "a_fb3_acceptance_and_fb2_correction_v1",
+  "recorded_at": "2026-12-28T12:14:12.404378+00:00",
+  "receipt": {
+    "from": "B",
+    "to": "A",
+    "title": "给成员A_FB3验收开训与既有结果更正回执_20261228",
+    "archived_local_path": "data/handoffs/received_from_B/FB3_accept_20261228/给成员A_FB3验收开训与既有结果更正回执_20261228.md",
+    "bytes": 5692,
+    "sha256": "8b644b9d798d34d606217094e45540369e505c95c34654a6c70b4a3349da355f",
+    "note": "B 回执原文原样归档在本地忽略目录，不入 Git；本证据为可跟踪摘要。"
+  },
+  "fb3_acceptance": {
+    "accepted_by_B": true,
+    "a_commit_referenced_by_B": "8aab1b13cfe997978ed8d1128ef84d12bea5abb9",
+    "bundle_sha256": "ca238eb68f22106608a3d851ad9955661fa0be3c2b64c34786547ad33b094138",
+    "zip_bytes": 320731555,
+    "zip_crc_ok": true,
+    "zip_file_count": 242,
+    "snapshot_sha256": "8b8c77caed7d5085b2c8d784840a7867df05013162f2a1c5c10ac04ecbfde145",
+    "samples_sha256": "2180fde69334b7d1b2323fc0d34dd28895220227a2c04ed638dbe91d3b4e78df",
+    "parent_version": "ds-fb2-v1",
+    "counts": {
+      "train": 84,
+      "val": 6,
+      "pool": 60
+    },
+    "new_20": {
+      "boxes": 417,
+      "legible": 407,
+      "unreadable": 10,
+      "amounts_non_null": 20
+    },
+    "existing_70_annotations_byte_unchanged": true,
+    "locked_test_untouched": true,
+    "receipt_b_validate_exit_code": 0,
+    "gpu_preflight": {
+      "passed": true,
+      "train_ocr_crops": 1401,
+      "fixed_val_crops": 157
+    },
+    "training": {
+      "started": true,
+      "completed": false,
+      "status_note": "B 回执仅确认 FB3 验收通过并启动正式 GPU 训练；当前 6 模型完成、FB3 进行中，未给出 FB3 最终指标或 bundle。"
+    },
+    "a_disclosures_preserved_by_B": [
+      "visual_text_accuracy_certified=false",
+      "actual_manual_seconds=null",
+      "高置信自动行与复用先验未全部逐行重转写",
+      "0777 模糊框处理与 0321 由 A 确认的文本原样保留",
+      "B 未在训练副本中静默纠字或修改已构建快照",
+      "不追加 CSV 重传、实名签名或重复审批关卡"
+    ],
+    "a_confirmed_amounts_checked_by_B": {
+      "cord_train_0544": "196000",
+      "cord_train_0695": "20000",
+      "cord_train_0147": "17000",
+      "cord_train_0295": "20000"
+    }
+  },
+  "fb2_correction": {
+    "reason": "A 的《给B_FB3冻结名单与FB2证据链接回执确认_20261228.md》引用了与 B 归档不符的 FB2 数值；B 重新读取相同 bundle 9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3 的实际结果及未改协议后更正。",
+    "authority": "B 归档指标优先；本证据与报告 v8、答题纸 v6 均按 B 实际归档更正，旧版保留在 Git 历史中。",
+    "bundle_sha256": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3",
+    "corrected_values": [
+      {
+        "item": "FB2 AP50",
+        "a_reply_written": "70.55%",
+        "b_actual_archived": "70.43%"
+      },
+      {
+        "item": "FB2 GT 框内严格文字",
+        "a_reply_written": "149/157",
+        "b_actual_archived": "146/157（92.99%）"
+      },
+      {
+        "item": "FB2 端到端严格整行",
+        "a_reply_written": "99/157",
+        "b_actual_archived": "104/157（66.24%）"
+      },
+      {
+        "item": "FB2 总额正确率",
+        "a_reply_written": "5/6",
+        "b_actual_archived": "4/6（66.67%），未达 80% 门槛"
+      },
+      {
+        "item": "FB2 全流程耗时",
+        "a_reply_written": "24分59秒",
+        "b_actual_archived": "22分41秒"
+      },
+      {
+        "item": "C 目标机 P95",
+        "a_reply_written": "26.528/30.558秒“通过”",
+        "b_actual_archived": "阈值仍为 ≤20 秒，Torch 26.528 秒与 ONNX 30.558 秒两个后端均失败"
+      }
+    ],
+    "corrected_conclusions": [
+      "FB2 B 机固定验证不是四项均达标：总额 4/6（66.67%）未达门槛，AP50/GT/端到端通过。",
+      "TOLERANCE_OK、金额容差及“分分数通过”不是冻结协议与原始评估的结论，不引入新容差替代严格指标。",
+      "C 对 FB2 的实际准入失败项为总额和 P95；B 六模型训练完成不等于 C 六模型正式准入。",
+      "保留 B/C 机器计时差异，不把 A 回函中旧数值作为已验收结果。"
+    ],
+    "cited_b_commits": {
+      "fb3_data_acceptance_and_training_start": "3639862",
+      "fb2_completion": "4d326d0",
+      "c_target_fb2_reevaluation": "0cc2e13"
+    },
+    "does_not_change": "不改旧模型、数据、阈值、已验收标签、FB3 数据验收结论或已冻结快照。"
+  },
+  "actions_taken_by_A": {
+    "report_updated_to": "docs/report/A_报告初稿_v8.md",
+    "answersheet_updated_to": "docs/report/A_答题纸并入版_v6.md",
+    "answersheet_docx_updated_to": "docs/report/A_答题纸并入版_v6.docx",
+    "superseded_reports_kept_in_git_history": [
+      "docs/report/A_报告初稿_v7.md",
+      "docs/report/A_答题纸并入版_v5.md",
+      "docs/report/A_答题纸并入版_v5.docx"
+    ],
+    "correction_reply_local_ignored": "data/handoffs/outbox/给B_FB3验收开训与FB2结果引用更正回复_20261228.md",
+    "data_rework_needed": false,
+    "next": "等待 B 的 FB3 训练完成回执；FB3 完成后再由 B 交 C 作实际目标机复评；A 不提前交锁定测试，不宣称 FB3 已训练完成或获正式准入。"
+  }
+}

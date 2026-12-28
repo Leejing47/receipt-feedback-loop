@@ -1,0 +1,16 @@
+{
+  "title": "FB3全流程完成、七模型汇总与最终模型锁定",
+  "meaning": "实际核对FB3完成退出0和双后端结果，生成7模型14行账本与同预算图，冻结七个真实bundle并准备C模型包。",
+  "limitation": "这是B机器固定验证，不是最终测试或C正式准入；FB3检测与金额仍未过线，锁定测试真值尚未读取。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/finalize_FB3.py"
+  ],
+  "started_at": "2026-12-28T12:41:52.734859+00:00",
+  "finished_at": "2026-12-28T12:41:55.459806+00:00",
+  "exit_code": 0,
+  "log_sha256": "8966b3fbbdd993bf41580acc8a24912357cb3434b9fdbbb69b47fc7b80f8739e",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "4873940c19724494105e12bf06c02f7b417fdd7b332ad89d64f920b4f3fb9204",
+  "captured_at": "2026-12-28T12:41:56.014631+00:00"
+}

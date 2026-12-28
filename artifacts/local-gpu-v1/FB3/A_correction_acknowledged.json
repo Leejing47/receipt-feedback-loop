@@ -1,0 +1,9 @@
+{
+  "received_at": "2026-12-28T12:48:45.237497+00:00",
+  "A_commit": "c6539996db6353825ea290449d5d536c3f96c8ac",
+  "A_accepts_original_FB2_metrics_and_20_second_P95_gate": true,
+  "A_withdraws_incorrect_tolerance_and_all_C_models_passed_claims": true,
+  "A_reports_report_version": "v8",
+  "A_reports_answer_sheet_version": "v6",
+  "no_frozen_data_models_protocol_or_metrics_changed": true
+}

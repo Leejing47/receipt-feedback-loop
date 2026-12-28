@@ -1,0 +1,16 @@
+{
+  "title": "七模型原始预测复算与最终测试方案冻结",
+  "meaning": "从14组保留预测重算严格指标和逐图错误，生成同机双后端质量/时延/体积表，冻结测试方案并核对A更正证据。",
+  "limitation": "只读固定验证数据；尚未接收或评估锁定100图测试集，C最终模型实机准入与闭环仍待回传。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/build_seven_model_audit.py"
+  ],
+  "started_at": "2026-12-28T12:48:41.744331+00:00",
+  "finished_at": "2026-12-28T12:48:45.260478+00:00",
+  "exit_code": 0,
+  "log_sha256": "623de8bca462b6baa0f044b6eeb41d738bb0c7401e5f6ebed0b1d79cc03669d5",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "58a06972e9bbfe410fcf8acdb823011142f75f18a82b27322e04da31b7750ae6",
+  "captured_at": "2026-12-28T12:48:45.736446+00:00"
+}

@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>七模型原始预测复算与最终测试方案冻结</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>七模型原始预测复算与最终测试方案冻结</h1>
+<div class="meta">开始 UTC：2026-12-28T12:48:41.744331+00:00<br>结束 UTC：2026-12-28T12:48:45.260478+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>从14组保留预测重算严格指标和逐图错误，生成同机双后端质量/时延/体积表，冻结测试方案并核对A更正证据。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/build_seven_model_audit.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-28T12:48:42.801910+00:00&quot;,
+  &quot;primary_models&quot;: 7,
+  &quot;backend_results_replayed&quot;: 14,
+  &quot;sample_backend_rows&quot;: 84,
+  &quot;all_metrics_reproduced_from_retained_predictions&quot;: true,
+  &quot;all_error_counts_sum_to_original_metrics&quot;: true,
+  &quot;operating_confidence&quot;: 0.25,
+  &quot;AP_floor&quot;: 0.001,
+  &quot;private_amount_cases_file&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\analysis\\seven-model-validation\\amount-error-cases.json&quot;,
+  &quot;private_amount_cases_sha256&quot;: &quot;779648962372d3cb0e6ebffceac78885f4fa26f44a2408538f36269ab5ae26df&quot;,
+  &quot;FB3_amount_error_samples&quot;: [
+    &quot;cord_train_0000&quot;,
+    &quot;cord_train_0553&quot;
+  ],
+  &quot;locked_test_content_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>只读固定验证数据；尚未接收或评估锁定100图测试集，C最终模型实机准入与闭环仍待回传。</div>
+<div class="meta">原始日志：output.log · SHA256：623de8bca462b6baa0f044b6eeb41d738bb0c7401e5f6ebed0b1d79cc03669d5</div></div></html>

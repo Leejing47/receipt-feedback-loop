@@ -1,0 +1,39 @@
+{
+  "schema_version": "receipt-final-evaluation-plan-v1",
+  "created_at": "2026-12-28T12:48:42.808911+00:00",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "final_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "primary_models": [
+    "R0",
+    "FB1",
+    "FB2",
+    "FB3",
+    "RD1",
+    "RD2",
+    "RD3"
+  ],
+  "primary_test_backend": "torch",
+  "test_images_expected": 100,
+  "quality_evaluation": "one full locked-test evaluation per model using frozen receipt_b evaluate",
+  "quality_metrics": [
+    "yolo_map50",
+    "ocr_line_accuracy",
+    "ocr_cer",
+    "end_to_end_accuracy",
+    "total_amount_accuracy"
+  ],
+  "confidence": 0.25,
+  "AP_floor": 0.001,
+  "match_iou": 0.5,
+  "postprocess_version": "idr-total-v1",
+  "detector_device": "cpu",
+  "ocr_device": "cpu",
+  "cpu_threads": 4,
+  "amount_unknown_truth": "keep images; exclude only null amount from amount denominator and report denominator",
+  "test_quality_ledger": "separate test-quality ledger; never mix fixed-validation latency into test measurements",
+  "Torch_ONNX_quality_latency_size_comparison": "completed on identical fixed validation input and B CPU4; C target replay separate",
+  "test_based_tuning_or_model_changes_allowed": false,
+  "test_truth_received": false
+}
