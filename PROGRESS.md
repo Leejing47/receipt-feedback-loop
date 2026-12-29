@@ -1,10 +1,14 @@
-# A/B/C integration work (2026-12-29)
+# A/B/C整合版进度（2026-12-29）
 
-- B final result archive and C service are present in this integration checkout.
-- A data scripts and documents are imported; README and ignore conflicts were reconciled.
-- Current work: dependency setup and combined tests. Main is not yet published by this step.
-- Frozen models, data, protocols and measured results are unchanged.
-- Next: run checks, update unified startup documentation, and merge through GitHub.
+本节覆盖下方A分支旧历史状态；远端合并记录以GitHub的集成PR和main提交为准。
+
+- **已完成：** A数据脚本/证据索引、B receipt_b与七模型最终结果、C FastAPI与网页已合入同一集成工作树；README和.gitignore冲突已解决，三方提交历史和原分支保留。
+- **验证：** 135个Python文件语法检查通过；B/C联合90项测试通过，14条依赖弃用提示；真实本机HTTP网页/health/config/queue/合成上传预测/图片回读均200，临时服务已关闭。测试使用Mock和合成图片，不冒充C实机OCR复评。
+- **当前交付：** 统一安装和启动见[整合版说明](docs/统一启动与合并验收_20261229.md)，检查细节见[合并核验记录](docs/evidence/main-integration-20261229.json)及evidence/105、106。
+- **仍未完成：** C收到六图后的FB3目标机复评和真实切换/回滚回传；报告并入100图最终结果、非测试截图收集、首页与提交素材核对。
+- **已知限制：** 七模型最终测试已完成但效果仍有差距，原固定门槛和生产拒绝保留；A效率材料仍为12图描述性试验，未补成原20图正式设计。
+- **修改的重要文件：** .gitignore、README.md、README_C.md、PROGRESS.md、HANDOFF.md、DECISIONS.md及统一启动说明；三方业务源码、冻结模型、数据和实测指标未改。
+- **下一步：** 从main检出整合版，按说明启动并取得C剩余实机材料，完成最终报告/素材交付；不重新训练或按测试成绩改门槛。
 
 ---
 

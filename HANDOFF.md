@@ -1,3 +1,13 @@
+# A/B/C整合版交接（2026-12-29）
+
+当前集成代码已同时包含receipt_b、service与A数据脚本。请先读[统一安装与启动说明](docs/统一启动与合并验收_20261229.md)和[本次核验结果](docs/evidence/main-integration-20261229.json)。90项联合测试和Mock本机HTTP检查均通过；真实OCR模型依赖和C目标机测量继续独立验收。
+
+合并后用源码 `pip install -e .`，不必为服务重装旧0.1.1联调wheel；A的Label Studio/OCR环境保持独立。模型和数据继续受控交付。三方业务实现、冻结源码和原七模型指标未修改；主分支代码集中不等同于未达标模型获准生产。
+
+以下内容为A分支早期交接历史。其“本机不含receipt_b/service”“最终测试未运行”“等待RD1/RD2”等描述不代表本整合版当前状态，最新待办以PROGRESS顶部及B最终待办为准。
+
+---
+
 # 项目交接与启动说明
 
 核查时间：2026-12-25 UTC。先读 [AGENTS.md](AGENTS.md)、[PROGRESS.md](PROGRESS.md)、[DECISIONS.md](DECISIONS.md)。本文件记录可从现有代码和本机文件核对的状态；B/C 分支中的运行结果有各自证据，但本次未在 A 的环境重跑 B/C 全套测试。以下 RD1 更新覆盖旧 R0 等待状态，旧提交号仅为历史时点；**最新状态以本顶部「RD2 完成与 ds-rd2-v1 交付」及 `docs/A_RD2完成与ds-rd2-v1交付_v1.md` 为准**。

@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-29T09:23:35.130576+00:00",
+  "status": "local_integration_validated",
+  "target_branch": "main",
+  "base_main_commit": "1b1f4d2a0d689472b807e845b83517f364229a4c",
+  "source_heads": {
+    "A": "88f34093d63d25002736497aef1f5fc73bd4fe76",
+    "B": "73dbcd5a233b1e1fbaf54406f5dfbca75b8dfa50",
+    "C": "1767b067f94d91bf4b8292aeea48e5094248e98f"
+  },
+  "all_source_heads_in_merge_history": true,
+  "unchanged_role_files_verified": {
+    "A": 93,
+    "B": 262,
+    "C": 8
+  },
+  "tests_passed": 90,
+  "test_failures": 0,
+  "dependency_deprecation_warnings": 14,
+  "HTTP_smoke": "page health config queue synthetic-upload predict image-readback all HTTP200; temporary server stopped",
+  "HTTP_smoke_model": "R0-mock",
+  "real_model_target_validation_claimed": false,
+  "environment": {
+    "numpy": "1.26.4",
+    "Pillow": "10.4.0",
+    "PyYAML": "6.0.2",
+    "matplotlib": "3.9.4",
+    "pytest": "8.3.5",
+    "fastapi": "0.170.1",
+    "starlette": "1.11.2",
+    "httpx": "0.29.0",
+    "uvicorn": "0.58.0",
+    "python-multipart": "0.0.37"
+  },
+  "dependency_setup": "D-drive isolated web dependencies with read-only reuse of existing B base packages",
+  "conflicts_resolved": [
+    ".gitignore union of A/B/C local paths",
+    "README retains B final results and adds A/C/unified entry links"
+  ],
+  "frozen_experiment_model_data_protocol_or_metrics_changed": false,
+  "original_working_directory_and_untracked_user_files_preserved": true,
+  "feature_branches_deleted": false
+}
