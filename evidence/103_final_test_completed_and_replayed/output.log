@@ -1,0 +1,108 @@
+{
+  "status": "completed_and_audited",
+  "finished_at": "2026-12-29T06:02:03.145565+00:00",
+  "models": 7,
+  "saved_prediction_sets_replayed": 7,
+  "private_per_image_rows": 700,
+  "public_output": "C:\\Users\\\u674e\u5510\u71b9\\Desktop\\\u4f5c\u4e1a\\\u4eba\u5de5\u667a\u80fd\u5b9e\u8bad\\\u5927\u4f5c\u4e1a\\\u5c0f\u7968\\artifacts\\local-gpu-v1\\seven-model-final-test",
+  "raw_test_content_uploaded": false,
+  "metrics": [
+    {
+      "model_version": "R0",
+      "train_images": 24,
+      "yolo_map50": 0.23460019497436338,
+      "ocr_line_accuracy": 0.6384905660377358,
+      "end_to_end_accuracy": 0.3660377358490566,
+      "total_amount_accuracy": 0.7127659574468085,
+      "ocr_cer": 0.0822657320119249,
+      "GT_OCR_correct": 846,
+      "end_to_end_correct": 485,
+      "total_correct": 67,
+      "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c"
+    },
+    {
+      "model_version": "FB1",
+      "train_images": 44,
+      "yolo_map50": 0.2822705526873878,
+      "ocr_line_accuracy": 0.6196226415094339,
+      "end_to_end_accuracy": 0.4294339622641509,
+      "total_amount_accuracy": 0.723404255319149,
+      "ocr_cer": 0.08492466360486665,
+      "GT_OCR_correct": 821,
+      "end_to_end_correct": 569,
+      "total_correct": 68,
+      "bundle_sha256": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313"
+    },
+    {
+      "model_version": "FB2",
+      "train_images": 64,
+      "yolo_map50": 0.28629079548759406,
+      "ocr_line_accuracy": 0.6641509433962264,
+      "end_to_end_accuracy": 0.4550943396226415,
+      "total_amount_accuracy": 0.7340425531914894,
+      "ocr_cer": 0.08379663201998228,
+      "GT_OCR_correct": 880,
+      "end_to_end_correct": 603,
+      "total_correct": 69,
+      "bundle_sha256": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3"
+    },
+    {
+      "model_version": "FB3",
+      "train_images": 84,
+      "yolo_map50": 0.2785040033219689,
+      "ocr_line_accuracy": 0.6143396226415094,
+      "end_to_end_accuracy": 0.43471698113207546,
+      "total_amount_accuracy": 0.7021276595744681,
+      "ocr_cer": 0.08790588993634679,
+      "GT_OCR_correct": 814,
+      "end_to_end_correct": 576,
+      "total_correct": 66,
+      "bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c"
+    },
+    {
+      "model_version": "RD1",
+      "train_images": 44,
+      "yolo_map50": 0.2853402166925914,
+      "ocr_line_accuracy": 0.6354716981132076,
+      "end_to_end_accuracy": 0.4332075471698113,
+      "total_amount_accuracy": 0.7127659574468085,
+      "ocr_cer": 0.08121827411167512,
+      "GT_OCR_correct": 842,
+      "end_to_end_correct": 574,
+      "total_correct": 67,
+      "bundle_sha256": "a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f"
+    },
+    {
+      "model_version": "RD2",
+      "train_images": 64,
+      "yolo_map50": 0.2793012260778862,
+      "ocr_line_accuracy": 0.6377358490566037,
+      "end_to_end_accuracy": 0.4490566037735849,
+      "total_amount_accuracy": 0.723404255319149,
+      "ocr_cer": 0.0825074530658287,
+      "GT_OCR_correct": 845,
+      "end_to_end_correct": 595,
+      "total_correct": 68,
+      "bundle_sha256": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655"
+    },
+    {
+      "model_version": "RD3",
+      "train_images": 84,
+      "yolo_map50": 0.28683210778255963,
+      "ocr_line_accuracy": 0.6528301886792452,
+      "end_to_end_accuracy": 0.4656603773584906,
+      "total_amount_accuracy": 0.7553191489361702,
+      "ocr_cer": 0.08113770042704053,
+      "GT_OCR_correct": 865,
+      "end_to_end_correct": 617,
+      "total_correct": 71,
+      "bundle_sha256": "b520a2490aaf71b7efdf38b492d5044852b23402b667f0d9bb396e304ec2322a"
+    }
+  ],
+  "same_budget_FB3_minus_RD3_pp": {
+    "yolo_map50": -0.8328104460590735,
+    "ocr_line_accuracy": -3.849056603773582,
+    "end_to_end_accuracy": -3.0943396226415123,
+    "total_amount_accuracy": -5.319148936170215
+  }
+}

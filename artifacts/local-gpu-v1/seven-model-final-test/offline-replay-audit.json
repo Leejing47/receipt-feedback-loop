@@ -1,0 +1,55 @@
+{
+  "checked_at": "2026-12-29T06:18:17.289208+00:00",
+  "status": "all_final_metrics_reproduced",
+  "model_count": 7,
+  "full_inference_reruns": 0,
+  "saved_prediction_sets_replayed": 7,
+  "private_per_image_error_rows": 700,
+  "all_error_sums_match": true,
+  "preserved_result_sha256": {
+    "R0": {
+      "metrics.json": "c6b614e6ebfdf983f3c2f6d9141ef329cfe820502249d3d32d11229c583219bb",
+      "predictions.jsonl": "0caeb1f7e04093df42d61bc5397112c26c890b2a0a3e6d0df0e7c0be54101bf8",
+      "gt_crop_predictions.jsonl": "262bd35f92308a3da3c1f654b27dacd824aeaf61840c901e4c45e6a5251f5025"
+    },
+    "FB1": {
+      "metrics.json": "a499b7835c7c196f85fc5b4fff939021dba58a68db4d6840a068adca44050817",
+      "predictions.jsonl": "31baf0b81ae8626a41ca3c44183d7df48c99d5eea65eca06fe0b7206b6e6a21e",
+      "gt_crop_predictions.jsonl": "00b84c66c8ae74f8dab25e1b8a0f16964f608a9a5faa1dfff5eb298fb612d2f9"
+    },
+    "FB2": {
+      "metrics.json": "ad9f7e8b90ba86bef79fefd5fc8b83e932ad2fce35734f670b434a19c26245bf",
+      "predictions.jsonl": "a16ebe882f8770d345974f5689635b44e33e93fa510dbd2cdd2f1af96ff13655",
+      "gt_crop_predictions.jsonl": "df072899229726c6f910f3be9fdb752a90281db887cbe34add48f1b93a547d5e"
+    },
+    "FB3": {
+      "metrics.json": "5e2280a4a270e87dcdbad525801173e55406151588f43ad8491ce893e3ea7830",
+      "predictions.jsonl": "9d739daca42df30751c822828459548b318d76b3188729fb91137d4b13dfbf82",
+      "gt_crop_predictions.jsonl": "5db70bf8b9094177ae578d62b954d2afd96408831bf502f7c3c6ea432c74992d"
+    },
+    "RD1": {
+      "metrics.json": "a2be895bb9b05da65fb76832b2c2568316b4d6bfb6b72c7832a3fdb40c0b0653",
+      "predictions.jsonl": "8112631cec059d6d3c1a99e026df3d2d4c20f71f7e8b433a4be1c6536ae04447",
+      "gt_crop_predictions.jsonl": "d1bdf3ba81b7bf36a61719291570329c99128bfee1f25ac4e9f5f0f8be38a942"
+    },
+    "RD2": {
+      "metrics.json": "ecc047ab0694e3a1daee0c842270a21df1208a53c11b04dd9582db5f6bae7bee",
+      "predictions.jsonl": "ffdace427822af0a01748f176ff6756581e6afba1c06ff1094fc03ab1246f9fd",
+      "gt_crop_predictions.jsonl": "a5cb8d31f8b20710b0b8635a8bcddbfb2af05697514b566001457ffa07022c76"
+    },
+    "RD3": {
+      "metrics.json": "132359ddac094de8f0aceb190fad17a54e34ad80c721f7979017ed8e88f6ef77",
+      "predictions.jsonl": "e4640702f91afde13e5476d86c4b61c3379f65bfd81b7fc77c864b9f743bd594",
+      "gt_crop_predictions.jsonl": "f1d0e377e96eeb38c26badec8504585843a2db4a1272ae84f8fcc75a47a875f6"
+    }
+  },
+  "original_source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "frozen_plan_file_sha256": "33acae7c2b9c94071630b4a49a3d4e3c509721a30b403995e17bb072a848f660",
+  "final_model_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d",
+  "private_per_image_errors": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\analysis\\seven-model-final-test\\per-image-errors.csv",
+  "private_per_image_errors_sha256": "82a338284c9f003a42f07d5878ba0e12db7bbe8585995b586ca1a0eb8a247e87",
+  "private_amount_cases": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\analysis\\seven-model-final-test\\amount-error-cases.json",
+  "private_amount_cases_sha256": "5a1a4fad88864f5dd8526e57372b6487af9471269167a73416e3947cd857fc96",
+  "raw_test_content_uploaded": false,
+  "source_models_protocol_or_thresholds_changed": false
+}

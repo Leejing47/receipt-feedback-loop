@@ -1,0 +1,16 @@
+{
+  "title": "七模型最终测试完成与保存预测复算",
+  "meaning": "核对七模型100图最终结果和原权重/源码/测试锁，从保存预测复算全部严格指标及700条逐图错误；独立归档测试账本、同预算差值与图表，保留原始结果。",
+  "limitation": "本次复算不重新推理、不修改模型或阈值；测试效果不能替代固定验证准入，100图真值和逐图预测/金额案例仅留D盘，不表示C实机验收完成。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/archive_final_test_results.py"
+  ],
+  "started_at": "2026-12-29T06:18:12.184854+00:00",
+  "finished_at": "2026-12-29T06:18:18.423566+00:00",
+  "exit_code": 0,
+  "log_sha256": "1a4609a384bbff883bda0e97e73a88e91da4c7e7b44d6a56d7cc4004e5257627",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "68bc0356d283805304fc36489eaf2bbfc19629d66bca005db70cee9f0036af66",
+  "captured_at": "2026-12-29T06:18:19.043589+00:00"
+}
