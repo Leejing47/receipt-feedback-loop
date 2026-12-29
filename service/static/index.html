@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>小票识别与反馈闭环 · 成员 C 服务</title>
+  <style>
+    :root {
+      --bg: #f4f7fa; --card: #ffffff; --ink: #17212b; --muted: #64748b;
+      --line: #e2e8f0; --brand: #0f766e; --brand-2: #14b8a6; --brand-soft: #ccfbf1;
+      --warn: #b45309; --warn-soft: #fef3c7; --danger: #b91c1c; --danger-soft: #fee2e2;
+      --ok: #15803d; --ok-soft: #dcfce7; --shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+           background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.55; }
+    header { background: linear-gradient(120deg, #0f3f3a, #0f766e 55%, #14b8a6);
+             color: #fff; padding: 18px 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    header h1 { font-size: 19px; margin: 0; font-weight: 600; letter-spacing: .5px; }
+    header .sub { font-size: 12px; opacity: .82; margin-top: 2px; }
+    .health { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .pill { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28);
+            padding: 5px 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; }
+    .pill.dot::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+                        background: #86efac; margin-right: 6px; vertical-align: 1px; }
+    nav { display: flex; gap: 4px; padding: 0 28px; background: #fff; border-bottom: 1px solid var(--line);
+          position: sticky; top: 0; z-index: 10; }
+    nav button { background: none; border: none; padding: 13px 18px; font-size: 14px; cursor: pointer;
+                 color: var(--muted); border-bottom: 2px solid transparent; font-family: inherit; }
+    nav button.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+    main { padding: 22px 28px 60px; max-width: 1440px; margin: 0 auto; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .grid { display: grid; grid-template-columns: minmax(380px, 1.05fr) minmax(420px, 1fr); gap: 20px; }
+    @media (max-width: 1080px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+            padding: 18px 20px; margin-bottom: 18px; }
+    .card h2 { font-size: 15px; margin: 0 0 12px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .card h2 .tag { font-size: 11px; font-weight: 500; color: var(--brand); background: var(--brand-soft);
+                    padding: 2px 8px; border-radius: 999px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .drop { border: 2px dashed #94a3b8; border-radius: 12px; padding: 26px 16px; text-align: center;
+            color: var(--muted); cursor: pointer; transition: .15s; background: #f8fafc; }
+    .drop:hover, .drop.over { border-color: var(--brand-2); background: #f0fdfa; color: var(--brand); }
+    .drop strong { color: var(--ink); }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .row + .row { margin-top: 10px; }
+    label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); flex: 1; min-width: 150px; }
+    input[type=text], input[type=number], input[type=password], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit;
+      font-size: 13px; color: var(--ink); background: #fff; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(20,184,166,.15); }
+    textarea { resize: vertical; min-height: 64px; }
+    button.btn { border: 1px solid transparent; border-radius: 9px; padding: 9px 16px; font-size: 13px; cursor: pointer;
+                 font-family: inherit; font-weight: 600; transition: .12s; background: var(--brand); color: #fff; }
+    button.btn:hover { background: #115e59; }
+    button.btn:disabled { opacity: .5; cursor: not-allowed; }
+    button.btn.ghost { background: #fff; color: var(--brand); border-color: #99f6e4; }
+    button.btn.ghost:hover { background: #f0fdfa; }
+    button.btn.small { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    button.btn.warn { background: #d97706; }
+    button.btn.warn:hover { background: #b45309; }
+    button.btn.dark { background: #334155; }
+    button.btn.dark:hover { background: #1e293b; }
+    .viewport { position: relative; margin-top: 12px; border-radius: 10px; overflow: hidden; background: #e2e8f0;
+                display: inline-block; max-width: 100%; line-height: 0; }
+    .viewport img { max-width: 100%; max-height: 560px; display: block; }
+    .viewport svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .viewport svg rect { fill: rgba(20,184,166,.10); stroke: #0d9488; stroke-width: 2; vector-effect: non-scaling-stroke;
+                         cursor: pointer; }
+    .viewport svg rect.hl { fill: rgba(217,119,6,.22); stroke: #d97706; stroke-width: 3; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; background: #f8fafc; position: sticky; top: 0; }
+    tbody tr:hover { background: #f8fafc; }
+    tr.hl { background: #fef3c7 !important; }
+    .table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .stat-grid { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; box-shadow: var(--shadow); }
+    .stat .num { font-size: 26px; font-weight: 700; line-height: 1.2; }
+    .stat .lbl { font-size: 12px; color: var(--muted); }
+    .stat.pending .num { color: var(--warn); }
+    .stat.pushed .num { color: #1d4ed8; }
+    .stat.reviewed .num { color: var(--ok); }
+    .stat.retry .num { color: var(--danger); }
+    .stat.correct .num { color: var(--brand); }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+    .badge.pending { background: var(--warn-soft); color: var(--warn); }
+    .badge.pushed { background: #dbeafe; color: #1d4ed8; }
+    .badge.reviewed, .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.retry, .badge.fail { background: var(--danger-soft); color: var(--danger); }
+    .badge.correct { background: var(--brand-soft); color: var(--brand); }
+    .badge.mock, .badge.integration_only, .badge.switched { background: #e0e7ff; color: #3730a3; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 99; max-width: 460px; padding: 12px 16px;
+             border-radius: 10px; box-shadow: 0 12px 30px rgba(15,23,42,.18); font-size: 13px; display: none;
+             background: #0f172a; color: #fff; white-space: pre-wrap; }
+    .toast.show { display: block; }
+    .toast.err { background: #991b1b; }
+    .toast.ok { background: #065f46; }
+    .total { font-size: 24px; font-weight: 700; color: var(--brand); }
+    .kv { display: grid; grid-template-columns: 118px 1fr; gap: 6px 10px; font-size: 12.5px; }
+    .kv dt { color: var(--muted); }
+    .kv dd { margin: 0; word-break: break-all; }
+    .checkbox { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+    .checkbox input { width: auto; }
+    .hint { background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; padding: 9px 12px; border-radius: 9px; font-size: 12.5px; }
+    .hint.warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .empty { color: var(--muted); text-align: center; padding: 26px 10px; font-size: 13px; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>小票识别与反馈闭环 · 成员 C 在线服务</h1>
+    <div class="sub">上传小票 → 文本框 + 逐行文字 + 合计金额 → 反馈回流 → 队列推送 → 模型切换 / 回滚</div>
+  </div>
+  <div class="health" id="healthBar"><span class="pill">加载中…</span></div>
+</header>
+<div id="experimentBanner" style="display:none;background:#b45309;color:#fff;padding:9px 28px;font-size:13px;font-weight:600;">
+  受控实验入口（未准入）：当前模型未通过生产准入，仅用于真实预测与人工错误反馈采集，不得作为正式上线结果。
+</div>
+
+<nav>
+  <button data-tab="recognize" class="active">识别与反馈</button>
+  <button data-tab="queue">反馈队列</button>
+  <button data-tab="deploy">模型部署</button>
+</nav>
+
+<main>
+  <!-- =================== TAB 1: recognize =================== -->
+  <section class="tab active" id="tab-recognize">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>① 上传小票 <span class="tag">POST /predict</span></h2>
+          <div class="drop" id="dropZone">
+            <div style="font-size:30px;line-height:1;">🧾</div>
+            <div style="margin-top:6px"><strong>点击选择</strong> 或把图片拖到这里</div>
+            <div class="muted" style="margin-top:4px">支持 png / jpg / bmp / webp，不超过 20 MB</div>
+          </div>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="row" style="margin-top:12px">
+            <label class="field" style="max-width:220px">sample_id（可选）
+              <input type="text" id="sampleIdInput" placeholder="如 cord_train_0026" />
+            </label>
+            <div style="align-self:flex-end;padding-bottom:1px">
+              <button class="btn" id="predictBtn" disabled>开始识别</button>
+            </div>
+          </div>
+          <div class="muted" id="fileInfo" style="margin-top:8px"></div>
+          <div class="viewport" id="viewport" style="display:none">
+            <img id="previewImg" alt="小票预览" />
+            <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+        </div>
+
+        <div class="card" id="feedbackCard" style="display:none">
+          <h2>② 反馈这个结果 <span class="tag">POST /feedback</span></h2>
+          <div class="hint" id="feedbackHint">结果没问题点“识别正确”；发现问题选错误类型并填写你的修正，越严重的错误优先级越高。</div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn ghost" id="correctBtn">✔ 识别正确</button>
+          </div>
+          <div class="row" style="margin-top:12px;align-items:flex-end">
+            <label class="field" style="max-width:200px">错误类型
+              <select id="errorType">
+                <option value="missing_box">漏检 / 漏框（框没框住文本）</option>
+                <option value="wrong_box">错框（框错了位置）</option>
+                <option value="wrong_text">错字（文字识别错误）</option>
+                <option value="total_amount">总额错误（合计金额不对）</option>
+              </select>
+            </label>
+            <label class="field">修正内容（可选）
+              <input type="text" id="correctedText" placeholder="例如：合计应为 16500；或把某行文字改成……" />
+            </label>
+            <div style="padding-bottom:1px">
+              <button class="btn warn" id="errorBtn">提交错误反馈</button>
+            </div>
+          </div>
+          <div class="muted" id="feedbackResult" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>识别结果 <span class="tag">prediction JSON</span></h2>
+          <div id="resultEmpty" class="empty">还没有识别结果。上传一张小票照片后点击“开始识别”。</div>
+          <div id="resultBody" style="display:none">
+            <div class="row" style="justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="muted">合计金额（自动提取）</div>
+                <div class="total" id="totalAmount">—</div>
+              </div>
+              <div class="muted" style="text-align:right" id="predMeta"></div>
+            </div>
+            <dl class="kv" style="margin-top:14px" id="predKv"></dl>
+            <h2 style="margin-top:18px">检测到的文本行 <span class="tag" id="lineCountTag">0 行</span></h2>
+            <div class="muted" style="margin-bottom:8px">把鼠标移到某一行，图片上对应的框会高亮；点击图片上的框可定位到该行。</div>
+            <div class="table-wrap" id="lineTableWrap" style="max-height:310px">
+              <table>
+                <thead><tr><th>#</th><th>识别文字</th><th>框 (x1,y1,x2,y2)</th><th>检测置信度</th><th>识别置信度</th></tr></thead>
+                <tbody id="lineTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== TAB 2: queue =================== -->
+  <section class="tab" id="tab-queue">
+    <div class="stat-grid">
+      <div class="stat pending"><div class="num" id="cPending">0</div><div class="lbl">待处理 pending</div></div>
+      <div class="stat pushed"><div class="num" id="cPushed">0</div><div class="lbl">已推送 pushed</div></div>
+      <div class="stat reviewed"><div class="num" id="cReviewed">0</div><div class="lbl">已复核 reviewed</div></div>
+      <div class="stat retry"><div class="num" id="cRetry">0</div><div class="lbl">失败待重试 retry</div></div>
+      <div class="stat correct"><div class="num" id="cCorrect">0</div><div class="lbl">正确反馈 correct</div></div>
+    </div>
+    <div class="card">
+      <h2>待复核队列 <span class="tag">GET /queue</span>
+        <span style="margin-left:auto;display:flex;gap:8px">
+          <button class="btn ghost small" id="refreshQueueBtn">刷新</button>
+          <button class="btn ghost small" id="pushAllBtn">推送全部待处理</button>
+          <button class="btn dark small" id="exportBtn">导出有误事件 JSONL</button>
+        </span>
+      </h2>
+      <div class="muted" id="lsHint" style="margin-bottom:10px"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>优先级</th><th>状态</th><th>sample_id</th><th>错误类型</th><th>修正内容</th>
+              <th>上报×重试×冲突</th><th>模型版本</th><th>Label Studio 任务</th><th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="queueTbody"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="queueEmpty" style="display:none">队列为空。去“识别与反馈”提交一条错误反馈试试。</div>
+    </div>
+    <div class="card">
+      <h2>导出记录 <span class="tag">GET /feedback/export</span></h2>
+      <div class="muted" id="exportInfo">尚未导出。导出文件只包含“有误”事件，每条带 protocol_sha256，供 B 做选样输入。</div>
+    </div>
+  </section>
+
+  <!-- =================== TAB 3: deploy =================== -->
+  <section class="tab" id="tab-deploy">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>当前线上部署 <span class="tag">GET /deployments</span></h2>
+          <dl class="kv" id="activeDepKv"><dt>状态</dt><dd>加载中…</dd></dl>
+          <div class="row" style="margin-top:14px">
+            <button class="btn dark" id="rollbackBtn">↩ 回滚到上一个部署</button>
+            <span class="muted">回滚会重新加载旧包并预热，成功后写入新的部署记录。</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>切换 / 加载模型 <span class="tag">POST /models/switch</span></h2>
+          <div class="hint" id="switchHint">
+            正式模型必须通过固定验证集准入检查（同一模型包、后端、协议与验证集）；联调包
+            <code>C-INTEGRATION-v000-e1</code> 带 <code>integration_only</code> 标记，只能在开发模式下加载。
+          </div>
+          <div class="row" style="margin-top:12px;align-items:flex-end">
+            <label class="field" style="max-width:260px">模型版本
+              <select id="modelSelect"></select>
+            </label>
+            <label class="field" style="max-width:130px">后端
+              <select id="backendSelect"><option value="torch">torch</option><option value="onnx">onnx</option></select>
+            </label>
+            <label class="field" style="max-width:150px">置信度阈值
+              <input type="number" id="thresholdInput" value="0.25" min="0" max="1" step="0.001" />
+            </label>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <label class="checkbox"><input type="checkbox" id="devModeChk" /> 开发模式加载 integration_only 联调包（仅开发验证，不算正式上线）</label>
+          </div>
+          <details style="margin-top:10px">
+            <summary class="muted" style="cursor:pointer">可选：指定准入产物路径（默认 artifacts/&lt;model_version&gt;/validation/metrics.json 等）</summary>
+            <div class="row" style="margin-top:8px">
+              <label class="field">metrics.json<input type="text" id="metricsPath" placeholder="默认自动查找" /></label>
+              <label class="field">benchmark.json<input type="text" id="benchmarkPath" placeholder="默认自动查找" /></label>
+              <label class="field">protocol.json<input type="text" id="protocolPath" placeholder="默认 artifacts/protocol.json" /></label>
+            </div>
+          </details>
+          <div class="row" style="margin-top:12px;align-items:flex-end">
+            <label class="field" style="max-width:240px">管理员令牌 X-Admin-Token（设置 C_ADMIN_TOKEN 时必填）
+              <input type="password" id="adminToken" placeholder="未设置服务端令牌可留空" autocomplete="off" />
+            </label>
+            <button class="btn" id="switchBtn">校验 → 加载 → 预热 → 切换</button>
+          </div>
+          <div class="muted" id="switchResult" style="margin-top:10px"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>可加载的模型包 <span class="tag">models/</span></h2>
+          <div id="bundleList" class="muted">加载中…</div>
+        </div>
+        <div class="card">
+          <h2>部署历史 <span class="tag">deployments</span></h2>
+          <div class="table-wrap" style="max-height:260px">
+            <table>
+              <thead><tr><th>时间</th><th>模型 / 后端 / 阈值</th><th>状态</th><th>deployment_id</th></tr></thead>
+              <tbody id="deployTbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>切换 / 回滚审计日志 <span class="tag">deployment_events</span></h2>
+          <div class="table-wrap" style="max-height:240px">
+            <table>
+              <thead><tr><th>时间</th><th>动作</th><th>结果</th><th>模型</th><th>原因</th></tr></thead>
+              <tbody id="eventTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const ERROR_NAMES = { missing_box: "漏检/漏框", wrong_box: "错框", wrong_text: "错字", total_amount: "总额错误" };
+const STATUS_NAMES = { pending: "待处理", pushed: "已推送", reviewed: "已复核", retry: "失败待重试", correct: "正确" };
+let lastPrediction = null;
+let selectedFile = null;
+let overlayBoxes = [];
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function toast(message, kind = "") {
+  const el = $("toast");
+  el.textContent = message;
+  el.className = "toast show " + kind;
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => { el.className = "toast"; }, 5200);
+}
+function fmtTime(iso) {
+  if (!iso) return "—";
+  try { return new Date(iso).toLocaleString("zh-CN", { hour12: false }); } catch { return iso; }
+}
+function uuid() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return "idem-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+}
+async function readError(resp) {
+  let body = null;
+  try { body = await resp.json(); } catch { /* ignore */ }
+  const detail = body && body.detail !== undefined ? body.detail : body;
+  if (typeof detail === "string") return detail;
+  if (detail && typeof detail === "object") {
+    const parts = [];
+    if (detail.error) parts.push(detail.error);
+    if (detail.reason) parts.push(detail.reason);
+    if (detail.failed_checks) parts.push("未通过项：" + detail.failed_checks.join(", "));
+    if (detail.missing) parts.push("缺失文件：" + detail.missing.join(", "));
+    if (detail.detail) parts.push(detail.detail);
+    return parts.join("\n") || JSON.stringify(detail);
+  }
+  return "HTTP " + resp.status;
+}
+
+// ---------- tabs ----------
+document.querySelectorAll("nav button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + btn.dataset.tab));
+    if (btn.dataset.tab === "queue") refreshQueue();
+    if (btn.dataset.tab === "deploy") refreshDeployments();
+  });
+});
+
+// ---------- health ----------
+async function refreshHealth() {
+  try {
+    const r = await fetch("/health");
+    const data = await r.json();
+    const m = data.model || {};
+    const dep = data.deployment || {};
+    const parts = [
+      `<span class="pill dot">${m.ready ? "模型就绪" : "模型未就绪"}</span>`,
+      `<span class="pill">模型 ${esc(m.model_version || "—")} · ${esc(m.backend || "—")}</span>`,
+      `<span class="pill">阈值 ${dep.threshold ?? "—"}</span>`,
+    ];
+    if (m.artifact_purpose === "integration_only") parts.push(`<span class="pill">联调包 · 非正式准入</span>`);
+    if (data.experiment_mode) parts.push(`<span class="pill">受控实验 · 未准入</span>`);
+    $("experimentBanner").style.display = data.experiment_mode ? "" : "none";
+    $("healthBar").innerHTML = parts.join("");
+  } catch (e) {
+    $("healthBar").innerHTML = `<span class="pill">服务未连接</span>`;
+  }
+}
+
+// ---------- recognize ----------
+const dropZone = $("dropZone");
+const fileInput = $("fileInput");
+dropZone.addEventListener("click", () => fileInput.click());
+dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("over"); });
+dropZone.addEventListener("dragleave", () => dropZone.classList.remove("over"));
+dropZone.addEventListener("drop", (e) => {
+  e.preventDefault(); dropZone.classList.remove("over");
+  if (e.dataTransfer.files.length) setSelectedFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener("change", () => { if (fileInput.files.length) setSelectedFile(fileInput.files[0]); });
+
+function setSelectedFile(file) {
+  if (!file.type.startsWith("image/")) { toast("请选择图片文件", "err"); return; }
+  selectedFile = file;
+  $("fileInfo").textContent = `已选择：${file.name}（${(file.size / 1024).toFixed(1)} KB）`;
+  $("predictBtn").disabled = false;
+  const url = URL.createObjectURL(file);
+  $("previewImg").src = url;
+  $("viewport").style.display = "inline-block";
+  $("overlay").innerHTML = "";
+  $("resultBody").style.display = "none";
+  $("resultEmpty").style.display = "block";
+  $("resultEmpty").textContent = "点击“开始识别”查看检测框、逐行文字与合计金额。";
+  $("feedbackCard").style.display = "none";
+  lastPrediction = null;
+}
+
+$("predictBtn").addEventListener("click", async () => {
+  if (!selectedFile) return;
+  const btn = $("predictBtn");
+  btn.disabled = true; btn.textContent = "识别中…";
+  try {
+    const form = new FormData();
+    form.append("file", selectedFile, selectedFile.name);
+    const sampleId = $("sampleIdInput").value.trim();
+    const url = "/predict" + (sampleId ? "?sample_id=" + encodeURIComponent(sampleId) : "");
+    const resp = await fetch(url, { method: "POST", body: form });
+    if (!resp.ok) throw new Error(await readError(resp));
+    const data = await resp.json();
+    renderPrediction(data);
+    toast("识别完成：" + (data.lines || []).length + " 行，合计 " + (data.total_amount ?? "未提取到"), "ok");
+  } catch (e) {
+    toast("识别失败：" + e.message, "err");
+  } finally {
+    btn.disabled = false; btn.textContent = "开始识别";
+  }
+});
+
+function renderPrediction(data) {
+  lastPrediction = data;
+  $("resultEmpty").style.display = "none";
+  $("resultBody").style.display = "block";
+  $("feedbackCard").style.display = "block";
+  $("feedbackResult").textContent = "";
+  $("totalAmount").textContent = data.total_amount ?? "未提取到";
+  $("predMeta").innerHTML = `prediction_id<br><code>${esc(data.prediction_id)}</code>`;
+  const kv = [
+    ["模型版本", esc(data.model_version)],
+    ["部署版本", esc(data.deployment_id || "—")],
+    ["包摘要", `<code>${esc((data.bundle_sha256 || "").slice(0, 16))}…</code>`],
+    ["后端 / 阈值", `${esc(data.backend)} / ${esc(data.confidence_threshold)}`],
+    ["图像尺寸", `${data.width ?? "?"} × ${data.height ?? "?"}`],
+    ["推理耗时", `${Number(data.inference_ms ?? 0).toFixed(1)} ms`],
+    ["后处理规则", esc(data.postprocess_version || "—")],
+    ["用途 / 准入", `${esc(data.artifact_purpose || "—")} / ${esc(data.admission_status || "—")}`],
+    ["protocol_sha256", data.protocol_sha256 ? `<code>${esc(data.protocol_sha256.slice(0, 16))}…</code>` : "null（联调包尚未冻结协议）"],
+  ];
+  $("predKv").innerHTML = kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+
+  const lines = data.lines || [];
+  $("lineCountTag").textContent = lines.length + " 行";
+  const tbody = $("lineTbody");
+  tbody.innerHTML = lines.map((line, i) => `
+    <tr data-index="${i}">
+      <td>${i + 1}</td>
+      <td>${line.text ? esc(line.text) : '<span class="muted">（空）</span>'}</td>
+      <td>${line.bbox.map((n) => Number(n).toFixed(0)).join(", ")}</td>
+      <td>${Number(line.det_confidence).toFixed(3)}</td>
+      <td>${Number(line.rec_confidence).toFixed(3)}</td>
+    </tr>`).join("");
+  if (!lines.length) {
+    tbody.innerHTML = `<tr><td colspan="5" class="empty">当前阈值下没有检出文本行。联调模型在默认阈值 0.25 时输出为空属正常现象，可在“模型部署”里用开发模式以较低阈值（如 0.001）重新加载用于页面字段联调。</td></tr>`;
+  }
+  tbody.querySelectorAll("tr[data-index]").forEach((tr) => {
+    tr.addEventListener("mouseenter", () => highlightBox(Number(tr.dataset.index), true));
+    tr.addEventListener("mouseleave", () => highlightBox(Number(tr.dataset.index), false));
+  });
+
+  const img = $("previewImg");
+  img.onload = () => drawOverlay(data, lines);
+  if (img.complete && img.naturalWidth) drawOverlay(data, lines);
+}
+
+function drawOverlay(data, lines) {
+  const w = data.width || $("previewImg").naturalWidth;
+  const h = data.height || $("previewImg").naturalHeight;
+  const svg = $("overlay");
+  svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  svg.innerHTML = "";
+  overlayBoxes = [];
+  lines.forEach((line, i) => {
+    const [x1, y1, x2, y2] = line.bbox;
+    const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    rect.setAttribute("x", x1); rect.setAttribute("y", y1);
+    rect.setAttribute("width", Math.max(1, x2 - x1)); rect.setAttribute("height", Math.max(1, y2 - y1));
+    const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    title.textContent = `#${i + 1} ${line.text || "（空）"}`;
+    rect.appendChild(title);
+    rect.addEventListener("mouseenter", () => highlightBox(i, true));
+    rect.addEventListener("mouseleave", () => highlightBox(i, false));
+    rect.addEventListener("click", () => {
+      const row = document.querySelector(`#lineTbody tr[data-index="${i}"]`);
+      if (row) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    svg.appendChild(rect);
+    overlayBoxes.push(rect);
+  });
+}
+function highlightBox(index, on) {
+  const rect = overlayBoxes[index];
+  if (rect) rect.classList.toggle("hl", on);
+  const row = document.querySelector(`#lineTbody tr[data-index="${index}"]`);
+  if (row) row.classList.toggle("hl", on);
+}
+
+async function submitFeedback(payload) {
+  if (!lastPrediction) return;
+  payload.prediction_id = lastPrediction.prediction_id;
+  payload.idempotency_key = uuid();
+  const resp = await fetch("/feedback", {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+  });
+  return resp;
+}
+$("correctBtn").addEventListener("click", async () => {
+  const resp = await submitFeedback({ correct: true });
+  if (!resp.ok) { toast("提交失败：" + await readError(resp), "err"); return; }
+  const data = await resp.json();
+  $("feedbackResult").textContent = `已记录“识别正确”（feedback_id: ${data.feedback.feedback_id}），不计入待复核队列。`;
+  toast("已提交：识别正确", "ok");
+  refreshQueue();
+});
+$("errorBtn").addEventListener("click", async () => {
+  const errorType = $("errorType").value;
+  const corrected = $("correctedText").value.trim();
+  const resp = await submitFeedback({ correct: false, error_type: errorType, corrected_text: corrected });
+  if (!resp.ok) { toast("提交失败：" + await readError(resp), "err"); return; }
+  const data = await resp.json();
+  const flags = [];
+  if (data.merged) flags.push("同图同问题已合并计数");
+  if (data.conflict) flags.push("不同修正意见已作为冲突保留");
+  if (data.duplicate) flags.push("重复请求未重复建单");
+  $("feedbackResult").textContent =
+    `已进入待复核队列：${ERROR_NAMES[errorType]}（feedback_id: ${data.feedback.feedback_id}，上报 ${data.feedback.report_count} 次）` +
+    (flags.length ? " · " + flags.join(" · ") : "");
+  toast("错误反馈已提交：" + ERROR_NAMES[errorType], "ok");
+  refreshQueue();
+});
+
+// ---------- queue ----------
+const ADMIN_HEADERS = () => {
+  const token = localStorage.getItem("c_admin_token") || "";
+  return token ? { "X-Admin-Token": token } : {};
+};
+async function refreshQueue() {
+  try {
+    const resp = await fetch("/queue");
+    const data = await resp.json();
+    const c = data.counts || {};
+    $("cPending").textContent = c.pending ?? 0;
+    $("cPushed").textContent = c.pushed ?? 0;
+    $("cReviewed").textContent = c.reviewed ?? 0;
+    $("cRetry").textContent = c.retry ?? 0;
+    $("cCorrect").textContent = c.correct ?? 0;
+    const items = data.items || [];
+    $("queueEmpty").style.display = items.length ? "none" : "block";
+    $("queueTbody").innerHTML = items.map((it) => `
+      <tr>
+        <td><strong>${it.priority}</strong></td>
+        <td><span class="badge ${esc(it.review_status)}">${STATUS_NAMES[it.review_status] || esc(it.review_status)}</span></td>
+        <td>${esc(it.sample_id)}<div class="muted">${esc(it.image_sha256.slice(0, 10))}…</div></td>
+        <td>${ERROR_NAMES[it.error_type] || esc(it.error_type)}</td>
+        <td>${it.corrected_text ? esc(it.corrected_text) : '<span class="muted">—</span>'}</td>
+        <td>上报×${it.report_count} · 重试×${it.duplicate_count}${it.conflict_count ? ` · <span class="badge fail">冲突×${it.conflict_count}</span>` : ""}</td>
+        <td>${esc(it.model_version)}</td>
+        <td>${it.label_studio_task_id ? `<code>#${esc(it.label_studio_task_id)}</code>` : '<span class="muted">—</span>'}</td>
+        <td>
+          ${it.review_status === "pending" || it.review_status === "retry"
+            ? `<button class="btn small ghost" onclick="pushFeedback('${it.feedback_id}')">推送到标注队列</button>` : ""}
+          ${it.review_status !== "reviewed"
+            ? ` <button class="btn small dark" onclick="markReviewed('${it.feedback_id}')">标为已复核</button>` : ""}
+        </td>
+      </tr>`).join("");
+    const cfg = await (await fetch("/api/config")).json();
+    $("lsHint").textContent = cfg.label_studio_configured
+      ? "Label Studio 已配置：推送会通过公开导入 API 建任务，并尝试附上旧预测作为预标注。"
+      : "Label Studio 尚未配置（缺 LABEL_STUDIO_URL / TOKEN / PROJECT_ID）：推送会返回 503 并记为“失败待重试”，配置后可重新推送。";
+  } catch (e) { /* silent */ }
+}
+window.pushFeedback = async (feedbackId) => {
+  const resp = await fetch(`/queue/${feedbackId}/push`, { method: "POST" });
+  if (!resp.ok) { toast("推送失败：" + await readError(resp), "err"); refreshQueue(); return; }
+  const data = await resp.json();
+  toast(data.duplicate ? `该反馈已推送过，任务 #${data.label_studio_task_id}` : `已推送，任务 #${data.label_studio_task_id}` +
+        (data.prediction_error ? `（旧预测附加失败：${data.prediction_error}）` : ""), "ok");
+  refreshQueue();
+};
+window.markReviewed = async (feedbackId) => {
+  const resp = await fetch(`/queue/${feedbackId}/review`, { method: "POST" });
+  if (!resp.ok) { toast("操作失败：" + await readError(resp), "err"); return; }
+  toast("已标为已复核（等待 A 用 Label Studio 导出并生成新数据版本）", "ok");
+  refreshQueue();
+};
+$("refreshQueueBtn").addEventListener("click", refreshQueue);
+$("pushAllBtn").addEventListener("click", async () => {
+  const data = await (await fetch("/queue")).json();
+  const pending = (data.items || []).filter((i) => i.review_status === "pending" || i.review_status === "retry");
+  if (!pending.length) { toast("没有待推送的反馈"); return; }
+  let ok = 0, fail = 0;
+  for (const item of pending) {
+    const resp = await fetch(`/queue/${item.feedback_id}/push`, { method: "POST" });
+    if (resp.ok) ok++; else fail++;
+  }
+  toast(`推送完成：成功 ${ok}，失败 ${fail}`, fail ? "err" : "ok");
+  refreshQueue();
+});
+$("exportBtn").addEventListener("click", async () => {
+  const resp = await fetch("/feedback/export");
+  const data = await resp.json();
+  $("exportInfo").innerHTML = `已导出 <strong>${data.count}</strong> 条有误事件到 <code>${esc(data.path)}</code><br>` +
+    `SHA256：<code>${esc(data.sha256)}</code>`;
+  toast(`已导出 ${data.count} 条事件`, "ok");
+});
+setInterval(() => {
+  if (document.querySelector('nav button[data-tab="queue"]').classList.contains("active")) refreshQueue();
+}, 5000);
+
+// ---------- deployments ----------
+async function refreshDeployments() {
+  try {
+    const resp = await fetch("/models");
+    const models = await resp.json();
+    const active = models.active;
+    if (active) {
+      $("activeDepKv").innerHTML = [
+        ["model_version", `<strong>${esc(active.model_version)}</strong>`],
+        ["backend / 阈值", `${esc(active.backend)} / ${esc(active.threshold)}`],
+        ["deployment_id", `<code>${esc(active.deployment_id)}</code>`],
+        ["bundle_sha256", `<code>${esc((active.bundle_sha256 || "").slice(0, 24))}…</code>`],
+        ["用途 / 准入", `<span class="badge ${esc(active.artifact_purpose || "mock")}">${esc(active.artifact_purpose || "—")}</span> ${esc(active.admission_status || "—")}`],
+        ["切换时间", fmtTime(active.switched_at)],
+        ["上一个部署", active.previous_deployment_id ? `<code>${esc(active.previous_deployment_id.slice(0, 12))}…</code>` : "无"],
+      ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    }
+    const select = $("modelSelect");
+    const previous = select.value;
+    const options = [{ value: "R0-mock", label: "R0-mock（占位假模型）" }];
+    (models.bundles || []).forEach((b) => {
+      options.push({ value: b.model_version, label: `${b.model_version} [${b.artifact_purpose || "formal"}]` });
+    });
+    select.innerHTML = options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
+    if (previous && options.some((o) => o.value === previous)) select.value = previous;
+
+    $("bundleList").innerHTML = (models.bundles || []).length
+      ? models.bundles.map((b) => `
+        <div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px">
+          <div class="row" style="justify-content:space-between">
+            <strong>${esc(b.model_version)}</strong>
+            <span class="badge ${esc(b.artifact_purpose || "mock")}">${esc(b.artifact_purpose || "formal")}</span>
+          </div>
+          <dl class="kv" style="margin-top:8px">
+            <dt>admission</dt><dd>${esc(b.admission_status || "—")}</dd>
+            <dt>bundle_sha256</dt><dd><code>${esc((b.bundle_sha256 || "").slice(0, 24))}…</code></dd>
+            <dt>dataset_version</dt><dd>${esc(b.dataset_version || "—")}</dd>
+            <dt>protocol_sha256</dt><dd>${b.protocol_sha256 ? `<code>${esc(b.protocol_sha256.slice(0, 16))}…</code>` : "null"}</dd>
+            <dt>可用后端</dt><dd>torch=${b.backend_available?.torch ? "✔" : "✘"} · onnx=${b.backend_available?.onnx ? "✔" : "✘"}</dd>
+          </dl>
+        </div>`).join("")
+      : `<div class="empty">models/ 目录下没有模型包。把 B 的模型包解压到 models/&lt;version&gt;/ 后刷新。</div>`;
+    $("switchHint").style.display = models.allow_integration_only ? "" : "";
+    const devChk = $("devModeChk");
+    devChk.disabled = !models.allow_integration_only;
+    if (!models.allow_integration_only) devChk.checked = false;
+
+    const depResp = await fetch("/deployments");
+    const deps = await depResp.json();
+    const items = deps.items || [];
+    $("deployTbody").innerHTML = items.map((d) => `
+      <tr>
+        <td>${fmtTime(d.switched_at)}</td>
+        <td>${esc(d.model_version)} · ${esc(d.backend)} · ${esc(d.threshold)}</td>
+        <td>${d.active ? '<span class="badge reviewed">active</span>' : '<span class="badge">superseded</span>'}
+            ${d.artifact_purpose === "integration_only" ? '<span class="badge integration_only">联调</span>' : ""}</td>
+        <td><code>${esc(d.deployment_id.slice(0, 14))}…</code></td>
+      </tr>`).join("") || `<tr><td colspan="4" class="empty">暂无记录</td></tr>`;
+    const events = deps.events || [];
+    $("eventTbody").innerHTML = events.map((e) => `
+      <tr>
+        <td>${fmtTime(e.created_at)}</td>
+        <td>${esc(e.action)}</td>
+        <td><span class="badge ${e.status === "switched" || e.status === "rolled_back" ? "ok" : "fail"}">${esc(e.status)}</span></td>
+        <td>${esc(e.model_version || "—")}</td>
+        <td>${e.reason ? esc(e.reason) : '<span class="muted">—</span>'}</td>
+      </tr>`).join("") || `<tr><td colspan="5" class="empty">暂无审计事件</td></tr>`;
+  } catch (e) { /* silent */ }
+}
+$("adminToken").addEventListener("change", () => {
+  localStorage.setItem("c_admin_token", $("adminToken").value.trim());
+});
+$("adminToken").value = localStorage.getItem("c_admin_token") || "";
+
+$("switchBtn").addEventListener("click", async () => {
+  const btn = $("switchBtn");
+  const payload = {
+    model_version: $("modelSelect").value,
+    backend: $("backendSelect").value,
+    threshold: Number($("thresholdInput").value),
+    development_mode: $("devModeChk").checked,
+    metrics_path: $("metricsPath").value.trim() || null,
+    benchmark_path: $("benchmarkPath").value.trim() || null,
+    protocol_path: $("protocolPath").value.trim() || null,
+  };
+  btn.disabled = true; btn.textContent = "校验 / 加载 / 预热中…";
+  $("switchResult").textContent = "正在构建新实例并预热，请稍候（真实模型首次加载可能需要数十秒）…";
+  try {
+    const resp = await fetch("/models/switch", {
+      method: "POST", headers: { "Content-Type": "application/json", ...ADMIN_HEADERS() },
+      body: JSON.stringify(payload),
+    });
+    if (!resp.ok) {
+      $("switchResult").textContent = "切换被拒绝：" + await readError(resp);
+      toast("切换被拒绝：" + await readError(resp), "err");
+      return;
+    }
+    const data = await resp.json();
+    $("switchResult").textContent = `切换成功：${data.deployment.model_version}（${data.deployment.backend}，阈值 ${data.deployment.threshold}）。` +
+      (data.deployment.artifact_purpose === "integration_only" ? " 注意：这是 integration_only 联调包，仅用于开发验证。" : "");
+    toast("模型已切换并预热完成", "ok");
+    refreshHealth(); refreshDeployments();
+  } catch (e) {
+    $("switchResult").textContent = "请求失败：" + e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "校验 → 加载 → 预热 → 切换";
+  }
+});
+
+$("rollbackBtn").addEventListener("click", async () => {
+  if (!confirm("确认回滚到上一个部署？会重新加载旧模型包并预热。")) return;
+  const btn = $("rollbackBtn");
+  btn.disabled = true; btn.textContent = "回滚中…";
+  try {
+    const resp = await fetch("/models/rollback", { method: "POST", headers: ADMIN_HEADERS() });
+    if (!resp.ok) { toast("回滚失败：" + await readError(resp), "err"); return; }
+    const data = await resp.json();
+    toast(`已回滚到 ${data.deployment.model_version}`, "ok");
+    refreshHealth(); refreshDeployments();
+  } finally {
+    btn.disabled = false; btn.textContent = "↩ 回滚到上一个部署";
+  }
+});
+
+refreshHealth();
+refreshQueue();
+setInterval(refreshHealth, 10000);
+</script>
+</body>
+</html>

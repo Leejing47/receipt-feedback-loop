@@ -1,0 +1,14 @@
+{
+  "description": "Synthetic sample: 21 candidate images, 22 independent feedback events, 1 retry, 1 correct feedback",
+  "model_version": "R0-mock",
+  "candidate_images": 21,
+  "independent_events_submitted": 22,
+  "retries": 1,
+  "correct_feedback_submitted": 1,
+  "queue_rows": 21,
+  "export_rows": 22,
+  "sample_event_counts": {
+    "cand_20": 2
+  },
+  "export_sha256": "032c86f3584d1ce7603d3d6f7a062238b9b58a6c995c6b6f6ba6fcc52af9ed7c"
+}

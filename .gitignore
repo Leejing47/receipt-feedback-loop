@@ -71,3 +71,11 @@ node_modules/
 Thumbs.db
 desktop.ini
 ~$*
+
+# Additional C runtime paths
+.venv-c/
+.tools/
+/service/data/
+/service/data-experiment-*/
+/artifacts/
+/service-test-data-*/
