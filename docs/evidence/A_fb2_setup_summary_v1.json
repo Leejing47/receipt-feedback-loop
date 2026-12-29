@@ -1,0 +1,46 @@
+{
+  "kind": "a_fb2_setup_summary_v1",
+  "created_at": "2026-12-27T12:41:43.039840+00:00",
+  "project_id": 10,
+  "project_title": "CORD v2 FB2 反馈回流复核 v1",
+  "project_url": "http://127.0.0.1:8080/projects/10/data",
+  "runtime": "local-gpu-v1",
+  "branch": "FB",
+  "round": 2,
+  "model_version": "FB1",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "bundle_sha256": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+  "selection_sha256": "7fc6c0b7c19f035cc4870a2a80429ae63c2e6f855ae72b93007537db8c61beeb",
+  "archive_sha256": "35512cebd8e96fde433215da14d2562f1e3db66b7392a7f0788683d1a5ff0cff",
+  "events_sha256": "cf35820a5549eba6dcd2918f23ec98d2e72e55441ca89e34c2349d8d834245a6",
+  "task_count": 20,
+  "parent_snapshot": "ds-fb1-v1",
+  "error_type_counts": {
+    "total_amount": 20
+  },
+  "new_samples": [
+    "cord_train_0087",
+    "cord_train_0102",
+    "cord_train_0286",
+    "cord_train_0308",
+    "cord_train_0310",
+    "cord_train_0338",
+    "cord_train_0457",
+    "cord_train_0461",
+    "cord_train_0483",
+    "cord_train_0493",
+    "cord_train_0554"
+  ],
+  "reused_samples": {
+    "cord_train_0158": "ds-rd3-v1",
+    "cord_train_0373": "ds-rd3-v1",
+    "cord_train_0381": "ds-rd3-v1",
+    "cord_train_0400": "ds-rd3-v1",
+    "cord_train_0506": "ds-rd3-v1",
+    "cord_train_0536": "ds-rd3-v1",
+    "cord_train_0541": "ds-rd3-v1",
+    "cord_train_0579": "ds-rd3-v1",
+    "cord_train_0595": "ds-rd3-v1"
+  },
+  "note": "B 冻结 FB2 20 图已导入独立项目；9 张可复用并复查既有 RD2/RD3 已复核标注，11 张新图需完整复核；金额与人工确认尚未开始，项目 0 条人工标注。"
+}

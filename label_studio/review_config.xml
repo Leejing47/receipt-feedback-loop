@@ -1,0 +1,14 @@
+<View>
+  <Header value="v1 复核：自然不可读文字行保框，选不可读并清空转写；打码块不标" />
+  <Image name="image" value="$image" zoom="true" />
+  <RectangleLabels name="label" toName="image" choice="single">
+    <Label value="text_line" background="#18A999" />
+  </RectangleLabels>
+  <Choices name="legibility" toName="image" perRegion="true" required="true" choice="single">
+    <Choice value="可读" />
+    <Choice value="不可读" />
+  </Choices>
+  <TextArea name="transcription" toName="image" perRegion="true"
+            editable="true" required="false" maxSubmissions="1"
+            displayMode="region-list" placeholder="可读行填准确文字；不可读行留空" />
+</View>

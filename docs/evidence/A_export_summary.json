@@ -1,0 +1,12 @@
+{
+  "dataset_version": "b_cold_start_v000",
+  "reviewed_task_count": 30,
+  "train_images": 24,
+  "validation_images": 6,
+  "train_text_lines": 438,
+  "validation_text_lines": 159,
+  "ocr_crops": 597,
+  "label_studio_export_sha256": "be19b292ff2db0fe786c105f6ce06e19d8c92a4d7283e00dfdef9caa3fa2435d",
+  "handoff_archive_bytes": 79385036,
+  "handoff_archive_sha256": "052a21ab69c0f92c937418cc4fb23ef3c224fea395476eeb3f47e29047221ec7"
+}

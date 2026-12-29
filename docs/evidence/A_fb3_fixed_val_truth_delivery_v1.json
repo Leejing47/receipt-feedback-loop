@@ -1,0 +1,143 @@
+{
+  "schema_version": "a-fb3-fixed-val-truth-delivery-v1",
+  "recorded_at": "2026-12-28T14:10:39.658642+00:00",
+  "followup_receipt": {
+    "archived_copy": "data/handoffs/received_from_B/FB3_followup_20261228/FB3_A_B后续任务_20261228.md",
+    "bytes": 2522,
+    "sha256": "9669e0fdbb8c52e0419bca131925808a3218cf1392f1fba3302d0928716d74d3"
+  },
+  "source_snapshot": {
+    "dataset_version": "ds-fb3-v1",
+    "parent_version": "ds-fb2-v1",
+    "schema_version": "receipt-dataset-v1",
+    "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+    "label_schema_version": "text_line-v1",
+    "snapshot_json_sha256": "8b8c77caed7d5085b2c8d784840a7867df05013162f2a1c5c10ac04ecbfde145",
+    "samples_jsonl_sha256": "2180fde69334b7d1b2323fc0d34dd28895220227a2c04ed638dbe91d3b4e78df",
+    "snapshot_zip_sha256": "ca238eb68f22106608a3d851ad9955661fa0be3c2b64c34786547ad33b094138"
+  },
+  "fixed_validation_identity": {
+    "validation_sha256": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+    "matches_b_frozen_protocol": true,
+    "matches_all_seven_a_snapshots": {
+      "ds-r0-v1": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+      "ds-rd1-v1": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+      "ds-rd2-v1": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+      "ds-rd3-v1": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+      "ds-fb1-v1": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+      "ds-fb2-v1": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+      "ds-fb3-v1": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11"
+    },
+    "image_count": 6,
+    "truth_line_count": 157,
+    "legible_line_count": 157,
+    "unreadable_line_count": 0,
+    "all_amounts_present_for_val_images": true
+  },
+  "truth_summary": {
+    "image_count": 6,
+    "truth_line_count": 157,
+    "legible_line_count": 157,
+    "unreadable_line_count": 0,
+    "images_with_total_amount_truth": 6,
+    "sample_ids": [
+      "cord_train_0703",
+      "cord_train_0000",
+      "cord_train_0553",
+      "cord_train_0171",
+      "cord_train_0412",
+      "cord_train_0698"
+    ],
+    "per_image_line_counts": {
+      "cord_train_0703": {
+        "lines": 9,
+        "width": 864,
+        "height": 1296
+      },
+      "cord_train_0000": {
+        "lines": 98,
+        "width": 864,
+        "height": 1296
+      },
+      "cord_train_0553": {
+        "lines": 10,
+        "width": 576,
+        "height": 864
+      },
+      "cord_train_0171": {
+        "lines": 22,
+        "width": 864,
+        "height": 1296
+      },
+      "cord_train_0412": {
+        "lines": 8,
+        "width": 576,
+        "height": 864
+      },
+      "cord_train_0698": {
+        "lines": 10,
+        "width": 864,
+        "height": 1296
+      }
+    }
+  },
+  "boundary": {
+    "is_independent_locked_test": false,
+    "locked_test_images_included": 0,
+    "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+    "snapshot_bytes_modified": false,
+    "truth_modified_after_c_review": false,
+    "allowed_use": "replay/compare FB3 fixed-validation metrics on C target machine",
+    "forbidden_use": "do not treat as locked test, do not tune thresholds/models on it, do not rewrite truth to match C result"
+  },
+  "package": {
+    "path": "data/handoffs/outbox/A_to_B_C_FB3_fixed_val_6_v1.zip",
+    "bytes": 7913873,
+    "sha256": "581f4d0035107090ceb903853d94ea1e914787efe68b2027f74c3eaec220a6b1",
+    "members": 19,
+    "member_list": [
+      "README.md",
+      "SHA256SUMS.txt",
+      "annotations/cord_train_0000.json",
+      "annotations/cord_train_0171.json",
+      "annotations/cord_train_0412.json",
+      "annotations/cord_train_0553.json",
+      "annotations/cord_train_0698.json",
+      "annotations/cord_train_0703.json",
+      "image_manifest.csv",
+      "image_manifest.json",
+      "images/cord_train_0000.png",
+      "images/cord_train_0171.png",
+      "images/cord_train_0412.png",
+      "images/cord_train_0553.png",
+      "images/cord_train_0698.png",
+      "images/cord_train_0703.png",
+      "samples_val.jsonl",
+      "truth_lines_157.csv",
+      "truth_lines_157.jsonl"
+    ],
+    "truth_jsonl_sha256": "5293a397bff7e196806a87835254521d0711a48d176b3d9d93c0f1f354e20ca1",
+    "truth_jsonl_bytes": 66184,
+    "truth_csv_sha256": "86653e667af26f22ba89cae00934b936e716c6619fcc4a12d9c48914f4b52ba5",
+    "image_manifest_json_sha256": "aa31ba189509d8f26657221ef184a3c254a20d8e207e75f619d68e6e17fa8fca",
+    "samples_val_jsonl_sha256": "adc4f49894597c3b118975cf5719dc88603a76581cb05adf4e5e6524ccfec770",
+    "sha256sums_file_sha256": "8833760e2e15537f11254ed7a7fa7c243ba1cc2b7e0010f20b7d5b47c35fbfc9",
+    "not_in_git": true,
+    "recipients": [
+      "B",
+      "C"
+    ],
+    "transfer_state": "prepared_by_A_awaiting_user_controlled_transfer_to_B_and_C"
+  },
+  "checks": {
+    "fixed_val_fingerprint_matches_b_protocol": true,
+    "fixed_val_fingerprint_matches_all_seven_snapshots": true,
+    "source_images_and_annotations_unchanged": true,
+    "truth_157_rows_unique_keys": true,
+    "all_truth_rows_match_original_annotations": true,
+    "locked_test_images_overlap": 0,
+    "zip_crc_ok": true,
+    "sha256sums_verified": true,
+    "truth_not_modified_for_c_result": true
+  }
+}

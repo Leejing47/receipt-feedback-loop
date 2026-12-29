@@ -1,0 +1,234 @@
+{
+  "schema_version": "receipt-selection-v1",
+  "created_at": "2026-12-26T15:24:47.636442+00:00",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "branch": "FB",
+  "round": 1,
+  "model_version": "R0",
+  "selected_ids": [
+    "cord_train_0012",
+    "cord_train_0017",
+    "cord_train_0030",
+    "cord_train_0037",
+    "cord_train_0059",
+    "cord_train_0182",
+    "cord_train_0183",
+    "cord_train_0205",
+    "cord_train_0214",
+    "cord_train_0058",
+    "cord_train_0069",
+    "cord_train_0070",
+    "cord_train_0074",
+    "cord_train_0080",
+    "cord_train_0114",
+    "cord_train_0120",
+    "cord_train_0157",
+    "cord_train_0195",
+    "cord_train_0244",
+    "cord_train_0015"
+  ],
+  "reasons": {
+    "cord_train_0012": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-b7b3e0f41c0244e98c77794405db0c6a"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0017": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-716932741c4041e9bbe696486022a190"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0030": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-c19ac8e6211e4b9c9a24429453309b39"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0037": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-79431125ca5f4ded99583032a05d5464"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0059": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-5f7bd14f785740f08e4213791914894f"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0182": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-90643ecd5a3d4bd2830089197bee54a2"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0183": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-9d7631736925486c89ee056b76e2903b"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0205": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-a5aeee4d7d9c489babd7ced7417146e4"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0214": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-06ade8ad82484da0a78bad491fe7a65a"
+      ],
+      "error_types": [
+        "total_amount"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0058": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-8333a2cd6f0e4a1f89b813eb949291b7"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0069": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-f7af732653864011afb45d3059c0dafd"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0070": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-e64fa7ac114640fc891cef7b0b253582"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0074": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-2e30e6826d6c4226be33e345b140a51c"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0080": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-5d01be915dc84024b30d3c7761020158"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0114": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-a05889c0ed734be8947dad5c1b1d442e"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0120": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-30ec81222e1d4aa68d80095bb5c52541"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0157": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-5035f8d9953646a3acd34ff1fac8cc8d"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0195": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-e55555309a494273b9c5a9345a6b25f2"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0244": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-f2311da0f9fe4926a9a0eff3303b4d5c"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    },
+    "cord_train_0015": {
+      "strategy": "user_feedback",
+      "feedback_ids": [
+        "feedback-43373e3981ec4fb08967810a10894eb1"
+      ],
+      "error_types": [
+        "wrong_text"
+      ],
+      "independent_event_count": 1
+    }
+  },
+  "previous_selection_sha256": [],
+  "feedback_sha256": "a571b8bd373aa86a4e6d21e35bf6213bbf5aee546b8e579b5557fd26a81fae6e"
+}

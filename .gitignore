@@ -79,3 +79,7 @@ desktop.ini
 /service/data-experiment-*/
 /artifacts/
 /service-test-data-*/
+
+# Additional A local data/evidence paths
+.venv-ocr/
+/evidence/

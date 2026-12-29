@@ -1,0 +1,32 @@
+{
+  "dataset_branch": "RD",
+  "round": 1,
+  "project_id": 7,
+  "selection_sha256": "a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030",
+  "export_sha256": "492b2ca81a40237302a38548ec7232304ce95ad078c630f42873714506093e73",
+  "counts": {
+    "images": 20,
+    "boxes": 384,
+    "legible": 374,
+    "unreadable": 10
+  },
+  "sum_label_studio_lead_time_seconds": 1468.599,
+  "lead_time_note": "页面累计停留时间；未经中断/闲置核查，不是人工秒表耗时",
+  "visual_text_accuracy_certified": false,
+  "amount_review_complete": true,
+  "text_review": {
+    "scope": "45 条低置信未改行 + 3 条不可读框，逐条放大裁片对照原图确认；其余高置信未改行未逐字人工复读",
+    "flagged_rows_confirmed": 48,
+    "method": "AI 提供候选读法与放大裁片；A 对照原图逐条在确认表确认（48 条）；随后 A 对复核消息回复“按建议改”，由脚本代录到 Label Studio。",
+    "audit_sha256": "caeddc58a5828c4c764a2d0e5ab909f91a65d807a2aa40fde657c0962c926161",
+    "followup_correction": "0147 的 Gula Merah 单位经高分辨率裁片复核改为 100g（见 applied audit）"
+  },
+  "amount_review": {
+    "audit_csv": "data/audits/a_rd1_amount_review_v1.csv",
+    "audit_csv_sha256": "d26a90db389a35975fe3deacdc583c491428e88a21d19f05397e961c50748c6b",
+    "rows": 20,
+    "reliable_non_null": 20,
+    "reviewer": "陈泳锟",
+    "reviewed_at": "2026-12-26 01:08"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "kind": "A_rd2_review_export_summary_v1",
+  "dataset_branch": "RD",
+  "round": 2,
+  "project_id": 8,
+  "selection_sha256_gpu_runtime": "9ca5bc86a369f0ec6e6636a89ef3e518594dc73df43eec8a8859c1ab5b4a242f",
+  "protocol_sha256_gpu_runtime": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "export_sha256": "5b8e38fa32866bead88eca83b9bcd82b92f2f6920ecdf92580b52ca74bb42e83",
+  "counts": {
+    "images": 20,
+    "boxes": 306,
+    "legible": 306,
+    "unreadable": 0
+  },
+  "visual_text_accuracy_certified": false,
+  "visual_text_accuracy_note": "PaddleOCR 预标注草稿经 A 填写确认表分层复核：146 条不确定行全部确认（含改字/删框/标不可读），20 张整图检查并删多余框/补漏框，另由 A 确认补 0183 15,000 与 3 处明显 OCR 笔误改正；自动行中高置信行未逐字人工复读，不宣称全量视觉文字准确率已认证。",
+  "amount_review_complete": true,
+  "amount_review": {
+    "rows": 20,
+    "reliable_non_null": 20,
+    "null_rows": 0,
+    "reviewer": "陈泳锟",
+    "reviewed_at": "2026-12-26 23:57",
+    "audit_csv_sha256": "ef24c7478295f445b3fd8f3df5201c4a11e78702b98dfbfd2c5e27dedd20b20c",
+    "note": "20/20 由 A 在金额确认页对照放大裁图确认；原始 CSV reviewer 列空白，按 A 本人提交补记。"
+  },
+  "human_confirmation": {
+    "source_csvs": {
+      "text": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_rd2_text_confirm_v1_filled.csv",
+        "sha256": "f32765fbaf38150c282ce0452fc25e7df1b037807edb89badb7912a59201d707",
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\rd2_confirm_20261227\\a_rd2_text_confirm_v1_filled.csv"
+      },
+      "image": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_rd2_image_check_v1_filled.csv",
+        "sha256": "23e87d4509647a9f320d174b4729b0a76a212e0321e5fe77558a2ba25827df32",
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\rd2_confirm_20261227\\a_rd2_image_check_v1_filled.csv"
+      },
+      "amount": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_rd2_amount_confirm_v1_filled.csv",
+        "sha256": "51f8bdac7acc723b1daec1b89efd72420a98ca2c6b620c1cbf5d6943cc6d4ace",
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\rd2_confirm_20261227\\a_rd2_amount_confirm_v1_filled.csv"
+      }
+    },
+    "text_rows": 146,
+    "text_decisions": {
+      "删除框": 58,
+      "确认可读": 84,
+      "标记不可读": 4
+    },
+    "text_edited_rows": 20,
+    "overrides": [
+      {
+        "sample_id": "cord_train_0374",
+        "line_no": 15,
+        "final_text": "Total Item:",
+        "note": "A 2026-12-27 确认：放大原图清晰为 Total Item:，修正确认表保留的 OCR 笔误",
+        "source": "A 2026-12-27 AskUserQuestion 确认按原图改正"
+      },
+      {
+        "sample_id": "cord_train_0595",
+        "line_no": 32,
+        "final_text": "Kembalian",
+        "note": "A 2026-12-27 确认：放大原图清晰为 Kembalian，修正确认表保留的 OCR 笔误",
+        "source": "A 2026-12-27 AskUserQuestion 确认按原图改正"
+      },
+      {
+        "sample_id": "cord_train_0060",
+        "line_no": 6,
+        "final_text": "Pocky Chocolate",
+        "note": "A 2026-12-27 确认：放大原图清晰为 Pocky Chocolate，修正确认表保留的 OCR 笔误",
+        "source": "A 2026-12-27 AskUserQuestion 确认按原图改正"
+      }
+    ],
+    "image_check_rows": 20,
+    "additions": [
+      {
+        "sample_id": "cord_train_0183",
+        "text": "15,000",
+        "bbox_px": [
+          1490,
+          2645,
+          1775,
+          2765
+        ],
+        "anchor_line_no": 10,
+        "where": "after",
+        "source": "A 2026-12-27 确认补框（AskUserQuestion）；bbox 原建议来自 AI 漏框提示，已放大预览核对",
+        "user_confirmed": true
+      },
+      {
+        "sample_id": "cord_train_0541",
+        "text": "0",
+        "bbox_px": [
+          329,
+          610,
+          351,
+          651
+        ],
+        "anchor_line_no": 8,
+        "where": "after",
+        "source": "整图检查备注：第八个右边有一个0漏框；按像素/放大预览核对 bbox",
+        "user_confirmed": false
+      },
+      {
+        "sample_id": "cord_train_0557",
+        "text": "1",
+        "bbox_px": [
+          107,
+          770,
+          124,
+          813
+        ],
+        "anchor_line_no": 7,
+        "where": "before",
+        "source": "整图检查备注：第七个左边有一个1忘记标；按像素/放大预览核对 bbox",
+        "user_confirmed": false
+      },
+      {
+        "sample_id": "cord_train_0536",
+        "text": "1",
+        "bbox_px": [
+          67,
+          763,
+          85,
+          794
+        ],
+        "anchor_line_no": 6,
+        "where": "before",
+        "source": "整图检查备注：6和8左边各有一个1忘记标；按像素/放大预览核对 bbox",
+        "user_confirmed": false
+      },
+      {
+        "sample_id": "cord_train_0536",
+        "text": "1",
+        "bbox_px": [
+          67,
+          797,
+          86,
+          829
+        ],
+        "anchor_line_no": 8,
+        "where": "before",
+        "source": "整图检查备注：6和8左边各有一个1忘记标；按像素/放大预览核对 bbox",
+        "user_confirmed": false
+      }
+    ],
+    "image_deleted_boxes_total": 68,
+    "overlap_text_confirm_vs_image_delete": 62,
+    "superseded_readable_by_image_check": [
+      {
+        "sample_id": "cord_train_0706",
+        "line_no": 2,
+        "reason": "image_check_extra",
+        "draft_status": "uncertain",
+        "text_confirm_decision": "确认可读",
+        "ocr_text": "JUICE"
+      }
+    ],
+    "reviewer_source": "三份原始 CSV 的 reviewer 列均为空；提交者/操作者为 A 本人陈泳锟，故在规范化审计记录中补记 reviewer=陈泳锟，原始 CSV 未修改。"
+  },
+  "timing": {
+    "actual_manual_seconds": null,
+    "timing_log_sha256": "3d9782d2455330584ce1821dd8368eeaf858477f6f8fdcaf672dd6ecdcc15960",
+    "note": "A 使用本地确认页批量填写 3 份表；未知逐图耗时，前瞻计时模板保持空白，未估算或倒填。"
+  },
+  "per_sample_counts": {
+    "cord_train_0373": {
+      "boxes": 17,
+      "legible": 17,
+      "unreadable": 0
+    },
+    "cord_train_0183": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0706": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0030": {
+      "boxes": 17,
+      "legible": 17,
+      "unreadable": 0
+    },
+    "cord_train_0381": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0374": {
+      "boxes": 21,
+      "legible": 21,
+      "unreadable": 0
+    },
+    "cord_train_0271": {
+      "boxes": 16,
+      "legible": 16,
+      "unreadable": 0
+    },
+    "cord_train_0158": {
+      "boxes": 14,
+      "legible": 14,
+      "unreadable": 0
+    },
+    "cord_train_0634": {
+      "boxes": 10,
+      "legible": 10,
+      "unreadable": 0
+    },
+    "cord_train_0015": {
+      "boxes": 18,
+      "legible": 18,
+      "unreadable": 0
+    },
+    "cord_train_0195": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0320": {
+      "boxes": 8,
+      "legible": 8,
+      "unreadable": 0
+    },
+    "cord_train_0595": {
+      "boxes": 32,
+      "legible": 32,
+      "unreadable": 0
+    },
+    "cord_train_0589": {
+      "boxes": 19,
+      "legible": 19,
+      "unreadable": 0
+    },
+    "cord_train_0541": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0009": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0557": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0536": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0552": {
+      "boxes": 26,
+      "legible": 26,
+      "unreadable": 0
+    },
+    "cord_train_0060": {
+      "boxes": 21,
+      "legible": 21,
+      "unreadable": 0
+    }
+  },
+  "note": "项目 8 最终 20/20 人工标注经公开 API 写入并导出回读核对；预标注来源为 PaddleOCR 预训练模型，不是 R0/RD1 模型推理。"
+}

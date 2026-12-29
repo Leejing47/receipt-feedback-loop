@@ -1,0 +1,10 @@
+<View>
+  <Header value="小票文本行：检查框和文字，必要时修改后提交" />
+  <Image name="image" value="$image" zoom="true" />
+  <RectangleLabels name="label" toName="image" choice="single">
+    <Label value="text_line" background="#18A999" />
+  </RectangleLabels>
+  <TextArea name="transcription" toName="image" perRegion="true"
+            editable="true" required="true" maxSubmissions="1"
+            displayMode="region-list" placeholder="该文本行的实际文字" />
+</View>
