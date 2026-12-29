@@ -1,0 +1,16 @@
+{
+  "title": "A收尾回执与证据索引核对",
+  "meaning": "核对A收到的三份B文件摘要、两份附件和A分支88f3409索引一致；确认本次仅提交索引和进度，接受12图效率试验局限披露并关闭A数据交付。",
+  "limitation": "未把12图描述性材料当成20图正式对照；未查看A本机截图本体，报告仍需整合方并入100图最终结果；不改模型、标签、阈值或测试结果。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_A_final_closeout.py"
+  ],
+  "started_at": "2026-12-29T07:15:51.432343+00:00",
+  "finished_at": "2026-12-29T07:15:51.708318+00:00",
+  "exit_code": 0,
+  "log_sha256": "eb5396f01192587ad9c15be6077019256f7ea6258d25407ffb47d2cb6278d96f",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "b87f525a371edc6c5d4636dda7be56abeefb6bbd4e7b7aee6c66fd2b4e097ba2",
+  "captured_at": "2026-12-29T07:15:52.207129+00:00"
+}
