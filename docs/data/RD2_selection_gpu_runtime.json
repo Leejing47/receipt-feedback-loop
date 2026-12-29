@@ -1,0 +1,115 @@
+{
+  "schema_version": "receipt-selection-v1",
+  "created_at": "2026-12-26T06:58:13.296483+00:00",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "branch": "RD",
+  "round": 2,
+  "model_version": "RD1",
+  "selected_ids": [
+    "cord_train_0373",
+    "cord_train_0183",
+    "cord_train_0706",
+    "cord_train_0030",
+    "cord_train_0381",
+    "cord_train_0374",
+    "cord_train_0271",
+    "cord_train_0158",
+    "cord_train_0634",
+    "cord_train_0015",
+    "cord_train_0195",
+    "cord_train_0320",
+    "cord_train_0595",
+    "cord_train_0589",
+    "cord_train_0541",
+    "cord_train_0009",
+    "cord_train_0557",
+    "cord_train_0536",
+    "cord_train_0552",
+    "cord_train_0060"
+  ],
+  "reasons": {
+    "cord_train_0373": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0183": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0706": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0030": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0381": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0374": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0271": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0158": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0634": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0015": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0195": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0320": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0595": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0589": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0541": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0009": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0557": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0536": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0552": {
+      "strategy": "random",
+      "seed": 2028
+    },
+    "cord_train_0060": {
+      "strategy": "random",
+      "seed": 2028
+    }
+  },
+  "previous_selection_sha256": [
+    "1878acdfb1ca978886ffe62439211916dbdbb7272fd0e7a621c2a1d129d509ef"
+  ]
+}

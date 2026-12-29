@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-26T07:49:08.977960+00:00",
+  "archive": "D:\\receipt-feedback-loop-runtime\\local-gpu-v1-handoff.zip",
+  "bytes": 42773959,
+  "sha256": "3ce62726a50ff11cbac3ad697c40e4c060d53b9835414f0aab47e99915bfbff5",
+  "contains_models": [
+    "R0",
+    "RD1"
+  ],
+  "contains_runtime_wheel": "receipt_b-0.1.2-py3-none-any.whl",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "contains_images_or_annotations_or_test_content": false,
+  "sent_to_C": false,
+  "GitHub_release_created_for_this_archive": false,
+  "scope": "Ready for user-controlled file handoff; no external message sent."
+}

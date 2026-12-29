@@ -1,0 +1,16 @@
+{
+  "title": "正式R0已启动：检测完成与OCR进行中",
+  "meaning": "读取真实后台任务状态、40轮检测训练CSV和新检查点摘要，记录R0已经开始且YOLO40轮完成、OCR30轮仍在进行，不把启动记录写成双模型训练完成。",
+  "limitation": "这是当时的进度快照；持续进度见outputs/training/R0/status.json。最终模型质量和C机器准入尚未评估，测试真值未打开。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/read_R0_status.py"
+  ],
+  "started_at": "2026-12-25T06:52:28.932024+00:00",
+  "finished_at": "2026-12-25T06:52:29.056333+00:00",
+  "exit_code": 0,
+  "log_sha256": "fb0222b34a72d35586e1559ff88cfb0ebbb3c1359290c79140c3ddb07b185691",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "021e91721f1e209601d7a3316c5948616cb5bdaf40b33b7736f5e5325e50fd3f",
+  "captured_at": "2026-12-25T06:52:29.691412+00:00"
+}

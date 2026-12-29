@@ -1,0 +1,43 @@
+{
+  "yolo_map50": 0.2793012260778862,
+  "detection_precision": 0.38880706921944036,
+  "detection_recall": 0.5972850678733032,
+  "ocr_line_accuracy": 0.6377358490566037,
+  "ocr_cer": 0.0825074530658287,
+  "end_to_end_accuracy": 0.4490566037735849,
+  "end_to_end_precision": 0.2920962199312715,
+  "end_to_end_f1": 0.35395597858417616,
+  "total_amount_accuracy": 0.723404255319149,
+  "counts": {
+    "images": 100,
+    "ground_truth_boxes": 1326,
+    "legible_gt_lines": 1325,
+    "predicted_boxes": 2037,
+    "matched_legible_lines": 791,
+    "gt_characters": 12411,
+    "character_edits": 1024,
+    "receipts_with_total_truth": 94
+  },
+  "error_counts": {
+    "missing_box": 534,
+    "wrong_box": 1245,
+    "wrong_text": 196,
+    "total_amount": 26
+  },
+  "metric_definition": "single-class-ap50-101pt-strict-text-v1",
+  "model_version": "RD2",
+  "backend": "torch",
+  "bundle_sha256": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655",
+  "dataset_version": "locked-test-v1",
+  "evaluation_split": "test",
+  "evaluated_at": "2026-12-29T05:08:57.359372+00:00",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "training_config_sha256": "efbdcfb27bc79109d0b8b8169c24024f3cd413edfd7d2c89e61ba557c29d5d34",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "validation_sha256": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+  "code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "postprocess_version": "idr-total-v1",
+  "operating_confidence": 0.25,
+  "ap_confidence_floor": 0.001,
+  "final_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d"
+}

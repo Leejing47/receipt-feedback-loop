@@ -1,0 +1,38 @@
+{
+  "selection_sha256": "17a64ef3625d22fcceff64e4dfa09c93c294cbfc2f39c428bb2dcee2004ee375",
+  "selected_ids": [
+    "cord_train_0603",
+    "cord_train_0579",
+    "cord_train_0241",
+    "cord_train_0783",
+    "cord_train_0509",
+    "cord_train_0660",
+    "cord_train_0671",
+    "cord_train_0191",
+    "cord_train_0400",
+    "cord_train_0450",
+    "cord_train_0725",
+    "cord_train_0506",
+    "cord_train_0574",
+    "cord_train_0503",
+    "cord_train_0795",
+    "cord_train_0304",
+    "cord_train_0324",
+    "cord_train_0454",
+    "cord_train_0037",
+    "cord_train_0630"
+  ],
+  "seed": 2029,
+  "previous_RD_images_excluded": 40,
+  "same_RD_branch_cumulative_unique": 60,
+  "cross_FB_overlap_allowed": true,
+  "expected_next_snapshot": {
+    "version": "ds-rd3-v1",
+    "parent": "ds-rd2-v1",
+    "train": 84,
+    "val": 6,
+    "pool": 60
+  },
+  "model_predictions_not_used_for_random_selection": true,
+  "RD3_training_started": false
+}

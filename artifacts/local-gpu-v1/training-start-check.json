@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-26T07:06:15.433833+00:00",
+  "runtime_id": "local-gpu-v1",
+  "GPU_protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "current_model": "R0",
+  "current_status": "training",
+  "stage": "ocr",
+  "worker_pid": 21652,
+  "detector_epochs_completed": 40,
+  "ocr_epoch": 4,
+  "ocr_step": 90,
+  "queue_order": [
+    "R0",
+    "RD1"
+  ],
+  "queue_status_path": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\queue-status.json",
+  "training_and_bundle_and_validation_large_files_on_D": true,
+  "original_CPU_protocol_unchanged": true,
+  "both_frozen_sources_clean": true,
+  "old_CPU_RD1_interruption": "planned after GPU pilots passed; checkpoints/logs retained",
+  "GPU_full_data_pilot_training_and_export_seconds": 56.593,
+  "GPU_full_data_pilot_median_batch_seconds": 0.27341499999999996,
+  "GPU_full_data_pilot_is_not_formal_model_accuracy": true,
+  "estimated_full_model_turnaround_minutes": [
+    30,
+    60
+  ],
+  "estimate_not_measured_full_formal_turnaround": true
+}

@@ -1,0 +1,18 @@
+{
+  "RD2_full_pipeline": "completed",
+  "detector_epochs": 40,
+  "OCR_epochs": 30,
+  "training_and_OCR_export_seconds": 780.337168,
+  "whole_job_seconds": 1444.93402,
+  "both_backends_quality_equal": true,
+  "AP50": 0.6701700530753363,
+  "end_to_end_correct": "99/157",
+  "total_correct": "5/6",
+  "B_failed_gate": [
+    "yolo_map50"
+  ],
+  "C_RD2_target_evaluation_completed": false,
+  "distinct_models": 3,
+  "backend_ledger_rows": 6,
+  "test_content_opened": false
+}

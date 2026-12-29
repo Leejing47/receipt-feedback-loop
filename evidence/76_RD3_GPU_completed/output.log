@@ -1,0 +1,23 @@
+{
+  "RD3_full_pipeline": "completed",
+  "started_at_UTC": "2026-12-27T06:28:09.483684+00:00",
+  "finished_at_UTC": "2026-12-27T06:55:42.632122+00:00",
+  "whole_job_seconds": 1653.148438,
+  "quality_equal_across_backends": true,
+  "AP50": 0.691231257340311,
+  "GT_crop_OCR_correct": "146/157",
+  "end_to_end_correct": "98/157",
+  "total_correct": "4/6",
+  "B_failed_checks": [
+    "yolo_map50",
+    "total_amount_accuracy"
+  ],
+  "distinct_trained_models": 5,
+  "backend_ledger_rows": 10,
+  "remaining_models": [
+    "FB2",
+    "FB3"
+  ],
+  "C_RD3_target_evaluation_completed": false,
+  "test_opened": false
+}

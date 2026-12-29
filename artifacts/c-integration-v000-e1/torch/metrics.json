@@ -1,0 +1,42 @@
+{
+  "yolo_map50": 0.04602304788080272,
+  "detection_precision": 0.0,
+  "detection_recall": 0.0,
+  "ocr_line_accuracy": 0.89937106918239,
+  "ocr_cer": 0.020022246941045607,
+  "end_to_end_accuracy": 0.0,
+  "end_to_end_precision": 0.0,
+  "end_to_end_f1": 0.0,
+  "total_amount_accuracy": null,
+  "counts": {
+    "images": 6,
+    "ground_truth_boxes": 159,
+    "legible_gt_lines": 159,
+    "predicted_boxes": 0,
+    "matched_legible_lines": 0,
+    "gt_characters": 899,
+    "character_edits": 18,
+    "receipts_with_total_truth": 0
+  },
+  "error_counts": {
+    "missing_box": 159,
+    "wrong_box": 0,
+    "wrong_text": 0,
+    "total_amount": 0
+  },
+  "metric_definition": "single-class-ap50-101pt-strict-text-v1",
+  "artifact_purpose": "integration_only",
+  "admission_status": "integration_only_not_for_deployment",
+  "model_version": "C-INTEGRATION-v000-e1",
+  "bundle_sha256": "ea6e3e3d872b7f10c7b323fd395f4a0725aa1e3d1422fa978b6cee5a55bca74c",
+  "backend": "torch",
+  "protocol_sha256": null,
+  "validation_sha256": null,
+  "evaluation_split": "legacy_val_integration_only",
+  "integration_validation_sha256": "2ca37fffaa6bf551c4b2f4eaf8214b0cbaee67880d6517096cf7fc79774b6250",
+  "legacy_dataset": "b_cold_start_v000",
+  "evaluated_at": "2026-12-24T14:24:34.159927+00:00",
+  "operating_confidence": 0.25,
+  "ap_confidence_floor": 0.001,
+  "limitation": "Old reviewed labels, not the pending text_line-v1 snapshot. All original legacy lines are scored as previously transcribed. Amount truth was not supplied: zero amount denominator, not zero accuracy. Not formal validation or deployment admission."
+}

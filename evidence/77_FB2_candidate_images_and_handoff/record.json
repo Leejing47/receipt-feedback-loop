@@ -1,0 +1,16 @@
+{
+  "title": "FB2候选原图交付准备",
+  "meaning": "从已验收FB1快照核对100张允许候选图，生成仅含原图和身份清单的D盘交付包，逐文件核验摘要及ZIP完整性。",
+  "limitation": "这是候选图和交付准备；尚未收到FB2真实反馈、冻结FB2名单或启动训练。C收包情况来自用户转述，未远程调用C服务。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/prepare_FB2_pool_handoff.py"
+  ],
+  "started_at": "2026-12-27T09:37:04.228327+00:00",
+  "finished_at": "2026-12-27T09:37:12.416732+00:00",
+  "exit_code": 0,
+  "log_sha256": "580ff2778e18e83c1de79078025a8120970f18990be40e0dbd562174450ffaca",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "6f165d8806352310135b11b5dd08057d6c402a86bc14539813025e77aad0a797",
+  "captured_at": "2026-12-27T09:37:12.926330+00:00"
+}

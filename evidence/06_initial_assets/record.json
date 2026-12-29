@@ -1,0 +1,16 @@
+{
+  "title": "共用初始权重与官方训练源码核验",
+  "meaning": "实际核对YOLO与OCR初始预训练权重的文件摘要、字节数和固定PaddleOCR源码提交，为后续各分支公平重训保留来源证据。",
+  "limitation": "这里只证明共用起点已准备并通过完整性核验；这些权重尚未在小票数据上微调，不能称为R0成果。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/check_assets.py"
+  ],
+  "started_at": "2026-12-23T15:27:20.312617+00:00",
+  "finished_at": "2026-12-23T15:27:20.474769+00:00",
+  "exit_code": 0,
+  "log_sha256": "a95e8173aea947bd72abf5115c3c70b6bce091b3dc0a36b0761a44fbaed9b6a1",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "35c8d88d0e19b182d553d846362a79dacd43d10faaf65eda8047fb1b7b54d02c",
+  "captured_at": "2026-12-23T15:27:20.959374+00:00"
+}

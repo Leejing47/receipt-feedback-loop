@@ -1,0 +1,71 @@
+{
+  "observed_at": "2026-12-26T05:29:27.940886+00:00",
+  "retry_status": "training",
+  "ocr_epoch": 2,
+  "ocr_step": 100,
+  "system_idle_sleep_prevention_reported": true,
+  "fault_handler_enabled_in_training": true,
+  "exit_monitor_last_update": "2026-12-26T05:29:27.307420+00:00",
+  "original_failure_root_cause": "undetermined",
+  "paddle_cpu_distribution": "3.3.1",
+  "paddle_gpu_distribution_present": false,
+  "gpu_observed": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 2138 MiB, 47",
+  "physical_cores": 8,
+  "logical_cores": 16,
+  "ram_available_gib": 15.75,
+  "workspace_drive_free_gib": 9.52,
+  "D_drive_free_gib_observed": 140.85,
+  "AC_power_connected": true,
+  "processes": [
+    {
+      "pid": 5584,
+      "rss_mib": 1367.0,
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "PYTHONFAULTHANDLER": "1"
+    },
+    {
+      "pid": 25328,
+      "rss_mib": 4.2,
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "PYTHONFAULTHANDLER": "1"
+    },
+    {
+      "pid": 12224,
+      "rss_mib": 1877.9,
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "PYTHONFAULTHANDLER": "1"
+    }
+  ],
+  "frozen_source_clean": true,
+  "active_training_modified": false,
+  "gpu_package_index_probe": {
+    "url": "https://www.paddlepaddle.org.cn/packages/stable/cu118/paddlepaddle-gpu/",
+    "package_downloaded": false,
+    "packages_installed": false,
+    "index_reachable": true,
+    "windows_cp311_wheels": [
+      "paddlepaddle_gpu-2.6.1-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-2.6.2-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.0.0-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.0.0b0-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.0.0b1-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.0.0b2-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.0.0rc0-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.0.0rc1-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.1.0-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.1.1-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.2.0-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.2.1-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.2.2-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.3.0-cp311-cp311-win_amd64.whl",
+      "paddlepaddle_gpu-3.3.1-cp311-cp311-win_amd64.whl"
+    ],
+    "same_3_3_1_windows_cp311_available": true,
+    "note": "Filename availability only; CUDA load, backward training, memory, speed and numerical behavior not tested."
+  },
+  "measured_gpu_training_speedup": null,
+  "note": "Current resources do not prove the cause of the earlier exit. Preserve active training and use an isolated measured pilot before changing formal runtime."
+}

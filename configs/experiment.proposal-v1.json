@@ -1,0 +1,82 @@
+{
+  "experiment_id": "cord-feedback-v1",
+  "seed": 2026,
+  "initial_train_count": 24,
+  "validation_count": 6,
+  "initial_pool_count": 120,
+  "rounds": 3,
+  "round_budget": 20,
+  "strategy_branch": "FB",
+  "label_schema_version": "text_line-v1",
+  "postprocess_version": "idr-total-v1",
+  "training_runtime": {
+    "detector_device": "0",
+    "ocr_device": "cpu"
+  },
+  "signoff": {
+    "A": "",
+    "B": "",
+    "C": ""
+  },
+  "deployment_gate": {
+    "yolo_map50_min": 0.7,
+    "ocr_line_accuracy_min": 0.8,
+    "end_to_end_accuracy_min": 0.6,
+    "total_amount_accuracy_min": 0.8,
+    "latency_p95_ms_max": 20000
+  },
+  "detector": {
+    "pretrained": "weights/yolo11n.pt",
+    "epochs": 40,
+    "imgsz": 960,
+    "batch": 4,
+    "optimizer": "AdamW",
+    "lr0": 0.001,
+    "workers": 0,
+    "patience": 0,
+    "amp": false,
+    "deterministic": true,
+    "resume": false
+  },
+  "ocr": {
+    "model_name": "en_PP-OCRv4_mobile_rec",
+    "source_commit": "b03f46425e8ff4442b268ce449e3eef758146cd4",
+    "source_dir": "third_party/PaddleOCR",
+    "source_config": "configs/rec/PP-OCRv4/en_PP-OCRv4_mobile_rec.yml",
+    "pretrained": "weights/en_PP-OCRv4_mobile_rec_pretrained.pdparams",
+    "epochs": 30,
+    "batch": 16,
+    "learning_rate": 0.0005,
+    "max_text_length": 100,
+    "image_shape": [
+      3,
+      48,
+      320
+    ],
+    "workers": 0
+  },
+  "inference": {
+    "confidence": 0.25,
+    "evaluation_confidence": 0.001,
+    "nms_iou": 0.7,
+    "match_iou": 0.5,
+    "max_detections": 300,
+    "cpu_threads": 4,
+    "warmup_runs": 3,
+    "timed_runs": 5
+  },
+  "benchmark_target": {
+    "hardware_id": "C-demo-cpu4",
+    "owner": "C",
+    "os": "Windows 11 (10.0.26200)",
+    "cpu": "AMD Ryzen 7 H 255, 8 cores / 16 threads",
+    "detector_device": "cpu",
+    "ocr_device": "cpu",
+    "cpu_threads": 4,
+    "python": "3.11.18",
+    "torch": "2.6.0+cpu",
+    "torchvision": "0.21.0+cpu",
+    "timing_scope": "local full pipeline; no model load or HTTP; 3 warmups; 5 runs per fixed validation image",
+    "target_quality_replay_required": true
+  }
+}

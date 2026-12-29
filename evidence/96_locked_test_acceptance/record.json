@@ -1,0 +1,17 @@
+{
+  "title": "原锁100图测试快照验收",
+  "meaning": "先核对七模型锁、测试方案和清单原字节锁，再验收202文件与测试划分、总框/可读行/金额有效分母。",
+  "limitation": "只公开摘要和总计，测试图片/标注保存在D盘且不交C；尚未生成七模型最终测试成绩。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/accept_locked_test.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\locked-test-v1.zip"
+  ],
+  "started_at": "2026-12-28T13:28:00.269041+00:00",
+  "finished_at": "2026-12-28T13:28:04.618464+00:00",
+  "exit_code": 0,
+  "log_sha256": "59de8afef610d62cb802ce4807669187650e30aac9faa32e97b70be54492cab8",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "b78c9dbf30409f1016b14a8ae96524d33f469bd877d377e768cd75057d1c927a",
+  "captured_at": "2026-12-28T13:28:05.057369+00:00"
+}

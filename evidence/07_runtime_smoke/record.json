@@ -1,0 +1,16 @@
+{
+  "title": "真实初始模型图导出与推理验证",
+  "meaning": "在人工生成的文字图上执行真实YOLO初始图和B的OCR裁图识别方法，验证官方OCR权重能够实际导出静态图并被加载。",
+  "limitation": "这是预训练图的功能检查：YOLO仍是COCO类别，未做CORD微调；不能当作R0、识别精度或策略提升成果。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/smoke_runtime.py"
+  ],
+  "started_at": "2026-12-23T15:40:54.458246+00:00",
+  "finished_at": "2026-12-23T15:41:09.230997+00:00",
+  "exit_code": 1,
+  "log_sha256": "9124dc2810d8ca7ae7458f38d7248583ab7bba6d15fd460257c47c3c8ac261bb",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1c54f6a7b4743522202dc49fa6fec357db662cee6c94054706900c7c68deed43",
+  "captured_at": "2026-12-23T15:41:09.814626+00:00"
+}

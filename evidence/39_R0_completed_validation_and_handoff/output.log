@@ -1,0 +1,83 @@
+........................................................................                               [100%]
+============================================= warnings summary ==============================================
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+72 passed, 14 warnings in 15.70s
+{
+  "schema_version": "receipt-r0-handoff-v1",
+  "recorded_at": "2026-12-25T11:05:30.732158+00:00",
+  "model_version": "R0",
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "bundle_sha256": "505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef",
+  "code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false,
+  "deployment_admitted": false,
+  "next_action": "C target replay and controlled real-error feedback collection",
+  "training_images": 24,
+  "training_lines": 430,
+  "validation_images": 6,
+  "validation_lines": 157,
+  "backends": {
+    "torch": {
+      "yolo_map50": 0.6019907046342506,
+      "ocr_line_accuracy": 0.9363057324840764,
+      "end_to_end_accuracy": 0.5159235668789809,
+      "total_amount_accuracy": 0.6666666666666666,
+      "ocr_correct_lines": 147,
+      "end_to_end_correct_lines": 81,
+      "correct_total_receipts": 4,
+      "line_denominator": 157,
+      "amount_denominator": 6,
+      "latency_p95_ms": 19607.14963505161,
+      "failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy"
+      ]
+    },
+    "onnx": {
+      "yolo_map50": 0.6019907046342506,
+      "ocr_line_accuracy": 0.9363057324840764,
+      "end_to_end_accuracy": 0.5159235668789809,
+      "total_amount_accuracy": 0.6666666666666666,
+      "ocr_correct_lines": 147,
+      "end_to_end_correct_lines": 81,
+      "correct_total_receipts": 4,
+      "line_denominator": 157,
+      "amount_denominator": 6,
+      "latency_p95_ms": 19696.71455498319,
+      "failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy"
+      ]
+    }
+  }
+}
+Actual immutable bundle verified. Handoff preparation complete; archive assembly follows separately.

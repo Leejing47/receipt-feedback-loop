@@ -1,0 +1,17 @@
+{
+  "title": "FB3反馈批次与C目标机FB2复评核验",
+  "meaning": "实际核对80张候选身份、20事件/预测/图片映射，复算C双后端6图质量、30次计时和失败准入项。",
+  "limitation": "C总额和P95未过线；原始提交时间不代表人工耗时，未远程调用C服务，也未收到FB3最终标注。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/validate_FB3_delivery.py",
+    "D:\\李唐熹\\xwechat_files\\wxid_09bfj01azo5w22_e2ba\\msg\\file\\2026-12\\FB3_C_delivery_20261228.zip"
+  ],
+  "started_at": "2026-12-28T07:15:36.814954+00:00",
+  "finished_at": "2026-12-28T07:15:38.215586+00:00",
+  "exit_code": 0,
+  "log_sha256": "c5e5d7d3fd29606c0a3ebfb948cb2d392c87faa819a807a8a5437907e85412d6",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "abe679c52cae76569bdd3bcd78f628c1e633789bf073cd26339e6ac9288e975c",
+  "captured_at": "2026-12-28T07:15:38.710814+00:00"
+}

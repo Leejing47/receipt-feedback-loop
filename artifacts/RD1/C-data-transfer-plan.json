@@ -1,0 +1,19 @@
+{
+  "prepared_at": "2026-12-25T17:41:21.316867+00:00",
+  "transfer_owner": "B user forwards via existing private team file-transfer channel",
+  "data_source_owner": "A",
+  "recipient": "C",
+  "prepared": true,
+  "automatically_sent": false,
+  "bytes": 320685635,
+  "sha256": "541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36",
+  "verified_members": 182,
+  "fixed_validation_sha256": "af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11",
+  "contains_locked_test": false,
+  "contains_pool_truth": false,
+  "C_acknowledgement_required": [
+    "file size and SHA256",
+    "receipt_b validate output",
+    "fixed validation fingerprint"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "移除实名签名硬限制后的协议回归",
+  "meaning": "冻结入口不再要求三人姓名日期，保留已有归属备注而不补造签名；检查空/缺省归属可冻结、缺阈值仍拒绝，并执行完整回归。",
+  "limitation": "签名是可选追溯信息；参数完整性、数据/权重摘要和干净Git提交要求仍保留。本组是合成测试，不代表正式protocol已生成或R0已开训。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-25T03:43:54.590539+00:00",
+  "finished_at": "2026-12-25T03:44:13.329758+00:00",
+  "exit_code": 0,
+  "log_sha256": "645a7109fb1e406ed2f1a82d8f192650d7460e18e07f11c3567cb8019523287c",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1628988e6736ed2d4d08d0d89e5616ebf0cf841feda84742d0daad0f68b0717c",
+  "captured_at": "2026-12-25T03:44:13.873134+00:00"
+}

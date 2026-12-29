@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99\scripts\run_training_worker.py", line 119, in main
+    run = prepare_run(args.snapshot, protocol, args.branch, args.round, args.selections,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99\receipt_b\training.py", line 62, in prepare_run
+    raise ValueError("OCR dictionary cannot encode all characters: " + row["sample_id"])
+ValueError: OCR dictionary cannot encode all characters: cord_train_0650

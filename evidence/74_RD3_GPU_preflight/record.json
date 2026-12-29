@@ -1,0 +1,22 @@
+{
+  "title": "RD3冻结GPU源码训练预检",
+  "meaning": "按三轮RD选样历史与共同初始权重实际准备双网络输入，核对OCR字典、长度及训练/验证裁图数。",
+  "limitation": "仅训练预检，不代表RD3已经训练完成或准入成功。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\RD3\\preflight.py"
+  ],
+  "started_at": "2026-12-27T06:26:18.988952+00:00",
+  "finished_at": "2026-12-27T06:27:05.012045+00:00",
+  "exit_code": 0,
+  "log_sha256": "cb152d0677a7d7e3f1ffd7395fe07502b91b6f6d74301865106d71dfeb48e68f",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "1e25a804f60285ed0c4241043ce6c2f0b14520d600661e20eba36202cd7450f6",
+  "captured_at": "2026-12-27T06:27:05.474003+00:00"
+}

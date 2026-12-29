@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-29T07:15:51.672707+00:00",
+  "status": "A_data_closeout_acknowledged_with_declared_limitations",
+  "A_commit": "88f34093d63d25002736497aef1f5fc73bd4fe76",
+  "A_index_path": "docs/A_FB3最终测试收尾与证据索引_v1.md",
+  "received_B_files_verified": [
+    {
+      "path": "docs/给成员A和C_固定验证包一致性验收回执_20261228.md",
+      "bytes": 2753,
+      "sha256": "5b801989ddcd147752301e51cbdcd2c2f5b673316cff386f70ae7f0ed308152c",
+      "matches_A_receipt": true
+    },
+    {
+      "path": "artifacts/local-gpu-v1/seven-model-final-test/metrics-summary.csv",
+      "bytes": 1431,
+      "sha256": "c888d5eede51d0d7270bc5a7b7fd3a39eecf0fd10cbac54392ca2343c579b645",
+      "matches_A_receipt": true
+    },
+    {
+      "path": "docs/给成员A_最终测试完成与报告更新清单_20261229.md",
+      "bytes": 2362,
+      "sha256": "e741aad09483102bc88711895b8808131f8d6eec014cc8e78fb602bd7435e3e9",
+      "matches_A_receipt": true
+    }
+  ],
+  "attached_index_matches_git_after_newline_normalization": true,
+  "A_attachments_retained_on_D": "D:\\receipt-feedback-loop-runtime\\A-deliveries\\final-closeout-20261229",
+  "attachments": [
+    {
+      "name": "给B_最终测试后A侧收尾与证据索引_20261229.md",
+      "bytes": 3456,
+      "sha256": "cfb730f9482f44e73b4b9a85e0689c4357e57c31c9a6c4d6eb1abd7ba311dbb4"
+    },
+    {
+      "name": "A_FB3最终测试收尾与证据索引_v1.md",
+      "bytes": 13479,
+      "sha256": "47a3f785db3ed2bd0067cc35b179a80d6e0c0254d77feb9c02886e43796daaef"
+    }
+  ],
+  "A_data_handoff_closed": true,
+  "formal_20_image_two_annotator_timing_experiment_completed": false,
+  "descriptive_6_plus_6_timing_limitation_disclosed": true,
+  "A_final_100_image_report_updated_in_this_commit": false,
+  "A_screenshot_files_present_in_Git": false,
+  "screenshots_visually_verified_by_B_in_this_check": false,
+  "final_report_integration_and_non_test_evidence_pack_still_required": true,
+  "frozen_models_data_protocol_or_test_metrics_changed": false,
+  "locked_test_content_shared_with_C": false,
+  "C_branch_checked": "1767b067f94d91bf4b8292aeea48e5094248e98f"
+}

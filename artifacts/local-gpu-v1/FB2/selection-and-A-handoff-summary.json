@@ -1,0 +1,73 @@
+{
+  "frozen_at": "2026-12-27T12:05:08.952897+00:00",
+  "status": "FB2_selection_frozen_A_review_pending",
+  "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "source_model": "FB1",
+  "bundle_sha256": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+  "input_archive_sha256": "4e521f965707b2fd86956aeb5f57386b6121096e061c9afb3f70859130d17d1c",
+  "eligible_pool_before": 100,
+  "selected_count": 20,
+  "remaining_pool": 80,
+  "selection_path": "artifacts/local-gpu-v1/selections/FB2.json",
+  "selection_file_sha256": "7fc6c0b7c19f035cc4870a2a80429ae63c2e6f855ae72b93007537db8c61beeb",
+  "feedback_file_sha256": "cf35820a5549eba6dcd2918f23ec98d2e72e55441ca89e34c2349d8d834245a6",
+  "previous_FB1_selection_sha256": "5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05",
+  "selected_ids": [
+    "cord_train_0087",
+    "cord_train_0102",
+    "cord_train_0158",
+    "cord_train_0286",
+    "cord_train_0308",
+    "cord_train_0310",
+    "cord_train_0338",
+    "cord_train_0373",
+    "cord_train_0381",
+    "cord_train_0400",
+    "cord_train_0457",
+    "cord_train_0461",
+    "cord_train_0483",
+    "cord_train_0493",
+    "cord_train_0506",
+    "cord_train_0536",
+    "cord_train_0541",
+    "cord_train_0554",
+    "cord_train_0579",
+    "cord_train_0595"
+  ],
+  "within_FB_duplicates": 0,
+  "cross_branch_overlap_allowed": true,
+  "overlap_with_RD": {
+    "RD1": [],
+    "RD2": [
+      "cord_train_0158",
+      "cord_train_0373",
+      "cord_train_0381",
+      "cord_train_0536",
+      "cord_train_0541",
+      "cord_train_0595"
+    ],
+    "RD3": [
+      "cord_train_0400",
+      "cord_train_0506",
+      "cord_train_0579"
+    ]
+  },
+  "amount_original_images_inspected": 20,
+  "B_AI_assisted_review_counts": {
+    "matches_explicit_total_or_due": 17,
+    "correction_disagrees_with_original": 1,
+    "needs_A_total_semantics_review": 2
+  },
+  "C_amounts_not_blanket_certified": true,
+  "C_raw_events_unchanged": true,
+  "amount_review_private_file_sha256": "e4e6c325082b4c07f3f8f7dc763f7dd5708bebbe2cb2839f5a36bb183b377670",
+  "A_handoff_archive": "D:\\receipt-feedback-loop-runtime\\a-handoff\\FB2-local-gpu-v1-for-A.zip",
+  "A_handoff_bytes": 400765,
+  "A_handoff_sha256": "35512cebd8e96fde433215da14d2562f1e3db66b7392a7f0788683d1a5ff0cff",
+  "A_handoff_files_verified": 14,
+  "handed_to_A_automatically": false,
+  "A_annotation_truth_received": false,
+  "FB2_training_started": false,
+  "locked_test_opened": false
+}

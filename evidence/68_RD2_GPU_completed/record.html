@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD2训练导出评估完成与质量核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>RD2训练导出评估完成与质量核对</h1>
+<div class="meta">开始 UTC：2026-12-26T17:23:19.016991+00:00<br>结束 UTC：2026-12-26T17:23:19.096181+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对RD2双后端完整评估、99条端到端正确行和5张正确总额，记录AP50回落和仅AP50仍未过线，账本现为3模型6行。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_rd2_completed.py</code></div>
+<pre>{
+  &quot;RD2_full_pipeline&quot;: &quot;completed&quot;,
+  &quot;detector_epochs&quot;: 40,
+  &quot;OCR_epochs&quot;: 30,
+  &quot;training_and_OCR_export_seconds&quot;: 780.337168,
+  &quot;whole_job_seconds&quot;: 1444.93402,
+  &quot;both_backends_quality_equal&quot;: true,
+  &quot;AP50&quot;: 0.6701700530753363,
+  &quot;end_to_end_correct&quot;: &quot;99/157&quot;,
+  &quot;total_correct&quot;: &quot;5/6&quot;,
+  &quot;B_failed_gate&quot;: [
+    &quot;yolo_map50&quot;
+  ],
+  &quot;C_RD2_target_evaluation_completed&quot;: false,
+  &quot;distinct_models&quot;: 3,
+  &quot;backend_ledger_rows&quot;: 6,
+  &quot;test_content_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>B机结果不是C目标机准入；只有6张固定验证，尚无七模型对照或最终锁定测试结果。</div>
+<div class="meta">原始日志：output.log · SHA256：50b0c6b5f8af9e62a256780aa53d797ff59187f21ab40caab778096d2eae7a5d</div></div></html>

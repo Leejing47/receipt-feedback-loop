@@ -1,0 +1,16 @@
+{
+  "title": "A 协议核对回复与选样口径复验（导入路径修正）",
+  "meaning": "修正临时诊断脚本的项目导入路径后，复验真实协议和冻结源码摘要，验证跨组重叠及分支历史隔离的合成测试。",
+  "limitation": "37 保留首次导入路径失败。选样测试仅用合成夹具，不是真实 FB 反馈或模型效果成绩；未改写协议或训练。",
+  "command": [
+    ".venv-b\\Scripts\\python.exe",
+    ".cache/verify_a_protocol_reply.py"
+  ],
+  "started_at": "2026-12-25T10:12:18.136332+00:00",
+  "finished_at": "2026-12-25T10:12:25.515634+00:00",
+  "exit_code": 0,
+  "log_sha256": "65cb4c2bca86603ea8a89b47d514f9bd1b44b2cabecb886264c61cd8b5c2333c",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "254c4e22b05bdcb4ba0b15006ef78b72c85d17cb576e9c95e94adf5c2df40aa4",
+  "captured_at": "2026-12-25T10:12:26.033346+00:00"
+}

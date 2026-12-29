@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-12-26T04:57:30.449877+00:00",
+  "A_receipt_file_sha256": "4b2e1426b926880bbf859536de125943f01ca477ae4271b53dc26acb5562403a",
+  "A_confirmed_dotfix1": true,
+  "A_retains_visual_text_accuracy_certified_false": true,
+  "A_accepts_manual_time_null_and_prospective_timing": true,
+  "C_data_received_and_validated_reported_by_A": true,
+  "C_original_receipt_independently_checked_by_B": false,
+  "A_reported_real_R0_feedback_examples": 1,
+  "formal_FB1_batch_received": false,
+  "feedback_sample_treated_as_formal_batch": false,
+  "agreed_return_route": "controlled JSONL export and A-local import; include saved predictions; B freezes >=20 qualified IDs before annotation truth delivery",
+  "B_remote_head_verified_before_this_reply": "11aaa2afb17bcb80849b6726ffab5fee213e190a",
+  "A_reported_5040571_is_older_than_verified_remote": true
+}

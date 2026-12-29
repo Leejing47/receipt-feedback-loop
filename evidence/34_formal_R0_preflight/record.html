@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>正式R0数据格式与冻结代码预检</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>正式R0数据格式与冻结代码预检</h1>
+<div class="meta">开始 UTC：2026-12-25T06:35:53.337754+00:00<br>结束 UTC：2026-12-25T06:36:13.671065+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>在固定提交的独立训练源码中实际准备YOLO和OCR格式，核对真实24图与430训练行、157验证行及共同初始权重，不读取测试真值。</div><div><strong>执行命令：</strong><code>C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99\scripts\run_training_worker.py --project-root C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99 --snapshot C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\data\snapshots\ds-r0-v1\snapshot.json --protocol C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\outputs\protocol.json --out C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\runs\R0-preflight --status-file C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\outputs\training\R0\preflight-status.json --prepare-only</code></div>
+<pre>{&quot;event&quot;: &quot;prepared&quot;, &quot;model_version&quot;: &quot;R0&quot;, &quot;train_images&quot;: 24, &quot;train_crops&quot;: 430, &quot;validation_crops&quot;: 157, &quot;code_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;}
+</pre><div class="note"><strong>适用范围：</strong>prepare-only只证明正式输入准备成功，不执行训练；预检和正式训练使用不同新目录，正式任务重新生成有效的临时盘符路径。</div>
+<div class="meta">原始日志：output.log · SHA256：0c3197a0b1951a58d99396471db210d5a517e4a445327b7edc74b9cda6725b40</div></div></html>

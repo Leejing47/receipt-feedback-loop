@@ -1,0 +1,52 @@
+{
+  "completed_model": "FB3",
+  "started_at": "2026-12-28T11:56:31.636044+00:00",
+  "finished_at": "2026-12-28T12:23:15.049343+00:00",
+  "whole_job_seconds": 1603.413299,
+  "metrics": {
+    "yolo_map50": 0.6904815757756727,
+    "ocr_line_accuracy": 0.9554140127388535,
+    "end_to_end_accuracy": 0.6560509554140127,
+    "total_amount_accuracy": 0.6666666666666666,
+    "counts": {
+      "images": 6,
+      "ground_truth_boxes": 157,
+      "legible_gt_lines": 157,
+      "predicted_boxes": 148,
+      "matched_legible_lines": 111,
+      "gt_characters": 892,
+      "character_edits": 8,
+      "receipts_with_total_truth": 6
+    },
+    "error_counts": {
+      "missing_box": 46,
+      "wrong_box": 37,
+      "wrong_text": 8,
+      "total_amount": 2
+    }
+  },
+  "P95_Torch_ms": 11062.927610008046,
+  "P95_ONNX_ms": 10828.648944909219,
+  "B_failed_checks": [
+    "yolo_map50",
+    "total_amount_accuracy"
+  ],
+  "trained_models": 7,
+  "backend_ledger_rows": 14,
+  "seven_model_figures_created": true,
+  "final_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d",
+  "final_lock_file_sha256": "13b2f838ff14e0870218c47c541bc00db78629fc91d8c56f4bd016c8f439f3a2",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "test_truth_opened": false,
+  "C_handoff": {
+    "prepared_at": "2026-12-28T12:41:55.381770+00:00",
+    "archive": "D:\\receipt-feedback-loop-runtime\\FB3-local-gpu-v1-handoff.zip",
+    "bytes": 21344326,
+    "sha256": "f3fafbc013080ee7863e2ed3fa39b9bfff69ecb89311a3f7ad5009542cb95ffe",
+    "model_version": "FB3",
+    "bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+    "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+    "contains_images_annotations_test_content": false,
+    "sent_to_C": false
+  }
+}

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机GPU两模型完成、指标与交付核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>本机GPU两模型完成、指标与交付核验</h1>
+<div class="meta">开始 UTC：2026-12-26T07:51:34.231389+00:00<br>结束 UTC：2026-12-26T07:51:34.535960+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对R0/RD1双模型、双后端、6图157行完整验证和30次计时，核对4行账本与D盘交付ZIP，记录真实提升及三项门槛未通过。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_gpu_completion.py</code></div>
+<pre>{
+  &quot;GPU_queue&quot;: &quot;completed&quot;,
+  &quot;actual_models&quot;: 2,
+  &quot;ledger_rows&quot;: 4,
+  &quot;full_validation_images&quot;: 6,
+  &quot;full_validation_lines&quot;: 157,
+  &quot;both_backends_quality_equal&quot;: true,
+  &quot;both_models_three_quality_gates_failed&quot;: true,
+  &quot;C_target_admission_completed&quot;: false,
+  &quot;RD1_AP50&quot;: 0.6845068650437216,
+  &quot;RD1_end_to_end_accuracy&quot;: 0.5796178343949044,
+  &quot;RD1_total_correct&quot;: &quot;3/6&quot;,
+  &quot;handoff_zip_sha256_verified&quot;: true,
+  &quot;five_models_remaining&quot;: [
+    &quot;FB1&quot;,
+    &quot;RD2&quot;,
+    &quot;FB2&quot;,
+    &quot;RD3&quot;,
+    &quot;FB3&quot;
+  ],
+  &quot;locked_test_content_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>只有两个真实训练模型，不是七模型已齐；B机器预评估不代表C设备准入，未打开锁定测试，交付包尚未自动发送。</div>
+<div class="meta">原始日志：output.log · SHA256：46cec69cca0f031516dc6f2ebb8f1af2b20873e4ee3a4c851cff49bf384c9144</div></div></html>

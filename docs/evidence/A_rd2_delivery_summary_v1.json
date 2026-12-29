@@ -1,0 +1,194 @@
+{
+  "dataset_version": "ds-rd2-v1",
+  "parent_version": "ds-rd1-v1-dotfix1",
+  "created_at": "2026-12-26T16:08:41.164121+00:00",
+  "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "counts": {
+    "train": 64,
+    "val": 6,
+    "pool": 80
+  },
+  "existing_44_train_images_unchanged": true,
+  "fixed_val_unchanged": true,
+  "existing_annotations_unchanged_except_0650_dotfix": true,
+  "parent_0650_ascii_dot_revision": {
+    "sample_id": "cord_train_0650",
+    "line_id": "7af1e20597e3",
+    "old_text": "·100,000",
+    "new_text": ".100,000",
+    "revised_annotation_sha256": "910bf2e272f8042a6dee4bbc4c9e93ff53c23f683987e6be41e05b0a19ac28ce",
+    "note": "本地父快照 ds-rd1-v1 + 与 B 的 ds-rd1-v1-dotfix1 相同的单字节修订；原中点已清除，修订后标注 SHA 与 B 回执一致。"
+  },
+  "visual_text_accuracy_certified": false,
+  "visual_text_accuracy_note": "PaddleOCR 预训练模型生成草稿；A 对 146 条不确定行逐条确认、20 张整图叠加检查删多余框/补漏框，并确认补 0183 15,000 与 3 处明显 OCR 笔误修正；高置信自动行未逐字人工复读，不宣称全量视觉文字准确率已认证。",
+  "rd2_new_20": {
+    "sample_ids": [
+      "cord_train_0373",
+      "cord_train_0183",
+      "cord_train_0706",
+      "cord_train_0030",
+      "cord_train_0381",
+      "cord_train_0374",
+      "cord_train_0271",
+      "cord_train_0158",
+      "cord_train_0634",
+      "cord_train_0015",
+      "cord_train_0195",
+      "cord_train_0320",
+      "cord_train_0595",
+      "cord_train_0589",
+      "cord_train_0541",
+      "cord_train_0009",
+      "cord_train_0557",
+      "cord_train_0536",
+      "cord_train_0552",
+      "cord_train_0060"
+    ],
+    "boxes": 306,
+    "legible": 306,
+    "unreadable": 0,
+    "reliable_total_amounts": 20,
+    "amount_null": 0,
+    "per_sample_lines": {
+      "cord_train_0373": {
+        "boxes": 17,
+        "legible": 17,
+        "unreadable": 0
+      },
+      "cord_train_0183": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0706": {
+        "boxes": 9,
+        "legible": 9,
+        "unreadable": 0
+      },
+      "cord_train_0030": {
+        "boxes": 17,
+        "legible": 17,
+        "unreadable": 0
+      },
+      "cord_train_0381": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0374": {
+        "boxes": 21,
+        "legible": 21,
+        "unreadable": 0
+      },
+      "cord_train_0271": {
+        "boxes": 16,
+        "legible": 16,
+        "unreadable": 0
+      },
+      "cord_train_0158": {
+        "boxes": 14,
+        "legible": 14,
+        "unreadable": 0
+      },
+      "cord_train_0634": {
+        "boxes": 10,
+        "legible": 10,
+        "unreadable": 0
+      },
+      "cord_train_0015": {
+        "boxes": 18,
+        "legible": 18,
+        "unreadable": 0
+      },
+      "cord_train_0195": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0320": {
+        "boxes": 8,
+        "legible": 8,
+        "unreadable": 0
+      },
+      "cord_train_0595": {
+        "boxes": 32,
+        "legible": 32,
+        "unreadable": 0
+      },
+      "cord_train_0589": {
+        "boxes": 19,
+        "legible": 19,
+        "unreadable": 0
+      },
+      "cord_train_0541": {
+        "boxes": 9,
+        "legible": 9,
+        "unreadable": 0
+      },
+      "cord_train_0009": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0557": {
+        "boxes": 9,
+        "legible": 9,
+        "unreadable": 0
+      },
+      "cord_train_0536": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0552": {
+        "boxes": 26,
+        "legible": 26,
+        "unreadable": 0
+      },
+      "cord_train_0060": {
+        "boxes": 21,
+        "legible": 21,
+        "unreadable": 0
+      }
+    },
+    "prelabel_model": "PaddleOCR 3.2.0 cached pretrained PP-OCRv5_server_det + en_PP-OCRv5_mobile_rec (CPU, English); 不是 R0/RD1 模型推理"
+  },
+  "existing_50_annotation_stats": {
+    "boxes": 971,
+    "legible": 961,
+    "unreadable": 10
+  },
+  "total_annotation_stats": {
+    "boxes": 1277,
+    "legible": 1267,
+    "unreadable": 10
+  },
+  "timing": {
+    "actual_manual_seconds": null,
+    "note": "A 使用本地 HTML 确认页批量填写 3 份确认表；未逐图记录真实起止/暂停时间，前瞻计时模板 data/handoffs/a_rd2_timing_log_v1.csv 保持空白，不用 lead_time 或估算倒填。"
+  },
+  "provenance": {
+    "rd2_selection_gpu_runtime_json_sha256": "9ca5bc86a369f0ec6e6636a89ef3e518594dc73df43eec8a8859c1ab5b4a242f",
+    "rd2_selection_gpu_runtime_protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+    "rd2_selection_old_json_sha256": "82198e8614ffd13ce8be9a6dc136299d92963e608e0894f384235227c925cd3a",
+    "rd2_selection_old_protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+    "review_export_sha256": "5b8e38fa32866bead88eca83b9bcd82b92f2f6920ecdf92580b52ca74bb42e83",
+    "review_export_summary_sha256": "064f570f8b83bf9b08a45b42bec2fa5245910c2ddb0aad1b329d19bbecff0ca0",
+    "human_confirmation_evidence_sha256": "a0785b42e3d9ff6da43b261446df965b67e804f6bf61ac3c5895155c6a7245f2",
+    "text_confirm_filled_sha256": "f32765fbaf38150c282ce0452fc25e7df1b037807edb89badb7912a59201d707",
+    "image_check_filled_sha256": "23e87d4509647a9f320d174b4729b0a76a212e0321e5fe77558a2ba25827df32",
+    "amount_confirm_filled_sha256": "51f8bdac7acc723b1daec1b89efd72420a98ca2c6b620c1cbf5d6943cc6d4ace",
+    "amount_audit_csv_sha256": "ef24c7478295f445b3fd8f3df5201c4a11e78702b98dfbfd2c5e27dedd20b20c",
+    "amount_apply_audit_sha256": "f2dbaf4f3e226e0cfea303bc36f3946eb72e43f61820bc941c80f6f6579b6589",
+    "local_parent_base": "data/snapshots/ds-rd1-v1 (未修订字节) + B 回执确认的 0650 单字节修订 = ds-rd1-v1-dotfix1；未把未修订包冒称 dotfix1"
+  },
+  "artifacts": {
+    "snapshot_json_sha256": "55f3ab96e9e90cfc5a3a2b923dd931f0316569106b567a239f1533c19483951e",
+    "samples_jsonl_sha256": "c066f4599f191e5d597e420c6345cfea7925794e1b0f343e67337aa9002ece7c",
+    "zip_path": "data/snapshots/ds-rd2-v1.zip",
+    "zip_sha256": "9d4b0f673970da1ec7dfb5cc19c714e89b792de78c6b7bc085e0b52b9bc5299e",
+    "zip_bytes": 320717031,
+    "file_count": 222
+  }
+}

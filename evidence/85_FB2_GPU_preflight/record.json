@@ -1,0 +1,24 @@
+{
+  "title": "FB2冻结GPU源码训练预检",
+  "meaning": "实际调用冻结worker准备YOLO与OCR输入，校验字典、字符长度、共同初始权重和FB1/FB2选样历史。",
+  "limitation": "只准备输入，不执行正式训练或产生FB2指标；大输出及缓存继续位于D盘。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\FB2\\preflight.py"
+  ],
+  "started_at": "2026-12-28T03:50:12.884791+00:00",
+  "finished_at": "2026-12-28T03:50:45.770494+00:00",
+  "exit_code": 0,
+  "log_sha256": "50bfdd52a8193ab9ae519545974cfeb0282cb68d38f9fcf4de3ed5d412d63e9b",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "aca285f508c68246b3890e930fdbe731c00696b8de2b7d1a37abc580c40b3b31",
+  "captured_at": "2026-12-28T03:50:46.182368+00:00"
+}

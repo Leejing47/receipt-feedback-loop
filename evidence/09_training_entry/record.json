@@ -1,0 +1,16 @@
+{
+  "title": "固定官方OCR训练入口检查",
+  "meaning": "实际加载固定PaddleOCR源码的训练入口并显示帮助，检查训练数据加载和增强模块所需依赖能够导入。",
+  "limitation": "这项检查不启动训练、不读取真实样本；正式微调须等待A的审核快照和共同协议冻结。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/check_training_entry.py"
+  ],
+  "started_at": "2026-12-23T15:50:48.001877+00:00",
+  "finished_at": "2026-12-23T15:50:51.542648+00:00",
+  "exit_code": 0,
+  "log_sha256": "a6f8626f70596199c6aa1a6404093cfed9a042bb053f2ee1c3168505df30614a",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "371e4a8c34f54d159c042885491912634338ee71550ddeb1d20227bbc795c6c3",
+  "captured_at": "2026-12-23T15:50:52.028598+00:00"
+}

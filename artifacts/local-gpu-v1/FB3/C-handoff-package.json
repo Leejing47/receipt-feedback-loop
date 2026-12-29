@@ -1,0 +1,11 @@
+{
+  "prepared_at": "2026-12-28T12:41:55.381770+00:00",
+  "archive": "D:\\receipt-feedback-loop-runtime\\FB3-local-gpu-v1-handoff.zip",
+  "bytes": 21344326,
+  "sha256": "f3fafbc013080ee7863e2ed3fa39b9bfff69ecb89311a3f7ad5009542cb95ffe",
+  "model_version": "FB3",
+  "bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "contains_images_annotations_test_content": false,
+  "sent_to_C": false
+}

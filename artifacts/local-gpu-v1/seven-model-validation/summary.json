@@ -1,0 +1,116 @@
+{
+  "created_at": "2026-12-28T12:41:54.346427+00:00",
+  "scope": "B machine fixed validation only; not C admission or final test",
+  "primary_models": 7,
+  "backend_rows": 14,
+  "metrics": [
+    {
+      "model_version": "R0",
+      "train_images": 24,
+      "yolo_map50": 0.6019907046342506,
+      "ocr_line_accuracy": 0.9426751592356688,
+      "end_to_end_accuracy": 0.5222929936305732,
+      "total_amount_accuracy": 0.5,
+      "GT_OCR_correct": 148,
+      "end_to_end_correct": 82,
+      "total_correct": 3,
+      "B_gate_failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy"
+      ]
+    },
+    {
+      "model_version": "FB1",
+      "train_images": 44,
+      "yolo_map50": 0.6682498579114704,
+      "ocr_line_accuracy": 0.9554140127388535,
+      "end_to_end_accuracy": 0.6369426751592356,
+      "total_amount_accuracy": 0.8333333333333334,
+      "GT_OCR_correct": 150,
+      "end_to_end_correct": 100,
+      "total_correct": 5,
+      "B_gate_failed_checks": [
+        "yolo_map50"
+      ]
+    },
+    {
+      "model_version": "FB2",
+      "train_images": 64,
+      "yolo_map50": 0.7043005012085619,
+      "ocr_line_accuracy": 0.9299363057324841,
+      "end_to_end_accuracy": 0.6624203821656051,
+      "total_amount_accuracy": 0.6666666666666666,
+      "GT_OCR_correct": 146,
+      "end_to_end_correct": 104,
+      "total_correct": 4,
+      "B_gate_failed_checks": [
+        "total_amount_accuracy"
+      ]
+    },
+    {
+      "model_version": "FB3",
+      "train_images": 84,
+      "yolo_map50": 0.6904815757756727,
+      "ocr_line_accuracy": 0.9554140127388535,
+      "end_to_end_accuracy": 0.6560509554140127,
+      "total_amount_accuracy": 0.6666666666666666,
+      "GT_OCR_correct": 150,
+      "end_to_end_correct": 103,
+      "total_correct": 4,
+      "B_gate_failed_checks": [
+        "yolo_map50",
+        "total_amount_accuracy"
+      ]
+    },
+    {
+      "model_version": "RD1",
+      "train_images": 44,
+      "yolo_map50": 0.6845068650437216,
+      "ocr_line_accuracy": 0.9554140127388535,
+      "end_to_end_accuracy": 0.5796178343949044,
+      "total_amount_accuracy": 0.5,
+      "GT_OCR_correct": 150,
+      "end_to_end_correct": 91,
+      "total_correct": 3,
+      "B_gate_failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy"
+      ]
+    },
+    {
+      "model_version": "RD2",
+      "train_images": 64,
+      "yolo_map50": 0.6701700530753363,
+      "ocr_line_accuracy": 0.9426751592356688,
+      "end_to_end_accuracy": 0.6305732484076433,
+      "total_amount_accuracy": 0.8333333333333334,
+      "GT_OCR_correct": 148,
+      "end_to_end_correct": 99,
+      "total_correct": 5,
+      "B_gate_failed_checks": [
+        "yolo_map50"
+      ]
+    },
+    {
+      "model_version": "RD3",
+      "train_images": 84,
+      "yolo_map50": 0.691231257340311,
+      "ocr_line_accuracy": 0.9299363057324841,
+      "end_to_end_accuracy": 0.6242038216560509,
+      "total_amount_accuracy": 0.6666666666666666,
+      "GT_OCR_correct": 146,
+      "end_to_end_correct": 98,
+      "total_correct": 4,
+      "B_gate_failed_checks": [
+        "yolo_map50",
+        "total_amount_accuracy"
+      ]
+    }
+  ],
+  "final_test_model_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d",
+  "final_test_lock_file_sha256": "13b2f838ff14e0870218c47c541bc00db78629fc91d8c56f4bd016c8f439f3a2",
+  "locked_test_content_opened": false,
+  "all_models_production_admitted": false
+}

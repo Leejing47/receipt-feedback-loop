@@ -1,0 +1,21 @@
+{
+  "prepared_at": "2026-12-27T09:37:12.262699+00:00",
+  "archive": "D:\\receipt-feedback-loop-runtime\\FB2-pool100-local-gpu-v1.zip",
+  "bytes": 194798218,
+  "sha256": "b36b04d8fe702525c5c8468e19cfa40da524efd976fc110af49dccdedabf7be5",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "model_version_for_collection": "FB1",
+  "bundle_sha256": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+  "eligible_images": 100,
+  "original_image_bytes": 222012325,
+  "original_image_hashes_verified": true,
+  "manifest_files_verified": 103,
+  "zip_crc_verified": true,
+  "contains_annotations_or_test_content": false,
+  "source_snapshot": "ds-fb1-v1",
+  "B_incoming_directory": "D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB2",
+  "sent_to_C": false,
+  "FB2_events_received": false,
+  "FB2_selection_frozen": false,
+  "FB2_training_started": false
+}

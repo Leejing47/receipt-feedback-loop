@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD2本机GPU正式训练启动核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>RD2本机GPU正式训练启动核对</h1>
+<div class="meta">开始 UTC：2026-12-26T16:44:51.341788+00:00<br>结束 UTC：2026-12-26T16:44:51.530048+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>读取真实GPU训练进程，核对64图、1110训练裁图、157验证裁图和冻结源码，确认RD2已实际运行。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_rd2_start.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-26T16:44:51.513745+00:00&quot;,
+  &quot;dataset_version&quot;: &quot;ds-rd2-v1&quot;,
+  &quot;model_version&quot;: &quot;RD2&quot;,
+  &quot;status&quot;: &quot;training&quot;,
+  &quot;stage&quot;: &quot;detector&quot;,
+  &quot;started_at&quot;: &quot;2026-12-26T16:42:23.552252+00:00&quot;,
+  &quot;worker_pid&quot;: 34892,
+  &quot;detector_epochs_completed&quot;: 21,
+  &quot;ocr_epoch_current&quot;: null,
+  &quot;train_images&quot;: 64,
+  &quot;train_crops&quot;: 1110,
+  &quot;validation_crops&quot;: 157,
+  &quot;source_clean&quot;: true,
+  &quot;exact_manifest_file_set_verified&quot;: 222,
+  &quot;selection_file_SHA_matches_A_reference&quot;: true,
+  &quot;large_training_outputs_on_D&quot;: true,
+  &quot;system_idle_sleep_prevention&quot;: true,
+  &quot;status_path&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\training\\RD2\\status.json&quot;,
+  &quot;training_completed_claimed&quot;: false,
+  &quot;FB1_selection_already_frozen&quot;: true,
+  &quot;FB1_labels_still_pending&quot;: true
+}
+</pre><div class="note"><strong>适用范围：</strong>仅开训快照，不是完整训练或精度成绩；FB1名单已冻结但标签快照尚未收到。</div>
+<div class="meta">原始日志：output.log · SHA256：508b2df6050b274d85646106010a17f715c2788ce761b03d3374fe13e7763c45</div></div></html>

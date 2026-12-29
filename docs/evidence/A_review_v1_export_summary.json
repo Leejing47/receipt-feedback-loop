@@ -1,0 +1,12 @@
+{
+  "project_id": 2,
+  "task_count": 30,
+  "submitted_annotations": 30,
+  "result_counts": {
+    "rectanglelabels": 587,
+    "textarea": 587,
+    "choices": 587
+  },
+  "raw_export_sha256": "b890384b4e8f6bfb5711178cf908d51542dcfe07e2d6c074e18728a1da4c7791",
+  "source": "Label Studio public export API; see local ignored export"
+}

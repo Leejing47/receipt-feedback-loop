@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD3正式快照数据验收</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>RD3正式快照数据验收</h1>
+<div class="meta">开始 UTC：2026-12-27T06:26:17.292659+00:00<br>结束 UTC：2026-12-27T06:26:18.337128+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际运行84/6/60快照验收，检查242文件、RD2父快照原字节、冻结选样及0037跨分支复查差异。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe -m receipt_b validate --snapshot D:\receipt-feedback-loop-runtime\formal-gpu-v1\source\data\snapshots\ds-rd3-v1\snapshot.json</code></div>
+<pre>{
+  &quot;dataset_version&quot;: &quot;ds-rd3-v1&quot;,
+  &quot;counts&quot;: {
+    &quot;train&quot;: 84,
+    &quot;val&quot;: 6,
+    &quot;pool&quot;: 60
+  },
+  &quot;validation_sha256&quot;: &quot;af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11&quot;,
+  &quot;locked_test_sha256&quot;: &quot;b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27&quot;,
+  &quot;status&quot;: &quot;validated&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>保留未全量逐字认证和未知工时披露，不改A最终标签或旧FB1快照，不打开测试内容。</div>
+<div class="meta">原始日志：output.log · SHA256：3cb76748f149cf9f9999ad7eb79ff8b3cb21dcf0bc44c830d14b2284aded594c</div></div></html>

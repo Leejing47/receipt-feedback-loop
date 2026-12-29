@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD1稳定性与加速条件核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>RD1稳定性与加速条件核对</h1>
+<div class="meta">开始 UTC：2026-12-26T05:29:25.745496+00:00<br>结束 UTC：2026-12-26T05:29:28.023525+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对防休眠、故障诊断、CPU版OCR与显卡/内存/磁盘现状，并只读查询GPU包索引。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/audit_rd1_stability_speed.py</code></div>
+<pre>{
+  &quot;observed_at&quot;: &quot;2026-12-26T05:29:27.940886+00:00&quot;,
+  &quot;retry_status&quot;: &quot;training&quot;,
+  &quot;ocr_epoch&quot;: 2,
+  &quot;ocr_step&quot;: 100,
+  &quot;system_idle_sleep_prevention_reported&quot;: true,
+  &quot;fault_handler_enabled_in_training&quot;: true,
+  &quot;exit_monitor_last_update&quot;: &quot;2026-12-26T05:29:27.307420+00:00&quot;,
+  &quot;original_failure_root_cause&quot;: &quot;undetermined&quot;,
+  &quot;paddle_cpu_distribution&quot;: &quot;3.3.1&quot;,
+  &quot;paddle_gpu_distribution_present&quot;: false,
+  &quot;gpu_observed&quot;: &quot;NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 2138 MiB, 47&quot;,
+  &quot;physical_cores&quot;: 8,
+  &quot;logical_cores&quot;: 16,
+  &quot;ram_available_gib&quot;: 15.75,
+  &quot;workspace_drive_free_gib&quot;: 9.52,
+  &quot;D_drive_free_gib_observed&quot;: 140.85,
+  &quot;AC_power_connected&quot;: true,
+  &quot;processes&quot;: [
+    {
+      &quot;pid&quot;: 5584,
+      &quot;rss_mib&quot;: 1367.0,
+      &quot;OMP_NUM_THREADS&quot;: &quot;4&quot;,
+      &quot;MKL_NUM_THREADS&quot;: &quot;4&quot;,
+      &quot;PYTHONFAULTHANDLER&quot;: &quot;1&quot;
+    },
+    {
+      &quot;pid&quot;: 25328,
+      &quot;rss_mib&quot;: 4.2,
+      &quot;OMP_NUM_THREADS&quot;: &quot;4&quot;,
+      &quot;MKL_NUM_THREADS&quot;: &quot;4&quot;,
+      &quot;PYTHONFAULTHANDLER&quot;: &quot;1&quot;
+    },
+    {
+      &quot;pid&quot;: 12224,
+      &quot;rss_mib&quot;: 1877.9,
+      &quot;OMP_NUM_THREADS&quot;: &quot;4&quot;,
+      &quot;MKL_NUM_THREADS&quot;: &quot;4&quot;,
+      &quot;PYTHONFAULTHANDLER&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;frozen_source_clean&quot;: true,
+  &quot;active_training_modified&quot;: false,
+  &quot;gpu_package_index_probe&quot;: {
+    &quot;url&quot;: &quot;https://www.paddlepaddle.org.cn/packages/stable/cu118/paddlepaddle-gpu/&quot;,
+    &quot;package_downloaded&quot;: false,
+    &quot;packages_installed&quot;: false,
+    &quot;index_reachable&quot;: true,
+    &quot;windows_cp311_wheels&quot;: [
+      &quot;paddlepaddle_gpu-2.6.1-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-2.6.2-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.0.0-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.0.0b0-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.0.0b1-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.0.0b2-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.0.0rc0-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.0.0rc1-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.1.0-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.1.1-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.2.0-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.2.1-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.2.2-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.3.0-cp311-cp311-win_amd64.whl&quot;,
+      &quot;paddlepaddle_gpu-3.3.1-cp311-cp311-win_amd64.whl&quot;
+    ],
+    &quot;same_3_3_1_windows_cp311_available&quot;: true,
+    &quot;note&quot;: &quot;Filename availability only; CUDA load, backward training, memory, speed and numerical behavior not tested.&quot;
+  },
+  &quot;measured_gpu_training_speedup&quot;: null,
+  &quot;note&quot;: &quot;Current resources do not prove the cause of the earlier exit. Preserve active training and use an isolated measured pilot before changing formal runtime.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>不改变当前训练；当前资源不能证明旧故障原因。包索引可用不代表训练兼容，也没有实测GPU加速倍数。</div>
+<div class="meta">原始日志：output.log · SHA256：294ee133ab2b5a2070de36b81da7fa4d855f88c01f03bdf097fc2c7a6e2a2dc6</div></div></html>

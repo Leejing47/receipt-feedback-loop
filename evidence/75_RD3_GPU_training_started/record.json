@@ -1,0 +1,16 @@
+{
+  "title": "RD3本机GPU正式训练与A回执核对",
+  "meaning": "核对RD3实际工作进程、84图/1456训练裁图、冻结源码与D盘输出位置，并记录给A的验收开训回执。",
+  "limitation": "仅实际启动记录，不是最终训练成绩或准入结论；回执将随本次提交推送B分支。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_RD3_start.py"
+  ],
+  "started_at": "2026-12-27T06:32:52.020699+00:00",
+  "finished_at": "2026-12-27T06:32:52.151764+00:00",
+  "exit_code": 0,
+  "log_sha256": "eb023420b55e61d278461a53c8948a153a77501363aa1e3363a4e61d4f208f2e",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "2446c6ac6ed044eb61caf6ba1e31eaded40b71e235f6e568dd84f41cff78ec7b",
+  "captured_at": "2026-12-27T06:32:52.731204+00:00"
+}

@@ -1,0 +1,57 @@
+{
+  "checked_at": "2026-12-28T11:51:08.600032+00:00",
+  "status": "integrity_and_frozen_lineage_passed",
+  "A_source_commit": "8aab1b13cfe997978ed8d1128ef84d12bea5abb9",
+  "dataset_version": "ds-fb3-v1",
+  "parent_version": "ds-fb2-v1",
+  "archive": "D:\\receipt-feedback-loop-runtime\\ds-fb3-v1.zip",
+  "archive_bytes": 320731555,
+  "archive_sha256": "ca238eb68f22106608a3d851ad9955661fa0be3c2b64c34786547ad33b094138",
+  "zip_crc_verified": true,
+  "exact_manifest_file_count": 242,
+  "snapshot_sha256": "8b8c77caed7d5085b2c8d784840a7867df05013162f2a1c5c10ac04ecbfde145",
+  "samples_sha256": "2180fde69334b7d1b2323fc0d34dd28895220227a2c04ed638dbe91d3b4e78df",
+  "counts": {
+    "train": 84,
+    "val": 6,
+    "pool": 60
+  },
+  "all_150_image_identities_unchanged": true,
+  "old_70_annotations_bytes_unchanged": true,
+  "new_20_stats": {
+    "boxes": 417,
+    "legible": 407,
+    "unreadable": 10
+  },
+  "new_20_amounts_non_null": true,
+  "A_confirmed_previously_flagged_amounts": {
+    "cord_train_0544": "196000",
+    "cord_train_0695": "20000",
+    "cord_train_0147": "17000",
+    "cord_train_0295": "20000"
+  },
+  "rd3_overlap_count": 12,
+  "rd3_overlap_ids": [
+    "cord_train_0147",
+    "cord_train_0295",
+    "cord_train_0304",
+    "cord_train_0324",
+    "cord_train_0416",
+    "cord_train_0509",
+    "cord_train_0514",
+    "cord_train_0544",
+    "cord_train_0555",
+    "cord_train_0650",
+    "cord_train_0671",
+    "cord_train_0779"
+  ],
+  "A_task_mapping_count": 20,
+  "visual_text_accuracy_certified": false,
+  "actual_manual_seconds": null,
+  "A_0321_confirmed_transcription_preserved_without_B_edits": true,
+  "A_0777_ambiguous_marks_disclosure_preserved": true,
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "test_content_opened": false,
+  "training_started_by_this_check": false
+}

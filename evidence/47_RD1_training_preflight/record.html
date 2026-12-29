@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD1 冻结源码训练格式预检</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#b35c16;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 1</span></div><h1>RD1 冻结源码训练格式预检</h1>
+<div class="meta">开始 UTC：2026-12-25T17:34:53.427064+00:00<br>结束 UTC：2026-12-25T17:34:54.644874+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>使用原协议 3fea6f2 干净源码和 RD1 选样历史实际生成 YOLO 标签和 OCR 裁图，检查字典、行长、共同初始权重及设备配置。</div><div><strong>执行命令：</strong><code>C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99\scripts\run_training_worker.py --project-root C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99 --snapshot C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\data\snapshots\ds-rd1-v1\snapshot.json --protocol C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\artifacts\protocol.json --branch RD --round 1 --selections C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\artifacts\selections\RD1.json --out C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\runs\RD1-preflight --status-file C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\outputs\training\RD1\preflight-status.json --prepare-only</code></div>
+<pre>Traceback (most recent call last):
+  File &quot;C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99\scripts\run_training_worker.py&quot;, line 119, in main
+    run = prepare_run(args.snapshot, protocol, args.branch, args.round, args.selections,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\frozen-training\3fea6f2b2d99\receipt_b\training.py&quot;, line 62, in prepare_run
+    raise ValueError(&quot;OCR dictionary cannot encode all characters: &quot; + row[&quot;sample_id&quot;])
+ValueError: OCR dictionary cannot encode all characters: cord_train_0650
+</pre><div class="note"><strong>适用范围：</strong>此步仅预检，不代表已训练、已准入或字段完全人工认证。不改原协议和 R0 模型。</div>
+<div class="meta">原始日志：output.log · SHA256：6f4c4fbc79d518c5d1c8a7b16ccbd2ec98c8859ae024e1bf8e1ce14249376bbe</div></div></html>

@@ -1,0 +1,18 @@
+{
+  "title": "成员B工程流程全套测试",
+  "meaning": "实际执行全部核心测试，覆盖数据隔离、三轮选样、YOLO/OCR格式生成、指标计算、准入保护与真实账本绘图代码。",
+  "limitation": "所有数据和数值夹具均用于软件验证；不代表已训练R0、完成七模型实验或取得识别精度。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-23T15:17:02.023812+00:00",
+  "finished_at": "2026-12-23T15:17:14.460850+00:00",
+  "exit_code": 0,
+  "log_sha256": "97b264250fe7455413e22f1c10114a8688cfe34a90f88029b6485ada07d864b2",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "96ea12c183627e1f1255cf20dcab9080bf1bbb849efe724be154ee3cd7bd20d7",
+  "captured_at": "2026-12-23T15:17:14.976235+00:00"
+}

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB1正式GPU开训与RD3提前选样</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB1正式GPU开训与RD3提前选样</h1>
+<div class="meta">开始 UTC：2026-12-27T04:37:09.418198+00:00<br>结束 UTC：2026-12-27T04:37:09.715280+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对FB1真实工作进程、735训练裁图及冻结源码，并验证RD三轮60图不重复，供A并行准备RD3。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_FB1_start_RD3_selection.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-27T04:37:09.686112+00:00&quot;,
+  &quot;model_version&quot;: &quot;FB1&quot;,
+  &quot;status&quot;: &quot;training&quot;,
+  &quot;stage&quot;: &quot;ocr&quot;,
+  &quot;started_at&quot;: &quot;2026-12-27T04:34:22.052540+00:00&quot;,
+  &quot;worker_pid&quot;: 14624,
+  &quot;detector_epochs_completed&quot;: 40,
+  &quot;ocr_epoch_current&quot;: 1,
+  &quot;train_images&quot;: 44,
+  &quot;train_crops&quot;: 735,
+  &quot;validation_crops&quot;: 157,
+  &quot;large_outputs_on_D&quot;: true,
+  &quot;source_clean&quot;: true,
+  &quot;RD3_selection_frozen&quot;: true,
+  &quot;RD3_branch_unique_cumulative&quot;: 60,
+  &quot;FB1_training_completed_claimed&quot;: false,
+  &quot;A_final_labels_not_overwritten_by_feedback&quot;: true
+}
+</pre><div class="note"><strong>适用范围：</strong>此前仅预检完成，本次才正式开训；FB1未完成、RD3未开训，不把反馈纠错当最终真值，也不把预检冒充训练进度。</div>
+<div class="meta">原始日志：output.log · SHA256：32671cf1b57fbedccb0572954ad0787fd518acec4da410a886483697a43d60ef</div></div></html>

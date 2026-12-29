@@ -1,0 +1,54 @@
+{
+  "prepared_at": "2026-12-26T05:49:34.056519+00:00",
+  "directory": "D:\\receipt-feedback-loop-runtime\\cloudstudio-handoff",
+  "purpose": "Preparation for teacher-provided Cloud Studio; no cloud login, upload, installation or training performed",
+  "frozen_training_source": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "paddleocr_source": "b03f46425e8ff4442b268ce449e3eef758146cd4",
+  "dataset_members_verified": 202,
+  "items": [
+    {
+      "path": "ds-rd1-v1-dotfix1.zip",
+      "bytes": 361439902,
+      "sha256": "0f090ea1d1dc787ed8314f31da54f7e88e10bbdc92242d0cd133f2ca6f2386c1"
+    },
+    {
+      "path": "ds-r0-v1.zip",
+      "bytes": 320685635,
+      "sha256": "541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36"
+    },
+    {
+      "path": "weights/yolo11n.pt",
+      "bytes": 5613764,
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+    },
+    {
+      "path": "weights/en_PP-OCRv4_mobile_rec_pretrained.pdparams",
+      "bytes": 68857874,
+      "sha256": "d44bb3a571b719cfd8ac2949ecc8a5777107ced0a00b98808ab5112b74ee8a46"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 49325,
+      "sha256": "90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999"
+    },
+    {
+      "path": "selection-policy-v1.json",
+      "bytes": 2481,
+      "sha256": "e9653beb19982d41e88a8a44863877b1d80c1eb515348736ef17585e15494c04"
+    },
+    {
+      "path": "selections/RD1.json",
+      "bytes": 2363,
+      "sha256": "a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030"
+    },
+    {
+      "path": "selections/RD2.json",
+      "bytes": 2438,
+      "sha256": "82198e8614ffd13ce8be9a6dc136299d92963e608e0894f384235227c925cd3a"
+    }
+  ],
+  "contains_locked_test_content": false,
+  "local_gpu_pilot_status": "paused by user before successful tensor/backward or OCR training check; GPU package installed, cuDNN archive SHA verified and runtime extracted on D",
+  "cloud_protocol_status": "not created; inspect cloud GPU/runtime first; retain original protocol unchanged",
+  "existing_feedback_reuse_assumed": false
+}

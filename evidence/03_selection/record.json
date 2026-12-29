@@ -1,0 +1,19 @@
+{
+  "title": "三轮选样与真实反馈约束",
+  "meaning": "实际验证随机选样可重放、各轮20张且组内不重复；反馈去重、错误优先级和UC候选完整性检查通过。",
+  "limitation": "工程验证记录；不是正式 CORD 训练成绩。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_selection.py",
+    "-vv"
+  ],
+  "started_at": "2026-12-23T15:08:48.537219+00:00",
+  "finished_at": "2026-12-23T15:08:52.276880+00:00",
+  "exit_code": 0,
+  "log_sha256": "9e45ec45e0b6c2a544493282beccfdfc6cc741bec3ed7832bbf0f727c34c0740",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "a78d54a68e8628169946021b7e185dea93f54234a224cedee3cd2fdfc7820d75",
+  "captured_at": "2026-12-23T15:08:52.752871+00:00"
+}

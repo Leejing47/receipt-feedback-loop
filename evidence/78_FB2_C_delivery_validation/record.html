@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB2反馈批次结构与100图身份核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#b35c16;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 1</span></div><h1>FB2反馈批次结构与100图身份核验</h1>
+<div class="meta">开始 UTC：2026-12-27T11:53:37.522845+00:00<br>结束 UTC：2026-12-27T11:53:37.874833+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对收到ZIP、包内摘要、100张原图身份与预测、20条事件去重及固定金额规则；金额仍待逐图目视核对。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/validate_FB2_delivery.py D:\李唐熹\xwechat_files\wxid_09bfj01azo5w22_e2ba\msg\file\2026-12\FB2_C_delivery_20261227.zip</code></div>
+<pre>Traceback (most recent call last):
+  File &quot;C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\validate_FB2_delivery.py&quot;, line 79, in &lt;module&gt;
+    protocol = read(source / &#x27;artifacts/protocol.json&#x27;)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\validate_FB2_delivery.py&quot;, line 31, in read
+    return json.loads(path.read_text(encoding=&#x27;utf-8-sig&#x27;))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\python\cpython-3.11.14-windows-x86_64-none\Lib\pathlib.py&quot;, line 1058, in read_text
+    with self.open(mode=&#x27;r&#x27;, encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\python\cpython-3.11.14-windows-x86_64-none\Lib\pathlib.py&quot;, line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: &#x27;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\artifacts\\protocol.json&#x27;
+</pre><div class="note"><strong>适用范围：</strong>尚未冻结FB2或接收A训练标注；C的人工及运行时声明未远程认证，外层ZIP未提供独立预期摘要。</div>
+<div class="meta">原始日志：output.log · SHA256：eeabf2d79370a096dc84183b397ecb01986c584af82a1189bee77c2ff3266d64</div></div></html>

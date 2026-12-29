@@ -1,0 +1,16 @@
+{
+  "title": "D盘缓存重定向与云端迁移材料核验",
+  "meaning": "实际核验D盘8个迁移内容文件摘要、D盘缓存启动器，并在本机检查只读探测脚本可运行。记录用户100机时额度截图信息。",
+  "limitation": "仅本机准备，不是已登录或已训练CloudStudio；90.90机时不能直接换成GPU小时。本机GPU试验已暂停，当前正式RD1继续运行。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/verify_d_storage_cloud_preparation.py"
+  ],
+  "started_at": "2026-12-26T05:52:21.333067+00:00",
+  "finished_at": "2026-12-26T05:52:22.576504+00:00",
+  "exit_code": 0,
+  "log_sha256": "1007ac3b5fb07ec7269972689e669ccbc303cec0620f55fa65f499100a2f59af",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "d3c5b56e5e5794216324270bb106bc9f45df19490b04fb895261d399c5f75e9b",
+  "captured_at": "2026-12-26T05:52:23.144052+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "FB1_selection_frozen": true,
+  "frozen_selection_sha256": "5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05",
+  "selected_images": 20,
+  "error_types": {
+    "total_amount": 9,
+    "wrong_text": 11
+  },
+  "independent_events_each_image": 1,
+  "same_FB_branch_duplicates": 0,
+  "RD_branch_overlap_allowed": true,
+  "A_private_handoff_bytes": 40466,
+  "A_private_handoff_sha256_verified": true,
+  "A_snapshot_needed": {
+    "train": 44,
+    "val": 6,
+    "pool": 100,
+    "parent": "ds-r0-v1"
+  },
+  "FB1_training_started": false,
+  "C_target_admitted": false,
+  "raw_JSONL_files_published_to_Git": false,
+  "next_action": "User forwards A private package and frozen list; A reviews and returns ds-fb1-v1, B validates then starts local GPU training."
+}

@@ -1,0 +1,20 @@
+{
+  "title": "RD3正式快照数据验收",
+  "meaning": "实际运行84/6/60快照验收，检查242文件、RD2父快照原字节、冻结选样及0037跨分支复查差异。",
+  "limitation": "保留未全量逐字认证和未知工时披露，不改A最终标签或旧FB1快照，不打开测试内容。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "receipt_b",
+    "validate",
+    "--snapshot",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\data\\snapshots\\ds-rd3-v1\\snapshot.json"
+  ],
+  "started_at": "2026-12-27T06:26:17.292659+00:00",
+  "finished_at": "2026-12-27T06:26:18.337128+00:00",
+  "exit_code": 0,
+  "log_sha256": "3cb76748f149cf9f9999ad7eb79ff8b3cb21dcf0bc44c830d14b2284aded594c",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "05191d1e235fba4a76679109b6150c82d305602735fa4e9d89d0f2d33e5405c1",
+  "captured_at": "2026-12-27T06:26:18.880246+00:00"
+}

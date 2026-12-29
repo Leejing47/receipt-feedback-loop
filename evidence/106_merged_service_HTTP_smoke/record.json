@@ -1,0 +1,16 @@
+{
+  "title": "整合版服务实际HTTP启动检查",
+  "meaning": "实际启动合并后的uvicorn服务，核对网页、健康、配置、队列、合成图片上传预测及图片回读均返回200，测试后关闭临时服务进程。",
+  "limitation": "默认R0-mock与合成图片仅验证统一启动和API连通，不是真实OCR成绩，不向Label Studio发请求，不代表C实机复评或生产准入通过。",
+  "command": [
+    "D:\\receipt-feedback-loop-runtime\\integration\\venv-abc-20261229\\Scripts\\python.exe",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\smoke_merged_http.py"
+  ],
+  "started_at": "2026-12-29T09:21:51.496037+00:00",
+  "finished_at": "2026-12-29T09:21:53.746050+00:00",
+  "exit_code": 0,
+  "log_sha256": "31316b8f5eb2a8aff5cfe144f6cdf61413a0424042095f6cc6cac43bdf9d1e24",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "92d8dec896b0bbbed1c819f4a149e9195cd40ec71e8c1dbae57f729ff29decdd",
+  "captured_at": "2026-12-29T09:21:54.342156+00:00"
+}

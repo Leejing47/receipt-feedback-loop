@@ -1,0 +1,239 @@
+SCOPE: compatibility only; one epoch, copied 24/6 data, no formal R0/protocol/test evaluation.
+New https://pypi.org/project/ultralytics/8.4.254 available  Update with 'pip install -U ultralytics'
+Ultralytics 8.4.183  Python-3.11.14 torch-2.6.0+cu118 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+[34m[1mengine\trainer: [0magnostic_nms=False, amp=False, angle=1.0, augment=False, auto_augment=randaugment, batch=4, bgr=0.0, box=7.5, cache=False, cfg=None, channels_last=None, classes=None, close_mosaic=10, cls=0.5, cls_pw=0.0, cls_remap=True, compile=False, conf=None, copy_paste=0.0, copy_paste_mode=flip, cos_lr=False, cutmix=0.0, data=C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\data.yaml, degrees=0.0, deterministic=True, device=0, dfl=1.5, dgrad=0.5, dis=6.0, distill_model=None, dlam=1.0, dlog=1.0, dnn=False, dropout=0.0, dynamic=False, embed=None, epochs=1, erasing=0.4, exist_ok=False, fliplr=0.5, flipud=0.0, format=torchscript, fraction=1.0, freeze=None, hsv_h=0.015, hsv_s=0.7, hsv_v=0.4, imgsz=320, iou=0.7, kobj=1.0, line_width=None, lr0=0.001, lrf=0.01, mask_ratio=4, max_det=300, mixup=0.0, mode=train, model=C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\weights\yolo11n.pt, momentum=0.937, mosaic=1.0, multi_scale=0.0, name=yolo-compat, nbs=64, nms=None, opset=None, optimize=False, optimizer=AdamW, overlap_mask=True, patience=0, perspective=0.0, plots=False, pose=12.0, pretrained=True, profile=False, project=C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835, quantize=None, rect=False, resume=False, retina_masks=False, rle=1.0, save=True, save_conf=False, save_crop=False, save_dir=C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\yolo-compat, save_frames=False, save_json=False, save_period=-1, save_txt=False, scale=0.5, seed=2026, shear=0.0, show=False, show_boxes=True, show_conf=True, show_labels=True, simplify=True, single_cls=False, source=None, split=val, stream_buffer=False, task=detect, time=None, tracker=tracktrack.yaml, translate=0.1, val=True, verbose=True, vid_stride=1, visualize=False, warmup_bias_lr=0.1, warmup_epochs=3.0, warmup_momentum=0.8, weight_decay=0.0005, workers=0, workspace=None
+
+[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\ultralytics\Ultralytics\Arial.ttf': 12% ━╸────────── 96.0/755.1KB 181.8KB/s 0.2s<3.6s
+[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\ultralytics\Ultralytics\Arial.ttf': 29% ━━━╸──────── 224.0/755.1KB 360.7KB/s 0.3s<1.5s
+[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\ultralytics\Ultralytics\Arial.ttf': 69% ━━━━━━━━──── 528.0/755.1KB 2.9MB/s 0.4s<0.1s
+[KDownloading https://ultralytics.com/assets/Arial.ttf to 'C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\ultralytics\Ultralytics\Arial.ttf': 100% ━━━━━━━━━━━━ 755.1KB 1.6MB/s 0.5s
+Overriding model.yaml nc=80 with nc=1
+
+                   from  n    params  module                                       arguments                     
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]                 
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]                
+  2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]      
+  3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+  4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]     
+  5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+  6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]           
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]              
+  8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]           
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]                 
+ 10                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]                 
+ 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 13                  -1  1    111296  ultralytics.nn.modules.block.C3k2            [384, 128, 1, False]          
+ 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']          
+ 15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 16                  -1  1     32096  ultralytics.nn.modules.block.C3k2            [256, 64, 1, False]           
+ 17                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]                
+ 18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 19                  -1  1     86720  ultralytics.nn.modules.block.C3k2            [192, 128, 1, False]          
+ 20                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]              
+ 21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]                           
+ 22                  -1  1    378880  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True]           
+ 23        [16, 19, 22]  1    430867  ultralytics.nn.modules.head.Detect           [1, 16, None, [64, 128, 256]] 
+YOLO11n summary: 181 layers, 2,590,035 parameters, 2,590,019 gradients, 6.5 GFLOPs
+
+Transferred 493/499 items from pretrained weights
+Freezing layer 'model.23.dfl.conv.weight'
+[34m[1mtrain: [0mFast image access  (ping: 0.1±0.0 ms, read: 358.2±364.8 MB/s, size: 2760.4 KB)
+
+[K[34m[1mtrain: [0mScanning C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\data-copy\labels\train... 6 images, 0 backgrounds, 0 corrupt: 25% ━━━───────── 6/24 12.9it/s 0.1s<1.4s
+[K[34m[1mtrain: [0mScanning C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\data-copy\labels\train... 24 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 24/24 129.3it/s 0.2s
+[34m[1mtrain: [0mNew cache created: C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\data-copy\labels\train.cache
+[34m[1malbumentations: [0mBlur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, num_output_channels=3, method='weighted_average'), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+[34m[1mval: [0mFast image access  (ping: 8.2±18.2 ms, read: 196.1±58.9 MB/s, size: 1265.6 KB)
+
+[K[34m[1mval: [0mScanning C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\data-copy\labels\val... 6 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 6/6 270.3it/s 0.0s
+[34m[1mval: [0mNew cache created: C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\data-copy\labels\val.cache
+[34m[1moptimizer:[0m AdamW(lr=0.001, momentum=0.937) with parameter groups 81 weight(decay=0.0), 88 weight(decay=0.0005), 87 bias(decay=0.0)
+Using 24 train, 6 val images for fraction=1.0 at imgsz=320
+Using 0 dataloader workers
+Logging results to [1mC:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\yolo-compat[0m
+Starting training for 1 epochs...
+Closing dataloader mosaic
+[34m[1malbumentations: [0mBlur(p=0.01, blur_limit=(3, 7)), MedianBlur(p=0.01, blur_limit=(3, 7)), ToGray(p=0.01, num_output_channels=3, method='weighted_average'), CLAHE(p=0.01, clip_limit=(1.0, 4.0), tile_grid_size=(8, 8))
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+
+[K        1/1     0.309G      4.294      5.457      1.991         68        320: 0% ──────────── 0/6  1.0s
+[K        1/1     0.336G       4.04      4.204       2.06         58        320: 16% ━━────────── 1/6 1.2it/s 1.3s<4.1s
+[K        1/1     0.336G      3.888      3.857      1.927         94        320: 33% ━━━━──────── 2/6 2.8it/s 1.4s<1.4s
+[K        1/1     0.336G      3.731      3.941      1.841         90        320: 50% ━━━━━━────── 3/6 3.2it/s 1.6s<0.9s
+[K        1/1     0.336G      3.721      3.824      1.845         59        320: 66% ━━━━━━━━──── 4/6 3.4it/s 1.9s<0.6s
+[K        1/1     0.336G      3.661      3.909      1.825         50        320: 83% ━━━━━━━━━━── 5/6 4.4it/s 2.1s<0.2s
+[K        1/1     0.336G      3.661      3.909      1.825         50        320: 100% ━━━━━━━━━━━━ 6/6 2.9it/s 2.1s
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 5.2it/s 0.2s
+                   all          6        159     0.0395      0.447     0.0637     0.0121
+
+1 epochs completed in 0.002 hours.
+Optimizer stripped from C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\yolo-compat\weights\last.pt, 5.5MB
+Optimizer stripped from C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\yolo-compat\weights\best.pt, 5.5MB
+
+Validating C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\a-training-smoke\20261223-165835\yolo-compat\weights\best.pt...
+Ultralytics 8.4.183  Python-3.11.14 torch-2.6.0+cu118 CUDA:0 (NVIDIA GeForce RTX 4060 Laptop GPU, 8188MiB)
+YOLO11n summary (fused): 101 layers, 2,597,051 parameters, 0 gradients, 6.4 GFLOPs
+
+[K                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 1/1 6.8it/s 0.1s
+                   all          6        159       0.04      0.453     0.0661     0.0124
+Speed: 0.2ms preprocess, 3.9ms inference, 0.0ms loss, 1.1ms postprocess per image
+INFO: Could not find files for the given pattern(s).
+C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+WARNING: OMP_NUM_THREADS set to 4, not 1. The computation speed will not be optimized if you use data parallel. It will fail if this PaddlePaddle binary is compiled with OpenBlas since OpenBlas does not support multi-threads.
+PLEASE USE OMP_NUM_THREADS WISELY.
+Skipping import of the encryption module.
+[2026/12/24 00:58:57] ppocr INFO: Architecture : 
+[2026/12/24 00:58:57] ppocr INFO:     Backbone : 
+[2026/12/24 00:58:57] ppocr INFO:         name : PPLCNetV3
+[2026/12/24 00:58:57] ppocr INFO:         scale : 0.95
+[2026/12/24 00:58:57] ppocr INFO:     Head : 
+[2026/12/24 00:58:57] ppocr INFO:         head_list : 
+[2026/12/24 00:58:57] ppocr INFO:             CTCHead : 
+[2026/12/24 00:58:57] ppocr INFO:                 Head : 
+[2026/12/24 00:58:57] ppocr INFO:                     fc_decay : 1e-05
+[2026/12/24 00:58:57] ppocr INFO:                 Neck : 
+[2026/12/24 00:58:57] ppocr INFO:                     depth : 2
+[2026/12/24 00:58:57] ppocr INFO:                     dims : 120
+[2026/12/24 00:58:57] ppocr INFO:                     hidden_dims : 120
+[2026/12/24 00:58:57] ppocr INFO:                     kernel_size : [1, 3]
+[2026/12/24 00:58:57] ppocr INFO:                     name : svtr
+[2026/12/24 00:58:57] ppocr INFO:                     use_guide : True
+[2026/12/24 00:58:57] ppocr INFO:             NRTRHead : 
+[2026/12/24 00:58:57] ppocr INFO:                 max_text_length : 100
+[2026/12/24 00:58:57] ppocr INFO:                 nrtr_dim : 384
+[2026/12/24 00:58:57] ppocr INFO:         name : MultiHead
+[2026/12/24 00:58:57] ppocr INFO:     Transform : None
+[2026/12/24 00:58:57] ppocr INFO:     algorithm : SVTR_LCNet
+[2026/12/24 00:58:57] ppocr INFO:     model_type : rec
+[2026/12/24 00:58:57] ppocr INFO: Eval : 
+[2026/12/24 00:58:57] ppocr INFO:     dataset : 
+[2026/12/24 00:58:57] ppocr INFO:         data_dir : Z:/.cache/a-training-smoke/20261223-165835/data-copy
+[2026/12/24 00:58:57] ppocr INFO:         label_file_list : ['Z:/.cache/a-training-smoke/20261223-165835/data-copy/ocr/val.txt']
+[2026/12/24 00:58:57] ppocr INFO:         name : SimpleDataSet
+[2026/12/24 00:58:57] ppocr INFO:         ratio_list : [1.0]
+[2026/12/24 00:58:57] ppocr INFO:         transforms : 
+[2026/12/24 00:58:57] ppocr INFO:             DecodeImage : 
+[2026/12/24 00:58:57] ppocr INFO:                 channel_first : False
+[2026/12/24 00:58:57] ppocr INFO:                 img_mode : BGR
+[2026/12/24 00:58:57] ppocr INFO:             MultiLabelEncode : 
+[2026/12/24 00:58:57] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/24 00:58:57] ppocr INFO:             RecResizeImg : 
+[2026/12/24 00:58:57] ppocr INFO:                 image_shape : [3, 48, 320]
+[2026/12/24 00:58:57] ppocr INFO:             KeepKeys : 
+[2026/12/24 00:58:57] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/24 00:58:57] ppocr INFO:     loader : 
+[2026/12/24 00:58:57] ppocr INFO:         batch_size_per_card : 16
+[2026/12/24 00:58:57] ppocr INFO:         drop_last : False
+[2026/12/24 00:58:57] ppocr INFO:         num_workers : 0
+[2026/12/24 00:58:57] ppocr INFO:         shuffle : False
+[2026/12/24 00:58:57] ppocr INFO: Global : 
+[2026/12/24 00:58:57] ppocr INFO:     cal_metric_during_train : True
+[2026/12/24 00:58:57] ppocr INFO:     character_dict_path : Z:/third_party/PaddleOCR/ppocr/utils/en_dict.txt
+[2026/12/24 00:58:57] ppocr INFO:     checkpoints : None
+[2026/12/24 00:58:57] ppocr INFO:     debug : False
+[2026/12/24 00:58:57] ppocr INFO:     distributed : False
+[2026/12/24 00:58:57] ppocr INFO:     epoch_num : 1
+[2026/12/24 00:58:57] ppocr INFO:     eval_batch_step : [0, 1000000]
+[2026/12/24 00:58:57] ppocr INFO:     infer_img : doc/imgs_words/ch/word_1.jpg
+[2026/12/24 00:58:57] ppocr INFO:     infer_mode : False
+[2026/12/24 00:58:57] ppocr INFO:     log_smooth_window : 20
+[2026/12/24 00:58:57] ppocr INFO:     max_text_length : 100
+[2026/12/24 00:58:57] ppocr INFO:     model_name : en_PP-OCRv4_mobile_rec
+[2026/12/24 00:58:57] ppocr INFO:     pretrained_model : Z:/weights/en_PP-OCRv4_mobile_rec_pretrained.pdparams
+[2026/12/24 00:58:57] ppocr INFO:     print_batch_step : 5
+[2026/12/24 00:58:57] ppocr INFO:     save_epoch_step : 1
+[2026/12/24 00:58:57] ppocr INFO:     save_inference_dir : None
+[2026/12/24 00:58:57] ppocr INFO:     save_model_dir : Z:/.cache/a-training-smoke/20261223-165835/ocr-compat
+[2026/12/24 00:58:57] ppocr INFO:     save_res_path : ./output/rec/predicts_ppocrv3.txt
+[2026/12/24 00:58:57] ppocr INFO:     seed : 2026
+[2026/12/24 00:58:57] ppocr INFO:     use_gpu : False
+[2026/12/24 00:58:57] ppocr INFO:     use_space_char : True
+[2026/12/24 00:58:57] ppocr INFO:     use_visualdl : False
+[2026/12/24 00:58:57] ppocr INFO: Loss : 
+[2026/12/24 00:58:57] ppocr INFO:     loss_config_list : 
+[2026/12/24 00:58:57] ppocr INFO:         CTCLoss : None
+[2026/12/24 00:58:57] ppocr INFO:         NRTRLoss : None
+[2026/12/24 00:58:57] ppocr INFO:     name : MultiLoss
+[2026/12/24 00:58:57] ppocr INFO: Metric : 
+[2026/12/24 00:58:57] ppocr INFO:     ignore_space : False
+[2026/12/24 00:58:57] ppocr INFO:     main_indicator : acc
+[2026/12/24 00:58:57] ppocr INFO:     name : RecMetric
+[2026/12/24 00:58:57] ppocr INFO: Optimizer : 
+[2026/12/24 00:58:57] ppocr INFO:     beta1 : 0.9
+[2026/12/24 00:58:57] ppocr INFO:     beta2 : 0.999
+[2026/12/24 00:58:57] ppocr INFO:     lr : 
+[2026/12/24 00:58:57] ppocr INFO:         learning_rate : 0.0005
+[2026/12/24 00:58:57] ppocr INFO:         name : Cosine
+[2026/12/24 00:58:57] ppocr INFO:         warmup_epoch : 0
+[2026/12/24 00:58:57] ppocr INFO:     name : Adam
+[2026/12/24 00:58:57] ppocr INFO:     regularizer : 
+[2026/12/24 00:58:57] ppocr INFO:         factor : 3e-05
+[2026/12/24 00:58:57] ppocr INFO:         name : L2
+[2026/12/24 00:58:57] ppocr INFO: PostProcess : 
+[2026/12/24 00:58:57] ppocr INFO:     name : CTCLabelDecode
+[2026/12/24 00:58:57] ppocr INFO: Train : 
+[2026/12/24 00:58:57] ppocr INFO:     dataset : 
+[2026/12/24 00:58:57] ppocr INFO:         data_dir : Z:/.cache/a-training-smoke/20261223-165835/data-copy
+[2026/12/24 00:58:57] ppocr INFO:         ds_width : False
+[2026/12/24 00:58:57] ppocr INFO:         label_file_list : ['Z:/.cache/a-training-smoke/20261223-165835/data-copy/ocr/train.txt']
+[2026/12/24 00:58:57] ppocr INFO:         name : SimpleDataSet
+[2026/12/24 00:58:57] ppocr INFO:         ratio_list : [1.0]
+[2026/12/24 00:58:57] ppocr INFO:         transforms : 
+[2026/12/24 00:58:57] ppocr INFO:             DecodeImage : 
+[2026/12/24 00:58:57] ppocr INFO:                 channel_first : False
+[2026/12/24 00:58:57] ppocr INFO:                 img_mode : BGR
+[2026/12/24 00:58:57] ppocr INFO:             RecAug : None
+[2026/12/24 00:58:57] ppocr INFO:             MultiLabelEncode : 
+[2026/12/24 00:58:57] ppocr INFO:                 gtc_encode : NRTRLabelEncode
+[2026/12/24 00:58:57] ppocr INFO:             RecResizeImg : 
+[2026/12/24 00:58:57] ppocr INFO:                 image_shape : [3, 48, 320]
+[2026/12/24 00:58:57] ppocr INFO:             KeepKeys : 
+[2026/12/24 00:58:57] ppocr INFO:                 keep_keys : ['image', 'label_ctc', 'label_gtc', 'length', 'valid_ratio']
+[2026/12/24 00:58:57] ppocr INFO:     loader : 
+[2026/12/24 00:58:57] ppocr INFO:         batch_size_per_card : 16
+[2026/12/24 00:58:57] ppocr INFO:         drop_last : False
+[2026/12/24 00:58:57] ppocr INFO:         num_workers : 0
+[2026/12/24 00:58:57] ppocr INFO:         shuffle : True
+[2026/12/24 00:58:57] ppocr INFO: profiler_options : None
+[2026/12/24 00:58:57] ppocr INFO: train with paddle 3.3.1 and device Place(cpu)
+[2026/12/24 00:58:57] ppocr INFO: Initialize indexs of datasets:['Z:/.cache/a-training-smoke/20261223-165835/data-copy/ocr/train.txt']
+[2026/12/24 00:58:57] ppocr INFO: Initialize indexs of datasets:['Z:/.cache/a-training-smoke/20261223-165835/data-copy/ocr/val.txt']
+[2026-12-24 00:58:58,841] [    INFO] optimizer.py:254 - If regularizer of a Parameter has been set by 'paddle.ParamAttr' or 'static.WeightNormParamAttr' already. The weight_decay[3e-05] in Optimizer will not take effect, and it will only be applied to other Parameters!
+[2026/12/24 00:58:58] ppocr INFO: train dataloader has 28 iters
+[2026/12/24 00:58:58] ppocr INFO: valid dataloader has 10 iters
+[2026/12/24 00:58:58] ppocr INFO: load pretrain successful from Z:/weights/en_PP-OCRv4_mobile_rec_pretrained
+[2026/12/24 00:58:58] ppocr INFO: During the training process, after the 0th iteration, an evaluation is run every 1000000 iterations
+[2026/12/24 01:00:47] ppocr INFO: epoch: [1/1], global_step: 5, lr: 0.000494, acc: 0.750000, norm_edit_dis: 0.924107, CTCLoss: 1.497453, NRTRLoss: 0.906774, loss: 2.404228, avg_reader_cost: 0.04097 s, avg_batch_cost: 21.70157 s, avg_samples: 16.0, ips: 0.73727 samples/s, eta: 0:08:19
+[2026/12/24 01:02:34] ppocr INFO: epoch: [1/1], global_step: 10, lr: 0.000468, acc: 0.750000, norm_edit_dis: 0.940216, CTCLoss: 1.177543, NRTRLoss: 0.883938, loss: 2.061481, avg_reader_cost: 0.00242 s, avg_batch_cost: 21.33638 s, avg_samples: 16.0, ips: 0.74989 samples/s, eta: 0:06:27
+[2026/12/24 01:04:20] ppocr INFO: epoch: [1/1], global_step: 15, lr: 0.000427, acc: 0.812499, norm_edit_dis: 0.942708, CTCLoss: 1.132659, NRTRLoss: 0.875700, loss: 1.998094, avg_reader_cost: 0.00280 s, avg_batch_cost: 21.23978 s, avg_samples: 16.0, ips: 0.75330 samples/s, eta: 0:04:38
+[2026/12/24 01:06:06] ppocr INFO: epoch: [1/1], global_step: 20, lr: 0.000371, acc: 0.812499, norm_edit_dis: 0.926897, CTCLoss: 1.262170, NRTRLoss: 0.904608, loss: 2.183892, avg_reader_cost: 0.00230 s, avg_batch_cost: 21.25128 s, avg_samples: 16.0, ips: 0.75290 samples/s, eta: 0:02:51
+[2026/12/24 01:07:53] ppocr INFO: epoch: [1/1], global_step: 25, lr: 0.000236, acc: 0.812499, norm_edit_dis: 0.950818, CTCLoss: 0.965520, NRTRLoss: 0.890677, loss: 1.844439, avg_reader_cost: 0.00281 s, avg_batch_cost: 21.32461 s, avg_samples: 16.0, ips: 0.75031 samples/s, eta: 0:01:04
+[2026/12/24 01:08:35] ppocr INFO: save model in Z:/.cache/a-training-smoke/20261223-165835/ocr-compat\latest
+[2026/12/24 01:08:36] ppocr INFO: save model in Z:/.cache/a-training-smoke/20261223-165835/ocr-compat\iter_epoch_1
+[2026/12/24 01:08:36] ppocr INFO: best metric, acc: 0, is_float16: False
+{
+  "purpose": "REAL_COLD_START_TRAINING_COMPATIBILITY_ONLY",
+  "status": "passed",
+  "finished_at": "2026-12-23T17:08:36.596412+00:00",
+  "legacy_dataset": "b_cold_start_v000",
+  "archive_sha256": "052a21ab69c0f92c937418cc4fb23ef3c224fea395476eeb3f47e29047221ec7",
+  "formal_r0_completed": false,
+  "ds_r0_validated": false,
+  "epochs_per_model": 1,
+  "yolo_device": "0",
+  "ocr_device": "cpu",
+  "yolo_smoke_image_size": 320,
+  "training_images": 24,
+  "validation_images": 6,
+  "ocr_training_lines": 438,
+  "finite_yolo_losses": true,
+  "finite_ocr_losses": true,
+  "ocr_checkpoint_count": 2,
+  "shared_initial_weights_unchanged": true,
+  "outputs": "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\a-training-smoke\\20261223-165835",
+  "limitation": "Engineering check only. Different from formal 40/30 epochs and 960 detector size. Not a deployable/accepted R0 or a strategy result."
+}

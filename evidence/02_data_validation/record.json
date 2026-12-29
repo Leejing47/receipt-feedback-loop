@@ -1,0 +1,19 @@
+{
+  "title": "数据验收与隔离检查",
+  "meaning": "使用合成小票夹具，验证24/6/120预算、候选真值隔离、跨集合泄漏、图像篡改和路径越界的拒绝行为。",
+  "limitation": "这是实际执行的工程测试截图；合成夹具不是CORD数据，不能作为正式训练或效果提升证据。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_data_protocol.py",
+    "-vv"
+  ],
+  "started_at": "2026-12-23T14:59:59.853953+00:00",
+  "finished_at": "2026-12-23T15:00:04.816868+00:00",
+  "exit_code": 0,
+  "log_sha256": "6a677f7d7c75dd059017debb4f21903b6fd25a1e605ce36ef1aee030a485c91c",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "d3f1e46146a98a6b21175ab4edbafb1692310d38b1775d6283c7097521fd1443",
+  "captured_at": "2026-12-23T15:08:48.432274+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "FB1冻结源码GPU训练预检",
+  "meaning": "实际准备FB1双网络输入，检查共同初始权重、冻结FB1选样链和所有可读行字典、长度兼容性。",
+  "limitation": "仅预检，不是正式训练完成或精度结果；最终标注采用A已确认内容，不用C纠错直接替换标签。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\FB1\\preflight.py"
+  ],
+  "started_at": "2026-12-26T17:41:50.913684+00:00",
+  "finished_at": "2026-12-26T17:42:16.058553+00:00",
+  "exit_code": 0,
+  "log_sha256": "abb5e465c9e24ab0304626cecbc5579fdec409f8a49fde9e861921644be05104",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "e55597e072daca6d9da67320b7f651e68d353e817bd83634b4df75a41c3fb536",
+  "captured_at": "2026-12-26T17:42:16.502077+00:00"
+}

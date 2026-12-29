@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-23T15:40:37.167036+00:00",
+  "python": "3.11.14",
+  "python_executable": "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "packages": {
+    "torch": "2.6.0+cu118",
+    "torchvision": "0.21.0+cu118",
+    "paddlepaddle": "3.3.1",
+    "paddlepaddle-gpu": null,
+    "paddleocr": "3.7.0",
+    "ultralytics": "8.4.183",
+    "Pillow": "10.4.0",
+    "numpy": "1.26.4",
+    "opencv-python": "4.10.0.84",
+    "onnxruntime": "1.19.2",
+    "PyYAML": "6.0.2"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 546.60",
+  "runtime_probes": {
+    "torch": {
+      "ok": true,
+      "output": "{\"version\": \"2.6.0+cu118\", \"cuda\": true, \"cuda_runtime\": \"11.8\"}\n",
+      "error": ""
+    },
+    "paddle": {
+      "ok": true,
+      "output": "{\"version\": \"3.3.1\", \"cuda\": false}\n",
+      "error": ""
+    },
+    "paddleocr": {
+      "ok": true,
+      "output": "TextRecognition import succeeded\n",
+      "error": ""
+    },
+    "dual_runtime": {
+      "ok": true,
+      "output": "{\"torch_device\": \"cuda\", \"torch_sum\": 4.0, \"paddle_device\": \"cpu\", \"paddle_sum\": 4.0}\n",
+      "error": ""
+    }
+  },
+  "training_runtime_ready": true
+}

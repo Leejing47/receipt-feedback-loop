@@ -1,0 +1,16 @@
+{
+  "title": "CloudStudio启动包与本机准备函数核验",
+  "meaning": "实际核对D盘启动ZIP、冻结代码与数据恢复；记录用户提供的T4环境信息，为上传准备提供可追溯摘要。",
+  "limitation": "准备函数测试在本机Windows的D盘完成，不是云端执行；尚未在CloudStudio安装依赖、短训或正式训练。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_cloudstudio_starter.py"
+  ],
+  "started_at": "2026-12-26T06:12:27.058993+00:00",
+  "finished_at": "2026-12-26T06:12:28.494242+00:00",
+  "exit_code": 0,
+  "log_sha256": "58d52ab26b0530360ebe20036bb25a467d54439d48b844c48ba6fbc90cb4b164",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "536271373acb6b9fab392ebd78d6ce21493d19f4b4ef684a1080859c978c370d",
+  "captured_at": "2026-12-26T06:12:29.096936+00:00"
+}

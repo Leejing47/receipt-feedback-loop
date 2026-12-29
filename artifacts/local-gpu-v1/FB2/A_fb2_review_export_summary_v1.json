@@ -1,0 +1,1090 @@
+{
+  "kind": "A_fb2_review_export_summary_v1",
+  "dataset_branch": "FB",
+  "round": 2,
+  "model_version": "FB1",
+  "project_id": 10,
+  "selection_sha256": "7fc6c0b7c19f035cc4870a2a80429ae63c2e6f855ae72b93007537db8c61beeb",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "export_sha256": "a9da1c1ef31ec4f42062cfef7b58f217ecd815c4445e1be7d3d635827a8423e6",
+  "counts": {
+    "images": 20,
+    "boxes": 268,
+    "legible": 259,
+    "unreadable": 9
+  },
+  "visual_text_accuracy_certified": false,
+  "visual_text_accuracy_note": "FB2 20 张中 11 张新图以 PaddleOCR 3.2.0 预训练模型草稿（69 条不确定行由 A 逐行确认）为起点，9 张复用 ds-rd3-v1 已复核标注（7 张整图通过者精确复制先验，0158/0373 由 A 复核并增删/补框）；A 确认 69 条不确定行（确认可读 31 含改字 15、删除框 29、标记不可读 9），20 张整图检查（通过 7/需修正 13，删 31 行、补 8 框、0102 按 A 要求合并 5 组、规范 1 条全角逗号与 1 条自动行中点）；高置信自动行未逐字人工复读，不宣称全量视觉文字准确率已认证。",
+  "amount_review_complete": true,
+  "amount_review": {
+    "rows": 20,
+    "reliable_non_null": 20,
+    "null_rows": 0,
+    "reviewer": "陈泳锟",
+    "reviewed_at": "2026-12-27 23:54",
+    "audit_csv_sha256": "3bb6e37f578ec441aabe3c62ee7d8e5a103af7ba5f930772d202b5fa5feb624f",
+    "candidate_rows_requiring_human_judgement": [
+      "cord_train_0102",
+      "cord_train_0338",
+      "cord_train_0541"
+    ],
+    "human_judged_values": {
+      "cord_train_0102": "29999",
+      "cord_train_0338": "22000",
+      "cord_train_0541": "30000"
+    },
+    "changed_vs_shown_candidate": 0,
+    "reused_prior_consistent": true,
+    "note": "20/20 由 A 在金额确认页对照放大裁图确认（其中 0102/0338/0541 为需你判候选，A 确认候选值；9 张 ds-rd3-v1 复用图金额与先验一致）；原始 CSV reviewer 列空白，按 A 本人提交补记。"
+  },
+  "human_confirmation": {
+    "source_csvs": {
+      "text": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_fb2_text_confirm_v1_filled.csv",
+        "sha256": "2e827cd0903d6b1231f67c0b4630ba312a2b77b557f44d9f900623d1eee11682",
+        "bytes": 7400,
+        "rows": 69,
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\fb2_confirm_20261228\\a_fb2_text_confirm_v1_filled.csv"
+      },
+      "image": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_fb2_image_check_v1_filled.csv",
+        "sha256": "408067a33b5e7e4854b0929103107c2e17eaa019e1f54d9344af2d3d69bb15d1",
+        "bytes": 1453,
+        "rows": 20,
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\fb2_confirm_20261228\\a_fb2_image_check_v1_filled.csv"
+      },
+      "amount": {
+        "source": "C:\\Users\\MR\\Desktop\\人工智能大作业\\a_fb2_amount_confirm_v1_filled.csv",
+        "sha256": "e1d7b2c771e7d704ad7fc7534a6e643ac3e4e5d4d69e79510c2fd1da0fb9a977",
+        "bytes": 1365,
+        "rows": 20,
+        "archived_copy": "C:\\Users\\MR\\Desktop\\人工智能大作业\\receipt-feedback-loop\\data\\handoffs\\received_from_user\\fb2_confirm_20261228\\a_fb2_amount_confirm_v1_filled.csv"
+      }
+    },
+    "text_rows": 69,
+    "text_decisions": {
+      "删除框": 29,
+      "确认可读": 31,
+      "标记不可读": 9
+    },
+    "text_edited_rows": 15,
+    "text_fullwidth_normalized": [
+      {
+        "sample_id": "cord_train_0102",
+        "line_no": 13,
+        "raw_final_text": "2，727",
+        "normalized_final_text": "2,727",
+        "reason": "A 填写的全角逗号规范化为 ASCII 逗号（text_line-v1 要求全 ASCII）"
+      }
+    ],
+    "image_check_rows": 20,
+    "image_passed": [
+      "cord_train_0381",
+      "cord_train_0400",
+      "cord_train_0506",
+      "cord_train_0536",
+      "cord_train_0541",
+      "cord_train_0579",
+      "cord_train_0595"
+    ],
+    "image_needs_fix": [
+      "cord_train_0087",
+      "cord_train_0102",
+      "cord_train_0158",
+      "cord_train_0286",
+      "cord_train_0308",
+      "cord_train_0310",
+      "cord_train_0338",
+      "cord_train_0373",
+      "cord_train_0457",
+      "cord_train_0461",
+      "cord_train_0483",
+      "cord_train_0493",
+      "cord_train_0554"
+    ],
+    "additions": [
+      {
+        "sample_id": "cord_train_0102",
+        "line_id": "52e873948acc",
+        "text": "1",
+        "bbox_px": [
+          76,
+          691,
+          93,
+          722
+        ],
+        "anchor_line_no": 5,
+        "where": "before",
+        "source": "整图检查备注：5 的左边还有一个 1 没有框到；放大增强 OCR（OTSU）识别竖笔数字位于 [70,691,93,722]（rec raw [76,703,89,721]），取 bbox [76,691,93,722]"
+      },
+      {
+        "sample_id": "cord_train_0102",
+        "line_id": "0333c9d20cc0",
+        "text": "20,001",
+        "bbox_px": [
+          595,
+          1015,
+          730,
+          1058
+        ],
+        "anchor_line_no": 22,
+        "where": "after",
+        "source": "整图检查备注：22 的右边有一个 20,001 没有框；放大裁图 OCR 检出紧框 [595,1009,730,1053]（score 0.99）；为不与上一行 Cash 金额框 [603,954,746,1014] 重叠，上沿取 1015、下沿取 1058"
+      },
+      {
+        "sample_id": "cord_train_0158",
+        "line_id": "fb89f16fc4c5",
+        "text": "1",
+        "bbox_px": [
+          114,
+          549,
+          133,
+          575
+        ],
+        "anchor_line_no": 1,
+        "where": "before",
+        "source": "整图检查备注：1 的左边有一个 1 没有框到；放大裁图 OCR 检出 [114,549,133,575]（像素连通域 [120,551,125,573]），与同行对齐取 bbox"
+      },
+      {
+        "sample_id": "cord_train_0158",
+        "line_id": "aabd77624a25",
+        "text": "1",
+        "bbox_px": [
+          114,
+          583,
+          132,
+          610
+        ],
+        "anchor_line_no": 3,
+        "where": "before",
+        "source": "整图检查备注：3 的左边有一个 1 没有框到；放大裁图 OCR 检出 [114,583,132,610]（像素连通域 [120,585,125,607]），与同行对齐取 bbox"
+      },
+      {
+        "sample_id": "cord_train_0373",
+        "line_id": "1065e6c79948",
+        "text": "1",
+        "bbox_px": [
+          74,
+          306,
+          88,
+          325
+        ],
+        "anchor_line_no": 2,
+        "where": "before",
+        "source": "整图检查备注：第 2 个框左边有一个 1 没有框到；像素连通域 [78,308,82,323] 定位并留 2px 边距取 bbox"
+      },
+      {
+        "sample_id": "cord_train_0373",
+        "line_id": "05212564c061",
+        "text": "1",
+        "bbox_px": [
+          74,
+          330,
+          88,
+          349
+        ],
+        "anchor_line_no": 4,
+        "where": "before",
+        "source": "整图检查备注：第 4 个框左边有一个 1 没有框到；放大 OCR 检出 1 于 [74,330,87,349]（score 0.961），像素连通域 [78,332,82,347]"
+      },
+      {
+        "sample_id": "cord_train_0373",
+        "line_id": "01e3011eef30",
+        "text": "1",
+        "bbox_px": [
+          74,
+          354,
+          88,
+          373
+        ],
+        "anchor_line_no": 6,
+        "where": "before",
+        "source": "整图检查备注：第 6 个框左边有一个 1 没有框到；像素连通域 [78,356,82,371] 定位并留 2px 边距取 bbox"
+      },
+      {
+        "sample_id": "cord_train_0483",
+        "line_id": "e57d3465a14c",
+        "text": "1",
+        "bbox_px": [
+          116,
+          823,
+          129,
+          845
+        ],
+        "anchor_line_no": 5,
+        "where": "before",
+        "source": "整图检查备注：5 的左边有一个 1 没有框；放大 OCR 低分检出疑似 1 于 [116,823,129,845]（score 0.405，另有 7 候选），像素连通域 [118,825,125,843] 确认竖向数字 1"
+      }
+    ],
+    "custom_merges": [
+      {
+        "sample_id": "cord_train_0102",
+        "line_id": "0dc37d5cd858",
+        "member_line_nos": [
+          2,
+          4
+        ],
+        "bbox_px": [
+          593,
+          678,
+          690,
+          716
+        ],
+        "text": "27,272",
+        "member_bboxes_px": [
+          [
+            595,
+            678,
+            689,
+            696
+          ],
+          [
+            593,
+            691,
+            690,
+            716
+          ]
+        ],
+        "member_decisions": {
+          "2": "删除框",
+          "4": "确认可读"
+        },
+        "member_final_texts": {
+          "2": "",
+          "4": "27,272"
+        },
+        "member_notes": {}
+      },
+      {
+        "sample_id": "cord_train_0102",
+        "line_id": "0b75f560b5fe",
+        "member_line_nos": [
+          8,
+          10
+        ],
+        "bbox_px": [
+          580,
+          761,
+          680,
+          802
+        ],
+        "text": "27,272",
+        "member_bboxes_px": [
+          [
+            581,
+            761,
+            678,
+            781
+          ],
+          [
+            580,
+            774,
+            680,
+            802
+          ]
+        ],
+        "member_decisions": {
+          "8": "确认可读",
+          "10": "确认可读"
+        },
+        "member_final_texts": {
+          "8": "27,272",
+          "10": "27,272"
+        },
+        "member_notes": {}
+      },
+      {
+        "sample_id": "cord_train_0102",
+        "line_id": "ffbfb814bd09",
+        "member_line_nos": [
+          11,
+          13
+        ],
+        "bbox_px": [
+          594,
+          806,
+          682,
+          847
+        ],
+        "text": "2,727",
+        "member_bboxes_px": [
+          [
+            597,
+            806,
+            678,
+            824
+          ],
+          [
+            594,
+            816,
+            682,
+            847
+          ]
+        ],
+        "member_decisions": {
+          "11": "确认可读",
+          "13": "确认可读"
+        },
+        "member_final_texts": {
+          "11": "2,727",
+          "13": "2,727"
+        },
+        "member_notes": {}
+      },
+      {
+        "sample_id": "cord_train_0102",
+        "line_id": "e5c17e5c5e03",
+        "member_line_nos": [
+          12,
+          14
+        ],
+        "bbox_px": [
+          391,
+          811,
+          459,
+          848
+        ],
+        "text": "PB1:",
+        "member_bboxes_px": [
+          [
+            393,
+            811,
+            441,
+            828
+          ],
+          [
+            391,
+            820,
+            459,
+            848
+          ]
+        ],
+        "member_decisions": {
+          "12": "确认可读",
+          "14": "确认可读"
+        },
+        "member_final_texts": {
+          "12": "PB1",
+          "14": "PB1:"
+        },
+        "member_notes": {
+          "12": "没有框住所有东西，那个框应该往下延申一大概一倍"
+        }
+      },
+      {
+        "sample_id": "cord_train_0102",
+        "line_id": "2d4c54450f49",
+        "member_line_nos": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "bbox_px": [
+          307,
+          901,
+          428,
+          961
+        ],
+        "text": "Total:",
+        "member_bboxes_px": [
+          [
+            388,
+            901,
+            401,
+            910
+          ],
+          [
+            310,
+            902,
+            331,
+            916
+          ],
+          [
+            307,
+            905,
+            428,
+            952
+          ],
+          [
+            323,
+            939,
+            407,
+            961
+          ]
+        ],
+        "member_decisions": {
+          "16": "删除框",
+          "17": "删除框",
+          "18": "确认可读",
+          "19": "确认可读"
+        },
+        "member_final_texts": {
+          "16": "",
+          "17": "",
+          "18": "Total:",
+          "19": "Total:"
+        },
+        "member_notes": {
+          "19": "这个和18应该是合并为同一个的"
+        }
+      }
+    ],
+    "auto_text_normalizations": [
+      {
+        "sample_id": "cord_train_0338",
+        "line_no": 9,
+        "raw_ocr_text": "·22,000",
+        "normalized_text": ".22,000",
+        "reason": "自动草稿 OCR 文本含非 ASCII 中点（U+00B7），按 text_line-v1 全 ASCII 要求规范化为点号；A 未单独修改该行"
+      }
+    ],
+    "image_deleted_boxes_total": 31,
+    "draft_deleted_rows_total": 31,
+    "overlap_text_confirm_vs_image_delete": 26,
+    "image_only_deleted_boxes": 5,
+    "text_only_deleted_boxes": 0,
+    "superseded_readable_by_image_check": [],
+    "rd3_reuse": {
+      "cord_train_0158": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0158.json",
+        "prior_annotation_sha256": "6a0949281b9d1c4a3c2fddfba93bbad310bca9016a1fe93097ca611e21c29ba2",
+        "prior_total_amount": "39000",
+        "prior_line_count": 14,
+        "prior_line_ids": [
+          "e90b1e58328a",
+          "7df467dcfee7",
+          "04b69dfaba61",
+          "2ae323ac5d56",
+          "de2210880172",
+          "31531296e775",
+          "070be2f014b0",
+          "ef5a8e0ab763",
+          "df1566bd4677",
+          "c0daf997d141",
+          "e14db0139c7c",
+          "b67946d0929b",
+          "2964853be7a5",
+          "cf1290aaf6ba"
+        ],
+        "draft_order_equals_prior": true,
+        "copy_mode": "prior_line_ids_reused_with_edits",
+        "removed_line_nos": [],
+        "added_boxes": [
+          {
+            "line_no": null,
+            "line_id": "fb89f16fc4c5",
+            "bbox_px": [
+              114,
+              549,
+              133,
+              575
+            ],
+            "text": "1"
+          },
+          {
+            "line_no": null,
+            "line_id": "aabd77624a25",
+            "bbox_px": [
+              114,
+              583,
+              132,
+              610
+            ],
+            "text": "1"
+          }
+        ],
+        "kept_prior_line_ids": [
+          "e90b1e58328a",
+          "7df467dcfee7",
+          "04b69dfaba61",
+          "2ae323ac5d56",
+          "de2210880172",
+          "31531296e775",
+          "070be2f014b0",
+          "ef5a8e0ab763",
+          "df1566bd4677",
+          "c0daf997d141",
+          "e14db0139c7c",
+          "b67946d0929b",
+          "2964853be7a5",
+          "cf1290aaf6ba"
+        ],
+        "final_stats": {
+          "boxes": 16,
+          "legible": 16,
+          "unreadable": 0
+        },
+        "total_amount": "39000",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0373": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0373.json",
+        "prior_annotation_sha256": "653b86e966482cc09d2fc55e5f0530d520768de9b70da961e26462d2a4b1b8e3",
+        "prior_total_amount": "43500",
+        "prior_line_count": 17,
+        "prior_line_ids": [
+          "1b656a3579da",
+          "0a583e35d587",
+          "01fc581174bc",
+          "371942dcd2f0",
+          "acdd6f36057b",
+          "f3d5c2c0ec57",
+          "b5ff0f4eb88a",
+          "3ecfdf9bba2b",
+          "054816c867ac",
+          "c44228c14153",
+          "c8239c795c56",
+          "aab0e1e2eb21",
+          "fa8d2faea303",
+          "f18aeaf02900",
+          "441bd7a7da9d",
+          "ced7d72c6d87",
+          "6b35c3e2c0ba"
+        ],
+        "draft_order_equals_prior": true,
+        "copy_mode": "prior_line_ids_reused_with_edits",
+        "removed_line_nos": [
+          17
+        ],
+        "added_boxes": [
+          {
+            "line_no": null,
+            "line_id": "1065e6c79948",
+            "bbox_px": [
+              74,
+              306,
+              88,
+              325
+            ],
+            "text": "1"
+          },
+          {
+            "line_no": null,
+            "line_id": "05212564c061",
+            "bbox_px": [
+              74,
+              330,
+              88,
+              349
+            ],
+            "text": "1"
+          },
+          {
+            "line_no": null,
+            "line_id": "01e3011eef30",
+            "bbox_px": [
+              74,
+              354,
+              88,
+              373
+            ],
+            "text": "1"
+          }
+        ],
+        "kept_prior_line_ids": [
+          "1b656a3579da",
+          "0a583e35d587",
+          "01fc581174bc",
+          "371942dcd2f0",
+          "acdd6f36057b",
+          "f3d5c2c0ec57",
+          "b5ff0f4eb88a",
+          "3ecfdf9bba2b",
+          "054816c867ac",
+          "c44228c14153",
+          "c8239c795c56",
+          "aab0e1e2eb21",
+          "fa8d2faea303",
+          "f18aeaf02900",
+          "441bd7a7da9d",
+          "ced7d72c6d87"
+        ],
+        "final_stats": {
+          "boxes": 19,
+          "legible": 19,
+          "unreadable": 0
+        },
+        "total_amount": "43500",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0381": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0381.json",
+        "prior_annotation_sha256": "9bfa62ac04153788a69c1a0039d1c06c6936e688f7cabcf9ac035b0ce3f8a1a9",
+        "prior_total_amount": "16000",
+        "prior_line_count": 12,
+        "prior_line_ids": [
+          "6c7923fa7b5e",
+          "a599ab64285e",
+          "5f57eeef6f5d",
+          "ed845a7d7bec",
+          "39a28ffef36b",
+          "be363d0a08b9",
+          "5bbf241351c1",
+          "9f344ceded44",
+          "189f8b849c8a",
+          "676569806527",
+          "6d116a6502b2",
+          "0f4127db3b8c"
+        ],
+        "draft_order_equals_prior": true,
+        "copy_mode": "exact_copy_prior_lines",
+        "removed_line_nos": [],
+        "added_boxes": [],
+        "kept_prior_line_ids": [
+          "6c7923fa7b5e",
+          "a599ab64285e",
+          "5f57eeef6f5d",
+          "ed845a7d7bec",
+          "39a28ffef36b",
+          "be363d0a08b9",
+          "5bbf241351c1",
+          "9f344ceded44",
+          "189f8b849c8a",
+          "676569806527",
+          "6d116a6502b2",
+          "0f4127db3b8c"
+        ],
+        "final_stats": {
+          "boxes": 12,
+          "legible": 12,
+          "unreadable": 0
+        },
+        "total_amount": "16000",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0400": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0400.json",
+        "prior_annotation_sha256": "5458f4b395dc1cb0d8c5fb7bd59c54d83ed2cca1f13edcd11274ddcde61e4eed",
+        "prior_total_amount": "110000",
+        "prior_line_count": 24,
+        "prior_line_ids": [
+          "f0c08affee03",
+          "0b11492ea3e6",
+          "455734a00e0a",
+          "a003a377f1c1",
+          "d5ae919dc39d",
+          "dcea49a40c1e",
+          "061830fb7f61",
+          "163fb25e0ef8",
+          "a1edc515a6c0",
+          "99dac2c845fa",
+          "f6d0f1dccfd4",
+          "092576d05dca",
+          "689dd04b7d14",
+          "06adc1a2309a",
+          "d5be4409af8f",
+          "6994209298b3",
+          "df02c0225a17",
+          "283ec2a02ebf",
+          "819defc472d8",
+          "2008277b58df",
+          "935b5399dc5a",
+          "4063e89748d4",
+          "95f83db40c99",
+          "371e6c8fec64"
+        ],
+        "draft_order_equals_prior": true,
+        "copy_mode": "exact_copy_prior_lines",
+        "removed_line_nos": [],
+        "added_boxes": [],
+        "kept_prior_line_ids": [
+          "f0c08affee03",
+          "0b11492ea3e6",
+          "455734a00e0a",
+          "a003a377f1c1",
+          "d5ae919dc39d",
+          "dcea49a40c1e",
+          "061830fb7f61",
+          "163fb25e0ef8",
+          "a1edc515a6c0",
+          "99dac2c845fa",
+          "f6d0f1dccfd4",
+          "092576d05dca",
+          "689dd04b7d14",
+          "06adc1a2309a",
+          "d5be4409af8f",
+          "6994209298b3",
+          "df02c0225a17",
+          "283ec2a02ebf",
+          "819defc472d8",
+          "2008277b58df",
+          "935b5399dc5a",
+          "4063e89748d4",
+          "95f83db40c99",
+          "371e6c8fec64"
+        ],
+        "final_stats": {
+          "boxes": 24,
+          "legible": 24,
+          "unreadable": 0
+        },
+        "total_amount": "110000",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0506": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0506.json",
+        "prior_annotation_sha256": "91e39f7f4146c8cdc4a572f110bace96955d722f5acd886a1381477f7b728471",
+        "prior_total_amount": "20000",
+        "prior_line_count": 8,
+        "prior_line_ids": [
+          "4a20d08ee5a8",
+          "db3ad64ba09a",
+          "d949c6797c0d",
+          "71dd215094c8",
+          "7e9ff4297609",
+          "21b412db8f07",
+          "b9e800ddf1c5",
+          "2003231f8665"
+        ],
+        "draft_order_equals_prior": true,
+        "copy_mode": "exact_copy_prior_lines",
+        "removed_line_nos": [],
+        "added_boxes": [],
+        "kept_prior_line_ids": [
+          "4a20d08ee5a8",
+          "db3ad64ba09a",
+          "d949c6797c0d",
+          "71dd215094c8",
+          "7e9ff4297609",
+          "21b412db8f07",
+          "b9e800ddf1c5",
+          "2003231f8665"
+        ],
+        "final_stats": {
+          "boxes": 8,
+          "legible": 8,
+          "unreadable": 0
+        },
+        "total_amount": "20000",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0536": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0536.json",
+        "prior_annotation_sha256": "775c631820dfcf5c6d65cd4e9c9536e540dad7fb74c93a0ee5ab6ca07c88ae70",
+        "prior_total_amount": "41000",
+        "prior_line_count": 12,
+        "prior_line_ids": [
+          "f346c2443dde",
+          "4d894767a6cc",
+          "eb121fd4f7bd",
+          "419b3f5b3bcf",
+          "900fa0c3c885",
+          "4b14a009a1c1",
+          "2055ed43c0df",
+          "c747deb57aef",
+          "5ebe2b021572",
+          "39fe3db68794",
+          "0972d84a9cb6",
+          "dbf3fad0d06c"
+        ],
+        "draft_order_equals_prior": false,
+        "copy_mode": "exact_copy_prior_lines",
+        "removed_line_nos": [],
+        "added_boxes": [],
+        "kept_prior_line_ids": [
+          "f346c2443dde",
+          "4d894767a6cc",
+          "eb121fd4f7bd",
+          "419b3f5b3bcf",
+          "900fa0c3c885",
+          "4b14a009a1c1",
+          "2055ed43c0df",
+          "c747deb57aef",
+          "5ebe2b021572",
+          "39fe3db68794",
+          "0972d84a9cb6",
+          "dbf3fad0d06c"
+        ],
+        "final_stats": {
+          "boxes": 12,
+          "legible": 12,
+          "unreadable": 0
+        },
+        "total_amount": "41000",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0541": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0541.json",
+        "prior_annotation_sha256": "4c448460b0231fe85679485dac7d21352a6b12e26c3c67dad7f7646575730bcf",
+        "prior_total_amount": "30000",
+        "prior_line_count": 9,
+        "prior_line_ids": [
+          "7a5c24c892ea",
+          "14fe42a68ce7",
+          "ed0ccd27d7c2",
+          "e80478d86c40",
+          "9a3b5eb49bd7",
+          "93321814b4df",
+          "f4d82f40a05c",
+          "0f92e2b1cb70",
+          "a9731627478e"
+        ],
+        "draft_order_equals_prior": false,
+        "copy_mode": "exact_copy_prior_lines",
+        "removed_line_nos": [],
+        "added_boxes": [],
+        "kept_prior_line_ids": [
+          "7a5c24c892ea",
+          "14fe42a68ce7",
+          "ed0ccd27d7c2",
+          "e80478d86c40",
+          "9a3b5eb49bd7",
+          "93321814b4df",
+          "f4d82f40a05c",
+          "0f92e2b1cb70",
+          "a9731627478e"
+        ],
+        "final_stats": {
+          "boxes": 9,
+          "legible": 9,
+          "unreadable": 0
+        },
+        "total_amount": "30000",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0579": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0579.json",
+        "prior_annotation_sha256": "afe9fd3bb3381554c7ada0142ccf726ed05ac56dfbb518d3866fc9ce8c0d0705",
+        "prior_total_amount": "20000",
+        "prior_line_count": 9,
+        "prior_line_ids": [
+          "0d18e5370f07",
+          "1250e73a2434",
+          "d520f5b6ba10",
+          "8267382bf13d",
+          "f260a5ae0511",
+          "acabcae61f64",
+          "c3e3bf46e394",
+          "632b0455393a",
+          "42c8f9533e57"
+        ],
+        "draft_order_equals_prior": false,
+        "copy_mode": "exact_copy_prior_lines",
+        "removed_line_nos": [],
+        "added_boxes": [],
+        "kept_prior_line_ids": [
+          "0d18e5370f07",
+          "1250e73a2434",
+          "d520f5b6ba10",
+          "8267382bf13d",
+          "f260a5ae0511",
+          "acabcae61f64",
+          "c3e3bf46e394",
+          "632b0455393a",
+          "42c8f9533e57"
+        ],
+        "final_stats": {
+          "boxes": 9,
+          "legible": 9,
+          "unreadable": 0
+        },
+        "total_amount": "20000",
+        "amount_reconfirmed_equal_prior": true
+      },
+      "cord_train_0595": {
+        "prior_snapshot": "ds-rd3-v1",
+        "prior_annotation": "data/snapshots/ds-rd3-v1/annotations/cord_train_0595.json",
+        "prior_annotation_sha256": "fa238075f15a3beaddb3f7abbd52916e4397199ba02b2efd13667a0ad682b9f8",
+        "prior_total_amount": "211365",
+        "prior_line_count": 32,
+        "prior_line_ids": [
+          "02e24df61fe1",
+          "a3ac2eb342b6",
+          "40f6d91c5f43",
+          "59f100262ac2",
+          "0d1f86045907",
+          "68f8b0dc2110",
+          "2394dc16ee20",
+          "760f13fd783d",
+          "ffef7549cb3e",
+          "57bf67a8cd7a",
+          "686e94f87d0d",
+          "899888214731",
+          "885cad72c6e7",
+          "0308a38c735d",
+          "140af035e79f",
+          "337d2dcf1c84",
+          "27218dcf762d",
+          "8052bb1b9cd4",
+          "3cd65ba304ef",
+          "3838b6762413",
+          "e81a61a695dc",
+          "f02550d4fa2c",
+          "0126bc40204e",
+          "b4020510483c",
+          "8de16511794e",
+          "ad0b7420a29b",
+          "c45078bc518e",
+          "3f852f3521c1",
+          "4b8e7cc73225",
+          "339bcd09fa86",
+          "b30ab2b3d96d",
+          "9039913afe90"
+        ],
+        "draft_order_equals_prior": true,
+        "copy_mode": "exact_copy_prior_lines",
+        "removed_line_nos": [],
+        "added_boxes": [],
+        "kept_prior_line_ids": [
+          "02e24df61fe1",
+          "a3ac2eb342b6",
+          "40f6d91c5f43",
+          "59f100262ac2",
+          "0d1f86045907",
+          "68f8b0dc2110",
+          "2394dc16ee20",
+          "760f13fd783d",
+          "ffef7549cb3e",
+          "57bf67a8cd7a",
+          "686e94f87d0d",
+          "899888214731",
+          "885cad72c6e7",
+          "0308a38c735d",
+          "140af035e79f",
+          "337d2dcf1c84",
+          "27218dcf762d",
+          "8052bb1b9cd4",
+          "3cd65ba304ef",
+          "3838b6762413",
+          "e81a61a695dc",
+          "f02550d4fa2c",
+          "0126bc40204e",
+          "b4020510483c",
+          "8de16511794e",
+          "ad0b7420a29b",
+          "c45078bc518e",
+          "3f852f3521c1",
+          "4b8e7cc73225",
+          "339bcd09fa86",
+          "b30ab2b3d96d",
+          "9039913afe90"
+        ],
+        "final_stats": {
+          "boxes": 32,
+          "legible": 32,
+          "unreadable": 0
+        },
+        "total_amount": "211365",
+        "amount_reconfirmed_equal_prior": true
+      }
+    },
+    "reviewer_source": "三份原始 CSV 的 reviewer 列均为空；提交者/操作者为 A 本人陈泳锟，故在规范化审计记录中补记 reviewer=陈泳锟，原始 CSV 未修改。"
+  },
+  "timing": {
+    "actual_manual_seconds": null,
+    "timing_log_sha256": "d49a890bfb918e4b88ea6f02271b432fe51bc67c188f08eb5dba8d774f3d2278",
+    "note": "A 使用本地确认页批量填写 3 份表；未知逐图耗时，前瞻计时模板保持空白，未估算或倒填。"
+  },
+  "per_sample_counts": {
+    "cord_train_0087": {
+      "boxes": 8,
+      "legible": 8,
+      "unreadable": 0
+    },
+    "cord_train_0102": {
+      "boxes": 13,
+      "legible": 12,
+      "unreadable": 1
+    },
+    "cord_train_0158": {
+      "boxes": 16,
+      "legible": 16,
+      "unreadable": 0
+    },
+    "cord_train_0286": {
+      "boxes": 13,
+      "legible": 7,
+      "unreadable": 6
+    },
+    "cord_train_0308": {
+      "boxes": 21,
+      "legible": 19,
+      "unreadable": 2
+    },
+    "cord_train_0310": {
+      "boxes": 8,
+      "legible": 8,
+      "unreadable": 0
+    },
+    "cord_train_0338": {
+      "boxes": 4,
+      "legible": 4,
+      "unreadable": 0
+    },
+    "cord_train_0373": {
+      "boxes": 19,
+      "legible": 19,
+      "unreadable": 0
+    },
+    "cord_train_0381": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0400": {
+      "boxes": 24,
+      "legible": 24,
+      "unreadable": 0
+    },
+    "cord_train_0457": {
+      "boxes": 8,
+      "legible": 8,
+      "unreadable": 0
+    },
+    "cord_train_0461": {
+      "boxes": 16,
+      "legible": 16,
+      "unreadable": 0
+    },
+    "cord_train_0483": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0493": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0506": {
+      "boxes": 8,
+      "legible": 8,
+      "unreadable": 0
+    },
+    "cord_train_0536": {
+      "boxes": 12,
+      "legible": 12,
+      "unreadable": 0
+    },
+    "cord_train_0541": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0554": {
+      "boxes": 15,
+      "legible": 15,
+      "unreadable": 0
+    },
+    "cord_train_0579": {
+      "boxes": 9,
+      "legible": 9,
+      "unreadable": 0
+    },
+    "cord_train_0595": {
+      "boxes": 32,
+      "legible": 32,
+      "unreadable": 0
+    }
+  },
+  "note": "项目 10 最终 20/20 人工标注经公开 API 写入并导出回读核对；11 张新图预标注来源为 PaddleOCR 预训练模型，9 张复用图为 ds-rd3-v1 已人工复核标注的复用草稿（不是 FB1 模型推理）；未把 C 修正或 B 建议直接当真值。"
+}

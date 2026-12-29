@@ -1,0 +1,16 @@
+{
+  "title": "RD1稳定性与加速条件核对",
+  "meaning": "核对防休眠、故障诊断、CPU版OCR与显卡/内存/磁盘现状，并只读查询GPU包索引。",
+  "limitation": "不改变当前训练；当前资源不能证明旧故障原因。包索引可用不代表训练兼容，也没有实测GPU加速倍数。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/audit_rd1_stability_speed.py"
+  ],
+  "started_at": "2026-12-26T05:29:25.745496+00:00",
+  "finished_at": "2026-12-26T05:29:28.023525+00:00",
+  "exit_code": 0,
+  "log_sha256": "294ee133ab2b5a2070de36b81da7fa4d855f88c01f03bdf097fc2c7a6e2a2dc6",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "5e285fdadf00819ae6ec016d0e24465945670fd88e8f1151b38ac28e467adf05",
+  "captured_at": "2026-12-26T05:29:28.604914+00:00"
+}

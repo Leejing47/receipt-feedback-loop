@@ -1,0 +1,28 @@
+{
+  "title": "C新GPU运行时FB1原始交付验收",
+  "meaning": "逐项核对包内摘要、新GPU R0身份、20事件及预测映射、候选原图摘要与尺寸，并复算C目标机准入与计时摘要。",
+  "limitation": "仅验收候选反馈与C提交的实测记录，不替代A最终真值复核，不声称B远程测过C硬件；事件提交时间不是人工操作耗时。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/validate_c_feedback_delivery.py",
+    "--delivery",
+    "D:\\receipt-feedback-loop-runtime\\c-feedback\\FB1_GPU_C_20261226_v1\\unpacked",
+    "--training-root",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source",
+    "--protocol",
+    "artifacts/local-gpu-v1/protocol.json",
+    "--bundle",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\models\\R0",
+    "--snapshot",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\data\\snapshots\\ds-r0-v1\\snapshot.json",
+    "--out",
+    "D:\\receipt-feedback-loop-runtime\\c-feedback\\FB1_GPU_C_20261226_v1\\validation-report.json"
+  ],
+  "started_at": "2026-12-26T15:21:53.694147+00:00",
+  "finished_at": "2026-12-26T15:21:54.553954+00:00",
+  "exit_code": 0,
+  "log_sha256": "930611850c2a60fa3a58ac58d6418dec36fe2086f0c803ac5895eaab8e741719",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "b7ff8de1659d5061a96403c9be4137bf830f5d5a8daa40d81cb1d344fe672824",
+  "captured_at": "2026-12-26T15:21:55.071708+00:00"
+}

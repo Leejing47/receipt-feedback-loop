@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD3训练与双后端评估完成</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>RD3训练与双后端评估完成</h1>
+<div class="meta">开始 UTC：2026-12-27T07:12:14.537149+00:00<br>结束 UTC：2026-12-27T07:12:14.594151+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对完成状态、实际指标和五模型十行账本；AP50与总额未通过预检查，三轮随机组训练完成。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_RD3_completed.py</code></div>
+<pre>{
+  &quot;RD3_full_pipeline&quot;: &quot;completed&quot;,
+  &quot;started_at_UTC&quot;: &quot;2026-12-27T06:28:09.483684+00:00&quot;,
+  &quot;finished_at_UTC&quot;: &quot;2026-12-27T06:55:42.632122+00:00&quot;,
+  &quot;whole_job_seconds&quot;: 1653.148438,
+  &quot;quality_equal_across_backends&quot;: true,
+  &quot;AP50&quot;: 0.691231257340311,
+  &quot;GT_crop_OCR_correct&quot;: &quot;146/157&quot;,
+  &quot;end_to_end_correct&quot;: &quot;98/157&quot;,
+  &quot;total_correct&quot;: &quot;4/6&quot;,
+  &quot;B_failed_checks&quot;: [
+    &quot;yolo_map50&quot;,
+    &quot;total_amount_accuracy&quot;
+  ],
+  &quot;distinct_trained_models&quot;: 5,
+  &quot;backend_ledger_rows&quot;: 10,
+  &quot;remaining_models&quot;: [
+    &quot;FB2&quot;,
+    &quot;FB3&quot;
+  ],
+  &quot;C_RD3_target_evaluation_completed&quot;: false,
+  &quot;test_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>B机器固定验证结果；不是C目标机准入或最终测试成绩。剩余FB2、FB3。</div>
+<div class="meta">原始日志：output.log · SHA256：b320d13b6bc2621bc391c4911a622adeeec82da9818d6c4b2a3b7d9e2c2ab16a</div></div></html>

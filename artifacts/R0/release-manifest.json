@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-25T11:18:37.255344+00:00",
+  "release_tag": "b-r0-v1",
+  "release_url": "https://github.com/Leejing47/receipt-feedback-loop/releases/tag/b-r0-v1",
+  "model_version": "R0",
+  "model_training_code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "runtime_package_version": "0.1.2",
+  "runtime_package_source_commit": "1568328cb2e517c5c2bc43bdae9348dabf09a3fb",
+  "bundle_sha256": "505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef",
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "deployment_admitted": false,
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false,
+  "assets": [
+    {
+      "name": "receipt-b-R0-v1.zip",
+      "bytes": 21381027,
+      "sha256": "c31c9421f7d33d591f1cfe49bca9acefb90de67164a4c0d533319e8bb25aede2"
+    },
+    {
+      "name": "receipt_b-0.1.2-py3-none-any.whl",
+      "bytes": 35519,
+      "sha256": "499d9250fa241350e108246990999eb06d294bd10b2b009396733b2b5593a556"
+    },
+    {
+      "name": "R0_HANDOFF_README.md",
+      "bytes": 5746,
+      "sha256": "bd55b2b1dedc9d7bfde864249c5b0cac0a8cb06195381094541851bb13bd7d40"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 275,
+      "sha256": "2420b1a969ef45affdb21f0820c706b0f284c849926c448ab6956a5856567839"
+    }
+  ]
+}

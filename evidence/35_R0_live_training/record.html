@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>正式R0已启动：检测完成与OCR进行中</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>正式R0已启动：检测完成与OCR进行中</h1>
+<div class="meta">开始 UTC：2026-12-25T06:52:28.932024+00:00<br>结束 UTC：2026-12-25T06:52:29.056333+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>读取真实后台任务状态、40轮检测训练CSV和新检查点摘要，记录R0已经开始且YOLO40轮完成、OCR30轮仍在进行，不把启动记录写成双模型训练完成。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/read_R0_status.py</code></div>
+<pre>{
+  &quot;model_version&quot;: &quot;R0&quot;,
+  &quot;status&quot;: &quot;training&quot;,
+  &quot;stage&quot;: &quot;ocr&quot;,
+  &quot;worker_pid&quot;: 34220,
+  &quot;started_at&quot;: &quot;2026-12-25T06:41:50.562770+00:00&quot;,
+  &quot;updated_at&quot;: &quot;2026-12-25T06:52:21.248163+00:00&quot;,
+  &quot;protocol_sha256&quot;: &quot;27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2&quot;,
+  &quot;frozen_code_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;detector_epochs_completed&quot;: 40,
+  &quot;detector_final_losses_finite&quot;: true,
+  &quot;detector_checkpoint_sha256&quot;: &quot;239ece7f1d9ce12d2d6c9d19810233eb84af4ccf8529d2d1762091b4b16a8771&quot;,
+  &quot;ocr_epochs_planned&quot;: 30,
+  &quot;ocr_epoch_current&quot;: 1,
+  &quot;ocr_global_step&quot;: 20,
+  &quot;ocr_eta_seconds_estimate&quot;: 21378,
+  &quot;run_status&quot;: &quot;training&quot;,
+  &quot;training_devices&quot;: {
+    &quot;detector&quot;: &quot;0&quot;,
+    &quot;ocr&quot;: &quot;cpu&quot;
+  },
+  &quot;train_images&quot;: 24,
+  &quot;train_crops&quot;: 430,
+  &quot;validation_crops&quot;: 157,
+  &quot;system_idle_sleep_prevention&quot;: true,
+  &quot;scope&quot;: &quot;Actual live R0 process/files. Detector completed; do not claim both models or deployment admission completed.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>这是当时的进度快照；持续进度见outputs/training/R0/status.json。最终模型质量和C机器准入尚未评估，测试真值未打开。</div>
+<div class="meta">原始日志：output.log · SHA256：fb0222b34a72d35586e1559ff88cfb0ebbb3c1359290c79140c3ddb07b185691</div></div></html>

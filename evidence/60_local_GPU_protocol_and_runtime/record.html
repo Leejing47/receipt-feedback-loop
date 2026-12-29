@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机GPU协议与混合运行时兼容核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>本机GPU协议与混合运行时兼容核对</h1>
+<div class="meta">开始 UTC：2026-12-26T06:59:00.902383+00:00<br>结束 UTC：2026-12-26T06:59:15.796494+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对新GPU协议，并在D盘GPU环境实际运行Torch GPU卷积、旧R0完整CPU推理，确认训练和部署依赖可共存。</div><div><strong>执行命令：</strong><code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -File scripts/with_d_runtime.ps1 -Python D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Scripts\python.exe -PythonArguments D:\receipt-feedback-loop-runtime\formal-gpu-v1\runtime-check\run.py</code></div>
+<pre>INFO: Could not find files for the given pattern(s).
+D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+WARNING: OMP_NUM_THREADS set to 4, not 1. The computation speed will not be optimized if you use data parallel. It will fail if this PaddlePaddle binary is compiled with OpenBlas since OpenBlas does not support multi-threads.
+PLEASE USE OMP_NUM_THREADS WISELY.
+WARNING &#x27;half&#x27; is deprecated and will be removed in the future. Use &#x27;quantize&#x27; instead.
+{
+  &quot;finished_at&quot;: &quot;2026-12-26T06:59:14.730203+00:00&quot;,
+  &quot;torch_version&quot;: &quot;2.6.0+cu118&quot;,
+  &quot;torch_cuda&quot;: &quot;11.8&quot;,
+  &quot;torch_GPU_convolution_finite&quot;: true,
+  &quot;old_R0_bundle_CPU_inference_in_GPU_environment_passed&quot;: true,
+  &quot;old_bundle_protocol&quot;: &quot;27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2&quot;,
+  &quot;new_GPU_protocol_verified&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;CPU_inference_seconds&quot;: 4.368,
+  &quot;prediction_line_count&quot;: 13,
+  &quot;meaning&quot;: &quot;Dependency compatibility check using old R0; not a new-model quality evaluation or speed benchmark.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>旧R0推理仅兼容性检查，不是新GPU版模型成绩或C机器准入；旧协议、模型和训练数据保留。</div>
+<div class="meta">原始日志：output.log · SHA256：f84587dfdba5a6aa3053d87c289877ca879a154fc9a6bd41831ea2f7660fb766</div></div></html>

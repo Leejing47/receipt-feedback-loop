@@ -1,0 +1,16 @@
+{
+  "title": "RD1 实际后台训练启动与进度",
+  "meaning": "读取真实工作进程状态、训练记录和有限损失，确认 RD1 已用修订副本从共同初始权重开始正式训练。",
+  "limitation": "此为启动进度快照，不代表完成双模型、最终效果或已准入；A 未全量逐字复读限制保留，原 v1 和原协议不改。",
+  "command": [
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe",
+    ".cache/record_rd1_live.py"
+  ],
+  "started_at": "2026-12-25T17:59:36.633400+00:00",
+  "finished_at": "2026-12-25T17:59:37.009350+00:00",
+  "exit_code": 0,
+  "log_sha256": "b11af251821e61e33201c493016e1f51288a06a60741d4cfa04cf3201897a99d",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "74037935e683e4ec080fa069f658a6957d15c1c5c25297dab98614319d593cc7",
+  "captured_at": "2026-12-25T17:59:37.657242+00:00"
+}

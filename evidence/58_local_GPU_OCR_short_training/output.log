@@ -1,0 +1,61 @@
+{
+  "started_at": "2026-12-26T06:49:43.132269+00:00",
+  "finished_at": "2026-12-26T06:49:50.644014+00:00",
+  "exit_code": 0,
+  "wall_seconds": 7.512,
+  "training_images_used": null,
+  "training_crops_in_subset": 160,
+  "planned_batches": 10,
+  "steps": [
+    {
+      "step": 1,
+      "loss": 2.350383,
+      "batch_seconds": 0.89842
+    },
+    {
+      "step": 2,
+      "loss": 2.766708,
+      "batch_seconds": 0.30718
+    },
+    {
+      "step": 3,
+      "loss": 2.350383,
+      "batch_seconds": 0.29654
+    },
+    {
+      "step": 4,
+      "loss": 2.484518,
+      "batch_seconds": 0.26249
+    },
+    {
+      "step": 5,
+      "loss": 2.595431,
+      "batch_seconds": 0.26123
+    },
+    {
+      "step": 6,
+      "loss": 2.607042,
+      "batch_seconds": 0.26012
+    },
+    {
+      "step": 7,
+      "loss": 2.618652,
+      "batch_seconds": 0.2438
+    },
+    {
+      "step": 8,
+      "loss": 2.607042,
+      "batch_seconds": 0.25086
+    },
+    {
+      "step": 9,
+      "loss": 2.595431,
+      "batch_seconds": 0.25536
+    }
+  ],
+  "finite_losses": true,
+  "status": "failed",
+  "pilot_only": true,
+  "formal_training_modified": false,
+  "comparison_note": "Exploratory GPU pilot on 160 training crops, one epoch; current CPU job runs concurrently, not a controlled speedup benchmark. No final quality claim."
+}

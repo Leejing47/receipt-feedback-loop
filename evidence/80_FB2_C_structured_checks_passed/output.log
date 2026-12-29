@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-27T11:57:26.904333+00:00",
+  "status": "structured_checks_passed_awaiting_original_image_amount_review",
+  "received_archive": "D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB2\\FB2_C_delivery_20261227.zip",
+  "delivery_directory": "D:\\receipt-feedback-loop-runtime\\C-deliveries\\FB2\\received-4e521f965707",
+  "archive_bytes": 139299,
+  "archive_sha256_computed": "4e521f965707b2fd86956aeb5f57386b6121096e061c9afb3f70859130d17d1c",
+  "sender_independent_expected_outer_sha256_supplied": false,
+  "zip_crc_verified": true,
+  "manifest_files_verified": 5,
+  "file_sha256": {
+    "FB1_official_events.jsonl": "cf35820a5549eba6dcd2918f23ec98d2e72e55441ca89e34c2349d8d834245a6",
+    "FB1_official_predictions.jsonl": "a3f13fca195c9b2bb78985f5e27f3b567c9fde81cb433ed81f58d6c1a43e3704",
+    "FB1_image_digest_map.jsonl": "f036e6bfb7453801c639c4ef861c86225bdaeee381aa802f43c82d53ca5c8042",
+    "FB1_runtime_identity.json": "d9ba4f60308df5593b6a585bc297a3050cd9dfdb7f40de45e39c04bbeae88cad",
+    "batch_summary.json": "8833a79c04c9b9ba584e3a1a8e40da5fc97cfef603958bcb61cdab9f8e941acc"
+  },
+  "model_version": "FB1",
+  "bundle_sha256": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "distinct_pool_images_rehashed": 100,
+  "prediction_count": 100,
+  "saved_prediction_lines_checked": 1962,
+  "image_map_rows": 100,
+  "independent_event_count": 20,
+  "distinct_error_images": 20,
+  "feedback_ids_unique": true,
+  "idempotency_keys_unique": true,
+  "all_saved_totals_reproduced_from_saved_lines": true,
+  "error_type_counts": {
+    "total_amount": 20
+  },
+  "event_timestamp_min": "2026-12-27T10:54:07.276219+00:00",
+  "event_timestamp_max": "2026-12-27T10:54:07.276219+00:00",
+  "timestamp_span_seconds": 0.0,
+  "timestamps_are_submission_records_not_manual_review_seconds": true,
+  "C_reported_manual_confirmation_not_independently_certified": true,
+  "received_review_status_values": [
+    "manual_confirmed"
+  ],
+  "review_status_interpretation": "C confirmation only; not A final annotation review; raw events unchanged",
+  "C_reported_model_runtime_not_remote_attested": true,
+  "C_health_load_log_and_code_commit_not_in_supplied_packet": true,
+  "C_FB1_full_validation_not_in_supplied_packet": true,
+  "A_annotation_truth_received": false,
+  "selection_frozen": false,
+  "new_training_started": false,
+  "locked_test_opened": false
+}

@@ -1,0 +1,16 @@
+{
+  "title": "最后一轮FB3正式GPU训练已启动",
+  "meaning": "实际核对FB3工作进程、84图/1401训练裁图、冻结源码和D盘日志，记录真正启动时间与当时进度。",
+  "limitation": "六模型完成、FB3进行中；不称七模型完成或最终准入，原严格指标与20秒P95阈值不变。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_FB3_start.py"
+  ],
+  "started_at": "2026-12-28T11:58:34.192346+00:00",
+  "finished_at": "2026-12-28T11:58:34.350042+00:00",
+  "exit_code": 0,
+  "log_sha256": "f7746a4ff073d564a838ef035f7d234e1fde0b39270de7a904d6422dd476346b",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "fe221e22c0a37ab435e0e04213aae1a817dce599cc0d62fe19414bba57e6ee0b",
+  "captured_at": "2026-12-28T11:58:34.932220+00:00"
+}

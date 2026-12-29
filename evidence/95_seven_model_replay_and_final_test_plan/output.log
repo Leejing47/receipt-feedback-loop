@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-28T12:48:42.801910+00:00",
+  "primary_models": 7,
+  "backend_results_replayed": 14,
+  "sample_backend_rows": 84,
+  "all_metrics_reproduced_from_retained_predictions": true,
+  "all_error_counts_sum_to_original_metrics": true,
+  "operating_confidence": 0.25,
+  "AP_floor": 0.001,
+  "private_amount_cases_file": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\analysis\\seven-model-validation\\amount-error-cases.json",
+  "private_amount_cases_sha256": "779648962372d3cb0e6ebffceac78885f4fa26f44a2408538f36269ab5ae26df",
+  "FB3_amount_error_samples": [
+    "cord_train_0000",
+    "cord_train_0553"
+  ],
+  "locked_test_content_opened": false
+}

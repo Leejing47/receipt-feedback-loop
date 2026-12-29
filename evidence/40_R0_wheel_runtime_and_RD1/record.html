@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>R0 新 wheel 隔离安装与真实推理</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>R0 新 wheel 隔离安装与真实推理</h1>
+<div class="meta">开始 UTC：2026-12-25T11:14:15.909516+00:00<br>结束 UTC：2026-12-25T11:14:27.056132+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>从新建 0.1.2 wheel 隔离目录导入，加载 R0 Torch/ONNX，实际生成默认阈值完整预测样例，并确认未达标版本不会被写为已准入。</div><div><strong>执行命令：</strong><code>.venv-b\Scripts\python.exe -I .cache/verify_r0_wheel.py</code></div>
+<pre>INFO: Could not find files for the given pattern(s).
+C:\Users\������\Desktop\��ҵ\�˹�����ʵѵ\����ҵ\СƱ\.venv-b\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+WARNING &#x27;half&#x27; is deprecated and will be removed in the future. Use &#x27;quantize&#x27; instead.
+{
+  &quot;checked_at_source_commit&quot;: &quot;1568328cb2e517c5c2bc43bdae9348dabf09a3fb&quot;,
+  &quot;isolated_wheel_import&quot;: true,
+  &quot;receipt_b_version&quot;: &quot;0.1.2&quot;,
+  &quot;torch_health&quot;: {
+    &quot;ready&quot;: true,
+    &quot;model_version&quot;: &quot;R0&quot;,
+    &quot;bundle_sha256&quot;: &quot;505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef&quot;,
+    &quot;backend&quot;: &quot;torch&quot;,
+    &quot;detector_device&quot;: &quot;cpu&quot;,
+    &quot;ocr_device&quot;: &quot;cpu&quot;,
+    &quot;cpu_threads&quot;: 4,
+    &quot;postprocess_version&quot;: &quot;idr-total-v1&quot;,
+    &quot;artifact_purpose&quot;: &quot;formal_experiment&quot;,
+    &quot;admission_status&quot;: &quot;requires_separate_validation&quot;
+  },
+  &quot;onnx_health&quot;: {
+    &quot;ready&quot;: true,
+    &quot;model_version&quot;: &quot;R0&quot;,
+    &quot;bundle_sha256&quot;: &quot;505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef&quot;,
+    &quot;backend&quot;: &quot;onnx&quot;,
+    &quot;detector_device&quot;: &quot;cpu&quot;,
+    &quot;ocr_device&quot;: &quot;cpu&quot;,
+    &quot;cpu_threads&quot;: 4,
+    &quot;postprocess_version&quot;: &quot;idr-total-v1&quot;,
+    &quot;artifact_purpose&quot;: &quot;formal_experiment&quot;,
+    &quot;admission_status&quot;: &quot;requires_separate_validation&quot;
+  },
+  &quot;actual_default_prediction_sample_id&quot;: &quot;cord_train_0703&quot;,
+  &quot;example_uses_fixed_validation_not_pool_feedback&quot;: true,
+  &quot;prediction_threshold&quot;: 0.25,
+  &quot;example_lines&quot;: 13,
+  &quot;nonempty_transcriptions&quot;: 13,
+  &quot;example_call_ms&quot;: 3355.4551999550313,
+  &quot;example_file_sha256&quot;: &quot;934d9708fcdb20abad49352351658804709154e601c0f86855ed8278207ede5b&quot;,
+  &quot;preliminary_admission&quot;: {
+    &quot;eligible&quot;: false,
+    &quot;failed_checks&quot;: [
+      &quot;yolo_map50&quot;,
+      &quot;end_to_end_accuracy&quot;,
+      &quot;total_amount_accuracy&quot;
+    ],
+    &quot;model_version&quot;: &quot;R0&quot;,
+    &quot;bundle_sha256&quot;: &quot;505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef&quot;,
+    &quot;backend&quot;: &quot;torch&quot;,
+    &quot;checked_at&quot;: &quot;2026-12-25T11:14:26.203336+00:00&quot;
+  }
+}
+</pre><div class="note"><strong>适用范围：</strong>样例来自固定验证图，不是 pool 真实反馈；B 机器实测不代替 C 机器复评；RD1 清单单独冻结，未训练。</div>
+<div class="meta">原始日志：output.log · SHA256：f6599ffe54db287cae7508342944313b83f5633692518168c90e7a3bf80ed158</div></div></html>

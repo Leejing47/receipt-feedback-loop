@@ -1,0 +1,16 @@
+{
+  "title": "A/B/C 模型效果与真实闭环待办核对",
+  "meaning": "根据刷新后的 A/C 分支和 B 实际工作区，核对 RD1 人工标注缺口、B 仅有 R0、六模型未训练和可直接转交的模型包。",
+  "limitation": "A 标注进度来自其固定提交交接记录，未连接 A 的实时平台；未在 C 机器重跑。B 未收到验收回执不等于断言组员没有本地工作；本次不宣称效果已改善。",
+  "command": [
+    ".venv-b\\Scripts\\python.exe",
+    ".cache/inspect_current_effect_work.py"
+  ],
+  "started_at": "2026-12-25T14:17:27.117441+00:00",
+  "finished_at": "2026-12-25T14:17:27.339760+00:00",
+  "exit_code": 0,
+  "log_sha256": "c43fb69fca03b0ff98c4e0af73d1e37f1c2d5a0c2f7f58a1161cbc8268ffaa94",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "dc8311eebca159de16005351d50cc4b54d0bdfb7c40c0c695bda0af780be3749",
+  "captured_at": "2026-12-25T14:17:27.940289+00:00"
+}

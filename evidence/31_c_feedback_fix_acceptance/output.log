@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scope": "isolated synthetic contract verification; not formal feedback",
+  "reviewed_c_fix_commit": "04fcfd6f8a6f8458e34843a4931d990ba137ace1",
+  "original_export_sha256": "032c86f3584d1ce7603d3d6f7a062238b9b58a6c995c6b6f6ba6fcc52af9ed7c",
+  "original_mock_export_unchanged": true,
+  "original_mock_export_rejected_for_formal_FB": true,
+  "sample_raw_events": 22,
+  "sample_distinct_images": 21,
+  "synthetic_rank_first": "cand_20",
+  "independent_events_for_first": 2,
+  "merged_retry": {
+    "report_count": 2,
+    "duplicate_count": 1,
+    "raw_events": 2,
+    "duplicate": true
+  },
+  "correct_version_protocol_and_official_filters_passed": true,
+  "conflict_event_trace_passed": true,
+  "B_reader_requires_report_count": false,
+  "limitation": "Storage methods and original returned JSONL tested; this does not claim a rerun of C's nine HTTP service tests or create a real protocol."
+}

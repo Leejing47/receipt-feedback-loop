@@ -1,0 +1,22 @@
+{
+  "title": "C原始事件与幂等修复复验",
+  "meaning": "核对C回传样例SHA256，在独立SQLite验证key1/key2/key2为2报告1重试、原始事件及过滤，并用隔离合成上下文确认22事件使cand_20按2票排第一。",
+  "limitation": "原Mock样例保持不变且被正式FB读取器拒绝；合成身份替换仅用于软件契约测试，不入实验。未宣称重跑C的9项HTTP测试、未改C分支、未读取测试真值。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/check_c_feedback_fix.py",
+    "--storage",
+    ".cache/c-review/04fcfd6f8a6f8458e34843a4931d990ba137ace1/storage.py",
+    "--sample",
+    ".cache/c-review/04fcfd6f8a6f8458e34843a4931d990ba137ace1/export-original.jsonl",
+    "--out",
+    "outputs/c_handoff/c-fix-acceptance-04fcfd6-v1"
+  ],
+  "started_at": "2026-12-25T03:44:22.763008+00:00",
+  "finished_at": "2026-12-25T03:44:23.137603+00:00",
+  "exit_code": 0,
+  "log_sha256": "e4cd84b114b2877bb8ff6e29c1b3d523b433ad64bd4c132d824cdcb7cda82ba3",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "57baa4d10a48e5056e866e74bda05f2ee670cb3ac10b18586270a94586ad8457",
+  "captured_at": "2026-12-25T03:44:23.634096+00:00"
+}

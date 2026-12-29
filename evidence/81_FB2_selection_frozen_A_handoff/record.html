@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB2名单冻结与给A的复核包</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB2名单冻结与给A的复核包</h1>
+<div class="meta">开始 UTC：2026-12-27T12:05:08.712209+00:00<br>结束 UTC：2026-12-27T12:05:09.126076+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>按冻结源码从未改写的C原始反馈选20张，绑定FB1历史与events摘要；记录20图金额核对结果并生成私有A交付包。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/freeze_FB2_and_A_handoff.py</code></div>
+<pre>{
+  &quot;frozen_at&quot;: &quot;2026-12-27T12:05:08.952897+00:00&quot;,
+  &quot;status&quot;: &quot;FB2_selection_frozen_A_review_pending&quot;,
+  &quot;source_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;source_model&quot;: &quot;FB1&quot;,
+  &quot;bundle_sha256&quot;: &quot;4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313&quot;,
+  &quot;input_archive_sha256&quot;: &quot;4e521f965707b2fd86956aeb5f57386b6121096e061c9afb3f70859130d17d1c&quot;,
+  &quot;eligible_pool_before&quot;: 100,
+  &quot;selected_count&quot;: 20,
+  &quot;remaining_pool&quot;: 80,
+  &quot;selection_path&quot;: &quot;artifacts/local-gpu-v1/selections/FB2.json&quot;,
+  &quot;selection_file_sha256&quot;: &quot;7fc6c0b7c19f035cc4870a2a80429ae63c2e6f855ae72b93007537db8c61beeb&quot;,
+  &quot;feedback_file_sha256&quot;: &quot;cf35820a5549eba6dcd2918f23ec98d2e72e55441ca89e34c2349d8d834245a6&quot;,
+  &quot;previous_FB1_selection_sha256&quot;: &quot;5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05&quot;,
+  &quot;selected_ids&quot;: [
+    &quot;cord_train_0087&quot;,
+    &quot;cord_train_0102&quot;,
+    &quot;cord_train_0158&quot;,
+    &quot;cord_train_0286&quot;,
+    &quot;cord_train_0308&quot;,
+    &quot;cord_train_0310&quot;,
+    &quot;cord_train_0338&quot;,
+    &quot;cord_train_0373&quot;,
+    &quot;cord_train_0381&quot;,
+    &quot;cord_train_0400&quot;,
+    &quot;cord_train_0457&quot;,
+    &quot;cord_train_0461&quot;,
+    &quot;cord_train_0483&quot;,
+    &quot;cord_train_0493&quot;,
+    &quot;cord_train_0506&quot;,
+    &quot;cord_train_0536&quot;,
+    &quot;cord_train_0541&quot;,
+    &quot;cord_train_0554&quot;,
+    &quot;cord_train_0579&quot;,
+    &quot;cord_train_0595&quot;
+  ],
+  &quot;within_FB_duplicates&quot;: 0,
+  &quot;cross_branch_overlap_allowed&quot;: true,
+  &quot;overlap_with_RD&quot;: {
+    &quot;RD1&quot;: [],
+    &quot;RD2&quot;: [
+      &quot;cord_train_0158&quot;,
+      &quot;cord_train_0373&quot;,
+      &quot;cord_train_0381&quot;,
+      &quot;cord_train_0536&quot;,
+      &quot;cord_train_0541&quot;,
+      &quot;cord_train_0595&quot;
+    ],
+    &quot;RD3&quot;: [
+      &quot;cord_train_0400&quot;,
+      &quot;cord_train_0506&quot;,
+      &quot;cord_train_0579&quot;
+    ]
+  },
+  &quot;amount_original_images_inspected&quot;: 20,
+  &quot;B_AI_assisted_review_counts&quot;: {
+    &quot;matches_explicit_total_or_due&quot;: 17,
+    &quot;correction_disagrees_with_original&quot;: 1,
+    &quot;needs_A_total_semantics_review&quot;: 2
+  },
+  &quot;C_amounts_not_blanket_certified&quot;: true,
+  &quot;C_raw_events_unchanged&quot;: true,
+  &quot;amount_review_private_file_sha256&quot;: &quot;e4e6c325082b4c07f3f8f7dc763f7dd5708bebbe2cb2839f5a36bb183b377670&quot;,
+  &quot;A_handoff_archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\a-handoff\\FB2-local-gpu-v1-for-A.zip&quot;,
+  &quot;A_handoff_bytes&quot;: 400765,
+  &quot;A_handoff_sha256&quot;: &quot;35512cebd8e96fde433215da14d2562f1e3db66b7392a7f0788683d1a5ff0cff&quot;,
+  &quot;A_handoff_files_verified&quot;: 14,
+  &quot;handed_to_A_automatically&quot;: false,
+  &quot;A_annotation_truth_received&quot;: false,
+  &quot;FB2_training_started&quot;: false,
+  &quot;locked_test_opened&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>17条与明确金额一致、1条修正差异、2条总额语义待A核对；反馈与AI辅助核对意见不是最终真值，FB2尚未训练。</div>
+<div class="meta">原始日志：output.log · SHA256：f5efd302fb3e8af530f69cbe64ee2f822c83b50036d4dee8ff7c3dd9f0274c04</div></div></html>

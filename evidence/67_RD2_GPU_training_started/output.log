@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-26T16:44:51.513745+00:00",
+  "dataset_version": "ds-rd2-v1",
+  "model_version": "RD2",
+  "status": "training",
+  "stage": "detector",
+  "started_at": "2026-12-26T16:42:23.552252+00:00",
+  "worker_pid": 34892,
+  "detector_epochs_completed": 21,
+  "ocr_epoch_current": null,
+  "train_images": 64,
+  "train_crops": 1110,
+  "validation_crops": 157,
+  "source_clean": true,
+  "exact_manifest_file_set_verified": 222,
+  "selection_file_SHA_matches_A_reference": true,
+  "large_training_outputs_on_D": true,
+  "system_idle_sleep_prevention": true,
+  "status_path": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\training\\RD2\\status.json",
+  "training_completed_claimed": false,
+  "FB1_selection_already_frozen": true,
+  "FB1_labels_still_pending": true
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD1 实际后台训练启动与进度</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>RD1 实际后台训练启动与进度</h1>
+<div class="meta">开始 UTC：2026-12-25T17:59:36.633400+00:00<br>结束 UTC：2026-12-25T17:59:37.009350+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>读取真实工作进程状态、训练记录和有限损失，确认 RD1 已用修订副本从共同初始权重开始正式训练。</div><div><strong>执行命令：</strong><code>C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe .cache/record_rd1_live.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-25T17:59:36.990348+00:00&quot;,
+  &quot;worker_pid&quot;: 5428,
+  &quot;started_at&quot;: &quot;2026-12-25T17:55:24.128382+00:00&quot;,
+  &quot;status_at_capture&quot;: &quot;training&quot;,
+  &quot;stage_at_capture&quot;: &quot;ocr&quot;,
+  &quot;status_updated_at&quot;: &quot;2026-12-25T17:59:34.410024+00:00&quot;,
+  &quot;model_version&quot;: &quot;RD1&quot;,
+  &quot;dataset_version&quot;: &quot;ds-rd1-v1-dotfix1&quot;,
+  &quot;train_images&quot;: 44,
+  &quot;train_detection_boxes&quot;: 814,
+  &quot;train_ocr_crops&quot;: 804,
+  &quot;validation_crops&quot;: 157,
+  &quot;detector_epochs_written&quot;: 40,
+  &quot;ocr_epoch_current&quot;: null,
+  &quot;frozen_code_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;protocol_sha256&quot;: &quot;27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2&quot;,
+  &quot;A_confirmation_commit&quot;: &quot;483d9b8a6b62c750b78beb9164394f7fe6d1f4a1&quot;,
+  &quot;original_v1_and_protocol_unchanged&quot;: true,
+  &quot;full_visual_text_certification&quot;: false,
+  &quot;power_guard_enabled&quot;: true,
+  &quot;runtime_note&quot;: &quot;This is a startup/progress snapshot, not final metrics or deployment admission.&quot;
+}
+Actual finite-loss detector training observed; original v1, frozen source and protocol unchanged.
+</pre><div class="note"><strong>适用范围：</strong>此为启动进度快照，不代表完成双模型、最终效果或已准入；A 未全量逐字复读限制保留，原 v1 和原协议不改。</div>
+<div class="meta">原始日志：output.log · SHA256：b11af251821e61e33201c493016e1f51288a06a60741d4cfa04cf3201897a99d</div></div></html>

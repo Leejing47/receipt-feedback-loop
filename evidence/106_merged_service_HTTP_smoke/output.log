@@ -1,0 +1,16 @@
+{
+  "mode": "local Mock HTTP smoke only; not real OCR or C target validation",
+  "page_status": 200,
+  "health_status": 200,
+  "public_config_status": 200,
+  "queue_status": 200,
+  "synthetic_upload_predict_status": 200,
+  "saved_image_readback_status": 200,
+  "active_model": "R0-mock",
+  "ready": true,
+  "receipt_b_source": "D:\\receipt-feedback-loop-runtime\\integration\\merge-abc-20261229\\receipt_b\\__init__.py",
+  "service_source": "D:\\receipt-feedback-loop-runtime\\integration\\merge-abc-20261229\\service\\__init__.py",
+  "external_Label_Studio_requests_sent": false,
+  "raw_user_images_used": false
+}
+{"temporary_HTTP_processes_stopped": true, "server_left_running": false}

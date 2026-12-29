@@ -1,0 +1,9 @@
+<!-- A branch df33c392d1a879a3e1b9d2ba0059c63c25edc291: control names only. -->
+<View>
+  <Image name="image" value="$image" zoom="true" />
+  <RectangleLabels name="label" toName="image" choice="single">
+    <Label value="text_line" background="#18A999" />
+  </RectangleLabels>
+  <TextArea name="transcription" toName="image" perRegion="true"
+            editable="true" required="true" maxSubmissions="1" />
+</View>

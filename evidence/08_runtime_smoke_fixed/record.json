@@ -1,0 +1,16 @@
+{
+  "title": "修复中文路径后的真实模型图验证",
+  "meaning": "使用临时ASCII盘符别名再次执行相同的初始图导出和OCR裁图识别检查，验证中文项目目录下的实际导出/加载能力。",
+  "limitation": "这是初始预训练图在合成文字图上的功能验证；没有CORD训练或测试结果。临时别名只引用原目录，进程退出时移除。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/smoke_runtime.py"
+  ],
+  "started_at": "2026-12-23T15:45:13.683548+00:00",
+  "finished_at": "2026-12-23T15:45:27.521406+00:00",
+  "exit_code": 0,
+  "log_sha256": "0485c45eb854a32f4f8da36f57cc5809bb572c96f919c9657a8e6b06002cb3dc",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "d40a07c1335fc1a9c1f9cdbb8c95360be082423bfa40dc4222eb4a7bf635cb4f",
+  "captured_at": "2026-12-23T15:45:28.009661+00:00"
+}

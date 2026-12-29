@@ -1,0 +1,60 @@
+{
+  "checked_at": "2026-12-25T17:41:21.535717+00:00",
+  "dataset_version": "ds-rd1-v1-dotfix1",
+  "status": "accepted_CPU_attempt_interrupted_for_GPU_revision",
+  "receipt_b_validate": {
+    "exit_code": 0,
+    "status": "validated",
+    "evidence": "46_RD1_validate"
+  },
+  "frozen_training_preflight": {
+    "exit_code": 0,
+    "status": "prepared_only",
+    "train_images": 44,
+    "train_crops": 804,
+    "validation_crops": 157,
+    "evidence": "49_RD1_revised_validate_and_preflight"
+  },
+  "compatibility_scan": {
+    "readable_lines_scanned": 961,
+    "unencodable_line_count": 1,
+    "overlength_lines": 0,
+    "outer_whitespace_lines": 0,
+    "issues": [
+      {
+        "sample_id": "cord_train_0650",
+        "line_id": "7af1e20597e3",
+        "unsupported_codepoints": [
+          "U+00B7"
+        ],
+        "unicode_name": "MIDDLE DOT"
+      }
+    ]
+  },
+  "training_started": true,
+  "RD1_yolo_ocr_weights_created": false,
+  "full_visual_text_certification": false,
+  "reported_high_confidence_lines_not_reread": 326,
+  "manual_annotation_seconds": null,
+  "lead_time_seconds_reported": 1468.599,
+  "lead_time_treated_as_manual_seconds": false,
+  "full_second_human_reread_added_as_new_gate": false,
+  "next_action": "Use local-gpu-v1 protocol and its own R0/RD1 series; do not mix protocol hashes in formal results.",
+  "updated_at": "2026-12-26T07:04:13.093423+00:00",
+  "original_delivery_version": "ds-rd1-v1",
+  "previous_failed_preflight_evidence": "47_RD1_training_preflight",
+  "A_confirmation_commit": "483d9b8a6b62c750b78beb9164394f7fe6d1f4a1",
+  "revision_audit": "artifacts/RD1/ascii-dot-revision.json",
+  "all_961_readable_lines_dictionary_compatible": true,
+  "data_revision_applied_with_A_confirmation": true,
+  "dictionary_or_training_config_modified": false,
+  "original_delivery_bytes_unchanged": true,
+  "training_started_at": "2026-12-25T17:55:24.128382+00:00",
+  "worker_pid": 5428,
+  "training_start_evidence": "50_RD1_live_training",
+  "original_training_attempt_outcome": "failed",
+  "active_training_attempt": null,
+  "active_worker_pid": 5584,
+  "active_training_started_at": "2026-12-26T04:55:18.587463+00:00",
+  "active_status_file": "outputs/training/RD1-retry1/status.json"
+}

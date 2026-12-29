@@ -1,0 +1,17 @@
+{
+  "title": "A标注范围补充核对与首样本通过依据",
+  "meaning": "实际读取A固定提交中的范围说明，确认人工不可逆脱敏块排除、自然不可读行保框以及所有划分使用同一范围。首样本通过结论结合第15组结构结果与既有逐框视觉复核。",
+  "limitation": "截图证明所读范围文件及其来源提交；不代表完整快照验收或新增模型精度实验，图片和标注没有修改。",
+  "command": [
+    "git",
+    "show",
+    "21c73e9ab34714ee8dc2d609955f2edbe26b596b:docs/data/text_line_v1_scope.md"
+  ],
+  "started_at": "2026-12-24T07:05:31.507009+00:00",
+  "finished_at": "2026-12-24T07:05:31.535103+00:00",
+  "exit_code": 0,
+  "log_sha256": "86bc542f8390e89c4525a34121379e172690d49aa2a4ec1f8861ca8600484871",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "27e145d647116b8b7729b304c307b0adff5433edac8b29511d4895f472de42d2",
+  "captured_at": "2026-12-24T07:05:32.101956+00:00"
+}

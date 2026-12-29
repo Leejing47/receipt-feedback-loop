@@ -1,0 +1,12 @@
+{
+  "scope": "single-reviewed-sample-format-only",
+  "status": "format_valid",
+  "width": 1108,
+  "height": 1478,
+  "image_sha256": "973282ec60c140c6c1b971c458df9f0ad188905a36005dee50c8c57e09021311",
+  "annotation_sha256": "c6954c3313150ecd3ab22f988a2bc65ff7b02834053020796767783dd176c342",
+  "detection_boxes": 14,
+  "legible_lines": 14,
+  "unreadable_lines": 0,
+  "amount_truth_available": true
+}

@@ -1,0 +1,22 @@
+{
+  "GPU_queue": "completed",
+  "actual_models": 2,
+  "ledger_rows": 4,
+  "full_validation_images": 6,
+  "full_validation_lines": 157,
+  "both_backends_quality_equal": true,
+  "both_models_three_quality_gates_failed": true,
+  "C_target_admission_completed": false,
+  "RD1_AP50": 0.6845068650437216,
+  "RD1_end_to_end_accuracy": 0.5796178343949044,
+  "RD1_total_correct": "3/6",
+  "handoff_zip_sha256_verified": true,
+  "five_models_remaining": [
+    "FB1",
+    "RD2",
+    "FB2",
+    "RD3",
+    "FB3"
+  ],
+  "locked_test_content_opened": false
+}

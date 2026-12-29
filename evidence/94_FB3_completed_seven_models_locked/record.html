@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB3全流程完成、七模型汇总与最终模型锁定</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB3全流程完成、七模型汇总与最终模型锁定</h1>
+<div class="meta">开始 UTC：2026-12-28T12:41:52.734859+00:00<br>结束 UTC：2026-12-28T12:41:55.459806+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对FB3完成退出0和双后端结果，生成7模型14行账本与同预算图，冻结七个真实bundle并准备C模型包。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/finalize_FB3.py</code></div>
+<pre>{
+  &quot;completed_model&quot;: &quot;FB3&quot;,
+  &quot;started_at&quot;: &quot;2026-12-28T11:56:31.636044+00:00&quot;,
+  &quot;finished_at&quot;: &quot;2026-12-28T12:23:15.049343+00:00&quot;,
+  &quot;whole_job_seconds&quot;: 1603.413299,
+  &quot;metrics&quot;: {
+    &quot;yolo_map50&quot;: 0.6904815757756727,
+    &quot;ocr_line_accuracy&quot;: 0.9554140127388535,
+    &quot;end_to_end_accuracy&quot;: 0.6560509554140127,
+    &quot;total_amount_accuracy&quot;: 0.6666666666666666,
+    &quot;counts&quot;: {
+      &quot;images&quot;: 6,
+      &quot;ground_truth_boxes&quot;: 157,
+      &quot;legible_gt_lines&quot;: 157,
+      &quot;predicted_boxes&quot;: 148,
+      &quot;matched_legible_lines&quot;: 111,
+      &quot;gt_characters&quot;: 892,
+      &quot;character_edits&quot;: 8,
+      &quot;receipts_with_total_truth&quot;: 6
+    },
+    &quot;error_counts&quot;: {
+      &quot;missing_box&quot;: 46,
+      &quot;wrong_box&quot;: 37,
+      &quot;wrong_text&quot;: 8,
+      &quot;total_amount&quot;: 2
+    }
+  },
+  &quot;P95_Torch_ms&quot;: 11062.927610008046,
+  &quot;P95_ONNX_ms&quot;: 10828.648944909219,
+  &quot;B_failed_checks&quot;: [
+    &quot;yolo_map50&quot;,
+    &quot;total_amount_accuracy&quot;
+  ],
+  &quot;trained_models&quot;: 7,
+  &quot;backend_ledger_rows&quot;: 14,
+  &quot;seven_model_figures_created&quot;: true,
+  &quot;final_lock_sha256&quot;: &quot;d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d&quot;,
+  &quot;final_lock_file_sha256&quot;: &quot;13b2f838ff14e0870218c47c541bc00db78629fc91d8c56f4bd016c8f439f3a2&quot;,
+  &quot;locked_test_sha256&quot;: &quot;b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27&quot;,
+  &quot;test_truth_opened&quot;: false,
+  &quot;C_handoff&quot;: {
+    &quot;prepared_at&quot;: &quot;2026-12-28T12:41:55.381770+00:00&quot;,
+    &quot;archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\FB3-local-gpu-v1-handoff.zip&quot;,
+    &quot;bytes&quot;: 21344326,
+    &quot;sha256&quot;: &quot;f3fafbc013080ee7863e2ed3fa39b9bfff69ecb89311a3f7ad5009542cb95ffe&quot;,
+    &quot;model_version&quot;: &quot;FB3&quot;,
+    &quot;bundle_sha256&quot;: &quot;631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c&quot;,
+    &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+    &quot;contains_images_annotations_test_content&quot;: false,
+    &quot;sent_to_C&quot;: false
+  }
+}
+</pre><div class="note"><strong>适用范围：</strong>这是B机器固定验证，不是最终测试或C正式准入；FB3检测与金额仍未过线，锁定测试真值尚未读取。</div>
+<div class="meta">原始日志：output.log · SHA256：8966b3fbbdd993bf41580acc8a24912357cb3434b9fdbbb69b47fc7b80f8739e</div></div></html>

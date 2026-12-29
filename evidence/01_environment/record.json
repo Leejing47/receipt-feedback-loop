@@ -1,0 +1,19 @@
+{
+  "title": "独立环境与双框架实际计算检查",
+  "meaning": "记录本机GPU、独立Python和依赖版本；实际导入Torch、PaddleOCR，并在同一进程执行Torch GPU与Paddle CPU张量计算。",
+  "limitation": "验证的是工程运行环境，不代表已完成小票微调。当前固定YOLO使用GPU、OCR使用CPU；OCR GPU安装的网络失败日志另行保留。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "receipt_b",
+    "envcheck",
+    "--probe"
+  ],
+  "started_at": "2026-12-23T15:40:37.034263+00:00",
+  "finished_at": "2026-12-23T15:40:53.841764+00:00",
+  "exit_code": 0,
+  "log_sha256": "490b14eeff3e6bae10d09b11af20591f9992d36c57cf66d93f757def921262d8",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "0890b7df98d84c60c2f69a1db5673887f551d0791b460c93fb95da2942ee3a60",
+  "captured_at": "2026-12-23T15:40:54.357382+00:00"
+}

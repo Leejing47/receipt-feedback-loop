@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>A/B/C整合代码联合测试</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>A/B/C整合代码联合测试</h1>
+<div class="meta">开始 UTC：2026-12-29T09:18:33.933956+00:00<br>结束 UTC：2026-12-29T09:19:10.837514+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>在D盘独立工作树中合并三方代码，使用B既有基础依赖及D盘隔离的C服务依赖，运行全部训练契约、评估、反馈API和Label Studio客户端测试。</div><div><strong>执行命令：</strong><code>D:\receipt-feedback-loop-runtime\integration\venv-abc-20261229\Scripts\python.exe -m pytest tests -q --basetemp D:/receipt-feedback-loop-runtime/integration/pytest-main-1 --junitxml D:/receipt-feedback-loop-runtime/integration/junit-main-1.xml</code></div>
+<pre>..........................................................................................             [100%]
+============================================= warnings summary ==============================================
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  D:\receipt-feedback-loop-runtime\integration\base-b-site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: &#x27;oneOf&#x27; deprecated - use &#x27;one_of&#x27;
+    prop = Group((name + Suppress(&quot;=&quot;) + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  D:\receipt-feedback-loop-runtime\integration\base-b-site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: &#x27;parseString&#x27; deprecated - use &#x27;parse_string&#x27;
+    parse = parser.parseString(pattern)
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  D:\receipt-feedback-loop-runtime\integration\base-b-site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: &#x27;resetCache&#x27; deprecated - use &#x27;reset_cache&#x27;
+    parser.resetCache()
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  D:\receipt-feedback-loop-runtime\integration\base-b-site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: &#x27;enablePackrat&#x27; deprecated - use &#x27;enable_packrat&#x27;
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+------------- generated xml file: D:\receipt-feedback-loop-runtime\integration\junit-main-1.xml -------------
+90 passed, 14 warnings in 34.79s
+</pre><div class="note"><strong>适用范围：</strong>本次为代码与Mock/合成契约测试，不重训模型、不重跑最终测试，不代替C真实模型目标机复评或生产准入。</div>
+<div class="meta">原始日志：output.log · SHA256：b11526bf595601cbf819dfdc4bc5ae52e6e6c7dd5c98d6fd88d501d7494a462a</div></div></html>

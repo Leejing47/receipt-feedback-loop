@@ -1,0 +1,17 @@
+{
+  "dataset_branch": "RD",
+  "round": 1,
+  "project_id": 7,
+  "selection_sha256": "a61c288f11c275f34f23e75b1a257f54fb2e61d13e08eeeb5ea0a71435aa4030",
+  "export_sha256": "5c9e382896b9128b386e16febe2e147f6c55bbcc2323eefe2495c019d971dbea",
+  "counts": {
+    "images": 20,
+    "boxes": 381,
+    "legible": 378,
+    "unreadable": 3
+  },
+  "sum_label_studio_lead_time_seconds": 1468.599,
+  "lead_time_note": "页面累计停留时间；未经中断/闲置核查，不是人工秒表耗时",
+  "visual_text_accuracy_certified": false,
+  "amount_review_complete": false
+}

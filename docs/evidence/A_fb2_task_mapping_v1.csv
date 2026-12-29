@@ -1,0 +1,21 @@
+rank,sample_id,feedback_id,prediction_id,task_id,annotation_id,project_id,selection_branch,selection_round,draft_origin,reused_from_rd3,boxes,legible,unreadable,total_amount,amount_reviewer,amount_reviewed_at
+1,cord_train_0087,feedback-306752cd20714af6bcfc23c6aa750d58,c3e16e64-3ea1-426b-9d20-9298a2d0ac43,274,254,10,FB,2,paddleocr_cpu_3.2.0,False,8,8,0,24000,陈泳锟,2026-12-27 23:54
+2,cord_train_0102,feedback-41cab16f9cb84086b7585d557c8a75de,ad2bef87-67a9-4db0-8004-233a6a785201,275,255,10,FB,2,paddleocr_cpu_3.2.0,False,13,12,1,29999,陈泳锟,2026-12-27 23:54
+3,cord_train_0158,feedback-c3598a1b06df458fa5dedcaf3c52c9de,2317f8bb-0934-4eea-8469-b0246460bbb0,276,256,10,FB,2,reused_ds-rd3-v1,True,16,16,0,39000,陈泳锟,2026-12-27 23:54
+4,cord_train_0286,feedback-63c438e0fc734b56a5a7d7c208c3fffb,14a58c97-2585-4e11-b93d-92021b411067,277,257,10,FB,2,paddleocr_cpu_3.2.0,False,13,7,6,14000,陈泳锟,2026-12-27 23:54
+5,cord_train_0308,feedback-712bab3edc454715b477561dce5d348a,32cc3b0d-b53e-4d0d-8234-4967789f671a,278,258,10,FB,2,paddleocr_cpu_3.2.0,False,21,19,2,140000,陈泳锟,2026-12-27 23:54
+6,cord_train_0310,feedback-3c75761a4eba4b209aa7fb69a709a3c6,2b3a5bbf-1c04-48e5-9f9a-e6bc809b949d,279,259,10,FB,2,paddleocr_cpu_3.2.0,False,8,8,0,770000,陈泳锟,2026-12-27 23:54
+7,cord_train_0338,feedback-bfc37551bdb64b8db76960b527ea36cf,3a8529bf-ff1c-4c55-9f05-ec31d2358091,280,260,10,FB,2,paddleocr_cpu_3.2.0,False,4,4,0,22000,陈泳锟,2026-12-27 23:54
+8,cord_train_0373,feedback-e39da7cda65e4dd4b39da6672d89b8db,d4bca072-4de4-46d9-b98f-251395739341,281,261,10,FB,2,reused_ds-rd3-v1,True,19,19,0,43500,陈泳锟,2026-12-27 23:54
+9,cord_train_0381,feedback-bdab81afc624459abd942d03b88c8dc5,f3f4b422-3591-4cb6-9a32-cc58c2fd466e,282,262,10,FB,2,reused_ds-rd3-v1,True,12,12,0,16000,陈泳锟,2026-12-27 23:54
+10,cord_train_0400,feedback-b6ad9c2e07334c589ca0be2270339eae,05c2d200-377b-484a-85f5-62b00f55ba85,283,263,10,FB,2,reused_ds-rd3-v1,True,24,24,0,110000,陈泳锟,2026-12-27 23:54
+11,cord_train_0457,feedback-c6a7f11d7106479ca41ca2603687dc3f,999f7edd-d63c-4a4d-837f-84e00f84952d,284,264,10,FB,2,paddleocr_cpu_3.2.0,False,8,8,0,15000,陈泳锟,2026-12-27 23:54
+12,cord_train_0461,feedback-f95c4e8f63b34b50898375e40b8ee500,9f439020-7e2b-42f7-bd4d-f1f04e0174c6,285,265,10,FB,2,paddleocr_cpu_3.2.0,False,16,16,0,53000,陈泳锟,2026-12-27 23:54
+13,cord_train_0483,feedback-44426813e03a4366bf53e1b7b01bc076,1b7d611e-260f-4d76-9abe-2fc2fc93b777,286,266,10,FB,2,paddleocr_cpu_3.2.0,False,9,9,0,25000,陈泳锟,2026-12-27 23:54
+14,cord_train_0493,feedback-b5755056d54f43ffa4eefda14d9f7553,af4f98dc-ee39-46d6-a692-44e832d5c8e1,287,267,10,FB,2,paddleocr_cpu_3.2.0,False,12,12,0,41000,陈泳锟,2026-12-27 23:54
+15,cord_train_0506,feedback-41f8426a5abd4578b23e5942f89e695c,83789d7f-c51b-4a69-bc76-2fe04c91698f,288,268,10,FB,2,reused_ds-rd3-v1,True,8,8,0,20000,陈泳锟,2026-12-27 23:54
+16,cord_train_0536,feedback-8f0b7b4f8a8d4d56bbd15712083fd2d0,527a05c1-c4fa-4bed-9e21-174a930e50a0,289,269,10,FB,2,reused_ds-rd3-v1,True,12,12,0,41000,陈泳锟,2026-12-27 23:54
+17,cord_train_0541,feedback-2a401be91eac413badc171e23e80415b,0cfef744-bc24-4bca-8681-939243297201,290,270,10,FB,2,reused_ds-rd3-v1,True,9,9,0,30000,陈泳锟,2026-12-27 23:54
+18,cord_train_0554,feedback-279d8db4ceef461698c97b0c64793c5e,431ad5f0-9229-43ea-83f2-45f2222c6176,291,271,10,FB,2,paddleocr_cpu_3.2.0,False,15,15,0,20000,陈泳锟,2026-12-27 23:54
+19,cord_train_0579,feedback-6ec716730aac404dbc4769ab1ff06085,5159005d-cac7-45a1-bece-2b142a736ed3,292,272,10,FB,2,reused_ds-rd3-v1,True,9,9,0,20000,陈泳锟,2026-12-27 23:54
+20,cord_train_0595,feedback-aa39b809679949a08182a268c5caeee8,058b1ca6-488d-4998-8e58-58d94ddd4c45,293,273,10,FB,2,reused_ds-rd3-v1,True,32,32,0,211365,陈泳锟,2026-12-27 23:54

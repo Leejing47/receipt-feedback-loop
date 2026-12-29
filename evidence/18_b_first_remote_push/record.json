@@ -1,0 +1,23 @@
+{
+  "title": "B独立分支首次同步到GitHub",
+  "meaning": "实际推送B的工程、测试和协作记录分支，修复此前仅本地提交导致组员不可见的问题。",
+  "limitation": "推送的是工程与证据，不代表正式R0、正式协议或准入阈值已经生成；模型和真实数据不进入Git。",
+  "command": [
+    "git",
+    "-c",
+    "http.lowSpeedLimit=1",
+    "-c",
+    "http.lowSpeedTime=30",
+    "push",
+    "--set-upstream",
+    "origin",
+    "feat/b-training-experiments"
+  ],
+  "started_at": "2026-12-24T13:42:09.618637+00:00",
+  "finished_at": "2026-12-24T13:42:19.180949+00:00",
+  "exit_code": 0,
+  "log_sha256": "699163d373cef33b40bb63debcd70ccde73faa702c101f8614e8909705320ca6",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "4e6aa22e23d5416010b5550897fc2f40756184fdbd51e725218be14f6b62ba60",
+  "captured_at": "2026-12-24T13:42:19.683996+00:00"
+}

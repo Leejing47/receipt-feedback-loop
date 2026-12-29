@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>七模型最终测试完成与保存预测复算</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>七模型最终测试完成与保存预测复算</h1>
+<div class="meta">开始 UTC：2026-12-29T06:18:12.184854+00:00<br>结束 UTC：2026-12-29T06:18:18.423566+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对七模型100图最终结果和原权重/源码/测试锁，从保存预测复算全部严格指标及700条逐图错误；独立归档测试账本、同预算差值与图表，保留原始结果。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/archive_final_test_results.py</code></div>
+<pre>{
+  &quot;status&quot;: &quot;completed_and_audited&quot;,
+  &quot;finished_at&quot;: &quot;2026-12-29T06:02:03.145565+00:00&quot;,
+  &quot;models&quot;: 7,
+  &quot;saved_prediction_sets_replayed&quot;: 7,
+  &quot;private_per_image_rows&quot;: 700,
+  &quot;public_output&quot;: &quot;C:\\Users\\\u674e\u5510\u71b9\\Desktop\\\u4f5c\u4e1a\\\u4eba\u5de5\u667a\u80fd\u5b9e\u8bad\\\u5927\u4f5c\u4e1a\\\u5c0f\u7968\\artifacts\\local-gpu-v1\\seven-model-final-test&quot;,
+  &quot;raw_test_content_uploaded&quot;: false,
+  &quot;metrics&quot;: [
+    {
+      &quot;model_version&quot;: &quot;R0&quot;,
+      &quot;train_images&quot;: 24,
+      &quot;yolo_map50&quot;: 0.23460019497436338,
+      &quot;ocr_line_accuracy&quot;: 0.6384905660377358,
+      &quot;end_to_end_accuracy&quot;: 0.3660377358490566,
+      &quot;total_amount_accuracy&quot;: 0.7127659574468085,
+      &quot;ocr_cer&quot;: 0.0822657320119249,
+      &quot;GT_OCR_correct&quot;: 846,
+      &quot;end_to_end_correct&quot;: 485,
+      &quot;total_correct&quot;: 67,
+      &quot;bundle_sha256&quot;: &quot;ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c&quot;
+    },
+    {
+      &quot;model_version&quot;: &quot;FB1&quot;,
+      &quot;train_images&quot;: 44,
+      &quot;yolo_map50&quot;: 0.2822705526873878,
+      &quot;ocr_line_accuracy&quot;: 0.6196226415094339,
+      &quot;end_to_end_accuracy&quot;: 0.4294339622641509,
+      &quot;total_amount_accuracy&quot;: 0.723404255319149,
+      &quot;ocr_cer&quot;: 0.08492466360486665,
+      &quot;GT_OCR_correct&quot;: 821,
+      &quot;end_to_end_correct&quot;: 569,
+      &quot;total_correct&quot;: 68,
+      &quot;bundle_sha256&quot;: &quot;4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313&quot;
+    },
+    {
+      &quot;model_version&quot;: &quot;FB2&quot;,
+      &quot;train_images&quot;: 64,
+      &quot;yolo_map50&quot;: 0.28629079548759406,
+      &quot;ocr_line_accuracy&quot;: 0.6641509433962264,
+      &quot;end_to_end_accuracy&quot;: 0.4550943396226415,
+      &quot;total_amount_accuracy&quot;: 0.7340425531914894,
+      &quot;ocr_cer&quot;: 0.08379663201998228,
+      &quot;GT_OCR_correct&quot;: 880,
+      &quot;end_to_end_correct&quot;: 603,
+      &quot;total_correct&quot;: 69,
+      &quot;bundle_sha256&quot;: &quot;9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3&quot;
+    },
+    {
+      &quot;model_version&quot;: &quot;FB3&quot;,
+      &quot;train_images&quot;: 84,
+      &quot;yolo_map50&quot;: 0.2785040033219689,
+      &quot;ocr_line_accuracy&quot;: 0.6143396226415094,
+      &quot;end_to_end_accuracy&quot;: 0.43471698113207546,
+      &quot;total_amount_accuracy&quot;: 0.7021276595744681,
+      &quot;ocr_cer&quot;: 0.08790588993634679,
+      &quot;GT_OCR_correct&quot;: 814,
+      &quot;end_to_end_correct&quot;: 576,
+      &quot;total_correct&quot;: 66,
+      &quot;bundle_sha256&quot;: &quot;631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c&quot;
+    },
+    {
+      &quot;model_version&quot;: &quot;RD1&quot;,
+      &quot;train_images&quot;: 44,
+      &quot;yolo_map50&quot;: 0.2853402166925914,
+      &quot;ocr_line_accuracy&quot;: 0.6354716981132076,
+      &quot;end_to_end_accuracy&quot;: 0.4332075471698113,
+      &quot;total_amount_accuracy&quot;: 0.7127659574468085,
+      &quot;ocr_cer&quot;: 0.08121827411167512,
+      &quot;GT_OCR_correct&quot;: 842,
+      &quot;end_to_end_correct&quot;: 574,
+      &quot;total_correct&quot;: 67,
+      &quot;bundle_sha256&quot;: &quot;a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f&quot;
+    },
+    {
+      &quot;model_version&quot;: &quot;RD2&quot;,
+      &quot;train_images&quot;: 64,
+      &quot;yolo_map50&quot;: 0.2793012260778862,
+      &quot;ocr_line_accuracy&quot;: 0.6377358490566037,
+      &quot;end_to_end_accuracy&quot;: 0.4490566037735849,
+      &quot;total_amount_accuracy&quot;: 0.723404255319149,
+      &quot;ocr_cer&quot;: 0.0825074530658287,
+      &quot;GT_OCR_correct&quot;: 845,
+      &quot;end_to_end_correct&quot;: 595,
+      &quot;total_correct&quot;: 68,
+      &quot;bundle_sha256&quot;: &quot;d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655&quot;
+    },
+    {
+      &quot;model_version&quot;: &quot;RD3&quot;,
+      &quot;train_images&quot;: 84,
+      &quot;yolo_map50&quot;: 0.28683210778255963,
+      &quot;ocr_line_accuracy&quot;: 0.6528301886792452,
+      &quot;end_to_end_accuracy&quot;: 0.4656603773584906,
+      &quot;total_amount_accuracy&quot;: 0.7553191489361702,
+      &quot;ocr_cer&quot;: 0.08113770042704053,
+      &quot;GT_OCR_correct&quot;: 865,
+      &quot;end_to_end_correct&quot;: 617,
+      &quot;total_correct&quot;: 71,
+      &quot;bundle_sha256&quot;: &quot;b520a2490aaf71b7efdf38b492d5044852b23402b667f0d9bb396e304ec2322a&quot;
+    }
+  ],
+  &quot;same_budget_FB3_minus_RD3_pp&quot;: {
+    &quot;yolo_map50&quot;: -0.8328104460590735,
+    &quot;ocr_line_accuracy&quot;: -3.849056603773582,
+    &quot;end_to_end_accuracy&quot;: -3.0943396226415123,
+    &quot;total_amount_accuracy&quot;: -5.319148936170215
+  }
+}
+</pre><div class="note"><strong>适用范围：</strong>本次复算不重新推理、不修改模型或阈值；测试效果不能替代固定验证准入，100图真值和逐图预测/金额案例仅留D盘，不表示C实机验收完成。</div>
+<div class="meta">原始日志：output.log · SHA256：1a4609a384bbff883bda0e97e73a88e91da4c7e7b44d6a56d7cc4004e5257627</div></div></html>

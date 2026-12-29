@@ -1,0 +1,16 @@
+{
+  "title": "FB2冻结源码receipt_b validate",
+  "meaning": "实际运行D盘冻结源码CLI验收ds-fb2-v1，记录64训练、6验证、80无真值候选与验证指纹。",
+  "limitation": "数据验收记录，尚未开始训练，不代表模型精度或C机器准入。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/run_FB2_validate.py"
+  ],
+  "started_at": "2026-12-28T03:47:41.049856+00:00",
+  "finished_at": "2026-12-28T03:47:42.141074+00:00",
+  "exit_code": 0,
+  "log_sha256": "f56bb33b8c27c1050ed8b144a9d32e8f52b7e6f47808132af82d130cdadbf43a",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "e03d98cc60c6ecc0792d5ee4b46c70a5465387eae35ef34063805adfaf35ab69",
+  "captured_at": "2026-12-28T03:47:42.599404+00:00"
+}

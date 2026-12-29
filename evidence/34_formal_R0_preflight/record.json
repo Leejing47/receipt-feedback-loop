@@ -1,0 +1,27 @@
+{
+  "title": "正式R0数据格式与冻结代码预检",
+  "meaning": "在固定提交的独立训练源码中实际准备YOLO和OCR格式，核对真实24图与430训练行、157验证行及共同初始权重，不读取测试真值。",
+  "limitation": "prepare-only只证明正式输入准备成功，不执行训练；预检和正式训练使用不同新目录，正式任务重新生成有效的临时盘符路径。",
+  "command": [
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.venv-b\\Scripts\\python.exe",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\frozen-training\\3fea6f2b2d99\\scripts\\run_training_worker.py",
+    "--project-root",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\.cache\\frozen-training\\3fea6f2b2d99",
+    "--snapshot",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\data\\snapshots\\ds-r0-v1\\snapshot.json",
+    "--protocol",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\outputs\\protocol.json",
+    "--out",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\runs\\R0-preflight",
+    "--status-file",
+    "C:\\Users\\李唐熹\\Desktop\\作业\\人工智能实训\\大作业\\小票\\outputs\\training\\R0\\preflight-status.json",
+    "--prepare-only"
+  ],
+  "started_at": "2026-12-25T06:35:53.337754+00:00",
+  "finished_at": "2026-12-25T06:36:13.671065+00:00",
+  "exit_code": 0,
+  "log_sha256": "0c3197a0b1951a58d99396471db210d5a517e4a445327b7edc74b9cda6725b40",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "02455a637d3f6abb48eb5c0a04cd8134a481d3135097c842c4a89eed06f24e4c",
+  "captured_at": "2026-12-25T06:36:14.202520+00:00"
+}

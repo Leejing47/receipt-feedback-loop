@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>七模型锁定最终测试队列已启动</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>七模型锁定最终测试队列已启动</h1>
+<div class="meta">开始 UTC：2026-12-28T13:35:53.519690+00:00<br>结束 UTC：2026-12-28T13:35:53.621543+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对队列与冻结CLI进程、模型顺序、100图/1325可读行/94金额分母，确认按Torch/CPU4逐模型运行。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_final_test_start.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-28T13:35:53.609750+00:00&quot;,
+  &quot;status&quot;: &quot;evaluating&quot;,
+  &quot;started_at&quot;: &quot;2026-12-28T13:32:40.618962+00:00&quot;,
+  &quot;queue_pid&quot;: 11276,
+  &quot;current_model&quot;: &quot;R0&quot;,
+  &quot;worker_pid&quot;: 35108,
+  &quot;models_completed&quot;: [],
+  &quot;model_order&quot;: [
+    &quot;R0&quot;,
+    &quot;FB1&quot;,
+    &quot;FB2&quot;,
+    &quot;FB3&quot;,
+    &quot;RD1&quot;,
+    &quot;RD2&quot;,
+    &quot;RD3&quot;
+  ],
+  &quot;test_images_per_model&quot;: 100,
+  &quot;legible_lines&quot;: 1325,
+  &quot;amount_valid_denominator&quot;: 94,
+  &quot;backend&quot;: &quot;torch&quot;,
+  &quot;cpu_threads&quot;: 4,
+  &quot;detector_device&quot;: &quot;cpu&quot;,
+  &quot;ocr_device&quot;: &quot;cpu&quot;,
+  &quot;final_lock_sha256&quot;: &quot;d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d&quot;,
+  &quot;queue_status_file&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\final-test\\status.json&quot;,
+  &quot;private_output_root&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\final-test\\locked-test-v1&quot;,
+  &quot;raw_test_content_uploaded_to_GitHub&quot;: false,
+  &quot;raw_test_content_shared_with_C&quot;: false,
+  &quot;all_seven_final_results_claimed&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>启动时进度快照，尚未宣称七模型最终结果齐全；原始测试图片、标注、预测及日志只保存在D盘。</div>
+<div class="meta">原始日志：output.log · SHA256：7995ce45bf6acd8371e819f2af4aa0493b59faf5ca011a3da3c15d5173e1a363</div></div></html>

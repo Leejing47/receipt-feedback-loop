@@ -1,0 +1,13 @@
+{
+  "eligible": false,
+  "failed_checks": [
+    "yolo_map50",
+    "end_to_end_accuracy",
+    "total_amount_accuracy",
+    "latency_p95_ms"
+  ],
+  "model_version": "R0",
+  "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+  "backend": "onnx",
+  "checked_at": "2026-12-26T14:48:31.833498+00:00"
+}

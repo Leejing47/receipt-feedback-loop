@@ -1,0 +1,26 @@
+{
+  "title": "正式R0原ZIP摘要及182文件核对",
+  "meaning": "已在所给微信交接目录找到原ZIP，实际核对320685635字节与A给定SHA256，并将182个成员逐一和已验证目录比较，读取过程同时校验ZIP CRC。",
+  "limitation": "只核对已确认的R0 train/val/pool文件集合；测试内容未接收或查看。第20组运行时ZIP尚未定位，本组补齐该项校验。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "scripts/check_r0_archive.py",
+    "--archive",
+    "D:/李唐熹/xwechat_files/wxid_09bfj01azo5w22_e2ba/msg/file/2026-12/ds-r0-v1.zip",
+    "--snapshot-dir",
+    "data/snapshots/ds-r0-v1",
+    "--expected-sha256",
+    "541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36",
+    "--expected-bytes",
+    "320685635",
+    "--out",
+    "outputs/a_handoff/ds-r0-v1/archive-check.json"
+  ],
+  "started_at": "2026-12-24T14:03:07.830943+00:00",
+  "finished_at": "2026-12-24T14:03:09.918311+00:00",
+  "exit_code": 0,
+  "log_sha256": "912b4102ea6012645988f6eeeca85d84bc2ebd1412be9ef92feece0b3342d347",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "35f60370141c8cb79eecf2ae96fa7b76f17e00ec4f633eb69e45f6e6288ce18f",
+  "captured_at": "2026-12-24T14:03:10.350805+00:00"
+}

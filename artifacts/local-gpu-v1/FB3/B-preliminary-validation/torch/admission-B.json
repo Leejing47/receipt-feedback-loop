@@ -1,0 +1,13 @@
+{
+  "eligible": false,
+  "failed_checks": [
+    "yolo_map50",
+    "total_amount_accuracy"
+  ],
+  "model_version": "FB3",
+  "bundle_sha256": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+  "backend": "torch",
+  "checked_at": "2026-12-28T12:41:52.990390+00:00",
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false
+}

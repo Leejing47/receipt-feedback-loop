@@ -1,0 +1,24 @@
+{
+  "title": "A首张样本cord_train_0026格式校验",
+  "meaning": "对用户指定原图和逐图JSON的原样副本实际运行receipt_b validate-sample，核对边界、文本、可读性和金额字段的结构。",
+  "limitation": "这是单张结构检查，不能自动判断文字真伪、漏标或整包可冻结；原始数据副本保存在Git忽略的数据目录。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "receipt_b",
+    "validate-sample",
+    "--image",
+    "data/incoming/cord_train_0026_v1/cord_train_0026.png",
+    "--annotation",
+    "data/incoming/cord_train_0026_v1/cord_train_0026.json",
+    "--out",
+    "outputs/a_handoff/cord_train_0026/validate-sample.json"
+  ],
+  "started_at": "2026-12-24T06:34:38.858300+00:00",
+  "finished_at": "2026-12-24T06:34:39.115498+00:00",
+  "exit_code": 0,
+  "log_sha256": "15730e4437255f66d27848401424b67d3fe7626c8843fe7d8a93ec4071c7b2e9",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "9f5c737324afacab0f09e42dce6c8e494de6e4cc10458f39438d60479db8ddfa",
+  "captured_at": "2026-12-24T06:34:39.632872+00:00"
+}

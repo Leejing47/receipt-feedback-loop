@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-28T13:35:53.609750+00:00",
+  "status": "evaluating",
+  "started_at": "2026-12-28T13:32:40.618962+00:00",
+  "queue_pid": 11276,
+  "current_model": "R0",
+  "worker_pid": 35108,
+  "models_completed": [],
+  "model_order": [
+    "R0",
+    "FB1",
+    "FB2",
+    "FB3",
+    "RD1",
+    "RD2",
+    "RD3"
+  ],
+  "test_images_per_model": 100,
+  "legible_lines": 1325,
+  "amount_valid_denominator": 94,
+  "backend": "torch",
+  "cpu_threads": 4,
+  "detector_device": "cpu",
+  "ocr_device": "cpu",
+  "final_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d",
+  "queue_status_file": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\final-test\\status.json",
+  "private_output_root": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\final-test\\locked-test-v1",
+  "raw_test_content_uploaded_to_GitHub": false,
+  "raw_test_content_shared_with_C": false,
+  "all_seven_final_results_claimed": false
+}

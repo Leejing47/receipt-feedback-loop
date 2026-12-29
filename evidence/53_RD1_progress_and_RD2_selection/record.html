@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>RD1重试进度与RD2提前选样</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>RD1重试进度与RD2提前选样</h1>
+<div class="meta">开始 UTC：2026-12-26T05:21:47.148424+00:00<br>结束 UTC：2026-12-26T05:21:47.543226+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>读取真实进程和进度，记录已超过原失败前最后step；按冻结源码及seed2028冻结RD2的20张，供A并行准备。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_rd1_progress_and_freeze_rd2.py</code></div>
+<pre>{
+  &quot;observed_at&quot;: &quot;2026-12-26T05:21:47.511866+00:00&quot;,
+  &quot;original_attempt&quot;: {
+    &quot;status&quot;: &quot;failed&quot;,
+    &quot;stage&quot;: &quot;ocr&quot;,
+    &quot;last_ocr_step&quot;: 60,
+    &quot;root_cause&quot;: &quot;undetermined; original child exit code was not retained; log has no specific OCR exception&quot;
+  },
+  &quot;retry&quot;: {
+    &quot;status&quot;: &quot;training&quot;,
+    &quot;stage&quot;: &quot;ocr&quot;,
+    &quot;detector_epochs_completed&quot;: 40,
+    &quot;ocr_epoch&quot;: 2,
+    &quot;ocr_global_step&quot;: 80,
+    &quot;updated_at&quot;: &quot;2026-12-26T05:21:40.239349+00:00&quot;,
+    &quot;pid&quot;: 5584,
+    &quot;has_progressed_beyond_prior_last_step&quot;: true,
+    &quot;remaining_training_eta_seconds_estimate&quot;: 25965,
+    &quot;root_cause_resolved_claimed&quot;: false,
+    &quot;processes&quot;: [
+      {
+        &quot;pid&quot;: 5584,
+        &quot;status&quot;: &quot;running&quot;,
+        &quot;cpu_seconds_total&quot;: 390.25,
+        &quot;rss_mib&quot;: 1366.9
+      },
+      {
+        &quot;pid&quot;: 25328,
+        &quot;status&quot;: &quot;running&quot;,
+        &quot;cpu_seconds_total&quot;: 0.0,
+        &quot;rss_mib&quot;: 4.2
+      },
+      {
+        &quot;pid&quot;: 12224,
+        &quot;status&quot;: &quot;running&quot;,
+        &quot;cpu_seconds_total&quot;: 5353.25,
+        &quot;rss_mib&quot;: 2232.8
+      }
+    ]
+  },
+  &quot;memory_observation_only_not_failure_diagnosis&quot;: {
+    &quot;available_gib&quot;: 16.14,
+    &quot;used_percent&quot;: 48.4
+  },
+  &quot;RD2&quot;: {
+    &quot;selection_path&quot;: &quot;artifacts/selections/RD2.json&quot;,
+    &quot;selection_sha256&quot;: &quot;82198e8614ffd13ce8be9a6dc136299d92963e608e0894f384235227c925cd3a&quot;,
+    &quot;new_images&quot;: 20,
+    &quot;eligible_before_selection&quot;: 100,
+    &quot;seed&quot;: 2028,
+    &quot;own_branch_overlap&quot;: 0,
+    &quot;random_selection_uses_model_predictions&quot;: false,
+    &quot;selected_before_new_truth_received&quot;: true,
+    &quot;model_version_field&quot;: &quot;RD1 is the logical predecessor; selection does not claim its completed weights exist&quot;,
+    &quot;training_started&quot;: false,
+    &quot;expected_snapshot_counts&quot;: {
+      &quot;train&quot;: 64,
+      &quot;val&quot;: 6,
+      &quot;pool&quot;: 80
+    },
+    &quot;source_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+    &quot;protocol_sha256&quot;: &quot;27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2&quot;,
+    &quot;selected_ids&quot;: [
+      &quot;cord_train_0373&quot;,
+      &quot;cord_train_0183&quot;,
+      &quot;cord_train_0706&quot;,
+      &quot;cord_train_0030&quot;,
+      &quot;cord_train_0381&quot;,
+      &quot;cord_train_0374&quot;,
+      &quot;cord_train_0271&quot;,
+      &quot;cord_train_0158&quot;,
+      &quot;cord_train_0634&quot;,
+      &quot;cord_train_0015&quot;,
+      &quot;cord_train_0195&quot;,
+      &quot;cord_train_0320&quot;,
+      &quot;cord_train_0595&quot;,
+      &quot;cord_train_0589&quot;,
+      &quot;cord_train_0541&quot;,
+      &quot;cord_train_0009&quot;,
+      &quot;cord_train_0557&quot;,
+      &quot;cord_train_0536&quot;,
+      &quot;cord_train_0552&quot;,
+      &quot;cord_train_0060&quot;
+    ]
+  }
+}
+</pre><div class="note"><strong>适用范围：</strong>根因仍未知；内存观测不是退出原因诊断。RD2选样不使用模型预测，不代表RD1权重已完成或RD2已训练。</div>
+<div class="meta">原始日志：output.log · SHA256：a9d7bc776409a39f16d4aac870a0eb9abaecb1dd6c59247ea1322ef9d8286b48</div></div></html>

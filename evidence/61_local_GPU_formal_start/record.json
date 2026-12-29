@@ -1,0 +1,16 @@
+{
+  "title": "本机GPU统一运行时正式训练启动",
+  "meaning": "GPU短试和混合依赖核对通过后，保存旧CPU尝试，实际从共同初始权重启动新GPU协议下R0，队列随后执行RD1，核对D盘进程和原协议不变。",
+  "limitation": "GPU新协议与旧CPU协议分开记账；当前是启动记录，30至60分钟为估计，不代表两版均训练完成或已准入。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_local_gpu_start.py"
+  ],
+  "started_at": "2026-12-26T07:06:15.269832+00:00",
+  "finished_at": "2026-12-26T07:06:15.442862+00:00",
+  "exit_code": 0,
+  "log_sha256": "fa09a49a34757cb85de3607e744c8c73402549e43685dd72d8fffbb32f98a544",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "9097e32befd706bf979d06ac7a16fb569f55d562fb32ae1d66846d4b25478553",
+  "captured_at": "2026-12-26T07:06:15.928666+00:00"
+}

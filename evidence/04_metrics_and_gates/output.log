@@ -1,0 +1,27 @@
+============================================ test session starts ============================================
+platform win32 -- Python 3.11.14, pytest-8.3.5, pluggy-1.7.0 -- C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+tests/test_metrics.py::test_perfect_prediction_metrics PASSED                                          [  5%]
+tests/test_metrics.py::test_missing_detection_does_not_destroy_gt_crop_ocr_accuracy PASSED             [ 11%]
+tests/test_metrics.py::test_high_confidence_false_positive_reduces_ap_and_e2e_precision PASSED         [ 16%]
+tests/test_metrics.py::test_strict_character_error_rate_keeps_case_and_spaces PASSED                   [ 22%]
+tests/test_metrics.py::test_missing_crop_or_receipt_cannot_silently_improve_denominator PASSED         [ 27%]
+tests/test_metrics.py::test_unknown_amount_truth_is_not_reported_as_zero_accuracy PASSED               [ 33%]
+tests/test_metrics.py::test_amount_normalization[Rp 12.500-12500.00] PASSED                            [ 38%]
+tests/test_metrics.py::test_amount_normalization[12,500-12500.00] PASSED                               [ 44%]
+tests/test_metrics.py::test_amount_normalization[12.500,00-12500.00] PASSED                            [ 50%]
+tests/test_metrics.py::test_amount_normalization[12,500.00-12500.00] PASSED                            [ 55%]
+tests/test_metrics.py::test_amount_normalization[100.50-100.50] PASSED                                 [ 61%]
+tests/test_metrics.py::test_amount_normalization[12.34.56-None] PASSED                                 [ 66%]
+tests/test_metrics.py::test_amount_normalization[total-None] PASSED                                    [ 72%]
+tests/test_metrics.py::test_amount_rule_excludes_subtotal_and_uses_split_row_boxes PASSED              [ 77%]
+tests/test_gates.py::test_test_truth_gate_runs_before_any_test_file_is_opened PASSED                   [ 83%]
+tests/test_gates.py::test_service_health_is_not_ready_before_loading_real_models PASSED                [ 88%]
+tests/test_gates.py::test_bundle_detects_modified_or_unlisted_files PASSED                             [ 94%]
+tests/test_gates.py::test_admission_uses_validation_only_and_reports_failed_thresholds PASSED          [100%]
+
+============================================ 18 passed in 1.16s =============================================

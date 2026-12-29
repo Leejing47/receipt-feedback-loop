@@ -1,0 +1,56 @@
+{
+  "status": "descriptive_only_operator_line_review_completed",
+  "source": "Label Studio annotation lead_time, page-open-to-submit seconds",
+  "user_explanation": "Tasks 162 and 168 were likely opened at the same time; only one could be worked on first.",
+  "raw_all_submitted": {
+    "manual": {
+      "n": 6,
+      "mean_seconds": 418.255,
+      "median_seconds": 281.918,
+      "min_seconds": 220.948,
+      "max_seconds": 1005.675
+    },
+    "prelabel": {
+      "n": 6,
+      "mean_seconds": 485.189,
+      "median_seconds": 55.431,
+      "min_seconds": 30.19,
+      "max_seconds": 2660.036
+    }
+  },
+  "posthoc_sensitivity_excluding_first_task_per_arm": {
+    "excluded_sample_ids": [
+      "cord_train_0047",
+      "cord_train_0100"
+    ],
+    "reason": "Concurrent first tab opening and setup/warmup; symmetric post-hoc exclusion, not a prespecified validity rule",
+    "manual": {
+      "n": 5,
+      "mean_seconds": 300.771,
+      "median_seconds": 267.996,
+      "min_seconds": 220.948,
+      "max_seconds": 487.012
+    },
+    "prelabel": {
+      "n": 5,
+      "mean_seconds": 50.22,
+      "median_seconds": 55.283,
+      "min_seconds": 30.19,
+      "max_seconds": 68.052
+    },
+    "median_reduction_percent": 79.37
+  },
+  "limitations": [
+    "Operator previously saw these cold-start images",
+    "Manual six completed before prelabel six; order/learning effect",
+    "Different images and small samples",
+    "lead_time includes page idle/loading; first prelabel task is contaminated by parallel tab open",
+    "Operator line-by-line review completed 2026-12-26 by the same operator who annotated; not an independent second reviewer"
+  ],
+  "quality_review": {
+    "file": "docs/evidence/A_annotation_timing_review_summary_v1.json",
+    "reviewer": "陈泳锟",
+    "reviewed_at": "2026-12-26",
+    "independent_second_reviewer": false
+  }
+}

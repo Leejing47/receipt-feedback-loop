@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>移除实名签名硬限制后的协议回归</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>移除实名签名硬限制后的协议回归</h1>
+<div class="meta">开始 UTC：2026-12-25T03:43:54.590539+00:00<br>结束 UTC：2026-12-25T03:44:13.329758+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>冻结入口不再要求三人姓名日期，保留已有归属备注而不补造签名；检查空/缺省归属可冻结、缺阈值仍拒绝，并执行完整回归。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe -m pytest -q</code></div>
+<pre>.......................................................................                                [100%]
+============================================= warnings summary ==============================================
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: &#x27;oneOf&#x27; deprecated - use &#x27;one_of&#x27;
+    prop = Group((name + Suppress(&quot;=&quot;) + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: &#x27;parseString&#x27; deprecated - use &#x27;parse_string&#x27;
+    parse = parser.parseString(pattern)
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: &#x27;resetCache&#x27; deprecated - use &#x27;reset_cache&#x27;
+    parser.resetCache()
+
+tests/test_reporting.py::test_report_marks_incomplete_experiment_and_outputs_real_plot_files
+  C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: &#x27;enablePackrat&#x27; deprecated - use &#x27;enable_packrat&#x27;
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+71 passed, 14 warnings in 16.88s
+</pre><div class="note"><strong>适用范围：</strong>签名是可选追溯信息；参数完整性、数据/权重摘要和干净Git提交要求仍保留。本组是合成测试，不代表正式protocol已生成或R0已开训。</div>
+<div class="meta">原始日志：output.log · SHA256：645a7109fb1e406ed2f1a82d8f192650d7460e18e07f11c3567cb8019523287c</div></div></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>A固定6图包与B验证版本一致性验收</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>A固定6图包与B验证版本一致性验收</h1>
+<div class="meta">开始 UTC：2026-12-28T14:35:47.864555+00:00<br>结束 UTC：2026-12-28T14:35:48.663794+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对A ZIP预期摘要及19成员，逐字节比对6图/6标注，逐行核对157条JSONL和CSV真值，与原验证指纹保持一致。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/accept_A_fixed_val_equivalence.py D:\李唐熹\xwechat_files\wxid_09bfj01azo5w22_e2ba\msg\file\2026-12\A_to_B_C_FB3_fixed_val_6_v1.zip</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-28T14:35:48.639734+00:00&quot;,
+  &quot;status&quot;: &quot;equivalent_fixed_validation_accepted&quot;,
+  &quot;A_archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\C-deliveries\\validation-inputs\\A_to_B_C_FB3_fixed_val_6_v1.zip&quot;,
+  &quot;A_archive_bytes&quot;: 7913873,
+  &quot;A_archive_sha256&quot;: &quot;581f4d0035107090ceb903853d94ea1e914787efe68b2027f74c3eaec220a6b1&quot;,
+  &quot;A_zip_crc_verified&quot;: true,
+  &quot;A_manifest_files_verified&quot;: 18,
+  &quot;fixed_images&quot;: 6,
+  &quot;image_and_annotation_files_identical_to_original_and_B_delivery&quot;: 12,
+  &quot;truth_JSONL_rows_verified&quot;: 157,
+  &quot;truth_CSV_rows_verified&quot;: 157,
+  &quot;amount_truths&quot;: 6,
+  &quot;validation_sha256&quot;: &quot;af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11&quot;,
+  &quot;same_payload_as_B_C_package&quot;: true,
+  &quot;A_additional_tables_are_audit_views_not_new_truth&quot;: true,
+  &quot;B_C_cli_ready_package&quot;: &quot;handoffs/C/fixed-val6-local-gpu-v1.zip&quot;,
+  &quot;A_package_lacks_snapshot_json&quot;: true,
+  &quot;C_can_continue_using_B_cli_ready_subset&quot;: true,
+  &quot;A_data_rework_required&quot;: false,
+  &quot;final_test_data_or_model_changed&quot;: false,
+  &quot;running_final_test_restarted&quot;: false,
+  &quot;independent_locked_test_content_shared_with_C&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>仅补充验证交付回执，不替换数据、不重启最终测试；C实际FB3复评和切换回滚记录仍待回传。</div>
+<div class="meta">原始日志：output.log · SHA256：e99d35557b347f6280eaa0d55f202a32fa92ae4e182c5b025b8ac900ccccdcb8</div></div></html>

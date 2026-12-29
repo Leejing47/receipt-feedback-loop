@@ -1,0 +1,19 @@
+{
+  "title": "A-B最终契约与预标注接口测试",
+  "meaning": "实际验证不可读行保留检测框并排除OCR分母、金额显式字段与格式、单样本检查、A控件名称和百分比预标注转换。",
+  "limitation": "软件接口测试使用合成夹具；旧真实包仅做读入检查，最终快照和正式训练尚未完成。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests/test_a_contract.py",
+    "-q"
+  ],
+  "started_at": "2026-12-23T16:52:31.253290+00:00",
+  "finished_at": "2026-12-23T16:52:35.390352+00:00",
+  "exit_code": 0,
+  "log_sha256": "c112d9d858e1b770347265a3b7ff0f9a481c305ce0fc39b7b90fe6e3a7b528e5",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "effcaf5ccce9880efdd5ec1d1c69dbb39aa04dad6802635edf3d8909b606dd3e",
+  "captured_at": "2026-12-23T16:52:36.216091+00:00"
+}

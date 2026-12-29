@@ -1,0 +1,18 @@
+{
+  "title": "空框过滤修复后的完整回归",
+  "meaning": "覆盖实际联调暴露的边缘零面积框问题：Torch输出与ONNX规则一致，空框不进入OCR，并运行全部回归。",
+  "limitation": "回归不替代真实模型重跑；第22组失败记录保留，后续重跑用独立目录。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "started_at": "2026-12-24T14:20:08.606490+00:00",
+  "finished_at": "2026-12-24T14:20:22.433549+00:00",
+  "exit_code": 0,
+  "log_sha256": "f427e49c10dbace3e348c8930117294b5f44d8d82c255a77c05960ddaea32e75",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "a6946ad3ef3c3d44441419fa8b53aeb11d9679b7d695c7f120b5bbd99412fcd5",
+  "captured_at": "2026-12-24T14:20:22.888996+00:00"
+}

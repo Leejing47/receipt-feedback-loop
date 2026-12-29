@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>A/B/C 模型效果与真实闭环待办核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>A/B/C 模型效果与真实闭环待办核对</h1>
+<div class="meta">开始 UTC：2026-12-25T14:17:27.117441+00:00<br>结束 UTC：2026-12-25T14:17:27.339760+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>根据刷新后的 A/C 分支和 B 实际工作区，核对 RD1 人工标注缺口、B 仅有 R0、六模型未训练和可直接转交的模型包。</div><div><strong>执行命令：</strong><code>.venv-b\Scripts\python.exe .cache/inspect_current_effect_work.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-25T14:17:27.330632+00:00&quot;,
+  &quot;A_source_commit&quot;: &quot;8c432b90f4c468c0824e37bb3e6fc6233f4e6a53&quot;,
+  &quot;A_handoff_sha256&quot;: &quot;c8dc7e05674e01c97c25722e8ed14f84595f92eaecf9748867d9eb8580584fed&quot;,
+  &quot;A_progress_is_reported_not_live_API_checked&quot;: true,
+  &quot;A_RD1_tasks&quot;: 20,
+  &quot;A_RD1_preannotated_tasks&quot;: 20,
+  &quot;A_RD1_prediction_lines&quot;: 428,
+  &quot;A_RD1_manual_submissions_reported&quot;: 0,
+  &quot;C_source_commit&quot;: &quot;e86474e106752168a3d9af54a4a4a791b0ea63a0&quot;,
+  &quot;C_run_not_reexecuted_by_B&quot;: true,
+  &quot;B_local_snapshots&quot;: [
+    &quot;ds-r0-v1&quot;
+  ],
+  &quot;B_formal_model_versions&quot;: [
+    &quot;R0&quot;
+  ],
+  &quot;B_formal_selections&quot;: [
+    &quot;RD1.json&quot;
+  ],
+  &quot;B_remaining_formal_models&quot;: [
+    &quot;FB1&quot;,
+    &quot;RD1&quot;,
+    &quot;FB2&quot;,
+    &quot;RD2&quot;,
+    &quot;FB3&quot;,
+    &quot;RD3&quot;
+  ],
+  &quot;B_R0_failed_quality_checks&quot;: [
+    &quot;yolo_map50&quot;,
+    &quot;end_to_end_accuracy&quot;,
+    &quot;total_amount_accuracy&quot;
+  ],
+  &quot;B_target_machine_acceptance_is_not_C_acceptance&quot;: true,
+  &quot;offline_R0_archive_ready_for_user_forwarding&quot;: true,
+  &quot;offline_archive_sha256&quot;: &quot;c31c9421f7d33d591f1cfe49bca9acefb90de67164a4c0d533319e8bb25aede2&quot;,
+  &quot;task_list_links_verified&quot;: true,
+  &quot;task_list_sha256&quot;: &quot;40128def440640bbbc9d9a25ce07900b1820d5af38b0742dfd2e7949ac0d7db3&quot;,
+  &quot;note&quot;: &quot;Read-only source and workspace inspection. Missing B acceptance is not a claim that another member did no local work.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>A 标注进度来自其固定提交交接记录，未连接 A 的实时平台；未在 C 机器重跑。B 未收到验收回执不等于断言组员没有本地工作；本次不宣称效果已改善。</div>
+<div class="meta">原始日志：output.log · SHA256：c43fb69fca03b0ff98c4e0af73d1e37f1c2d5a0c2f7f58a1161cbc8268ffaa94</div></div></html>

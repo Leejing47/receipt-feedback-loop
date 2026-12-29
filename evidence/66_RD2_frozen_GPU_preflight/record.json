@@ -1,0 +1,22 @@
+{
+  "title": "RD2冻结GPU源码训练预检",
+  "meaning": "从冻结源码实际准备双网络训练格式，检查RD1与RD2选样链、共同初始权重、全部可读行字典和长度，并核对真实训练裁图数量。",
+  "limitation": "此阶段只准备格式与预检，不执行训练，不代表RD2已完成或已准入。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\RD2\\preflight.py"
+  ],
+  "started_at": "2026-12-26T16:38:44.858278+00:00",
+  "finished_at": "2026-12-26T16:39:22.468873+00:00",
+  "exit_code": 0,
+  "log_sha256": "1e2639f2529c943cd7637f637763d280ff6115198359b33ac1de81d8b19625af",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "feb35752198a7ace65ea4111d4dc8b5f7c65e83782628d0522eb4076bd615874",
+  "captured_at": "2026-12-26T16:39:22.993709+00:00"
+}

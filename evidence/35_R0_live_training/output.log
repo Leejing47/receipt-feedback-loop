@@ -1,0 +1,27 @@
+{
+  "model_version": "R0",
+  "status": "training",
+  "stage": "ocr",
+  "worker_pid": 34220,
+  "started_at": "2026-12-25T06:41:50.562770+00:00",
+  "updated_at": "2026-12-25T06:52:21.248163+00:00",
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "frozen_code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "detector_epochs_completed": 40,
+  "detector_final_losses_finite": true,
+  "detector_checkpoint_sha256": "239ece7f1d9ce12d2d6c9d19810233eb84af4ccf8529d2d1762091b4b16a8771",
+  "ocr_epochs_planned": 30,
+  "ocr_epoch_current": 1,
+  "ocr_global_step": 20,
+  "ocr_eta_seconds_estimate": 21378,
+  "run_status": "training",
+  "training_devices": {
+    "detector": "0",
+    "ocr": "cpu"
+  },
+  "train_images": 24,
+  "train_crops": 430,
+  "validation_crops": 157,
+  "system_idle_sleep_prevention": true,
+  "scope": "Actual live R0 process/files. Detector completed; do not claim both models or deployment admission completed."
+}

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\validate_FB2_delivery.py", line 79, in <module>
+    protocol = read(source / 'artifacts/protocol.json')
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\validate_FB2_delivery.py", line 31, in read
+    return json.loads(path.read_text(encoding='utf-8-sig'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\python\cpython-3.11.14-windows-x86_64-none\Lib\pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\python\cpython-3.11.14-windows-x86_64-none\Lib\pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\artifacts\\protocol.json'

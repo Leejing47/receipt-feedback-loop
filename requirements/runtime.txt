@@ -1,0 +1,9 @@
+-r core.txt
+ultralytics==8.4.183
+paddleocr==3.7.0
+opencv-python==4.10.0.84
+opencv-contrib-python==4.10.0.84
+opencv-python-headless==4.10.0.84
+onnx==1.17.0
+onnxruntime==1.19.2
+lxml==5.3.2

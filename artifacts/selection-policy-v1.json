@@ -1,0 +1,67 @@
+{
+  "schema_version": "receipt-selection-policy-record-v1",
+  "created_at": "2026-12-25T10:11:42.002130+00:00",
+  "record_kind": "clarification_of_existing_frozen_implementation",
+  "recorded_after_r0_started": true,
+  "formal_incremental_selection_started": false,
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "protocol_file_sha256": "90950bd6c941a1588222e0f1fbe9dd23bc71beaf68635bdf8ddb4d4cd0986999",
+  "code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "source_file_sha256": {
+    "receipt_b/selection.py": "35422f42f22707c66795df6f7da11ef026beb0cb119c0f9f087e56a80971d4e0",
+    "receipt_b/protocol.py": "305e9a2edb818167ddbf840d8da0f6652302f5ed0ba88efa88c087b64aa9c32c"
+  },
+  "initial_pool_count": 120,
+  "round_budget": 20,
+  "rounds_per_branch": 3,
+  "branches": [
+    "FB",
+    "RD"
+  ],
+  "same_branch_within_round_duplicates_allowed": false,
+  "same_branch_across_round_duplicates_allowed": false,
+  "cross_branch_overlap_allowed": true,
+  "exclude_other_branch_selections": false,
+  "candidate_identity": "frozen sample_id and image_sha256",
+  "random_selection": {
+    "eligible_order": "sorted sample_id",
+    "seed": "2026 + round_number",
+    "algorithm": "Python 3.11 random.Random(seed).sample(eligible, 20)",
+    "exclude": "own prior selected IDs only"
+  },
+  "feedback_selection": {
+    "model_by_round": [
+      "R0",
+      "FB1",
+      "FB2"
+    ],
+    "distinct_eligible_error_images_required": 20,
+    "deduplicate": [
+      "feedback_id",
+      "idempotency_key"
+    ],
+    "rank": [
+      "highest error priority descending",
+      "independent raw event count descending",
+      "earliest feedback timestamp ascending",
+      "sample_id ascending"
+    ],
+    "error_priority": {
+      "total_amount": 3,
+      "missing_box": 3,
+      "wrong_box": 2,
+      "wrong_text": 1
+    },
+    "shortfall_action": "wait; no synthetic or random fill; no automatic UC substitution"
+  },
+  "training_image_count_by_round": [
+    44,
+    64,
+    84
+  ],
+  "snapshot_labels": "initial train plus own frozen selections only; other-branch unselected truth remains absent",
+  "human_approvals_claimed": false,
+  "modifies_existing_protocol": false,
+  "note": "Recorded after R0 began and before any formal incremental selection. This documents frozen code behavior, not a new field retroactively added to protocol.json.",
+  "policy_record_sha256": "8a71a30eede231c335ae68dd1749d3cf8cad795eb0260bdf1a3a0a87531d1a55"
+}

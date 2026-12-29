@@ -1,0 +1,603 @@
+{
+  "dataset_version": "ds-fb3-v1",
+  "parent_version": "ds-fb2-v1",
+  "created_at": "2026-12-28T11:26:10.478795+00:00",
+  "source_revision": "7f0115a4b758a71d6473b8d085751692da2fef98",
+  "label_schema_version": "text_line-v1",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "counts": {
+    "train": 84,
+    "val": 6,
+    "pool": 60
+  },
+  "existing_64_train_images_unchanged": true,
+  "fixed_val_unchanged": true,
+  "existing_70_annotations_unchanged": true,
+  "visual_text_accuracy_certified": false,
+  "visual_text_accuracy_note": "FB3 20 张：12 张复用 ds-rd3-v1 已复核标注复用草稿；8 张以 PaddleOCR 3.2.0 预训练模型草稿为起点（其中 0321 点阵小票改用 C 保存的 FB2 预测框去重草稿）；81 条不确定行由 A 逐行确认；A 在 3 份确认页复核：文字 81 条不确定行（确认可读 61 含改字 6、删除框 17、标记不可读 3）、20 张整图检查（通过 11/需修正 9，删 32 行、补 11 框、无合并）、金额 20/20 独立确认；高置信自动行与既有不可读复用框未逐字人工复读，不宣称全量视觉文字准确率已认证。",
+  "fb3_new_20": {
+    "sample_ids": [
+      "cord_train_0544",
+      "cord_train_0625",
+      "cord_train_0555",
+      "cord_train_0777",
+      "cord_train_0717",
+      "cord_train_0671",
+      "cord_train_0304",
+      "cord_train_0324",
+      "cord_train_0509",
+      "cord_train_0650",
+      "cord_train_0695",
+      "cord_train_0545",
+      "cord_train_0416",
+      "cord_train_0779",
+      "cord_train_0464",
+      "cord_train_0147",
+      "cord_train_0514",
+      "cord_train_0733",
+      "cord_train_0321",
+      "cord_train_0295"
+    ],
+    "boxes": 417,
+    "legible": 407,
+    "unreadable": 10,
+    "reliable_total_amounts": 20,
+    "amount_null": 0,
+    "per_sample_lines": {
+      "cord_train_0544": {
+        "boxes": 69,
+        "legible": 66,
+        "unreadable": 3
+      },
+      "cord_train_0625": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0555": {
+        "boxes": 13,
+        "legible": 11,
+        "unreadable": 2
+      },
+      "cord_train_0777": {
+        "boxes": 46,
+        "legible": 43,
+        "unreadable": 3
+      },
+      "cord_train_0717": {
+        "boxes": 15,
+        "legible": 15,
+        "unreadable": 0
+      },
+      "cord_train_0671": {
+        "boxes": 12,
+        "legible": 10,
+        "unreadable": 2
+      },
+      "cord_train_0304": {
+        "boxes": 28,
+        "legible": 28,
+        "unreadable": 0
+      },
+      "cord_train_0324": {
+        "boxes": 8,
+        "legible": 8,
+        "unreadable": 0
+      },
+      "cord_train_0509": {
+        "boxes": 10,
+        "legible": 10,
+        "unreadable": 0
+      },
+      "cord_train_0650": {
+        "boxes": 12,
+        "legible": 12,
+        "unreadable": 0
+      },
+      "cord_train_0695": {
+        "boxes": 4,
+        "legible": 4,
+        "unreadable": 0
+      },
+      "cord_train_0545": {
+        "boxes": 25,
+        "legible": 25,
+        "unreadable": 0
+      },
+      "cord_train_0416": {
+        "boxes": 23,
+        "legible": 23,
+        "unreadable": 0
+      },
+      "cord_train_0779": {
+        "boxes": 21,
+        "legible": 21,
+        "unreadable": 0
+      },
+      "cord_train_0464": {
+        "boxes": 11,
+        "legible": 11,
+        "unreadable": 0
+      },
+      "cord_train_0147": {
+        "boxes": 17,
+        "legible": 17,
+        "unreadable": 0
+      },
+      "cord_train_0514": {
+        "boxes": 14,
+        "legible": 14,
+        "unreadable": 0
+      },
+      "cord_train_0733": {
+        "boxes": 17,
+        "legible": 17,
+        "unreadable": 0
+      },
+      "cord_train_0321": {
+        "boxes": 44,
+        "legible": 44,
+        "unreadable": 0
+      },
+      "cord_train_0295": {
+        "boxes": 16,
+        "legible": 16,
+        "unreadable": 0
+      }
+    },
+    "per_sample_amounts": {
+      "cord_train_0544": "196000",
+      "cord_train_0625": "28000",
+      "cord_train_0555": "90000",
+      "cord_train_0777": "1303112",
+      "cord_train_0717": "55000",
+      "cord_train_0671": "20000",
+      "cord_train_0304": "35000",
+      "cord_train_0324": "39200",
+      "cord_train_0509": "53999",
+      "cord_train_0650": "76000",
+      "cord_train_0695": "20000",
+      "cord_train_0545": "376640",
+      "cord_train_0416": "133000",
+      "cord_train_0779": "14999",
+      "cord_train_0464": "54000",
+      "cord_train_0147": "17000",
+      "cord_train_0514": "35000",
+      "cord_train_0733": "29000",
+      "cord_train_0321": "1802900",
+      "cord_train_0295": "20000"
+    },
+    "draft_origins": {
+      "cord_train_0544": "reused_ds-rd3-v1",
+      "cord_train_0625": "paddleocr_cpu_3.2.0",
+      "cord_train_0555": "reused_ds-rd3-v1",
+      "cord_train_0777": "paddleocr_cpu_3.2.0",
+      "cord_train_0717": "paddleocr_cpu_3.2.0",
+      "cord_train_0671": "reused_ds-rd3-v1",
+      "cord_train_0304": "reused_ds-rd3-v1",
+      "cord_train_0324": "reused_ds-rd3-v1",
+      "cord_train_0509": "reused_ds-rd3-v1",
+      "cord_train_0650": "reused_ds-rd3-v1",
+      "cord_train_0695": "paddleocr_cpu_3.2.0",
+      "cord_train_0545": "paddleocr_cpu_3.2.0",
+      "cord_train_0416": "reused_ds-rd3-v1",
+      "cord_train_0779": "reused_ds-rd3-v1",
+      "cord_train_0464": "paddleocr_cpu_3.2.0",
+      "cord_train_0147": "reused_ds-rd3-v1",
+      "cord_train_0514": "reused_ds-rd3-v1",
+      "cord_train_0733": "paddleocr_cpu_3.2.0",
+      "cord_train_0321": "paddleocr_cpu_3.2.0",
+      "cord_train_0295": "reused_ds-rd3-v1"
+    },
+    "prelabel_model": "12 张复用 ds-rd3-v1 已复核标注复用草稿；8 张以 PaddleOCR 3.2.0 cached pretrained PP-OCRv5_server_det + en_PP-OCRv5_mobile_rec (CPU, English) 草稿为起点，其中 0321 点阵小票改用 C 保存的 FB2 预测框去重草稿（非 FB2 模型重新推理）；均不是 FB2 模型推理",
+    "human_review_summary": {
+      "draft_rows": 438,
+      "deleted_draft_rows": 32,
+      "kept_draft_rows": 406,
+      "merges": 0,
+      "additions": 11,
+      "text_edited_rows": 6,
+      "text_confirm_decisions": {
+        "确认可读": 61,
+        "删除框": 17,
+        "标记不可读": 3
+      },
+      "image_check_passed": [
+        "cord_train_0147",
+        "cord_train_0295",
+        "cord_train_0304",
+        "cord_train_0321",
+        "cord_train_0324",
+        "cord_train_0416",
+        "cord_train_0509",
+        "cord_train_0514",
+        "cord_train_0650",
+        "cord_train_0671",
+        "cord_train_0779"
+      ],
+      "image_check_needs_fix": [
+        "cord_train_0544",
+        "cord_train_0625",
+        "cord_train_0555",
+        "cord_train_0777",
+        "cord_train_0717",
+        "cord_train_0695",
+        "cord_train_0545",
+        "cord_train_0464",
+        "cord_train_0733"
+      ],
+      "image_notes": {
+        "cord_train_0544": "1到11多余，81也多余",
+        "cord_train_0625": "1和2多余",
+        "cord_train_0555": "第七个和第2个中间还有一个0没有框",
+        "cord_train_0777": "小票的最左边有很多的数字1这种没有标",
+        "cord_train_0717": "1和2多余，4，6，8的左边都有一个1没有框",
+        "cord_train_0695": "1到10都多余",
+        "cord_train_0545": "1，2，27多余，然后25和26中间有一个7没有框到",
+        "cord_train_0464": "1，2，3多余",
+        "cord_train_0733": "第七个的右边有一个0没有框"
+      },
+      "additions_detail": [
+        {
+          "sample_id": "cord_train_0555",
+          "line_id": "ecca8a0e9f88",
+          "text": "0",
+          "bbox_px": [
+            606,
+            630,
+            628,
+            658
+          ],
+          "anchor_line_no": 2,
+          "where": "after",
+          "source": "A备注“第七个和第2个中间还有一个0没有框”；按C预测框[608,630,627,656]取整"
+        },
+        {
+          "sample_id": "cord_train_0777",
+          "line_id": "40a8457fb57b",
+          "text": "1",
+          "bbox_px": [
+            213,
+            447,
+            228,
+            476
+          ],
+          "anchor_line_no": 8,
+          "where": "before",
+          "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+        },
+        {
+          "sample_id": "cord_train_0777",
+          "line_id": "45f225f5da1a",
+          "text": "1",
+          "bbox_px": [
+            213,
+            499,
+            228,
+            530
+          ],
+          "anchor_line_no": 10,
+          "where": "before",
+          "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+        },
+        {
+          "sample_id": "cord_train_0777",
+          "line_id": "5c8cedf241ca",
+          "text": "1",
+          "bbox_px": [
+            202,
+            581,
+            216,
+            614
+          ],
+          "anchor_line_no": 13,
+          "where": "before",
+          "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+        },
+        {
+          "sample_id": "cord_train_0777",
+          "line_id": "02dd38a3adf5",
+          "text": "1",
+          "bbox_px": [
+            199,
+            673,
+            213,
+            703
+          ],
+          "anchor_line_no": 17,
+          "where": "before",
+          "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+        },
+        {
+          "sample_id": "cord_train_0777",
+          "line_id": "8392191282d4",
+          "text": "1",
+          "bbox_px": [
+            196,
+            891,
+            211,
+            921
+          ],
+          "anchor_line_no": 26,
+          "where": "before",
+          "source": "A备注“小票最左边有很多数字1这种没有标”；按原图放大裁片定位"
+        },
+        {
+          "sample_id": "cord_train_0717",
+          "line_id": "c392f6b04e5b",
+          "text": "1",
+          "bbox_px": [
+            167,
+            590,
+            185,
+            620
+          ],
+          "anchor_line_no": 4,
+          "where": "before",
+          "source": "A备注“4，6，8的左边都有一个1没有框”；按C预测框取整"
+        },
+        {
+          "sample_id": "cord_train_0717",
+          "line_id": "47ec87b297c3",
+          "text": "1",
+          "bbox_px": [
+            165,
+            624,
+            188,
+            657
+          ],
+          "anchor_line_no": 6,
+          "where": "before",
+          "source": "A备注“4，6，8的左边都有一个1没有框”；按C预测框取整"
+        },
+        {
+          "sample_id": "cord_train_0717",
+          "line_id": "077130172497",
+          "text": "1",
+          "bbox_px": [
+            167,
+            660,
+            185,
+            689
+          ],
+          "anchor_line_no": 8,
+          "where": "before",
+          "source": "A备注“4，6，8的左边都有一个1没有框”；按C预测框取整"
+        },
+        {
+          "sample_id": "cord_train_0545",
+          "line_id": "e56355e6723e",
+          "text": "7",
+          "bbox_px": [
+            403,
+            967,
+            428,
+            997
+          ],
+          "anchor_line_no": 25,
+          "where": "after",
+          "source": "A备注“25和26中间有一个7没有框到”；按原图放大裁片定位"
+        },
+        {
+          "sample_id": "cord_train_0733",
+          "line_id": "ca17da00b29a",
+          "text": "0",
+          "bbox_px": [
+            316,
+            402,
+            328,
+            420
+          ],
+          "anchor_line_no": 7,
+          "where": "after",
+          "source": "A备注“第七个的右边有一个0没有框”；按原图放大裁片定位"
+        }
+      ],
+      "auto_text_normalizations": []
+    },
+    "feedback_loop_mapping": [
+      {
+        "rank": 1,
+        "sample_id": "cord_train_0544",
+        "feedback_id": "feedback-009b4d625a0a4290b984d0c2e3afb3c4",
+        "prediction_id": "68d6eac6-4d30-4704-a332-c571da049e90",
+        "label_studio_task_id": 294,
+        "label_studio_annotation_id": 274
+      },
+      {
+        "rank": 2,
+        "sample_id": "cord_train_0625",
+        "feedback_id": "feedback-d90351d8ad3f4fd498fc38edcb01ff94",
+        "prediction_id": "5c918d90-8529-4cd2-96d4-162d7ad11539",
+        "label_studio_task_id": 295,
+        "label_studio_annotation_id": 275
+      },
+      {
+        "rank": 3,
+        "sample_id": "cord_train_0555",
+        "feedback_id": "feedback-23d6eae4c00b4e129ff1008c526f111e",
+        "prediction_id": "b5ea4e1d-d6cb-4935-ab99-2fd82d82ad22",
+        "label_studio_task_id": 296,
+        "label_studio_annotation_id": 276
+      },
+      {
+        "rank": 4,
+        "sample_id": "cord_train_0777",
+        "feedback_id": "feedback-0ac95e6d0b4e442c9da6e45324b3876a",
+        "prediction_id": "d62fdb00-0bc0-438b-a71b-a2ddfcfcd5eb",
+        "label_studio_task_id": 297,
+        "label_studio_annotation_id": 277
+      },
+      {
+        "rank": 5,
+        "sample_id": "cord_train_0717",
+        "feedback_id": "feedback-0db4220660b549338cec141628bbb330",
+        "prediction_id": "1f2f874f-eb36-4f18-8433-986ebfd32abc",
+        "label_studio_task_id": 298,
+        "label_studio_annotation_id": 278
+      },
+      {
+        "rank": 6,
+        "sample_id": "cord_train_0671",
+        "feedback_id": "feedback-28fe1baa82fb4446932b908de7d7f5f6",
+        "prediction_id": "b17e9c1d-50b3-4cbf-b2ce-5930008a5ad3",
+        "label_studio_task_id": 299,
+        "label_studio_annotation_id": 279
+      },
+      {
+        "rank": 7,
+        "sample_id": "cord_train_0304",
+        "feedback_id": "feedback-2ce7eeb22f3a46b39334a722efb4fca7",
+        "prediction_id": "5ada1259-aac2-4db7-a6ce-91faaa16a326",
+        "label_studio_task_id": 300,
+        "label_studio_annotation_id": 280
+      },
+      {
+        "rank": 8,
+        "sample_id": "cord_train_0324",
+        "feedback_id": "feedback-0ce0cebe572d47998fb0c666d68b511c",
+        "prediction_id": "8b5f8ece-c5b0-4d9e-aa7e-50b3031851a0",
+        "label_studio_task_id": 301,
+        "label_studio_annotation_id": 281
+      },
+      {
+        "rank": 9,
+        "sample_id": "cord_train_0509",
+        "feedback_id": "feedback-1d56d3a184ac4f1caa6a079a92061adf",
+        "prediction_id": "f0f90277-74d6-42eb-8191-4e669eba7c06",
+        "label_studio_task_id": 302,
+        "label_studio_annotation_id": 282
+      },
+      {
+        "rank": 10,
+        "sample_id": "cord_train_0650",
+        "feedback_id": "feedback-2047903d0ace48d18bd21cc06227a02c",
+        "prediction_id": "fef6b8f2-ba81-4281-9143-105580e7837c",
+        "label_studio_task_id": 303,
+        "label_studio_annotation_id": 283
+      },
+      {
+        "rank": 11,
+        "sample_id": "cord_train_0695",
+        "feedback_id": "feedback-99ec8f0395274955a46fe695cc3fe46a",
+        "prediction_id": "9262260c-1814-4394-8c57-bb8c2dce5aba",
+        "label_studio_task_id": 304,
+        "label_studio_annotation_id": 284
+      },
+      {
+        "rank": 12,
+        "sample_id": "cord_train_0545",
+        "feedback_id": "feedback-7b36e7855d7d41c0a603788b8d0ea4ac",
+        "prediction_id": "767d5a1b-279d-4d65-8a13-253aee0d6fa0",
+        "label_studio_task_id": 305,
+        "label_studio_annotation_id": 285
+      },
+      {
+        "rank": 13,
+        "sample_id": "cord_train_0416",
+        "feedback_id": "feedback-a28663d320054a87aae0bf4f8ac1b2ff",
+        "prediction_id": "b570c630-a801-4918-b542-f24b54efd4ea",
+        "label_studio_task_id": 306,
+        "label_studio_annotation_id": 286
+      },
+      {
+        "rank": 14,
+        "sample_id": "cord_train_0779",
+        "feedback_id": "feedback-2f065e0d91b54ba6aafbcf2d757b2ab4",
+        "prediction_id": "19fdc9c9-c71e-4126-ae24-d3e9fd42be75",
+        "label_studio_task_id": 307,
+        "label_studio_annotation_id": 287
+      },
+      {
+        "rank": 15,
+        "sample_id": "cord_train_0464",
+        "feedback_id": "feedback-75b50fbf58c44d6085f606439b2f34e6",
+        "prediction_id": "627cad77-6831-417a-8861-15cc83e358fc",
+        "label_studio_task_id": 308,
+        "label_studio_annotation_id": 288
+      },
+      {
+        "rank": 16,
+        "sample_id": "cord_train_0147",
+        "feedback_id": "feedback-7d7ef41eb00d4b6fb9f6d3a6d0fa09c8",
+        "prediction_id": "88faf0d4-d518-438e-bc34-3b8e82043b3e",
+        "label_studio_task_id": 309,
+        "label_studio_annotation_id": 289
+      },
+      {
+        "rank": 17,
+        "sample_id": "cord_train_0514",
+        "feedback_id": "feedback-8a1824fdcbd140c8a65bc2d4c8babaed",
+        "prediction_id": "272e3f3e-43be-4291-a92a-39b8bd2b91dd",
+        "label_studio_task_id": 310,
+        "label_studio_annotation_id": 290
+      },
+      {
+        "rank": 18,
+        "sample_id": "cord_train_0733",
+        "feedback_id": "feedback-51e0c28bb9f8427286334b0ac9cffb23",
+        "prediction_id": "4ff8626a-0baf-4e89-9252-109093c75e84",
+        "label_studio_task_id": 311,
+        "label_studio_annotation_id": 291
+      },
+      {
+        "rank": 19,
+        "sample_id": "cord_train_0321",
+        "feedback_id": "feedback-fff26c518b78487984627271950b14da",
+        "prediction_id": "b5d993dc-cb40-422a-8d1e-040ef53ac6bd",
+        "label_studio_task_id": 312,
+        "label_studio_annotation_id": 292
+      },
+      {
+        "rank": 20,
+        "sample_id": "cord_train_0295",
+        "feedback_id": "feedback-a93f006686f542988642abeee9d30a1e",
+        "prediction_id": "4d248f87-7271-47dd-803a-93874a1e5266",
+        "label_studio_task_id": 313,
+        "label_studio_annotation_id": 293
+      }
+    ]
+  },
+  "existing_70_annotation_stats": {
+    "boxes": 1160,
+    "legible": 1151,
+    "unreadable": 9
+  },
+  "total_annotation_stats": {
+    "boxes": 1577,
+    "legible": 1558,
+    "unreadable": 19
+  },
+  "timing": {
+    "actual_manual_seconds": null,
+    "timing_log_sha256": "7a06d7f916701165a26bca9e9c08af7016d6b6a094a5d159aecc2c4f0e9ae0cd",
+    "note": "A 使用本地 HTML 确认页批量填写 3 份确认表；未逐图记录真实起止/暂停时间，前瞻计时模板 data/handoffs/a_fb3_timing_log_v1.csv 保持空白，不用 lead_time 或估算倒填。"
+  },
+  "provenance": {
+    "B_FB3_json_sha256": "0d0f857359a8e7f85d6b006b56385cabf0c6fa89cce194c125cd7ced6ff4231f",
+    "B_FB3_tasks_for_A_csv_sha256": "6e6213862639b8aaa44e0475cefec24a81d9a63ddd66e27b7705de1cf458b63d",
+    "fb3_selection_protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+    "fb3_selection_branch_round_model": "FB/3/FB2",
+    "fb3_selection_feedback_sha256": "d927aab7381349cfd31a532172357e6064ce099affab4c601de1ec47bdb439c0",
+    "review_export_sha256": "910e2f989e228b152958ea2105bf898b24fce38c0e39edf5463ad81c7c431cd1",
+    "review_export_summary_sha256": "230b87c0ea8036c003a08c60e75d60d883707ad67d6343be3133da9cb424eb38",
+    "human_confirmation_evidence_sha256": "782f46e3061bbb4b1ee874f845502ee55c6fe2f4cd1950a90246494f42295bdd",
+    "task_mapping_csv_sha256": "114ff68e897426b4ab0bd169afb14b944ebf0ce57358cf2564b697d8a745c9b8",
+    "text_confirm_filled_sha256": "df342e66e7cda66ebd7423f2819ef14515b9c5e80d2c585f379f78038cfed9fe",
+    "image_check_filled_sha256": "4ced39fcc3b157e6cdca99cab5a35300575142f442f36c2f98b881f5ca8e2b5b",
+    "amount_confirm_filled_sha256": "108b4dc0b324273d737458e4a6bd3dc53422e018a1097c3b827514d5adca31de",
+    "amount_audit_csv_sha256": "c5c022ccf90b716dd8b71e2b6f70cfd218de6aa42b1cebd26491686c316bbd63",
+    "amount_apply_audit_sha256": "8fd10b5f3a9cadcd6ccfce9f80fe0cb475a4cf6dc2e8b8f7f9da5f8f16cc07f8",
+    "text_template_sha256": "85382ba506a0d0f4d647aaf809472e19f233f47c8bc5619c0fbe74b0e625ca32",
+    "raw_filled_csvs_archived_local": "data/handoffs/received_from_user/fb3_confirm_20261228/ (not in git)",
+    "reviewer_source": "三份原始 CSV 的 reviewer 列均为空；提交者/操作者为 A 本人陈泳锟，故在规范化审计记录中补记 reviewer=陈泳锟，原始 CSV 与归档副本均未修改。"
+  },
+  "artifacts": {
+    "snapshot_json_sha256": "8b8c77caed7d5085b2c8d784840a7867df05013162f2a1c5c10ac04ecbfde145",
+    "samples_jsonl_sha256": "2180fde69334b7d1b2323fc0d34dd28895220227a2c04ed638dbe91d3b4e78df",
+    "zip_path": "data/snapshots/ds-fb3-v1.zip",
+    "zip_sha256": "ca238eb68f22106608a3d851ad9955661fa0be3c2b64c34786547ad33b094138",
+    "zip_bytes": 320731555,
+    "file_count": 242
+  }
+}

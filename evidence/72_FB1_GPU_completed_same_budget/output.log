@@ -1,0 +1,20 @@
+{
+  "FB1_full_pipeline": "completed",
+  "training_and_OCR_export_seconds": 509.324312,
+  "whole_job_seconds": 1340.408966,
+  "end_to_end_correct": "100/157",
+  "total_correct": "5/6",
+  "AP50": 0.6682498579114704,
+  "same_44_image_budget_comparison_pp": {
+    "yolo_map50": -1.62570071322512,
+    "ocr_line_accuracy": 0.0,
+    "end_to_end_accuracy": 5.73248407643312,
+    "total_amount_accuracy": 33.333333333333336
+  },
+  "distinct_trained_models": 4,
+  "backend_ledger_rows": 8,
+  "C_package_sha256_verified": true,
+  "eligible_next_FB2_images": 100,
+  "C_FB1_target_evaluation_completed": false,
+  "test_opened": false
+}

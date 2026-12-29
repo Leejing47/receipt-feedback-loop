@@ -1,0 +1,79 @@
+{
+  "frozen_at": "2026-12-26T15:24:47.636442+00:00",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "model_version": "R0",
+  "R0_bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+  "input_archive_bytes": 48150,
+  "input_archive_sha256_computed": "1d7bc922231df0a5f6ffaa90e0e6dab4ec7c752b25e6006838feae9e492d1f97",
+  "sender_supplied_outer_archive_sha256": false,
+  "archive_CRC_checked": true,
+  "checksum_manifest_files_verified": 12,
+  "events_sha256": "a571b8bd373aa86a4e6d21e35bf6213bbf5aee546b8e579b5557fd26a81fae6e",
+  "predictions_sha256": "d38bf7033617d035a484d85f51ef76e92a96ec27237566ec3b75a8501317eacf",
+  "image_map_sha256": "5471fa3afd15639532e3ad730d9d705830be1bbe43a661dd1d554c522ea90456",
+  "selection_path": "artifacts/local-gpu-v1/selections/FB1.json",
+  "selection_file_sha256": "5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05",
+  "selected_count": 20,
+  "selected_ids": [
+    "cord_train_0012",
+    "cord_train_0017",
+    "cord_train_0030",
+    "cord_train_0037",
+    "cord_train_0059",
+    "cord_train_0182",
+    "cord_train_0183",
+    "cord_train_0205",
+    "cord_train_0214",
+    "cord_train_0058",
+    "cord_train_0069",
+    "cord_train_0070",
+    "cord_train_0074",
+    "cord_train_0080",
+    "cord_train_0114",
+    "cord_train_0120",
+    "cord_train_0157",
+    "cord_train_0195",
+    "cord_train_0244",
+    "cord_train_0015"
+  ],
+  "error_type_counts": {
+    "total_amount": 9,
+    "wrong_text": 11
+  },
+  "independent_feedback_count_each_sample": 1,
+  "within_FB_duplicates": 0,
+  "cross_branch_overlap_is_allowed": true,
+  "overlap_with_RD1_ids": [
+    "cord_train_0012",
+    "cord_train_0070",
+    "cord_train_0080",
+    "cord_train_0244"
+  ],
+  "overlap_with_RD2_ids": [
+    "cord_train_0015",
+    "cord_train_0030",
+    "cord_train_0183",
+    "cord_train_0195"
+  ],
+  "C_target_quality_matches_B": true,
+  "C_target_admission_eligible": false,
+  "C_target_failed_checks": [
+    "yolo_map50",
+    "end_to_end_accuracy",
+    "total_amount_accuracy",
+    "latency_p95_ms"
+  ],
+  "raw_events_and_predictions_kept_private_on_D": true,
+  "FB1_annotation_snapshot_received": false,
+  "FB1_training_started": false,
+  "expected_next_snapshot": {
+    "dataset_version": "ds-fb1-v1",
+    "parent_version": "ds-r0-v1",
+    "train": 44,
+    "val": 6,
+    "pool": 100
+  },
+  "current_next_action": "A reviews selected images and delivers independent FB1 snapshot; B then validates, preflights and trains on local GPU.",
+  "manual_review_duration_not_inferred_from_event_submission_timestamps": true
+}

@@ -1,0 +1,16 @@
+{
+  "title": "RD2本机GPU正式训练启动核对",
+  "meaning": "读取真实GPU训练进程，核对64图、1110训练裁图、157验证裁图和冻结源码，确认RD2已实际运行。",
+  "limitation": "仅开训快照，不是完整训练或精度成绩；FB1名单已冻结但标签快照尚未收到。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_rd2_start.py"
+  ],
+  "started_at": "2026-12-26T16:44:51.341788+00:00",
+  "finished_at": "2026-12-26T16:44:51.530048+00:00",
+  "exit_code": 0,
+  "log_sha256": "508b2df6050b274d85646106010a17f715c2788ce761b03d3374fe13e7763c45",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "094899502f6fb6217d8bb46e4966ea97d6f60361de6de5f63b65983c37f74316",
+  "captured_at": "2026-12-26T16:44:52.138982+00:00"
+}

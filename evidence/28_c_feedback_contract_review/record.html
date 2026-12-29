@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>C反馈导出与幂等契约合成复现</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#b35c16;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 2</span></div><h1>C反馈导出与幂等契约合成复现</h1>
+<div class="meta">开始 UTC：2026-12-25T02:41:52.132554+00:00<br>结束 UTC：2026-12-25T02:41:52.986808+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>在独立SQLite库运行已核对的C 6ed5b16存储代码，复现合并后请求重试被重复计票，以及队列聚合导出改变B的FB选样结果。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/check_c_feedback_contract.py --storage .cache/c-review/6ed5b16d1b4c85d8b7dfe4ddfe974028a14c2b20/storage.py --out outputs/c_handoff/c-contract-review-6ed5-v1</code></div>
+<pre>{
+  &quot;scope&quot;: &quot;isolated synthetic contract reproduction; no actual candidate/test/feedback data&quot;,
+  &quot;reviewed_c_commit&quot;: &quot;6ed5b16d1b4c85d8b7dfe4ddfe974028a14c2b20&quot;,
+  &quot;storage_source_sha256&quot;: &quot;94e3be4ccb0e4462c45b13a5f7ead122cdfce69fb4826839a4854b8162d03f03&quot;,
+  &quot;original_key_retry&quot;: {
+    &quot;passed&quot;: true,
+    &quot;report_count&quot;: 1,
+    &quot;duplicate_count&quot;: 1
+  },
+  &quot;merged_key_retry&quot;: {
+    &quot;passed&quot;: false,
+    &quot;expected_report_count&quot;: 2,
+    &quot;expected_duplicate_count&quot;: 1,
+    &quot;actual_report_count&quot;: 3,
+    &quot;actual_duplicate_count&quot;: 0,
+    &quot;actual_meta&quot;: {
+      &quot;duplicate&quot;: false,
+      &quot;merged&quot;: true,
+      &quot;conflict&quot;: false
+    }
+  },
+  &quot;queue_export_vs_raw_events&quot;: {
+    &quot;compatible&quot;: false,
+    &quot;queue_rows&quot;: 21,
+    &quot;raw_events&quot;: 22,
+    &quot;merged_sample_report_count&quot;: 2,
+    &quot;merged_sample_selected_from_queue&quot;: false,
+    &quot;merged_sample_selected_from_raw&quot;: true,
+    &quot;queue_first_selected&quot;: &quot;SYNTHETIC-000&quot;,
+    &quot;raw_first_selected&quot;: &quot;SYNTHETIC-020&quot;
+  },
+  &quot;status&quot;: &quot;needs_C_changes&quot;,
+  &quot;limitation&quot;: &quot;Pinned queue exporter only. A future event-log exporter requires endpoint retesting. Synthetic files never enter the experiment ledger.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>退出码2表示发现接口问题，不是B正式实验失败；所有输入、协议和选样文件均明确为合成测试，不读取真实候选或测试真值，不修改C分支。</div>
+<div class="meta">原始日志：output.log · SHA256：db04a2d1c8c36ae4cbed798e8d0df807cfd130c1151b90d95ac30566af907802</div></div></html>

@@ -1,0 +1,16 @@
+{
+  "schema_version": "receipt-final-test-v1",
+  "created_at": "2026-12-28T12:41:54.272912+00:00",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "locked_test_sha256": "b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27",
+  "models": {
+    "R0": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+    "FB1": "4946de60599f309d1888d6e0e590135c5ff75592a3af91faee5d8e0cf0dc6313",
+    "FB2": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3",
+    "FB3": "631a6f8eacb733d03da407fa6a4537946e027f040e77f85275795edb6070e13c",
+    "RD1": "a1f7c047cad3f0eab9fbf8edec0b92e42bfba112d13e757c61c6debd1d00337f",
+    "RD2": "d9fbb53837f76545b95c185aada74f5f3df010b2502aa7f1c56137afa04fa655",
+    "RD3": "b520a2490aaf71b7efdf38b492d5044852b23402b667f0d9bb396e304ec2322a"
+  },
+  "final_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d"
+}

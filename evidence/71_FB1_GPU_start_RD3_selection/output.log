@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-27T04:37:09.686112+00:00",
+  "model_version": "FB1",
+  "status": "training",
+  "stage": "ocr",
+  "started_at": "2026-12-27T04:34:22.052540+00:00",
+  "worker_pid": 14624,
+  "detector_epochs_completed": 40,
+  "ocr_epoch_current": 1,
+  "train_images": 44,
+  "train_crops": 735,
+  "validation_crops": 157,
+  "large_outputs_on_D": true,
+  "source_clean": true,
+  "RD3_selection_frozen": true,
+  "RD3_branch_unique_cumulative": 60,
+  "FB1_training_completed_claimed": false,
+  "A_final_labels_not_overwritten_by_feedback": true
+}

@@ -1,0 +1,16 @@
+{
+  "title": "RD1重试进度与RD2提前选样",
+  "meaning": "读取真实进程和进度，记录已超过原失败前最后step；按冻结源码及seed2028冻结RD2的20张，供A并行准备。",
+  "limitation": "根因仍未知；内存观测不是退出原因诊断。RD2选样不使用模型预测，不代表RD1权重已完成或RD2已训练。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_rd1_progress_and_freeze_rd2.py"
+  ],
+  "started_at": "2026-12-26T05:21:47.148424+00:00",
+  "finished_at": "2026-12-26T05:21:47.543226+00:00",
+  "exit_code": 0,
+  "log_sha256": "a9d7bc776409a39f16d4aac870a0eb9abaecb1dd6c59247ea1322ef9d8286b48",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "a1e519262f609c6e0ea1491c926d4fd84c5a6674a109328b829eb554af73bc1d",
+  "captured_at": "2026-12-26T05:21:48.198052+00:00"
+}

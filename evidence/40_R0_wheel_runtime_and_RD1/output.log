@@ -1,0 +1,52 @@
+INFO: Could not find files for the given pattern(s).
+C:\Users\������\Desktop\��ҵ\�˹�����ʵѵ\����ҵ\СƱ\.venv-b\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+WARNING 'half' is deprecated and will be removed in the future. Use 'quantize' instead.
+{
+  "checked_at_source_commit": "1568328cb2e517c5c2bc43bdae9348dabf09a3fb",
+  "isolated_wheel_import": true,
+  "receipt_b_version": "0.1.2",
+  "torch_health": {
+    "ready": true,
+    "model_version": "R0",
+    "bundle_sha256": "505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef",
+    "backend": "torch",
+    "detector_device": "cpu",
+    "ocr_device": "cpu",
+    "cpu_threads": 4,
+    "postprocess_version": "idr-total-v1",
+    "artifact_purpose": "formal_experiment",
+    "admission_status": "requires_separate_validation"
+  },
+  "onnx_health": {
+    "ready": true,
+    "model_version": "R0",
+    "bundle_sha256": "505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef",
+    "backend": "onnx",
+    "detector_device": "cpu",
+    "ocr_device": "cpu",
+    "cpu_threads": 4,
+    "postprocess_version": "idr-total-v1",
+    "artifact_purpose": "formal_experiment",
+    "admission_status": "requires_separate_validation"
+  },
+  "actual_default_prediction_sample_id": "cord_train_0703",
+  "example_uses_fixed_validation_not_pool_feedback": true,
+  "prediction_threshold": 0.25,
+  "example_lines": 13,
+  "nonempty_transcriptions": 13,
+  "example_call_ms": 3355.4551999550313,
+  "example_file_sha256": "934d9708fcdb20abad49352351658804709154e601c0f86855ed8278207ede5b",
+  "preliminary_admission": {
+    "eligible": false,
+    "failed_checks": [
+      "yolo_map50",
+      "end_to_end_accuracy",
+      "total_amount_accuracy"
+    ],
+    "model_version": "R0",
+    "bundle_sha256": "505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef",
+    "backend": "torch",
+    "checked_at": "2026-12-25T11:14:26.203336+00:00"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-26T05:01:39.395561+00:00",
+  "A_receipt_acknowledged": true,
+  "remote_B_before_this_reply": "11aaa2afb17bcb80849b6726ffab5fee213e190a\trefs/heads/feat/b-training-experiments",
+  "original_attempt_status": "failed",
+  "original_attempt_failed_epoch": 2,
+  "original_attempt_last_step": 60,
+  "active_retry_pid": 5584,
+  "active_retry_started_at": "2026-12-26T04:55:18.587463+00:00",
+  "active_retry_status": "training",
+  "active_retry_stage": "ocr",
+  "detector_epochs_completed": 40,
+  "ocr_epoch_current": 1,
+  "ocr_global_step": 10,
+  "frozen_source_clean": true,
+  "fault_logging_and_exit_monitor_active": true,
+  "root_cause_resolved_claimed": false,
+  "C_received_data_via_A_report": true,
+  "formal_FB1_batch_received": false
+}

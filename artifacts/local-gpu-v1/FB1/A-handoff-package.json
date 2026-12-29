@@ -1,0 +1,20 @@
+{
+  "prepared_at": "2026-12-26T15:26:38.332591+00:00",
+  "archive": "D:\\receipt-feedback-loop-runtime\\a-handoff\\FB1-local-gpu-v1-to-A.zip",
+  "bytes": 40466,
+  "sha256": "10e2cc4391f7c3d2f80df2583d25d118b64a17a1299c08448b4e1fea6dd4dee3",
+  "contents": [
+    "FB1.json",
+    "selection-and-handoff-summary.json",
+    "R0_official_events.jsonl",
+    "R0_official_predictions.jsonl",
+    "R0_image_digest_map.jsonl",
+    "README_A.md",
+    "SHA256SUMS.txt"
+  ],
+  "contains_raw_events_and_predictions": true,
+  "keep_private_not_in_Git": true,
+  "contains_images_or_ground_truth_or_test_content": false,
+  "sent_to_A": false,
+  "next_action": "User forwards private ZIP and A handoff note; A reviews frozen IDs and delivers ds-fb1-v1 snapshot."
+}

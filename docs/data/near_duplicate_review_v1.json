@@ -1,0 +1,25 @@
+{
+  "method": "64-bit dHash threshold 5, followed by visual review",
+  "source_split_manifest": "split_v0.json",
+  "revised_split_manifest": "split_v1.json",
+  "pairs": [
+    {
+      "ids": ["cord_train_0595", "cord_train_0764"],
+      "decision": "remove cord_train_0764 from candidate pool",
+      "reason": "Same receipt content and nearly identical photograph"
+    },
+    {
+      "ids": ["cord_train_0026", "cord_train_0233"],
+      "decision": "keep both",
+      "reason": "Same receipt design, different items and totals"
+    },
+    {
+      "ids": ["cord_train_0733", "cord_train_0660"],
+      "decision": "keep both",
+      "reason": "Different receipt content and capture conditions"
+    }
+  ],
+  "replacement_id": "cord_train_0058",
+  "replacement_source": "parked CORD train",
+  "cold_start_and_locked_test_unchanged": true
+}

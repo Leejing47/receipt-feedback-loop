@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-12-27T06:26:16.935600+00:00",
+  "status": "archive_parent_selection_checks_passed",
+  "archive_bytes": 320732872,
+  "archive_sha256": "3df32e58ed76c2edfe468c59ef8fbf14937c3930fb7cb624918ca2fe4388b062",
+  "file_count": 242,
+  "dataset_version": "ds-rd3-v1",
+  "parent_version": "ds-rd2-v1",
+  "counts": {
+    "train": 84,
+    "val": 6,
+    "pool": 60
+  },
+  "all_150_image_bytes_unchanged": true,
+  "old_64_train_and_6_val_annotations_byte_identical": true,
+  "exact_manifest_file_set_verified": true,
+  "frozen_RD3_order_and_SHA_match": true,
+  "new_20_stats": {
+    "boxes": 353,
+    "legible": 346,
+    "unreadable": 7,
+    "non_null_amounts": 20
+  },
+  "shared_0037_line_ids_and_boxes_match_FB1": true,
+  "shared_0037_reviewed_text_changes": 5,
+  "original_FB1_annotation_bytes_not_modified": true,
+  "A_task_mapping_20_IDs_match": true,
+  "visual_text_accuracy_certified": false,
+  "actual_manual_seconds": null,
+  "A_source_commit": "05f39a5368e2cf04f3e0623039f7f20743d3903d",
+  "test_content_opened": false
+}

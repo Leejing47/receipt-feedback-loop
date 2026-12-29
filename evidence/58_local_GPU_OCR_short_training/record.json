@@ -1,0 +1,22 @@
+{
+  "title": "本机D盘GPU版OCR十批次短训练",
+  "meaning": "使用共同OCR初始权重与160条训练裁图，实际运行单轮10批次GPU训练，记录损失、批次耗时和退出码。",
+  "limitation": "独立短试验不构成正式R0或RD1；CPU任务同时运行，不能把观察到的速度差直接当严格同条件加速倍数或最终精度。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\run_ocr_smoke.py"
+  ],
+  "started_at": "2026-12-26T06:49:42.875418+00:00",
+  "finished_at": "2026-12-26T06:49:50.668610+00:00",
+  "exit_code": 1,
+  "log_sha256": "54368155881d8ec7b886890e880dcbdd8755477cf4c8dd2603aa9cc8d3a777fb",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "90d4dafa40b0369cad9c547598c02b2fc312ea3c94641f0da926a40ac0179cf2",
+  "captured_at": "2026-12-26T06:49:51.191855+00:00"
+}

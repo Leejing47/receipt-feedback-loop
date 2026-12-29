@@ -1,0 +1,24 @@
+{
+  "title": "FB3最后一轮GPU训练预检",
+  "meaning": "冻结worker核对共同初始权重、三轮FB历史、字符字典及完整训练输入，参数和轮数保持协议原值。",
+  "limitation": "本次只准备输入，尚无FB3训练或评估成绩；保留A标注复核范围披露。",
+  "command": [
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "scripts/with_d_runtime.ps1",
+    "-Python",
+    "D:\\receipt-feedback-loop-runtime\\gpu-ocr-pilot\\venv\\Scripts\\python.exe",
+    "-PythonArguments",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\FB3\\preflight.py"
+  ],
+  "started_at": "2026-12-28T11:54:42.049362+00:00",
+  "finished_at": "2026-12-28T11:55:22.023172+00:00",
+  "exit_code": 0,
+  "log_sha256": "f2e9ebc81ace7cc94841d1cfaed026da9fde876026558fd884995b511de37ff6",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "86323ea5e2b9aa058ccdf6ac60728db4977279c7c12d155bf3169e1761fc2190",
+  "captured_at": "2026-12-28T11:55:22.457833+00:00"
+}

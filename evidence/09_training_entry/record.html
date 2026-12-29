@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>固定官方OCR训练入口检查</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>固定官方OCR训练入口检查</h1>
+<div class="meta">开始 UTC：2026-12-23T15:50:48.001877+00:00<br>结束 UTC：2026-12-23T15:50:51.542648+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际加载固定PaddleOCR源码的训练入口并显示帮助，检查训练数据加载和增强模块所需依赖能够导入。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/check_training_entry.py</code></div>
+<pre>SCOPE: actual official training entry import/argument check; no dataset or training run.
+INFO: Could not find files for the given pattern(s).
+C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.venv-b\Lib\site-packages\paddle\utils\cpp_extension\extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+Skipping import of the encryption module.
+usage: train.py [-h] [-c CONFIG] [-o OPT [OPT ...]] [-p PROFILER_OPTIONS]
+
+options:
+  -h, --help            show this help message and exit
+  -c CONFIG, --config CONFIG
+                        configuration file to use
+  -o OPT [OPT ...], --opt OPT [OPT ...]
+                        set configuration options
+  -p PROFILER_OPTIONS, --profiler_options PROFILER_OPTIONS
+                        The option of profiler, which should be in format
+                        &quot;key1=value1;key2=value2;key3=value3&quot;.
+</pre><div class="note"><strong>适用范围：</strong>这项检查不启动训练、不读取真实样本；正式微调须等待A的审核快照和共同协议冻结。</div>
+<div class="meta">原始日志：output.log · SHA256：a6f8626f70596199c6aa1a6404093cfed9a042bb053f2ee1c3168505df30614a</div></div></html>

@@ -1,0 +1,32 @@
+{
+  "received_at": "2026-12-28T07:15:38.195038+00:00",
+  "model_version": "FB2",
+  "bundle_sha256": "9dcd08dc1975231dbc9f998aac081cc35dcfd620e0f2c6bd77e68283fae7ede3",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "C_reported_service_commit": "36d00b6be1c5f02accbb580d115e8a5a36eceb08",
+  "results": {
+    "torch": {
+      "latency_median_ms": 2797.927849998814,
+      "latency_p95_ms": 26527.922600000056,
+      "eligible": false,
+      "failed_checks": [
+        "total_amount_accuracy",
+        "latency_p95_ms"
+      ],
+      "quality_matches_B": true
+    },
+    "onnx": {
+      "latency_median_ms": 2904.2697500008217,
+      "latency_p95_ms": 30557.700934999048,
+      "eligible": false,
+      "failed_checks": [
+        "total_amount_accuracy",
+        "latency_p95_ms"
+      ],
+      "quality_matches_B": true
+    }
+  },
+  "B_recomputed_from_C_files": true,
+  "B_called_C_live_service": false,
+  "C_production_admitted": false
+}

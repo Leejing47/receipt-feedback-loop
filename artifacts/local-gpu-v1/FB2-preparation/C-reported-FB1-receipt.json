@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-27T09:37:12.395209+00:00",
+  "source": "C reply forwarded by the user",
+  "C_reports_FB1_archive_received": true,
+  "C_reported_archive_sha256": "8af2db0d1d8057ccedb6ddd7ddac917ecacec84a9be158348ee2341b11907ec6",
+  "C_reports_internal_hash_checks_passed": true,
+  "C_reports_controlled_experiment_only": true,
+  "C_reports_waiting_for_candidate_images": true,
+  "B_independently_called_C_service": false,
+  "C_FB1_full_validation_files_received_this_turn": false
+}

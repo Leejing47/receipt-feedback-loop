@@ -1,0 +1,461 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>正式R0技术协议冻结</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>正式R0技术协议冻结</h1>
+<div class="meta">开始 UTC：2026-12-25T06:30:26.145354+00:00<br>结束 UTC：2026-12-25T06:30:27.721366+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>在任何正式训练前固定B-R0-v1参数、24/6/120数据身份、共同初始权重和干净代码提交，生成真实outputs/protocol.json；归属备注留空，不声称三方签署。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe -m receipt_b freeze --config configs/experiment.json --snapshot data/snapshots/ds-r0-v1/snapshot.json --out outputs/protocol.json</code></div>
+<pre>{
+  &quot;schema_version&quot;: &quot;receipt-protocol-v1&quot;,
+  &quot;created_at&quot;: &quot;2026-12-25T06:30:27.694329+00:00&quot;,
+  &quot;config&quot;: {
+    &quot;experiment_id&quot;: &quot;cord-feedback-v1&quot;,
+    &quot;seed&quot;: 2026,
+    &quot;initial_train_count&quot;: 24,
+    &quot;validation_count&quot;: 6,
+    &quot;initial_pool_count&quot;: 120,
+    &quot;rounds&quot;: 3,
+    &quot;round_budget&quot;: 20,
+    &quot;strategy_branch&quot;: &quot;FB&quot;,
+    &quot;label_schema_version&quot;: &quot;text_line-v1&quot;,
+    &quot;postprocess_version&quot;: &quot;idr-total-v1&quot;,
+    &quot;training_runtime&quot;: {
+      &quot;detector_device&quot;: &quot;0&quot;,
+      &quot;ocr_device&quot;: &quot;cpu&quot;,
+      &quot;cpu_threads&quot;: 4
+    },
+    &quot;signoff&quot;: {
+      &quot;A&quot;: &quot;&quot;,
+      &quot;B&quot;: &quot;&quot;,
+      &quot;C&quot;: &quot;&quot;
+    },
+    &quot;deployment_gate&quot;: {
+      &quot;yolo_map50_min&quot;: 0.7,
+      &quot;ocr_line_accuracy_min&quot;: 0.8,
+      &quot;end_to_end_accuracy_min&quot;: 0.6,
+      &quot;total_amount_accuracy_min&quot;: 0.8,
+      &quot;latency_p95_ms_max&quot;: 20000
+    },
+    &quot;detector&quot;: {
+      &quot;pretrained&quot;: &quot;weights/yolo11n.pt&quot;,
+      &quot;epochs&quot;: 40,
+      &quot;imgsz&quot;: 960,
+      &quot;batch&quot;: 4,
+      &quot;optimizer&quot;: &quot;AdamW&quot;,
+      &quot;lr0&quot;: 0.001,
+      &quot;workers&quot;: 0,
+      &quot;patience&quot;: 0,
+      &quot;amp&quot;: false,
+      &quot;deterministic&quot;: true,
+      &quot;resume&quot;: false
+    },
+    &quot;ocr&quot;: {
+      &quot;model_name&quot;: &quot;en_PP-OCRv4_mobile_rec&quot;,
+      &quot;source_commit&quot;: &quot;b03f46425e8ff4442b268ce449e3eef758146cd4&quot;,
+      &quot;source_dir&quot;: &quot;third_party/PaddleOCR&quot;,
+      &quot;source_config&quot;: &quot;configs/rec/PP-OCRv4/en_PP-OCRv4_mobile_rec.yml&quot;,
+      &quot;pretrained&quot;: &quot;weights/en_PP-OCRv4_mobile_rec_pretrained.pdparams&quot;,
+      &quot;epochs&quot;: 30,
+      &quot;batch&quot;: 16,
+      &quot;learning_rate&quot;: 0.0005,
+      &quot;max_text_length&quot;: 100,
+      &quot;image_shape&quot;: [
+        3,
+        48,
+        320
+      ],
+      &quot;workers&quot;: 0
+    },
+    &quot;inference&quot;: {
+      &quot;confidence&quot;: 0.25,
+      &quot;evaluation_confidence&quot;: 0.001,
+      &quot;nms_iou&quot;: 0.7,
+      &quot;match_iou&quot;: 0.5,
+      &quot;max_detections&quot;: 300,
+      &quot;cpu_threads&quot;: 4,
+      &quot;warmup_runs&quot;: 3,
+      &quot;timed_runs&quot;: 5
+    },
+    &quot;benchmark_target&quot;: {
+      &quot;hardware_id&quot;: &quot;C-demo-cpu4&quot;,
+      &quot;owner&quot;: &quot;C&quot;,
+      &quot;os&quot;: &quot;Windows 11 (10.0.26200)&quot;,
+      &quot;cpu&quot;: &quot;AMD Ryzen 7 H 255, 8 cores / 16 threads&quot;,
+      &quot;detector_device&quot;: &quot;cpu&quot;,
+      &quot;ocr_device&quot;: &quot;cpu&quot;,
+      &quot;cpu_threads&quot;: 4,
+      &quot;python&quot;: &quot;3.11.18&quot;,
+      &quot;torch&quot;: &quot;2.6.0+cpu&quot;,
+      &quot;torchvision&quot;: &quot;0.21.0+cpu&quot;,
+      &quot;timing_scope&quot;: &quot;local full pipeline; no model load or HTTP; 3 warmups; 5 runs per fixed validation image&quot;,
+      &quot;target_quality_replay_required&quot;: true
+    },
+    &quot;configuration_record&quot;: {
+      &quot;plan_version&quot;: &quot;B-R0-v1&quot;,
+      &quot;selected_by&quot;: &quot;member_B&quot;,
+      &quot;basis&quot;: &quot;User-assigned B training work; published technical proposal fixed before formal R0&quot;,
+      &quot;team_signature_claim&quot;: false,
+      &quot;attribution&quot;: &quot;No personal names or approvals fabricated&quot;
+    }
+  },
+  &quot;training_config_sha256&quot;: &quot;97ce941c4819c27aefc1ad058c1ceed1d58fb562169d8a81ca065fe72b123eef&quot;,
+  &quot;initial_weights&quot;: {
+    &quot;detector&quot;: &quot;0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1&quot;,
+    &quot;ocr&quot;: &quot;d44bb3a571b719cfd8ac2949ecc8a5777107ced0a00b98808ab5112b74ee8a46&quot;
+  },
+  &quot;source_revision&quot;: &quot;7f0115a4b758a71d6473b8d085751692da2fef98&quot;,
+  &quot;label_schema_version&quot;: &quot;text_line-v1&quot;,
+  &quot;base_dataset_version&quot;: &quot;ds-r0-v1&quot;,
+  &quot;locked_test_sha256&quot;: &quot;b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27&quot;,
+  &quot;validation_sha256&quot;: &quot;af77d14f4ec71145add54cfa4ee69d1471bfc382aad30e45c6134bf792c74b11&quot;,
+  &quot;validation&quot;: [
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0703&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0703&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;3d81d71732150be1883da994958189348d81b9090fae362c1239ff0f3385dca1&quot;,
+      &quot;annotation_sha256&quot;: &quot;2f9d8e4af41d8079023aa7b9605212cadbefaff6cf553f00458acaedce666356&quot;
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0000&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0000&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;a36cd6a022b3ddce17c8bc9639c9cc19fbede010ea89c3357a8c8c81a06939eb&quot;,
+      &quot;annotation_sha256&quot;: &quot;c369401dc32d8bbe7888c59274615020e3e92d89860e2d027fdef8470fffc6ed&quot;
+ 
+[中间输出省略；完整原始输出见 output.log]
+7dbd71d60ec49a7ebbe60d8bf94442bf4749721d0658f17848a2a2f1d987&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0247&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0247&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;73f105d3f60bd12726e8f4da1b49b3cefdfa6885fbe9db6c369ab8aedc0c14df&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0562&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0562&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;da9c8b301134565eea633e1188d0a666592a80e2cfa08bda672956dd5d443019&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0324&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0324&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;5c2072a98a709de76ead05e2c63b5f9e6444359ab8db954cbbb0d6705652d03d&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0471&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0471&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;201a601b54b25793bc581964a1bababc91a76adae6ec22144dd1a12e98be2290&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0603&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0603&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;44b395a14930467d2a1dd37dfda3c0ee08996c625b2b96dd8c2be9997d410f4a&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0595&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0595&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;825c888d0b2356517897c722273ad85c29b7c27ed80d293dfe98903267d67f8f&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0509&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0509&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;426daee57656fcd6420c3ce2f4d054fb1d0fc0021e78bed97a76f73b1592f04d&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0660&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0660&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;7b1717839f4fe7b0f88d0be3a66f998373a3b38b7711f4958e0ceaf1fbb3a695&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0557&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0557&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;02454f62cfda1ae6d9f195d1fc9375abed998e1166a9455e0297db38192b6511&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0692&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0692&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;72dad67ead0aa618d3d94cbe43c43af348f038a41bc96a4fc9f2df2bff545c42&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0501&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0501&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;8fda5261d036449b91156dff8afd10012fcfe97d91c24025b709c854c835e9bd&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0599&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0599&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;fafa7ec015fda8cba0fd28cb839606f165f832aee0d709f55733b003a51c47dc&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0195&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0195&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;84475c0f32440f0e369e111fa0c8808e230bdaa4020ccd76bfbabb9179b81ee7&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0464&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0464&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;3d3956ee849b9bc1086ad1bf0c6e1b637415f5c9756821ae8e6a05dd7749243d&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0461&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0461&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;c741e8d06381e161603152a6652cf04048d7ffbd2af1cdf1c09e04c526d898a4&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0728&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0728&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;38611c98caf0c684180fc00510eea4ffd8fcfcb52ca5bffb88f40817c0442148&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0579&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0579&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;ec7df13df95768ba0acac93b64456fd9eb11d54d82b73fade45e953a50148fb1&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0476&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0476&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;6214bf97616c88dcfd36a232c4fe73907c0826297b52e2b967d7eced91f5b22b&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0060&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0060&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;1a091c3da858f283e92409cdff13cfec01a3e319e8ca54d9d6aa653c8866c31b&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0182&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0182&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;8c6fb303691abc03f16c56eb5488bf09fcb4a728a25216aea7356fdc8e54bc05&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0030&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0030&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;b41e7422a0b56dc4ff35fe68826da3fde5e0cdbd396b3a726d47dc93eff01ffc&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0506&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0506&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;0cadf3910f5c91ec172b66d0bac345afc31dd3f088fae79f4bdab594f0c51786&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0424&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0424&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;f2a326be82aeecff3540760ac8bc7483d2f5ddae104f105606ff35f00858bf58&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0205&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0205&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;85c5a076fe86641776e08ef57d82d335b73eb2c24dba9a36e51094008afe6076&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0650&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0650&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;f70f48df83bf6e40b074b20e3b963abcd472964f5444a3080735f8202982533a&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0574&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0574&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;4d158d7bf6fb951d9c24816020368ca3306bbc45ee46a9309a2af74445dabe4e&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0661&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0661&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;2dee05d99a3e51ebacee79f996ae78084c068a0905bfc491727fd29ef56c2de5&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0483&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0483&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;990ee0c8421eb8cc516a45970bd0c20bd9436686f387781f6709c6441a883f97&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0493&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0493&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;4e3aa8fe745f5bb78ed23ad7690edb6762a0fae9ceca49a5b2b6ef4377ed5854&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0147&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0147&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;42739a41ddf693ed71b15dd2c3680053eed7b424c6c1cdebfa52ac8ee11c9569&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0121&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0121&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;a518cde0c7a1863ff6df3bbce1b6c8f535e655a8ad818760450f7f86edc3c9d1&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0308&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0308&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;07f4fd0c7b06d2177bf2d79c842c5e6fb316f72c0e42eabdfa542abde206124c&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0058&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0058&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;1b33fb5d38247bba78c081bb89e85fab8a10e4f84531a63de8517478e7742110&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0634&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0634&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;b8cb8f90082587c6d8121d095a3d6b193be714dc965cfee615fb95856a6d6e7d&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0271&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0271&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;edf6d39802b63c0a0c38d9544a9a0dc635ef24af74da7ac7b4742e83951498eb&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0695&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0695&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;9e99d761d42a03c7c6592e1c666e3cb5ed840cfe9746c113c3974dc6f43f2461&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0795&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0795&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;18d8688c3073c897cefb884affe903c37ffd63a9e792aa18b7e82f1dbaee16a9&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0540&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0540&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;03d659cf8bb1101bb6b391e2f8233ef38a668813b36037c2dd6eda2a0232bf86&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0503&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0503&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;781eafcff58d0c72be1ef27d267b8e0453af5affa877fdcdcf90682f049609ef&quot;,
+      &quot;annotation_sha256&quot;: null
+    },
+    {
+      &quot;sample_id&quot;: &quot;cord_train_0783&quot;,
+      &quot;group_id&quot;: &quot;receipt-cord_train_0783&quot;,
+      &quot;source&quot;: &quot;naver-clova-ix/cord-v2&quot;,
+      &quot;original_split&quot;: &quot;train&quot;,
+      &quot;image_sha256&quot;: &quot;58ef9f49bd9cc8a81e582aadffabf9c933ba513a48aa4e1f4ba4643b51ecb6f8&quot;,
+      &quot;annotation_sha256&quot;: null
+    }
+  ],
+  &quot;code_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;code_dirty&quot;: false,
+  &quot;protocol_sha256&quot;: &quot;27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>这是技术配置冻结，不等于模型已训练或质量已过线；最终部署计时和质量仍需C机器复验，测试内容继续隔离。</div>
+<div class="meta">原始日志：output.log · SHA256：1af37b73909246bd55827426b5d0a8a0eacc80219edee56ec1cd296e45f283ed</div></div></html>

@@ -1,0 +1,34 @@
+{
+  "checked_at": "2026-12-26T05:07:27.272061+00:00",
+  "source_filename": "a_timing_log_template_v2(1).csv",
+  "source_sha256": "bdd57268ac45256799c8c7f1df9e297a12ace03dbb729b9d7fb1bff8f3d6d13b",
+  "bytes": 165,
+  "retained_path": "docs/templates/a_timing_log_template_v2.csv",
+  "byte_identical_copy": true,
+  "columns": [
+    "sample_id",
+    "task_id",
+    "branch_round",
+    "operator_code",
+    "start_time",
+    "end_time",
+    "pause_start_time",
+    "pause_end_time",
+    "effective_manual_seconds",
+    "model_wait_seconds",
+    "load_idle_seconds",
+    "notes"
+  ],
+  "columns_match_agreed_contract": true,
+  "data_row_count": 0,
+  "prospective_template_accepted": true,
+  "historical_RD1_manual_seconds": null,
+  "historical_LS_lead_time_is_manual_seconds": false,
+  "efficiency_claim_supported": false,
+  "notes": [
+    "Record future actual operations, never backfill RD1 timings.",
+    "Use timezone-aware timestamps. Preserve each pause/resume pair in notes or a linked raw log when multiple pauses occur.",
+    "Avoid overlap between effective manual time, model wait, and load/idle; unrecorded durations stay unknown.",
+    "Operator code is sufficient; no real-name signature is required."
+  ]
+}

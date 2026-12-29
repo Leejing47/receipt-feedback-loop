@@ -1,0 +1,73 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>本机D盘GPU版OCR十批次短训练</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#b35c16;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 1</span></div><h1>本机D盘GPU版OCR十批次短训练</h1>
+<div class="meta">开始 UTC：2026-12-26T06:49:42.875418+00:00<br>结束 UTC：2026-12-26T06:49:50.668610+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>使用共同OCR初始权重与160条训练裁图，实际运行单轮10批次GPU训练，记录损失、批次耗时和退出码。</div><div><strong>执行命令：</strong><code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -File scripts/with_d_runtime.ps1 -Python D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Scripts\python.exe -PythonArguments D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\run_ocr_smoke.py</code></div>
+<pre>{
+  &quot;started_at&quot;: &quot;2026-12-26T06:49:43.132269+00:00&quot;,
+  &quot;finished_at&quot;: &quot;2026-12-26T06:49:50.644014+00:00&quot;,
+  &quot;exit_code&quot;: 0,
+  &quot;wall_seconds&quot;: 7.512,
+  &quot;training_images_used&quot;: null,
+  &quot;training_crops_in_subset&quot;: 160,
+  &quot;planned_batches&quot;: 10,
+  &quot;steps&quot;: [
+    {
+      &quot;step&quot;: 1,
+      &quot;loss&quot;: 2.350383,
+      &quot;batch_seconds&quot;: 0.89842
+    },
+    {
+      &quot;step&quot;: 2,
+      &quot;loss&quot;: 2.766708,
+      &quot;batch_seconds&quot;: 0.30718
+    },
+    {
+      &quot;step&quot;: 3,
+      &quot;loss&quot;: 2.350383,
+      &quot;batch_seconds&quot;: 0.29654
+    },
+    {
+      &quot;step&quot;: 4,
+      &quot;loss&quot;: 2.484518,
+      &quot;batch_seconds&quot;: 0.26249
+    },
+    {
+      &quot;step&quot;: 5,
+      &quot;loss&quot;: 2.595431,
+      &quot;batch_seconds&quot;: 0.26123
+    },
+    {
+      &quot;step&quot;: 6,
+      &quot;loss&quot;: 2.607042,
+      &quot;batch_seconds&quot;: 0.26012
+    },
+    {
+      &quot;step&quot;: 7,
+      &quot;loss&quot;: 2.618652,
+      &quot;batch_seconds&quot;: 0.2438
+    },
+    {
+      &quot;step&quot;: 8,
+      &quot;loss&quot;: 2.607042,
+      &quot;batch_seconds&quot;: 0.25086
+    },
+    {
+      &quot;step&quot;: 9,
+      &quot;loss&quot;: 2.595431,
+      &quot;batch_seconds&quot;: 0.25536
+    }
+  ],
+  &quot;finite_losses&quot;: true,
+  &quot;status&quot;: &quot;failed&quot;,
+  &quot;pilot_only&quot;: true,
+  &quot;formal_training_modified&quot;: false,
+  &quot;comparison_note&quot;: &quot;Exploratory GPU pilot on 160 training crops, one epoch; current CPU job runs concurrently, not a controlled speedup benchmark. No final quality claim.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>独立短试验不构成正式R0或RD1；CPU任务同时运行，不能把观察到的速度差直接当严格同条件加速倍数或最终精度。</div>
+<div class="meta">原始日志：output.log · SHA256：54368155881d8ec7b886890e880dcbdd8755477cf4c8dd2603aa9cc8d3a777fb</div></div></html>

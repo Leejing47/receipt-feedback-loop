@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>C原始事件与幂等修复复验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>C原始事件与幂等修复复验</h1>
+<div class="meta">开始 UTC：2026-12-25T03:44:22.763008+00:00<br>结束 UTC：2026-12-25T03:44:23.137603+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对C回传样例SHA256，在独立SQLite验证key1/key2/key2为2报告1重试、原始事件及过滤，并用隔离合成上下文确认22事件使cand_20按2票排第一。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe scripts/check_c_feedback_fix.py --storage .cache/c-review/04fcfd6f8a6f8458e34843a4931d990ba137ace1/storage.py --sample .cache/c-review/04fcfd6f8a6f8458e34843a4931d990ba137ace1/export-original.jsonl --out outputs/c_handoff/c-fix-acceptance-04fcfd6-v1</code></div>
+<pre>{
+  &quot;status&quot;: &quot;passed&quot;,
+  &quot;scope&quot;: &quot;isolated synthetic contract verification; not formal feedback&quot;,
+  &quot;reviewed_c_fix_commit&quot;: &quot;04fcfd6f8a6f8458e34843a4931d990ba137ace1&quot;,
+  &quot;original_export_sha256&quot;: &quot;032c86f3584d1ce7603d3d6f7a062238b9b58a6c995c6b6f6ba6fcc52af9ed7c&quot;,
+  &quot;original_mock_export_unchanged&quot;: true,
+  &quot;original_mock_export_rejected_for_formal_FB&quot;: true,
+  &quot;sample_raw_events&quot;: 22,
+  &quot;sample_distinct_images&quot;: 21,
+  &quot;synthetic_rank_first&quot;: &quot;cand_20&quot;,
+  &quot;independent_events_for_first&quot;: 2,
+  &quot;merged_retry&quot;: {
+    &quot;report_count&quot;: 2,
+    &quot;duplicate_count&quot;: 1,
+    &quot;raw_events&quot;: 2,
+    &quot;duplicate&quot;: true
+  },
+  &quot;correct_version_protocol_and_official_filters_passed&quot;: true,
+  &quot;conflict_event_trace_passed&quot;: true,
+  &quot;B_reader_requires_report_count&quot;: false,
+  &quot;limitation&quot;: &quot;Storage methods and original returned JSONL tested; this does not claim a rerun of C&#x27;s nine HTTP service tests or create a real protocol.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>原Mock样例保持不变且被正式FB读取器拒绝；合成身份替换仅用于软件契约测试，不入实验。未宣称重跑C的9项HTTP测试、未改C分支、未读取测试真值。</div>
+<div class="meta">原始日志：output.log · SHA256：e4cd84b114b2877bb8ff6e29c1b3d523b433ad64bd4c132d824cdcb7cda82ba3</div></div></html>

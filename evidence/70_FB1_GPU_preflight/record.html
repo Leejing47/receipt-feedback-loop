@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>FB1冻结源码GPU训练预检</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>FB1冻结源码GPU训练预检</h1>
+<div class="meta">开始 UTC：2026-12-26T17:41:50.913684+00:00<br>结束 UTC：2026-12-26T17:42:16.058553+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际准备FB1双网络输入，检查共同初始权重、冻结FB1选样链和所有可读行字典、长度兼容性。</div><div><strong>执行命令：</strong><code>C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -File scripts/with_d_runtime.ps1 -Python D:\receipt-feedback-loop-runtime\gpu-ocr-pilot\venv\Scripts\python.exe -PythonArguments D:\receipt-feedback-loop-runtime\formal-gpu-v1\jobs\FB1\preflight.py</code></div>
+<pre>{&quot;event&quot;: &quot;prepared&quot;, &quot;model_version&quot;: &quot;FB1&quot;, &quot;train_images&quot;: 44, &quot;train_crops&quot;: 735, &quot;validation_crops&quot;: 157, &quot;code_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;}
+</pre><div class="note"><strong>适用范围：</strong>仅预检，不是正式训练完成或精度结果；最终标注采用A已确认内容，不用C纠错直接替换标签。</div>
+<div class="meta">原始日志：output.log · SHA256：abb5e465c9e24ab0304626cecbc5579fdec409f8a49fde9e861921644be05104</div></div></html>

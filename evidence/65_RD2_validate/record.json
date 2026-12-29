@@ -1,0 +1,20 @@
+{
+  "title": "RD2正式快照数据验收",
+  "meaning": "实际运行receipt_b validate核对64训练、6固定验证、80无真值候选以及快照和测试锁身份。",
+  "limitation": "机器验收不等于全量人工逐字认证；人工耗时未知保留，不接收锁定测试内容。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    "-m",
+    "receipt_b",
+    "validate",
+    "--snapshot",
+    "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\data\\snapshots\\ds-rd2-v1\\snapshot.json"
+  ],
+  "started_at": "2026-12-26T16:38:43.174772+00:00",
+  "finished_at": "2026-12-26T16:38:44.181009+00:00",
+  "exit_code": 0,
+  "log_sha256": "2306adcf323717ce1e5ff418afd52f7d07368fbd40ccbcbaf011a35cae57c392",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "19621d4f83a8d222f2050f10aa965f64c68301c1dc378117ca4248a60e1aaaba",
+  "captured_at": "2026-12-26T16:38:44.751248+00:00"
+}

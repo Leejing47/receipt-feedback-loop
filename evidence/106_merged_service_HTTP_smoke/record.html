@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>整合版服务实际HTTP启动检查</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>整合版服务实际HTTP启动检查</h1>
+<div class="meta">开始 UTC：2026-12-29T09:21:51.496037+00:00<br>结束 UTC：2026-12-29T09:21:53.746050+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际启动合并后的uvicorn服务，核对网页、健康、配置、队列、合成图片上传预测及图片回读均返回200，测试后关闭临时服务进程。</div><div><strong>执行命令：</strong><code>D:\receipt-feedback-loop-runtime\integration\venv-abc-20261229\Scripts\python.exe C:\Users\李唐熹\Desktop\作业\人工智能实训\大作业\小票\.cache\smoke_merged_http.py</code></div>
+<pre>{
+  &quot;mode&quot;: &quot;local Mock HTTP smoke only; not real OCR or C target validation&quot;,
+  &quot;page_status&quot;: 200,
+  &quot;health_status&quot;: 200,
+  &quot;public_config_status&quot;: 200,
+  &quot;queue_status&quot;: 200,
+  &quot;synthetic_upload_predict_status&quot;: 200,
+  &quot;saved_image_readback_status&quot;: 200,
+  &quot;active_model&quot;: &quot;R0-mock&quot;,
+  &quot;ready&quot;: true,
+  &quot;receipt_b_source&quot;: &quot;D:\\receipt-feedback-loop-runtime\\integration\\merge-abc-20261229\\receipt_b\\__init__.py&quot;,
+  &quot;service_source&quot;: &quot;D:\\receipt-feedback-loop-runtime\\integration\\merge-abc-20261229\\service\\__init__.py&quot;,
+  &quot;external_Label_Studio_requests_sent&quot;: false,
+  &quot;raw_user_images_used&quot;: false
+}
+{&quot;temporary_HTTP_processes_stopped&quot;: true, &quot;server_left_running&quot;: false}
+</pre><div class="note"><strong>适用范围：</strong>默认R0-mock与合成图片仅验证统一启动和API连通，不是真实OCR成绩，不向Label Studio发请求，不代表C实机复评或生产准入通过。</div>
+<div class="meta">原始日志：output.log · SHA256：31316b8f5eb2a8aff5cfe144f6cdf61413a0424042095f6cc6cac43bdf9d1e24</div></div></html>

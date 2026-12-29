@@ -1,0 +1,16 @@
+{
+  "title": "A 协议核对回复与选样口径复验",
+  "meaning": "核对当前真实协议、冻结源码和口径清单，并用合成测试验证跨组可重叠、组内不重复和分支历史隔离。",
+  "limitation": "选样测试仅用合成夹具，不是真实 FB 反馈或模型效果成绩；本次不改写协议和正在运行的训练。",
+  "command": [
+    ".venv-b\\Scripts\\python.exe",
+    ".cache/verify_a_protocol_reply.py"
+  ],
+  "started_at": "2026-12-25T10:11:42.137418+00:00",
+  "finished_at": "2026-12-25T10:11:42.215930+00:00",
+  "exit_code": 1,
+  "log_sha256": "0fb3554ec71eb0b5143cb39c7010fb6db400236d1336c3c8c040a35b90d4a2dc",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "249a9fac0a32b0d206424ec7fd8ce2aca11b6bae81a31da48bc701268ab766a1",
+  "captured_at": "2026-12-25T10:11:42.775100+00:00"
+}

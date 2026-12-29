@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>最后一轮FB3快照完整性与父链验收</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>最后一轮FB3快照完整性与父链验收</h1>
+<div class="meta">开始 UTC：2026-12-28T11:51:00.240961+00:00<br>结束 UTC：2026-12-28T11:51:08.841557+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>实际核对预期ZIP摘要、242文件、旧70份标注字节、20张冻结名单和A最终复核证据。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/accept_FB3_snapshot.py D:\李唐熹\xwechat_files\wxid_09bfj01azo5w22_e2ba\msg\file\2026-12\ds-fb3-v1.zip</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-28T11:51:08.600032+00:00&quot;,
+  &quot;status&quot;: &quot;integrity_and_frozen_lineage_passed&quot;,
+  &quot;A_source_commit&quot;: &quot;8aab1b13cfe997978ed8d1128ef84d12bea5abb9&quot;,
+  &quot;dataset_version&quot;: &quot;ds-fb3-v1&quot;,
+  &quot;parent_version&quot;: &quot;ds-fb2-v1&quot;,
+  &quot;archive&quot;: &quot;D:\\receipt-feedback-loop-runtime\\ds-fb3-v1.zip&quot;,
+  &quot;archive_bytes&quot;: 320731555,
+  &quot;archive_sha256&quot;: &quot;ca238eb68f22106608a3d851ad9955661fa0be3c2b64c34786547ad33b094138&quot;,
+  &quot;zip_crc_verified&quot;: true,
+  &quot;exact_manifest_file_count&quot;: 242,
+  &quot;snapshot_sha256&quot;: &quot;8b8c77caed7d5085b2c8d784840a7867df05013162f2a1c5c10ac04ecbfde145&quot;,
+  &quot;samples_sha256&quot;: &quot;2180fde69334b7d1b2323fc0d34dd28895220227a2c04ed638dbe91d3b4e78df&quot;,
+  &quot;counts&quot;: {
+    &quot;train&quot;: 84,
+    &quot;val&quot;: 6,
+    &quot;pool&quot;: 60
+  },
+  &quot;all_150_image_identities_unchanged&quot;: true,
+  &quot;old_70_annotations_bytes_unchanged&quot;: true,
+  &quot;new_20_stats&quot;: {
+    &quot;boxes&quot;: 417,
+    &quot;legible&quot;: 407,
+    &quot;unreadable&quot;: 10
+  },
+  &quot;new_20_amounts_non_null&quot;: true,
+  &quot;A_confirmed_previously_flagged_amounts&quot;: {
+    &quot;cord_train_0544&quot;: &quot;196000&quot;,
+    &quot;cord_train_0695&quot;: &quot;20000&quot;,
+    &quot;cord_train_0147&quot;: &quot;17000&quot;,
+    &quot;cord_train_0295&quot;: &quot;20000&quot;
+  },
+  &quot;rd3_overlap_count&quot;: 12,
+  &quot;rd3_overlap_ids&quot;: [
+    &quot;cord_train_0147&quot;,
+    &quot;cord_train_0295&quot;,
+    &quot;cord_train_0304&quot;,
+    &quot;cord_train_0324&quot;,
+    &quot;cord_train_0416&quot;,
+    &quot;cord_train_0509&quot;,
+    &quot;cord_train_0514&quot;,
+    &quot;cord_train_0544&quot;,
+    &quot;cord_train_0555&quot;,
+    &quot;cord_train_0650&quot;,
+    &quot;cord_train_0671&quot;,
+    &quot;cord_train_0779&quot;
+  ],
+  &quot;A_task_mapping_count&quot;: 20,
+  &quot;visual_text_accuracy_certified&quot;: false,
+  &quot;actual_manual_seconds&quot;: null,
+  &quot;A_0321_confirmed_transcription_preserved_without_B_edits&quot;: true,
+  &quot;A_0777_ambiguous_marks_disclosure_preserved&quot;: true,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;locked_test_sha256&quot;: &quot;b76ccb8cdb0d44917a3397088d5aa26ecff36b6195120f5eeff7efb8a31d5c27&quot;,
+  &quot;test_content_opened&quot;: false,
+  &quot;training_started_by_this_check&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>保留A的0321文字、0777模糊框及未全量逐字复读披露；不修改标签或放宽协议，尚未开训。</div>
+<div class="meta">原始日志：output.log · SHA256：4b430a61fb491f27b1b738ac4514092ee9e31b2dc1af1e4c74c07d190cdc5a94</div></div></html>

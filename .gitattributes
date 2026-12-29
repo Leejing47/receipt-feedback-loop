@@ -8,3 +8,13 @@
 *.sh text eol=lf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
+# Preserve evidence bytes, including original whitespace and line endings.
+evidence/**/output.log -text -diff
+evidence/**/record.html -text -diff
+evidence/**/rendered-page.html -text -diff
+# Retain the received timing template byte-for-byte for its recorded SHA256.
+docs/templates/a_timing_log_template_v2.csv -text
+# Preserve original final-test result bytes for their recorded SHA256 values.
+artifacts/local-gpu-v1/seven-model-final-test/test-quality-ledger.csv -text -diff
+artifacts/local-gpu-v1/seven-model-final-test/completion-summary.json -text
+artifacts/local-gpu-v1/seven-model-final-test/results/**/metrics.json -text

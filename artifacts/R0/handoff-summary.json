@@ -1,0 +1,52 @@
+{
+  "schema_version": "receipt-r0-handoff-v1",
+  "recorded_at": "2026-12-25T11:05:30.732158+00:00",
+  "model_version": "R0",
+  "protocol_sha256": "27f03d85e5948708213c6c66ccaf854860b8ec64422bf0b9e68fb630caf5b4a2",
+  "bundle_sha256": "505529bfae56e8688aaa3504e10d0778574e90ada12ca4cb587504b8064853ef",
+  "code_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "measurement_owner": "B",
+  "deployment_target_authoritative": false,
+  "deployment_admitted": false,
+  "next_action": "C target replay and controlled real-error feedback collection",
+  "training_images": 24,
+  "training_lines": 430,
+  "validation_images": 6,
+  "validation_lines": 157,
+  "backends": {
+    "torch": {
+      "yolo_map50": 0.6019907046342506,
+      "ocr_line_accuracy": 0.9363057324840764,
+      "end_to_end_accuracy": 0.5159235668789809,
+      "total_amount_accuracy": 0.6666666666666666,
+      "ocr_correct_lines": 147,
+      "end_to_end_correct_lines": 81,
+      "correct_total_receipts": 4,
+      "line_denominator": 157,
+      "amount_denominator": 6,
+      "latency_p95_ms": 19607.14963505161,
+      "failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy"
+      ]
+    },
+    "onnx": {
+      "yolo_map50": 0.6019907046342506,
+      "ocr_line_accuracy": 0.9363057324840764,
+      "end_to_end_accuracy": 0.5159235668789809,
+      "total_amount_accuracy": 0.6666666666666666,
+      "ocr_correct_lines": 147,
+      "end_to_end_correct_lines": 81,
+      "correct_total_receipts": 4,
+      "line_denominator": 157,
+      "amount_denominator": 6,
+      "latency_p95_ms": 19696.71455498319,
+      "failed_checks": [
+        "yolo_map50",
+        "end_to_end_accuracy",
+        "total_amount_accuracy"
+      ]
+    }
+  }
+}

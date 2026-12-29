@@ -1,0 +1,16 @@
+{
+  "title": "A计时模板v2字段与原文件核对",
+  "meaning": "实际读取A补充CSV并核对12字段，保留原字节副本及SHA256，确认可用于未来计时。",
+  "limitation": "模板只有表头，不代表已有人工耗时或效率提升；本轮未知人工耗时仍为空。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_a_timing_v2.py"
+  ],
+  "started_at": "2026-12-26T05:07:27.202708+00:00",
+  "finished_at": "2026-12-26T05:07:27.278569+00:00",
+  "exit_code": 0,
+  "log_sha256": "aa0e0fb1dd8906561c6d12fc6883f8289ff31b6c8f2ec6a01131a5d94d0722c6",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "40b32d1cc330a4ef25a80c98e16aa75e972be438bf62da0e7bc371aa8bab64b2",
+  "captured_at": "2026-12-26T05:07:27.826188+00:00"
+}

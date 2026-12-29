@@ -1,0 +1,16 @@
+{
+  "title": "FB1正式GPU开训与RD3提前选样",
+  "meaning": "核对FB1真实工作进程、735训练裁图及冻结源码，并验证RD三轮60图不重复，供A并行准备RD3。",
+  "limitation": "此前仅预检完成，本次才正式开训；FB1未完成、RD3未开训，不把反馈纠错当最终真值，也不把预检冒充训练进度。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_FB1_start_RD3_selection.py"
+  ],
+  "started_at": "2026-12-27T04:37:09.418198+00:00",
+  "finished_at": "2026-12-27T04:37:09.715280+00:00",
+  "exit_code": 0,
+  "log_sha256": "32671cf1b57fbedccb0572954ad0787fd518acec4da410a886483697a43d60ef",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "4d56e09fc8ae0417ead20392b5f2e7d31f44d1a9d9f0f51d89e22ce2166725db",
+  "captured_at": "2026-12-27T04:37:10.277192+00:00"
+}

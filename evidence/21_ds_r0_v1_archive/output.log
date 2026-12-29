@@ -1,0 +1,9 @@
+{
+  "status": "archive_and_all_members_match",
+  "archive_bytes": 320685635,
+  "archive_sha256": "541ff8b165b9a7a372cae4f428375f60f1fa23aaf4ca00f12463d069cf335d36",
+  "expected_sha256_matches": true,
+  "files_compared": 182,
+  "manifest_sha256": "9b15651befb3917073b53d409e1e6502f3a587180e309e495bdb9852876eb532",
+  "scope": "R0 train/val/pool only; no test images, labels, manifest or amount table received/read"
+}

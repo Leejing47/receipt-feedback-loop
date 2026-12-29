@@ -1,0 +1,8 @@
+Actual protocol, source and policy record hashes verified
+Data counts: 24 6 120
+Gates: {"yolo_map50_min": 0.7, "ocr_line_accuracy_min": 0.8, "end_to_end_accuracy_min": 0.6, "total_amount_accuracy_min": 0.8, "latency_p95_ms_max": 20000}
+Cross-branch overlap allowed; within-branch repeats forbidden; no formal FB readiness claim.
+.......                                                                                                [100%]
+7 passed in 4.74s
+Actual training snapshot: {"status": "training", "stage": "ocr", "updated_at": "2026-12-25T10:12:24.315376+00:00", "detector_epochs_completed": 40, "ocr_epoch_current": 26, "ocr_global_step": 660, "elapsed_seconds": 12633.75, "ocr_eta_seconds_estimate": 2851}
+Original frozen protocol bytes unchanged. Tests use synthetic fixtures only.

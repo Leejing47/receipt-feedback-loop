@@ -1,0 +1,19 @@
+{
+  "started_at": "2026-12-26T07:04:13.730042+00:00",
+  "training_and_OCR_export_finished_at": "2026-12-26T07:09:40.572264+00:00",
+  "training_and_OCR_export_seconds": 326.842,
+  "detector_epochs_completed": 40,
+  "ocr_epochs_completed": 30,
+  "bundle_sha256": "ee521eae6f80d47d988beddd42878bbc6c6bb4d9a815fa2da584d897ef6ee71c",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "whole_validation_benchmark_completed_claimed": false,
+  "timing_scope": "Actual R0 prepare + YOLO40 + OCR30 + OCR export; excludes subsequent bundle/ONNX and full validation/benchmark.",
+  "GPU_RD1_training_minutes_estimate": [
+    8,
+    15
+  ],
+  "GPU_RD1_total_turnaround_minutes_estimate": [
+    30,
+    60
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>GPU版FB1正式选样冻结与A交付包核验</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>GPU版FB1正式选样冻结与A交付包核验</h1>
+<div class="meta">开始 UTC：2026-12-26T15:28:11.549030+00:00<br>结束 UTC：2026-12-26T15:28:11.804523+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>用冻结源码完成20张FB1选样，核对选择历史、唯一性及A私有交付包摘要，确认进入A真值复核阶段。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_fb1_freeze.py</code></div>
+<pre>{
+  &quot;FB1_selection_frozen&quot;: true,
+  &quot;frozen_selection_sha256&quot;: &quot;5f4484114614016e6665faca915f1e6b50e14afc52f1bbaa8fea97de8a427f05&quot;,
+  &quot;selected_images&quot;: 20,
+  &quot;error_types&quot;: {
+    &quot;total_amount&quot;: 9,
+    &quot;wrong_text&quot;: 11
+  },
+  &quot;independent_events_each_image&quot;: 1,
+  &quot;same_FB_branch_duplicates&quot;: 0,
+  &quot;RD_branch_overlap_allowed&quot;: true,
+  &quot;A_private_handoff_bytes&quot;: 40466,
+  &quot;A_private_handoff_sha256_verified&quot;: true,
+  &quot;A_snapshot_needed&quot;: {
+    &quot;train&quot;: 44,
+    &quot;val&quot;: 6,
+    &quot;pool&quot;: 100,
+    &quot;parent&quot;: &quot;ds-r0-v1&quot;
+  },
+  &quot;FB1_training_started&quot;: false,
+  &quot;C_target_admitted&quot;: false,
+  &quot;raw_JSONL_files_published_to_Git&quot;: false,
+  &quot;next_action&quot;: &quot;User forwards A private package and frozen list; A reviews and returns ds-fb1-v1, B validates then starts local GPU training.&quot;
+}
+</pre><div class="note"><strong>适用范围：</strong>反馈不是最终标注，尚无ds-fb1-v1快照，FB1未开训；原始事件和预测留在D盘私有包，不上传Git；C目标机仍未准入。</div>
+<div class="meta">原始日志：output.log · SHA256：bf565cd53ca24a769c87d531121ba6ca1a8dc070f74f09679d93191f45b8773c</div></div></html>
