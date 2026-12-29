@@ -1,0 +1,16 @@
+{
+  "title": "关机后记录核验与最终测试恢复预检",
+  "meaning": "核对R0和FB1完整结果、100图预测及1325条裁图预测和摘要，保留中断FB2日志；重新核验七份模型、冻结源码、测试清单及方案，准备从FB2恢复。",
+  "limitation": "本记录仅证明已完成2个模型的磁盘记录和恢复预检；未重训或重跑已完成模型，尚未启动恢复队列，不代表七模型最终测试完成。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/prepare_final_test_recovery.py"
+  ],
+  "started_at": "2026-12-28T17:04:50.401432+00:00",
+  "finished_at": "2026-12-28T17:04:53.121323+00:00",
+  "exit_code": 0,
+  "log_sha256": "36db5517e9d8cde1d3425701df8b47b79950969ac41a703069ac64162212d854",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "7081a8d884fea33cd34e432436cfb7aa42919eb355d28230530c4da9491d557a",
+  "captured_at": "2026-12-28T17:04:54.026281+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "diagnostic": "original launcher failed before evaluation; corrected launcher uses ASCII D paths",
+  "original_error_marker": "CommandNotFoundException",
+  "failed_launcher_stderr_sha256": "37c8d06fe29e07117685f23d56876592a91b3d66bad1da5741b9bea66553a2ee",
+  "failed_launcher_log_retained": true,
+  "retry_launcher_contains_only_ASCII": true,
+  "runtime_wrapper_copy_byte_identical": true,
+  "queue_claimed_only_after_retry": true,
+  "current_status": "evaluating",
+  "current_model": "FB2",
+  "completed_models_preserved": [
+    "R0",
+    "FB1"
+  ],
+  "frozen_evaluator_or_model_changes": false
+}

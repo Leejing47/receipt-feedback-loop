@@ -1,0 +1,16 @@
+{
+  "title": "恢复启动器路径故障与修复核对",
+  "meaning": "保留首次中文路径启动失败日志，核对该故障发生于评估启动前；修复后的D盘ASCII启动器和原缓存配置脚本一致，队列仅在修复后启动。",
+  "limitation": "这是读取保留日志和实际状态的诊断记录，不是重演失败，也不是模型指标；不改冻结评估源码、模型、真值或阈值。",
+  "command": [
+    ".\\.venv-b\\Scripts\\python.exe",
+    ".cache/check_recovery_launcher_fix.py"
+  ],
+  "started_at": "2026-12-29T01:08:10.060020+00:00",
+  "finished_at": "2026-12-29T01:08:10.142019+00:00",
+  "exit_code": 0,
+  "log_sha256": "843661ea44a7895516fda32b04294932a087a899720d9281ecbc27d5782cee96",
+  "capture_type": "headless_browser_screenshot_of_actual_command_record",
+  "screenshot_sha256": "f5185653a8786d5e93c7b0a8cdc991feef379404179beb294340ff3af4090c0b",
+  "captured_at": "2026-12-29T01:08:10.698266+00:00"
+}

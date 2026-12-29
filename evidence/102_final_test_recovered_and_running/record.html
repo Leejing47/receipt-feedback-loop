@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>最终测试恢复队列已实际运行</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>最终测试恢复队列已实际运行</h1>
+<div class="meta">开始 UTC：2026-12-29T01:08:24.297685+00:00<br>结束 UTC：2026-12-29T01:08:24.417384+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>核对恢复队列、FB2真实Python工作进程、原Torch/CPU4参数和D盘缓存，复核R0/FB1六个结果文件摘要未变；后续自动依次FB3、RD1、RD2、RD3。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_final_test_recovery_start.py</code></div>
+<pre>{
+  &quot;checked_at&quot;: &quot;2026-12-29T01:08:24.406385+00:00&quot;,
+  &quot;status&quot;: &quot;evaluating&quot;,
+  &quot;recovery_started_at&quot;: &quot;2026-12-29T01:06:42.367057+00:00&quot;,
+  &quot;current_model_started_at&quot;: &quot;2026-12-29T01:06:42.368057+00:00&quot;,
+  &quot;models_completed_and_preserved&quot;: [
+    &quot;R0&quot;,
+    &quot;FB1&quot;
+  ],
+  &quot;remaining_models&quot;: [
+    &quot;FB2&quot;,
+    &quot;FB3&quot;,
+    &quot;RD1&quot;,
+    &quot;RD2&quot;,
+    &quot;RD3&quot;
+  ],
+  &quot;supervisor_pid&quot;: 11444,
+  &quot;worker_launcher_pid&quot;: 14976,
+  &quot;actual_python_worker_pids&quot;: [
+    35848
+  ],
+  &quot;actual_worker_cpu_seconds&quot;: [
+    327.8
+  ],
+  &quot;actual_worker_rss_MB&quot;: [
+    1003.8
+  ],
+  &quot;current_model&quot;: &quot;FB2&quot;,
+  &quot;backend&quot;: &quot;torch&quot;,
+  &quot;detector_device&quot;: &quot;cpu&quot;,
+  &quot;ocr_device&quot;: &quot;cpu&quot;,
+  &quot;cpu_threads&quot;: 4,
+  &quot;test_images_per_model&quot;: 100,
+  &quot;legible_lines&quot;: 1325,
+  &quot;known_amount_truths&quot;: 94,
+  &quot;preserved_result_file_hashes_verified&quot;: true,
+  &quot;parameters_identical_except_interrupted_output_path&quot;: true,
+  &quot;temporary_and_cache_directories_on_D&quot;: true,
+  &quot;system_idle_sleep_prevention&quot;: true,
+  &quot;source_commit&quot;: &quot;3fea6f2b2d9912393592a85dad5944c77d6b8d25&quot;,
+  &quot;protocol_sha256&quot;: &quot;35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff&quot;,
+  &quot;final_lock_sha256&quot;: &quot;d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d&quot;,
+  &quot;recovery_manifest&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\final-test\\recoveries\\20261228T170451Z\\recovery.json&quot;,
+  &quot;queue_status_file&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\final-test\\status.json&quot;,
+  &quot;FB2_recovery_output&quot;: &quot;D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\final-test\\locked-test-v1\\FB2\\torch-recovery-20261228T170451Z&quot;,
+  &quot;raw_test_content_uploaded&quot;: false,
+  &quot;all_seven_final_tests_completed&quot;: false,
+  &quot;deployment_admission_claimed&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>仅表示已完成2/7并恢复FB2评估，不表示全部最终测试、C目标机验收或正式准入已完成；中断前FB2进度未保存，重新评估该模型。</div>
+<div class="meta">原始日志：output.log · SHA256：cdefe5005c91f3dd422f0390322f11e71c70e9db21209db9757c4147f7a32ccc</div></div></html>

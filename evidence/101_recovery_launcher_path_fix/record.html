@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>恢复启动器路径故障与修复核对</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:38px 48px;background:#eef2f7;color:#18263b;font:17px/1.55 'Microsoft YaHei',sans-serif}
+.card{background:white;border:1px solid #d4dce7;border-radius:16px;padding:28px 32px}h1{margin:8px 0 18px;font-size:28px}
+.label{color:#426793;font-weight:bold;font-size:14px;letter-spacing:1px}.status{float:right;color:#14754a;font-weight:bold}
+.meta{color:#526078;font-size:14px}.meaning{padding:13px 16px;background:#edf5ff;border-radius:8px;margin:18px 0}
+code{overflow-wrap:anywhere}pre{white-space:pre-wrap;word-break:break-word;background:#132238;color:#e4eefb;padding:22px;border-radius:10px;font:14px/1.5 Consolas,'Microsoft YaHei',monospace}
+.note{border-left:4px solid #c38a2d;padding:10px 14px;background:#fff8e8;margin-top:18px}</style>
+<div class="card"><div class="label">成员 B · 实际命令运行记录 <span class="status">EXIT 0</span></div><h1>恢复启动器路径故障与修复核对</h1>
+<div class="meta">开始 UTC：2026-12-29T01:08:10.060020+00:00<br>结束 UTC：2026-12-29T01:08:10.142019+00:00<br>截图类型：真实输出记录页面的浏览器截图</div>
+<div class="meaning"><strong>本图含义：</strong>保留首次中文路径启动失败日志，核对该故障发生于评估启动前；修复后的D盘ASCII启动器和原缓存配置脚本一致，队列仅在修复后启动。</div><div><strong>执行命令：</strong><code>.\.venv-b\Scripts\python.exe .cache/check_recovery_launcher_fix.py</code></div>
+<pre>{
+  &quot;diagnostic&quot;: &quot;original launcher failed before evaluation; corrected launcher uses ASCII D paths&quot;,
+  &quot;original_error_marker&quot;: &quot;CommandNotFoundException&quot;,
+  &quot;failed_launcher_stderr_sha256&quot;: &quot;37c8d06fe29e07117685f23d56876592a91b3d66bad1da5741b9bea66553a2ee&quot;,
+  &quot;failed_launcher_log_retained&quot;: true,
+  &quot;retry_launcher_contains_only_ASCII&quot;: true,
+  &quot;runtime_wrapper_copy_byte_identical&quot;: true,
+  &quot;queue_claimed_only_after_retry&quot;: true,
+  &quot;current_status&quot;: &quot;evaluating&quot;,
+  &quot;current_model&quot;: &quot;FB2&quot;,
+  &quot;completed_models_preserved&quot;: [
+    &quot;R0&quot;,
+    &quot;FB1&quot;
+  ],
+  &quot;frozen_evaluator_or_model_changes&quot;: false
+}
+</pre><div class="note"><strong>适用范围：</strong>这是读取保留日志和实际状态的诊断记录，不是重演失败，也不是模型指标；不改冻结评估源码、模型、真值或阈值。</div>
+<div class="meta">原始日志：output.log · SHA256：843661ea44a7895516fda32b04294932a087a899720d9281ecbc27d5782cee96</div></div></html>

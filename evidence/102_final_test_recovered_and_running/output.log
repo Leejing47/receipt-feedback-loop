@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-29T01:08:24.406385+00:00",
+  "status": "evaluating",
+  "recovery_started_at": "2026-12-29T01:06:42.367057+00:00",
+  "current_model_started_at": "2026-12-29T01:06:42.368057+00:00",
+  "models_completed_and_preserved": [
+    "R0",
+    "FB1"
+  ],
+  "remaining_models": [
+    "FB2",
+    "FB3",
+    "RD1",
+    "RD2",
+    "RD3"
+  ],
+  "supervisor_pid": 11444,
+  "worker_launcher_pid": 14976,
+  "actual_python_worker_pids": [
+    35848
+  ],
+  "actual_worker_cpu_seconds": [
+    327.8
+  ],
+  "actual_worker_rss_MB": [
+    1003.8
+  ],
+  "current_model": "FB2",
+  "backend": "torch",
+  "detector_device": "cpu",
+  "ocr_device": "cpu",
+  "cpu_threads": 4,
+  "test_images_per_model": 100,
+  "legible_lines": 1325,
+  "known_amount_truths": 94,
+  "preserved_result_file_hashes_verified": true,
+  "parameters_identical_except_interrupted_output_path": true,
+  "temporary_and_cache_directories_on_D": true,
+  "system_idle_sleep_prevention": true,
+  "source_commit": "3fea6f2b2d9912393592a85dad5944c77d6b8d25",
+  "protocol_sha256": "35791aa0d9c04760a7fc6b4c6be5c3bd609c53f1be5b8fdf0565b9ed5da94cff",
+  "final_lock_sha256": "d9cc82342fca51bde4dc64fc5e5e24d1a23f9d839e9d444361bd15761f7d697d",
+  "recovery_manifest": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\final-test\\recoveries\\20261228T170451Z\\recovery.json",
+  "queue_status_file": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\jobs\\final-test\\status.json",
+  "FB2_recovery_output": "D:\\receipt-feedback-loop-runtime\\formal-gpu-v1\\source\\outputs\\final-test\\locked-test-v1\\FB2\\torch-recovery-20261228T170451Z",
+  "raw_test_content_uploaded": false,
+  "all_seven_final_tests_completed": false,
+  "deployment_admission_claimed": false
+}

@@ -113,6 +113,9 @@
 - `97_final_test_queue_started`：实际核对七模型最终测试队列及当前CLI进程，按原Torch/CPU4方案逐模型评估；不上传原始测试内容、不称最终七模型结果已齐或C已准入。
 - `98_C_fixed_validation_handoff`：实际按原R0验证子集提取6图/6标注，逐字节和af77d14f…验证指纹核对通过，冻结FB3按val授权成功；7.8MB私有验证包CRC及16文件摘要通过。不含独立100图测试，尚未收到C实机复评或准入通过。
 - `99_A_fixed_validation_equivalence`：实际核对A补交7913873字节固定验证ZIP及18文件摘要，6图/6标注与原版本逐字节相同，157行JSONL和CSV框/文字/金额逐项通过。A无需重做，C可继续用B已发布的CLI验证包；未替换数据或重启最终测试，未把数据接收写成C复评或准入完成。
+- `100_shutdown_records_and_recovery_preflight`：关机后实际核对R0/FB1完整100图预测、1325条裁图预测及6文件摘要，原FB2中断日志保留；七模型、冻结源码/方案与原测试清单重新核验通过。仅准备恢复材料，此时尚未恢复运行。
+- `101_recovery_launcher_path_fix`：实际读取保留的首次启动器CommandNotFoundException日志，核对错误发生在评估启动前；D盘ASCII启动器及原缓存脚本一致，队列在修复后才启动。该截图的退出0代表诊断通过，不代表首次启动成功。
+- `102_final_test_recovered_and_running`：实际核对12月29日09:06的恢复队列和FB2真实Python工作进程，R0/FB1六文件摘要不变、原Torch/CPU4参数和D盘缓存生效；当前2/7，未宣称全部最终测试或C准入完成。
 
 在仓库根目录使用独立环境运行，例如：
 
